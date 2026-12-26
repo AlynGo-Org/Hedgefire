@@ -35,7 +35,16 @@
     "2500 points",
     "Infantry soldiers left",
     null,
-    "Infantry soldiers your army can still field. Each soldier made or reinforced takes one; at zero no infantry can be made or reinforced."
+    "Infantry soldiers your army can still field. Each soldier made or reinforced takes one; at zero no infantry can be made or reinforced.",
+    "Waves", "How many waves the town must hold.", "16 waves", "24 waves", "30 waves", "40 waves", "Ending",
+    "Victory after the last wave, or waves without end until the town falls.", "Victory", "Endless", "Attacks",
+    "What the enemy attacks with most.", "Mixed", "Infantry", "Armor", "Airborne", "Enemies",
+    "How strong the waves are. Health and damage are always those of a normal match.", "Few", "Normal", "Many",
+    "Preparation", "The time before the first wave.", "1 minute", "2 minutes", "4 minutes", "Base income",
+    "What every player earns by himself.", "Low", "Normal", "High", "Extra income",
+    "What the special buildings of the town pay, and the crates and bounties of the battle.", "All", "Buildings",
+    "Crates and bounties", "None", "Events and missions",
+    "Night attacks, paratroopers, saboteurs, rockets, and missions outside the town between waves.", "On", "Off"
   ],
   "options": [
     {"id": "HFPC", "getter": "Setup_GetHedgefirePopCap", "label": 0, "help": 1, "values": [2, 3, 4, 5, 6, 7], "default": 0,
@@ -50,6 +59,17 @@
       "effect": {"off_at": 1}}
   ],
   "options_note": "In lobby order, after the seven stock options. Every default is the first value, which the setup's constructor's zero matches: Standard, Normal, No, Unlimited, Yes. A getter returns the value's index (0 = the first value). `effect` gives the module (scripts/templates/game-options.scar) each value's meaning: a population cap (Unlimited is 999, as Blitzkrieg's), an income factor, a reserve of soldiers (null: the stock game), or the value that turns infantry only on and the Company Commanders off.",
+  "stonewall": [
+    {"id": "SWWV", "getter": "Setup_GetHedgefireStonewallWaves", "label": 33, "help": 34, "values": [35, 36, 37, 38], "default": 1},
+    {"id": "SWEN", "getter": "Setup_GetHedgefireStonewallEnding", "label": 39, "help": 40, "values": [41, 42], "default": 0},
+    {"id": "SWST", "getter": "Setup_GetHedgefireStonewallStyle", "label": 43, "help": 44, "values": [45, 46, 47, 48], "default": 0},
+    {"id": "SWNE", "getter": "Setup_GetHedgefireStonewallEnemies", "label": 49, "help": 50, "values": [51, 52, 53], "default": 1},
+    {"id": "SWPR", "getter": "Setup_GetHedgefireStonewallPreparation", "label": 54, "help": 55, "values": [56, 57, 58], "default": 1},
+    {"id": "SWIN", "getter": "Setup_GetHedgefireStonewallIncome", "label": 59, "help": 60, "values": [61, 62, 63], "default": 1},
+    {"id": "SWXI", "getter": "Setup_GetHedgefireStonewallExtraIncome", "label": 64, "help": 65, "values": [66, 67, 68, 69], "default": 0},
+    {"id": "SWEV", "getter": "Setup_GetHedgefireStonewallEvents", "label": 70, "help": 71, "values": [72, 73], "default": 0}
+  ],
+  "stonewall_note": "The eight options of the Stonewall lobby (docs/stonewall.md), after Hedgefire's five: the executable shows them on a map of that match category in the place of the other eight rows. A getter returns the value's index (0 = the first value); the game setup's constructor sets the defaults (scripts/templates/stonewall-options.asm). Data/scar/hedgefire_stonewall.scar gives each value its meaning.",
   "reserve_counter": {"title": 30, "description": 32},
   "reserve_counter_note": "The objective that shows the local player's reserve as a counter (its count, then its title). Obj_Create reads a string id as a 32-bit float, which turns an odd id above 2^24 into its even neighbour (the option's label, 17, showed string 16), so the objective's two strings have even ids and string 31 is left unused (null; scripts/lib/localization.js).",
   "ticker": {

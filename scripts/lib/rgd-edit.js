@@ -27,6 +27,8 @@ const dict = createAndLoadDictionaries([path.join(suite, 'dictionaries/RGD_DIC.T
 // squad_20, as Blitzkrieg's platoon support building goes to squad_23 (the weapon shops' stand-ins go
 // further). Without them such entries read back as bare hashes, which a layer cannot find again.
 for (let i = 21; i <= 99; i++) addToDictionary(dict, `squad_${i}`);
+// The eleven unit pages of a building (the Operations mode's headquarters; config/stonewall.json), names WW2Mod.dll holds.
+for (let i = 1; i <= 11; i++) for (const name of ['squad_table_submenu', 'squad_table_submenu_ui']) addToDictionary(dict, `${name}_${String(i).padStart(2, '0')}`);
 const vanilla = path.join(kit, 'reference/vanilla/Data/attrib');
 const source = path.join(kit, 'workspace/Hedgefire/DataAttrib/attrib');
 const TABLE_TYPES = [100, 101];
@@ -213,7 +215,15 @@ function setField(table, key, value) {
   entry.value = value;
 }
 
+// The squad a Stonewall copy was made of (scripts/build-stonewall.js: hedgefire_sw_<squad>), itself for every other file: a layer that
+// goes by a squad's name gives a copy what its squad has.
+const COPY = /\/hedgefire_sw_(?=[^/]+$)/;
+const originOf = relative => (relative.startsWith('sbps/') ? relative.replace(COPY, '/') : relative);
+// The squads of `list` and their Stonewall copies, for a script's list.
+const withCopies = list => list.flatMap(relative => { const copy = relative.replace(/\/(?=[^/]+$)/, '/hedgefire_sw_'); return fs.existsSync(path.join(source, copy)) ? [relative, copy] : [relative]; });
+
 module.exports = {
+  originOf, withCopies,
   kit, vanilla, source, dict, sha, parse, field, fieldAt, readVanilla, readSource, readConfig,
   patchFloats, rebuild, canonical, plannedFloatEdits, buildFloatFile, writeSource,
   instance, replaceNode, setField,

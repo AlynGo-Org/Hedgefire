@@ -1,0 +1,32 @@
+-- Stonewall: the real end of a match (docs/stonewall.md, "Tests"). The mode itself closes the game here, as in a player's match; every other case
+-- keeps it open (HedgefireSW_Override.stay). --part held wins the match, --part fallen loses the town.
+--
+--   python scripts/run-runtime-test.py stonewall_end --part held --map stonewall_dawnville --race allies --enemy-race axis --speed 1
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_MAX_SPEED = 1
+
+local SW = HedgefireSW
+local held = TZ_PART ~= "fallen"
+local steps = {}
+local function add(name, wait, run) table.insert(steps, {name = name, wait = wait, run = run}) end
+
+add("start", 1, function() TZ_Log("info", "start") end)
+add("the match ends", 4, function()
+	TZ_Check("the scripts are set up", SW.started == true and SW.errors == 0, tostring(SW.last_error))
+	SW.next_at = SW.time + 100000
+	-- The game's own dialog follows at once ("You are Victorious!") and holds the simulation, so that nothing after this line comes to its turn.
+	local close = HedgefireSW_Close
+	HedgefireSW_Close = function()
+		close()
+		TZ_Check("the game has its winner, and no part of the scripts failed", SW.errors == 0, SW.errors .. " " .. tostring(SW.last_error))
+		TZ_CloseFromOutside(8)
+	end
+	if held then SW.won = true else for i = 1, SW.count do EGroup_DestroyAllEntities(SW.players[i].hq) end end
+end)
+add("the title", 3, function()
+	TZ_Check("the match is over", SW.over == true and SW.result == held, tostring(SW.over) .. " " .. tostring(SW.result))
+	TZ_Capture("title")
+end)
+add("the mode closes the match", 30, function() TZ_Check("the match ended by itself", false, "still running") end)
+TZ_Run(steps)

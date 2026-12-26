@@ -50,7 +50,7 @@ def fourcc(text: str) -> int:
 
 def option_data(image: bytes, base: int, data_va: int, spec: dict, options: dict) -> tuple[bytes, dict, list[int], dict]:
     """The data section: the option table (the stock options with the ticker's points extended, then
-    Hedgefire's, config/game-options.json), every value list, the new options' values, the ticker's
+    Hedgefire's and the Stonewall lobby's, config/game-options.json), every value list, the new options' values, the ticker's
     points and the getters' names. Returns its bytes, its symbols (name: virtual address), the
     offsets of the pointers the loader must rebase, and a summary for the report."""
     table_va, size, count = int(spec['stock_table'], 16), spec['entry_size'], spec['stock_count']
@@ -68,7 +68,8 @@ def option_data(image: bytes, base: int, data_va: int, spec: dict, options: dict
     ticker['values'] = [label['stock'] if 'stock' in label else first + label['string'] for label in options['ticker']['labels']]
     if len(ticker['values']) != len(options['ticker']['points']):
         raise ValueError('the ticker needs one label per point value')
-    for option in options['options']:
+    added = options['options'] + options['stonewall']
+    for option in added:
         if not 0 <= option['default'] < len(option['values']):
             raise ValueError(f"{option['id']}: its default is not one of its values")
         entries.append({'id': fourcc(option['id']), 'label': first + option['label'], 'help': first + option['help'],
@@ -86,12 +87,12 @@ def option_data(image: bytes, base: int, data_va: int, spec: dict, options: dict
     symbols = {'options': data_va}
     symbols['values'] = data_va + len(data)
     symbols['values_by_index'] = symbols['values'] - 4 * count
-    for option in options['options']:
+    for option in added:
         symbols[f"value_{option['id'].lower()}"] = data_va + len(data)
         data += bytes(4)
     symbols['tickers'] = data_va + len(data)
     data += struct.pack(f"<{len(options['ticker']['points'])}f", *options['ticker']['points'])
-    for option in options['options']:
+    for option in added:
         symbols[f"name_{option['id'].lower()}"] = data_va + len(data)
         data += option['getter'].encode('ascii') + b'\0'
         data += bytes(align(len(data), 4) - len(data))
@@ -159,7 +160,7 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
     template = '\n'.join((KIT / path).read_text(encoding='ascii') for path in config['templates'])
     imports = {name: int(slot, 16) for name, slot in config['imports'].items()}
     code, placed = assemble(routines(template), cave, cave_size, {**imports, **symbols},
-                            {'retreat_capacity': config['retreat']['capacity']})
+                            {'retreat_capacity': config['retreat']['capacity'], **{f"default_{option['id'].lower()}": option['default'] for option in options['stonewall']}})
     addresses = {routine['name']: int(routine['va'], 16) for routine in placed}
     relocations, relocation_count = relocation_table(pe, [data_rva + offset for offset in pointers])
 

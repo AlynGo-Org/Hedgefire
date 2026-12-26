@@ -1,0 +1,211 @@
+----------------------------------------------------------------------------------------------------
+-- Stonewall: a computer teammate (docs/stonewall.md). The game's own AI leads his squads in the field
+-- (AI_Enable), as in a skirmish; it knows nothing of this mode's headquarters, so this module buys for
+-- him: the same units, unlocks and capacity steps, at the same prices, from his own resources. It also
+-- brings back to the town the squads that leave it, sends a squad into a special building nobody
+-- has taken, and uses his role's tool.
+----------------------------------------------------------------------------------------------------
+
+local SW = HedgefireSW
+local DATA = HedgefireSW_Data
+
+local BUY_EVERY, POST_EVERY, TOOL_EVERY = 3, 9, 7
+-- Which lines a role opens first.
+local LINES = {
+	engineer = {"support", "infantry", "vehicles", "armor"},
+	gunner = {"support", "armor", "infantry", "vehicles"},
+	armor = {"vehicles", "armor", "infantry", "support"},
+	medic = {"infantry", "support", "vehicles", "armor"},
+}
+local ROLE_BY_SEAT = {"medic", "armor", "gunner", "engineer"}
+-- No more of a kind than this.
+local FEW = {engineers = 2, sniper = 1, medics = 1, recon = 1}
+
+-- The mod's own orders for computer players (ambush, firing positions, second pages, ...) know the squads by their files, and this mode sells copies.
+local function give_orders(player)
+	local orders = Hedgefire_AIOrders
+	if orders.without == nil then
+		orders.without = SW.enemy
+		Hedgefire_AIOrders_Init(true)
+	end
+	local units = player.side.units
+	for i = 1, table.getn(units) do orders.of[BP_GetID(SW.Squad(units[i].squad))] = orders.of[BP_GetID(SW.Squad(units[i].origin))] end
+end
+
+function SW.SetUpAlly(player)
+	give_orders(player)
+	-- The game's AI may not buy in the special buildings: it spent every manpower on Riflemen there and left none for what this module saves for
+	-- (twenty squads and never a tank, run 20261226T024645Z).
+	for i = 1, table.getn(player.side.units) do Player_SetSquadProductionAvailability(player.id, SW.Squad(player.side.units[i].squad), ITEM_REMOVED) end
+	-- A turn drawn once a match, so that two teammates never have the same role. One who takes a person's place keeps that person's.
+	SW.ally_turn = SW.ally_turn or World_GetRand(0, 3)
+	local role = player.role or ROLE_BY_SEAT[math.mod(player.seat + SW.ally_turn, 4) + 1]
+	if player.role == nil then Player_CompleteUpgrade(player.id, SW.Upgrade(player.side.roles[role].file)) end
+	player.lines = LINES[role]
+end
+
+local function kind_of(unit)
+	if string.find(unit.id, "engineer") or string.find(unit.id, "sapper") or string.find(unit.id, "pioneer") then return "engineers" end
+	if string.find(unit.id, "sniper") then return "sniper" end
+	if string.find(unit.id, "feldarzt") then return "medics" end
+	if string.find(unit.id, "recon") or string.find(unit.id, "aufklaerer") then return "recon" end
+	return nil
+end
+-- How many of a kind he has now.
+local function own(player, kind)
+	local files, count = {}, 0
+	local units = player.side.units
+	for i = 1, table.getn(units) do if kind_of(units[i]) == kind then files[BP_GetID(SW.Squad(units[i].squad))] = true end end
+	local squads = Player_GetSquads(player.id)
+	for i = 1, SGroup_CountSpawned(squads) do if files[BP_GetID(Squad_GetBlueprint(SGroup_GetSpawnedSquadAt(squads, i)))] then count = count + 1 end end
+	return count
+end
+local function discount(player, unit)
+	local role = player.role ~= nil and player.side.roles[player.role] or nil
+	if role == nil then return 1 end
+	for i = 1, table.getn(role.classes) do
+		for n = 1, table.getn(unit.classes) do if role.classes[i] == unit.classes[n] then return role.discount end end
+	end
+	return 1
+end
+
+local function next_step(player)
+	-- The first line of his role that is not two steps ahead of the next.
+	local best, least = nil, nil
+	for i = 1, 4 do
+		local line = player.lines[i]
+		local step = player.steps[line]
+		if step < 5 then
+			local rank = step + (i - 1) * 0.8
+			if least == nil or rank < least then best, least = line, rank end
+		end
+	end
+	return best
+end
+
+local function pick_unit(player, room)
+	local open, total = {}, 0
+	local units = player.side.units
+	for i = 1, table.getn(units) do
+		local unit = units[i]
+		local kind = kind_of(unit)
+		if (unit.line == nil or player.steps[unit.line] >= unit.step) and unit.population <= room and (kind == nil or own(player, kind) < FEW[kind]) then
+			local weight = 10 + 9 * unit.step
+			if unit.page == "vehicles" or unit.page == "heavy" then weight = weight * 1.4 end
+			if unit.fuel > Player_GetResource(player.id, RT_Fuel) + 40 then weight = 0 end
+			weight = math.floor(weight)
+			if weight > 0 then
+				total = total + weight
+				table.insert(open, {unit = unit, weight = weight})
+			end
+		end
+	end
+	if total < 1 then return nil end
+	local drawn = World_GetRand(1, total)
+	for i = 1, table.getn(open) do
+		drawn = drawn - open[i].weight
+		if drawn <= 0 then return open[i].unit end
+	end
+	return nil
+end
+
+-- What he saves for: one thing at a time, chosen when he can pay nothing better.
+local function wish(player)
+	local population = Player_GetCurrentPopulation(player.id, CT_Personnel)
+	local room = player.cap - population
+	local squads = SGroup_CountSpawned(Player_GetSquads(player.id))
+	local more = DATA.capacity.files[player.capacity + 1]
+	if room < 6 and more ~= nil and player.capacity < DATA.capacity.steps[SW.count] then return {kind = "capacity", file = more, manpower = DATA.capacity.prices[player.capacity + 1], fuel = 0} end
+	local line = next_step(player)
+	if line ~= nil and (room < 3 or (squads >= math.min(14, 4 + math.floor(SW.wave.number * 0.6)) and SW.Chance(50))) then
+		local step = player.steps[line] + 1
+		return {kind = "step", file = player.side.lines[line].files[step], manpower = player.side.lines[line].prices[step], fuel = 0}
+	end
+	local unit = pick_unit(player, room)
+	if unit == nil then return nil end
+	local part = discount(player, unit)
+	return {kind = "unit", unit = unit, manpower = unit.manpower * part, fuel = unit.fuel * part}
+end
+
+local function buy(player)
+	if player.fallen then return end
+	if player.wish == nil then player.wish = wish(player) player.wish_time = SW.time end
+	local one = player.wish
+	if one == nil then return end
+	if Player_GetResource(player.id, RT_Manpower) < one.manpower or Player_GetResource(player.id, RT_Fuel) < one.fuel then
+		if SW.time - player.wish_time > 90 then player.wish = nil end
+		return
+	end
+	SW.Pay(player, -one.manpower, 0, -one.fuel)
+	player.wish = nil
+	if one.kind == "unit" then
+		SW.Spawn(player, one.unit.squad)
+		player.units = (player.units or 0) + 1
+	else
+		Player_CompleteUpgrade(player.id, SW.Upgrade(one.file))
+	end
+end
+
+-- The gate of the wave being fought, or of the one that comes.
+local function gate()
+	local ways = SW.wave.ways or (SW.plan ~= nil and SW.plan.ways) or {1}
+	local points = SW.map.ways[ways[math.mod(math.floor(SW.time / 30), table.getn(ways)) + 1]].points
+	return points[table.getn(points)]
+end
+
+local function post(player)
+	local squads = Player_GetSquads(player.id)
+	local far = SW.map.radius + 25
+	local house = nil
+	if SW.time > 30 then
+		for i = 1, table.getn(SW.town) do if house == nil and SW.town[i].owner == nil and not SW.town[i].gone then house = SW.town[i] end end
+	end
+	for i = 1, SGroup_CountSpawned(squads) do
+		local squad = SGroup_GetSpawnedSquadAt(squads, i)
+		if not Squad_IsRetreating(squad) and Squad_Count(squad) > 0 then
+			local here = SW.Place(Squad_GetPosition(squad))
+			if SW.Distance(here, SW.map.centre) > far then
+				if not Squad_IsAttacking(squad, 4) then Cmd_AttackMove(SW.Group(squad), SW.At(SW.Near(gate(), 10))) end
+			elseif house ~= nil and not Entity_IsVehicle(Squad_EntityAt(squad, 0)) and not Squad_IsInHoldEntity(squad) and not Squad_HasTeamWeapon(squad) and SW.Distance(here, house.place) < 90 then
+				Cmd_Garrison(SW.Group(squad), house.group)
+				house = nil
+			end
+		end
+	end
+end
+
+-- His role's tool, for its price in munitions and no oftener than its button allows, when there is a use for it.
+local function use_tool(player)
+	if player.role == nil or player.fallen or SW.time < (player.tool_ready or 0) then return end
+	local tool = player.side.roles[player.role].tool
+	local spec = DATA.tools[tool]
+	-- Some munitions stay for his squads' own orders.
+	if Player_GetResource(player.id, RT_Munition) < spec.munition + 50 then return end
+	local wanted = false
+	if tool == "repair" then
+		local targets = SW.Targets()
+		for i = 1, table.getn(targets) do if EGroup_GetAvgHealth(targets[i].group) < 0.6 then wanted = true end end
+	elseif tool == "barrage" then
+		local place, count = SW.SeenEnemies(player)
+		wanted = place ~= nil and count >= 3
+	elseif tool == "fuel" then
+		wanted = Player_GetResource(player.id, RT_Fuel) < 60
+	else
+		wanted = player.cap - Player_GetCurrentPopulation(player.id, CT_Personnel) >= 8
+	end
+	if not wanted then return end
+	player.tool_ready = SW.time + spec.recharge
+	SW.Pay(player, 0, -spec.munition, 0)
+	SW.Press("tool_" .. tool, player.seat)
+end
+
+function SW.CommandAllies()
+	for i = 1, SW.count do
+		local player = SW.players[i]
+		if not player.human then
+			if math.mod(SW.time + i, BUY_EVERY) == 0 then buy(player) end
+			if math.mod(SW.time + i, POST_EVERY) == 0 then post(player) end
+			if math.mod(SW.time + i, TOOL_EVERY) == 0 then use_tool(player) end
+		end
+	end
+end

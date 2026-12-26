@@ -1,0 +1,73 @@
+-- Stonewall: every unit the headquarters of the tester's side sells, beside the normal game's unit it is a copy of (docs/stonewall.md): as many
+-- soldiers and exactly the same hit points, after the mode has done everything it does to a player and with every unlock bought.
+--
+--   python scripts/run-runtime-test.py stonewall_units --map stonewall_dawnville --race allies --enemy-race axis --speed 4 --timeout 300
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+HedgefireSW_Override = HedgefireSW_Override or {}
+HedgefireSW_Override.stay = true
+
+local SW, DATA = HedgefireSW, HedgefireSW_Data
+local me = Game_GetLocalPlayer()
+local side = DATA.sides[SW.race]
+local steps = {}
+local function add(name, wait, run) table.insert(steps, {name = name, wait = wait, run = run}) end
+local function name_of(file) return (string.gsub(string.gsub(file, "^.*/", ""), "%.lua$", "")) end
+local function health(squad)
+	local sum = 0
+	for i = 0, Squad_Count(squad) - 1 do sum = sum + Entity_GetHealthMax(Squad_EntityAt(squad, i)) end
+	return sum
+end
+
+add("start", 1, function() TZ_Log("info", "start") end)
+add("set-up", 3, function()
+	SW.next_at = 100000
+	SW.SetCapacity = function() end
+	Player_SetPopCapOverride(me, 900)
+	Player_CompleteUpgrade(me, SW.Upgrade(side.roles.engineer.file))
+	for _, line in ipairs({"infantry", "support", "vehicles", "armor"}) do for i = 1, 5 do Player_CompleteUpgrade(me, SW.Upgrade(side.lines[line].files[i])) end end
+end)
+add("unlocked", 7, function() -- the mode takes one step of a line a second
+	 TZ_Check("every line is open", SW.players[1].steps.armor == 5, SW.players[1].steps.armor) Camera_FocusOnPosition(SW.At(SW.map.centre), false) end)
+local pages, wrong, made = {"soldiers", "vehicles", "elite", "support", "light", "heavy"}, {}, 0
+for _, one in ipairs(pages) do
+	local page, pairs_made = one, {}
+	add("made " .. page, 1, function()
+		for _, unit in ipairs(side.units) do
+			if unit.page == page then
+				local both = {unit = unit}
+				for n, file in ipairs({unit.squad, unit.origin}) do
+					local group = SGroup_CreateIfNotFound("sg_unit_" .. page .. "_" .. table.getn(pairs_made) .. "_" .. n)
+					Util_CreateSquads(me, group, SW.Squad(file), SW.At(SW.Near(SW.map.centre, 26)), nil, 1)
+					both[n] = group
+				end
+				table.insert(pairs_made, both)
+			end
+		end
+	end)
+	add("shot " .. page, 3, function() TZ_Capture("units-" .. page) end)
+	add("seen " .. page, 2, function()
+		local text = ""
+		for _, both in ipairs(pairs_made) do
+			local copy, own = SGroup_CountSpawned(both[1]) > 0 and SGroup_GetSpawnedSquadAt(both[1], 1), SGroup_CountSpawned(both[2]) > 0 and SGroup_GetSpawnedSquadAt(both[2], 1)
+			local label = name_of(both.unit.squad)
+			if copy and own then
+				made = made + 1
+				local a, b = string.format("%d men %.0f", Squad_Count(copy), health(copy)), string.format("%d men %.0f", Squad_Count(own), health(own))
+				text = text .. " " .. both.unit.id .. " " .. a .. ";"
+				if a ~= b then table.insert(wrong, label .. " has " .. a .. ", the normal one " .. b) end
+			else
+				table.insert(wrong, label .. (copy and "" or " is not made") .. (own and "" or ", its origin is not made"))
+			end
+			for n = 1, 2 do SGroup_DestroyAllSquads(both[n]) end
+		end
+		TZ_Log("info", page .. ":" .. text)
+	end)
+end
+add("the end", 1, function()
+	TZ_Check("all sixty-six are made", made == table.getn(side.units), made .. " of " .. table.getn(side.units))
+	TZ_Check("the soldiers and hit points of the normal game", table.getn(wrong) == 0, table.getn(wrong) == 0 and "all equal" or table.concat(wrong, " | "))
+	TZ_Check("no part of the scripts failed", SW.errors == 0, SW.errors .. " " .. tostring(SW.last_error))
+end)
+TZ_Run(steps)

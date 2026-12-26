@@ -1,0 +1,122 @@
+-- Stonewall: a whole match on any of its maps (docs/stonewall.md). The tester's own seat is led by the same rules as a computer teammate's:
+-- he buys, unlocks and holds the gates of the wave. Every wave is logged with what stands on both sides, so that the log tells how the
+-- match went; the checks ask that every wave, boss, mission and the relief came and that no part of the scripts failed.
+--
+--   python scripts/run-runtime-test.py stonewall_match --map stonewall_dawnville --race allies --enemy-race axis --ally-race allies
+--     --allies 3 --game-option SWWV=0 --game-option SWPR=0 --timeout 1500
+--
+-- --part free: the headquarters can fall as in a player's match, and the match may be lost; without it they cannot, so that it is seen to its end.
+-- --part short: the first five waves only, for a recording (--record NAME) that is then played back (--playback NAME): a game whose scripts do
+-- something else on another machine falls out of step there too.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 9000
+
+HedgefireSW_Override = HedgefireSW_Override or {}
+HedgefireSW_Override.stay = true -- the match's end does not close the game before the last checks
+
+local SW, DATA = HedgefireSW, HedgefireSW_Data
+local me = Game_GetLocalPlayer()
+local free, short = TZ_PART == "free", TZ_PART == "short"
+local seen = {bosses = 0, events = 0, missions = 0, missions_done = 0, enemies = 0}
+
+local function count(player) return SGroup_CountSpawned(Player_GetSquads(player)) end
+
+local function lead(player)
+	-- What a person does here: his squads stand at the gates of the wave.
+	local ways = SW.wave.ways or SW.plan.ways
+	local squads = Player_GetSquads(player.id)
+	for i = 1, SGroup_CountSpawned(squads) do
+		local squad = SGroup_GetSpawnedSquadAt(squads, i)
+		if not Squad_IsRetreating(squad) and not Squad_IsAttacking(squad, 4) and not Squad_IsInHoldEntity(squad) then
+			local points = SW.map.ways[ways[math.mod(i, table.getn(ways)) + 1]].points
+			local gate = points[table.getn(points)]
+			local place = SW.Toward(gate, SW.map.centre, 12 + 4 * math.mod(i, 4))
+			if SW.Distance(SW.Place(Squad_GetPosition(squad)), place) > 16 then Cmd_AttackMove(SW.Group(squad), SW.At(place)) end
+		end
+	end
+end
+
+local function tell(tag)
+	local line = tag .. " at " .. SW.time .. " s: enemies " .. count(SW.enemy) .. " (" .. (SW.killed or 0) .. " fallen)"
+	for i = 1, SW.count do
+		local p = SW.players[i]
+		local steps = p.steps.infantry .. p.steps.support .. p.steps.vehicles .. p.steps.armor
+		line = line .. string.format("; seat %d %s %d squads, %.0f/%.0f/%.0f, steps %s, capacity %d, bought %d, headquarters %.2f", i, tostring(p.role), count(p.id),
+			Player_GetResource(p.id, RT_Manpower), Player_GetResource(p.id, RT_Munition), Player_GetResource(p.id, RT_Fuel), steps, p.capacity, p.units or 0,
+			EGroup_IsEmpty(p.hq) and 0 or EGroup_GetAvgHealth(p.hq))
+	end
+	local town = ""
+	for i = 1, table.getn(SW.town) do
+		local one = SW.town[i]
+		town = town .. " " .. one.id .. (one.gone and " gone" or (one.owner and string.format(" %.2f", EGroup_GetAvgHealth(one.group)) or " free"))
+	end
+	TZ_Log("info", line .. ";" .. town)
+end
+
+local steps = {}
+table.insert(steps, {name = "start", wait = 1, run = function() TZ_Log("info", "start") end})
+table.insert(steps, {name = "set-up", wait = 4, run = function()
+	TZ_Check("the scripts are set up", SW.started == true and SW.errors == 0, tostring(SW.last_error))
+	local player = SW.players[1]
+	player.human = false
+	SW.SetUpAlly(player)
+	if not free then for i = 1, SW.count do EGroup_SetInvulnerable(SW.players[i].hq, true) end end
+	-- What the match brings, counted as it comes.
+	local begin, mission, over, second = SW.BeginWave, SW.StartMission, SW.EndMission, SW.CommandAllies
+	SW.BeginWave = function(plan)
+		if plan.boss ~= nil then seen.bosses = seen.bosses + 1 end
+		if plan.event ~= nil then seen.events = seen.events + 1 end
+		begin(plan)
+		seen.enemies = seen.enemies + SW.wave.squads
+	end
+	SW.StartMission = function(number) mission(number) if SW.mission ~= nil and SW.mission.told == nil then SW.mission.told = true seen.missions = seen.missions + 1 end end
+	SW.EndMission = function(won, text) if won then seen.missions_done = seen.missions_done + 1 end over(won, text) end
+	SW.CommandAllies = function() second() if math.mod(SW.time, 6) == 0 then lead(player) end end
+end})
+for number = 1, short and 5 or SW.set.waves do
+	local wave = number
+	table.insert(steps, {name = "wave " .. wave, wait = 1, timeout = 420, poll = function() return SW.over or SW.wave.number >= wave end})
+	table.insert(steps, {name = "told " .. wave, wait = 1, run = function()
+		if SW.over then return end
+		tell("wave " .. SW.wave.number .. (SW.wave.boss and " boss " .. SW.wave.boss or "") .. (SW.wave.event and " event " .. SW.wave.event or ""))
+		if math.mod(wave, 4) == 0 then
+			local points = SW.map.ways[SW.wave.ways[1]].points
+			Camera_FocusOnPosition(SW.At(points[table.getn(points)]), false)
+		end
+	end})
+	if math.mod(wave, 4) == 0 then
+		table.insert(steps, {name = "look " .. wave, wait = 40, run = function() if not SW.over then TZ_Capture("wave-" .. wave) end end})
+	end
+end
+if not free and not short then
+	-- The headquarters cannot fall here, so that beaten defenders would never end the last wave: once the relief column is in, what is left of the
+	-- enemy goes. (A match against people ends by the fall of the town.)
+	table.insert(steps, {name = "the relief column", wait = 1, timeout = 260, poll = function() return SW.over or (SW.relief ~= nil and SW.relief.arrived) end})
+	table.insert(steps, {name = "it drives in", wait = 30, run = function()
+		tell("the relief")
+		local group = SGroup_CreateIfNotFound("sg_hedgefire_sw_relief")
+		if SGroup_CountSpawned(group) > 0 then Camera_FocusOnPosition(Squad_GetPosition(SGroup_GetSpawnedSquadAt(group, 1)), false) end
+	end})
+	table.insert(steps, {name = "the relief seen", wait = 2, run = function()
+		TZ_Capture("relief")
+		SW.spawns = {}
+		local squads = Player_GetSquads(SW.enemy)
+		if SGroup_CountSpawned(squads) > 0 then SGroup_DestroyAllSquads(squads) end
+	end})
+end
+if not short then table.insert(steps, {name = "the end", wait = 1, timeout = free and 1500 or 60, poll = function() return SW.over end}) end
+table.insert(steps, {name = "result", wait = 2, run = function()
+	tell("the end")
+	TZ_Log("info", string.format("result %s in wave %d after %d min: %d bosses, %d events, %d of %d missions, %d squads sent, %d fallen", SW.result and "held" or "fallen", SW.wave.number,
+		SW.time / 60, seen.bosses, seen.events, seen.missions_done, seen.missions, seen.enemies, SW.killed or 0))
+	if not free and not short then
+		TZ_Check("every wave has come", SW.wave.number == SW.set.waves, SW.wave.number .. " of " .. SW.set.waves)
+		TZ_Check("the town is held", SW.result == true, tostring(SW.result))
+		TZ_Check("a boss every fourth wave", seen.bosses == SW.set.waves / 4, seen.bosses)
+	end
+	if SW.set.events and not short then TZ_Check("missions came", seen.missions >= 1, seen.missions) end
+	TZ_Check("no part of the scripts failed", SW.errors == 0, SW.errors .. " " .. tostring(SW.last_error))
+	TZ_Capture("the-end")
+end})
+TZ_Run(steps)

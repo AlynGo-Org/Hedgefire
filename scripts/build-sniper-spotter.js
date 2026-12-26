@@ -240,7 +240,7 @@ const scarData = [
   `\tcost = ${config.cost.manpower},`,
   '\t-- The US sniper squads.',
   '\tsquads = {',
-  ...config.squads.map(relative => `\t\t"${luaPath(relative)}",`),
+  ...lib.withCopies(config.squads).map(relative => `\t\t"${luaPath(relative)}",`),
   '\t},',
   `\tspotter = "${luaPath(config.spotter.entity)}",`,
   `\trank5 = "${luaPath(config.markers.rank5)}",`,

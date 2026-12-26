@@ -7,7 +7,8 @@
 -- template, not the copy in the mod's Data\scar folder. Imported by the mod's copy of the stock scarutil.scar
 -- (scripts/lib/scarutil.js).
 --
--- For AI players only, in games with a win condition (Skirmish and LAN; the campaign's AI squads follow their mission).
+-- For AI players only, in games with a win condition (Skirmish and LAN; the campaign's AI squads follow their mission) and in Stonewall for the
+-- computer teammates (data.without is the enemy there, whose squads the mode's own script leads).
 -- Every order is the player's own command (Cmd_Ability, Cmd_Garrison): the engine checks, charges and recharges it
 -- as it does a click, and refuses what a player would be refused. Nothing here reads the local player or draws a random
 -- number, so every machine of a network game gives the same orders.
@@ -787,7 +788,7 @@ function Hedgefire_AIOrders_Step()
 	data.turn = math.mod(data.turn + 1, data.parts)
 	for p = 1, World_GetPlayerCount() do
 		local player = World_GetPlayerAt(p)
-		if AI_IsAIPlayer(player) then
+		if AI_IsAIPlayer(player) and player ~= data.without then
 			if supplying then look_at_supplies(data, now, player) end
 			if striking then look_at_strikes(data, now, player) end
 			if dropping then look_at_drops(data, now, player) end
@@ -806,8 +807,9 @@ function Hedgefire_AIOrders_Tick()
 	end
 end
 
-function Hedgefire_AIOrders_Init()
-	if g_CheckAnnihilate ~= true then return end
+-- `mode` is true from a mode of its own that wants the orders (Stonewall, for its computer teammates).
+function Hedgefire_AIOrders_Init(mode)
+	if g_CheckAnnihilate ~= true and mode ~= true then return end
 	local data = Hedgefire_AIOrders
 	for i = 1, table.getn(data.orders) do
 		local entry = data.orders[i]

@@ -1,0 +1,48 @@
+-- Probe (docs/stonewall.md, "A new map"): where the game's own ground is closed. Four times a man is put on every place of a coarse grid, each time
+-- shifted by half a step, and where he really stands is logged: "x,z>x,z" where the engine moved him more than three metres, "x,z!" where it
+-- could not make him at all. scripts: compare with the map's own path record.
+--   python scripts/run-runtime-test.py probe_stonewall_ground --map stonewall_urban_battle --race axis --enemy-race allies --speed 4 [--part REACH]
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+HedgefireSW_Override = HedgefireSW_Override or {}
+HedgefireSW_Override.stay = true
+local SW, DATA = HedgefireSW, HedgefireSW_Data
+local me = Game_GetLocalPlayer()
+local REACH = tonumber(TZ_PART or "") or 110
+local STEP = math.ceil(REACH / 6)
+local steps, walkers = {}, {}
+local function add(name, wait, run) table.insert(steps, {name = name, wait = wait, run = run}) end
+local function sniper()
+	for _, unit in ipairs(DATA.sides[SW.race].units) do if string.find(unit.squad, "sniper") then return unit.squad end end
+end
+add("start", 1, function() TZ_Log("info", "start") SW.next_at = 100000 SW.SetCapacity = function() end Player_SetPopCapOverride(me, 999) end)
+for sweep = 0, 3 do
+	local dx, dz = math.mod(sweep, 2) * STEP / 2, math.floor(sweep / 2) * STEP / 2
+	add("men " .. sweep, 1, function()
+		walkers = {}
+		for x = -REACH, REACH, STEP do for z = -REACH, REACH, STEP do
+			local at = {SW.map.centre[1] + x + dx, SW.map.centre[2] + z + dz}
+			local group = SGroup_CreateIfNotFound("sg_ground_" .. (table.getn(walkers) + 1))
+			SGroup_Clear(group)
+			local made = pcall(Util_CreateSquads, me, group, SW.Squad(sniper()), SW.At(at), nil, 1)
+			table.insert(walkers, {at = at, group = made and group or nil})
+		end end
+	end)
+	add("seen " .. sweep, 0.5, function()
+		local text = ""
+		for i, one in ipairs(walkers) do
+			local here = nil
+			if one.group ~= nil and SGroup_CountSpawned(one.group) > 0 then
+				here = SW.Place(Squad_GetPosition(SGroup_GetSpawnedSquadAt(one.group, 1)))
+				SGroup_DestroyAllSquads(one.group)
+			end
+			if here == nil then text = text .. string.format(" %.0f,%.0f!", one.at[1], one.at[2])
+			elseif SW.Distance(here, one.at) > 3 then text = text .. string.format(" %.0f,%.0f>%.0f,%.0f", one.at[1], one.at[2], here[1], here[2])
+			else text = text .. string.format(" %.0f,%.0f", one.at[1], one.at[2]) end
+			if string.len(text) > 360 then TZ_Log("info", "g" .. text) text = "" end
+		end
+		TZ_Log("info", "g" .. text)
+	end)
+end
+add("the end", 1, function() TZ_Check("seen", true, "") end)
+TZ_Run(steps)

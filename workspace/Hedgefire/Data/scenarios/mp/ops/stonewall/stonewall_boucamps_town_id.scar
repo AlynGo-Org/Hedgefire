@@ -1,0 +1,11 @@
+function OnInitID()
+
+	eg_sw_bank = EGroup_CreateIfNotFound("eg_sw_bank")
+	eg_sw_manor = EGroup_CreateIfNotFound("eg_sw_manor")
+	eg_sw_church = EGroup_CreateIfNotFound("eg_sw_church")
+	eg_sw_garage = EGroup_CreateIfNotFound("eg_sw_garage")
+	eg_sw_control = EGroup_CreateIfNotFound("eg_sw_control")
+	eg_sw_clear = EGroup_CreateIfNotFound("eg_sw_clear")
+	eg_sw_bridges = EGroup_CreateIfNotFound("eg_sw_bridges")
+
+end

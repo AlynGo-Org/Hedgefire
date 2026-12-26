@@ -1,0 +1,19 @@
+HeaderInfo =  
+{
+	scenarioname = "$19024358",
+	scenariodescription = "$19024360",
+	maxplayers = 8,
+	date = "12/26/2026 12:00 PM",
+	scenarioabbrname = "",
+	savedname = "",
+	version = 2004,
+	mapsize =  
+	{
+		256,
+		256,
+	},
+	music = "",
+	scenariotype = 2,
+	modname = "RelicCoHO",
+}
+

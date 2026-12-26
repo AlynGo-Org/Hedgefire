@@ -1,0 +1,60 @@
+{
+  "design": "docs/stonewall.md",
+  "note": "The Stonewall maps (scripts/build-stonewall-maps.py): ordinary maps turned into towns to hold. Places are [x, z] in metres, x to the east, z to the north, as on the game's own grid; yaw is in degrees. The sources are other people's work (credit) and are not tracked: downloads/stonewall-maps/source/<id>/. Boucamps comes from the game's own Operations archive.",
+  "fields": {
+    "centre, radius": "the town the waves go for",
+    "headquarters": "four places, by seat: [x, z], the point its door faces, where its units come out; `clear` metres around each lose their houses and props",
+    "buildings": "the special buildings: place, yaw, how much is cleared around",
+    "clear_more": "further places cleared: [x, z, metres]",
+    "remove": "what the map loses besides, a pattern of blueprint names",
+    "day, night": "weather presets of the game; without a day the map keeps its own weather",
+    "ways": "the enemy's roads: where he appears, where he assembles, ..., where the town begins"
+  },
+  "clear": 15,
+  "maps": {
+    "boucamps_town": {
+      "source": {"archive": "CoH/OPS/Archives/OPSData.sga", "path": "scenarios/mp/ops/stonewall/stonewall_boucamps"},
+      "size": [256, 256], "winter": false, "night": "mp_lowlands_night_00",
+      "centre": [-2, 0], "radius": 62,
+      "headquarters": [{"at": [8, -11], "toward": [8, -30]}, {"at": [-12, -11], "toward": [-12, -30]}, {"at": [8, 10], "toward": [8, 30]}, {"at": [-12, 11], "toward": [-12, 30]}],
+      "replace": {"coho_invasion_plaster02_4x2_civic": "bank", "coho_invasion_plaster02_6x3_civic_02": "manor", "coho_invasion_plaster03_3x3_m10church_01": "church", "coho_invasion_plaster03_2x3_indu_01": "garage"},
+      "ways": [[[-58, 121], [-58, 94], [-46, 70]], [[119, 34], [92, 36], [54, 33]], [[-7, -121], [-2, -98], [4, -70]], [[-121, 26], [-90, 18], [-55, 12]], [[28, 121], [30, 92], [32, 56]], [[-116, -96], [-83, -88], [-54, -58]]]
+    },
+    "urban_battle": {
+      "source": {"folder": "urban_battle", "name": "urbanfight"}, "credit": "dogger321",
+      "remove": "\\\\plaster01_1x2_wdg_01$", "remove_note": "a house the game never finished: it has no physics file (.rpb), so that the engine gives it a box of 200 metres, in which nobody can stand; it closed the whole middle and north of the town (runs 20261226T042414Z and T042926Z of probe_stonewall_ways and probe_stonewall_ground)",
+      "size": [384, 384], "winter": false, "night": "mp_sturzdorf_night",
+      "centre": [-2, 10], "radius": 80,
+      "headquarters": [{"at": [-11, -30], "toward": [6, -14]}, {"at": [-70, 24], "toward": [-52, 24]}, {"at": [-5, 30], "toward": [-2, 10]}, {"at": [23, 6], "toward": [8, -4]}],
+      "buildings": {"bank": {"at": [38, 33], "yaw": -45, "clear": 12}, "manor": {"at": [-59, -25], "yaw": 45, "clear": 15}, "church": {"at": [1, 53], "yaw": 0, "clear": 13}, "garage": {"at": [-82, -2], "yaw": -40, "clear": 11}},
+      "clear_more": [[-4, 4, 16], [44, 166, 12], [38, 156, 8], [-116, -104, 13], [-52, 24, 9], [3, -20, 8], [18, -18, 8], [-32, 28, 10], [-17, -4, 10], [9, 22, 8], [61.5, 24.7, 3.5], [59.5, 7, 5.5]], "clear_note": "a square of barbed wire closed the crossing in the middle; rows of tank traps closed the roads from the north, the east and the south-west and the three ways out of the middle; the walls of the yards of two headquarters open on their exit's side",
+      "ways": [[[-182, 100], [-128, 102], [-84, 72], [-44, 33], [-28, 15]], [[48, 182], [46, 146], [-2, 139], [-1, 90], [-24, 36]], [[182, 184], [92, 100], [62, 18], [12, -4]], [[182, 74], [112, 68], [62, 18], [12, -4]], [[128, -182], [122, -122], [62, -56], [18, -16]], [[-182, -172], [-112, -100], [-72, -58], [-40, -26]]]
+    },
+    "dawnville": {
+      "source": {"folder": "dawnville", "name": "Dawnville"}, "credit": "chief",
+      "size": [288, 288], "winter": false, "night": "mp_montargis_region_night_00",
+      "centre": [-22, 4], "radius": 68,
+      "headquarters": [{"at": [-82, -37], "toward": [-82, -22]}, {"at": [20, 6], "toward": [20, -14]}, {"at": [12, -45], "toward": [20, -28]}, {"at": [-72, 26], "toward": [-60, 8]}],
+      "buildings": {"church": {"at": [-42, 45], "yaw": 90, "clear": 14}, "bank": {"at": [-25, -37], "yaw": 0, "clear": 11}, "manor": {"at": [-5, 24], "yaw": 90, "clear": 15}, "garage": {"at": [-43, 1], "yaw": 90, "clear": 12}},
+      "clear_more": [[-60, -6, 9], [-56, 6, 7]],
+      "ways": [[[-138, -22], [-108, -22], [-58, -22]], [[-47, -138], [-49, -92], [-20, -46]], [[138, -30], [92, -28], [36, -25]], [[138, 32], [76, 27], [16, 44]], [[30, 138], [24, 94], [-4, 62]], [[66, -138], [42, -98], [16, -66]]]
+    },
+    "castle_war": {
+      "source": {"folder": "castle_war", "name": "the castle war (winter)"}, "credit": "Wolves-69",
+      "remove": "\\\\races\\\\", "remove_note": "118 guns to be crewed and two garrisons of statues stood in the two castles",
+      "size": [704, 384], "winter": true, "day": "sample_overcast", "night": "sample_frosty_night", "day_note": "its own weather is a night without light (probe_stonewall_light, 2026-12-26)",
+      "centre": [-112, 8], "radius": 92,
+      "headquarters": [{"at": [-146, 60], "toward": [-138, 40]}, {"at": [-78, 62], "toward": [-86, 40]}, {"at": [-150, -44], "toward": [-134, -32]}, {"at": [-86, -48], "toward": [-100, -34]}],
+      "buildings": {"church": {"at": [-142, 98], "yaw": 0, "clear": 12}, "manor": {"at": [-80, 96], "yaw": 90, "clear": 12}, "bank": {"at": [-68, 40], "yaw": 0, "clear": 9}, "garage": {"at": [-66, -42], "yaw": 90, "clear": 9}},
+      "ways": [[[-300, 9], [-242, 9], [-190, 9], [-142, 9]], [[-256, -116], [-256, -34], [-232, -9], [-190, -9], [-142, -9]], [[104, 9], [40, 9], [-24, 9], [-80, 9]], [[-232, 152], [-158, 172], [-104, 166], [-102, 112], [-118, 44]], [[62, 140], [12, 165], [-60, 178], [-104, 166], [-102, 112], [-118, 44]], [[-244, -142], [-168, -140], [-122, -136], [-118, -74], [-116, -36]], [[30, -184], [-44, -156], [-122, -136], [-118, -74], [-116, -36]]]
+    },
+    "central_island": {
+      "source": {"folder": "central_island", "name": "Central Island"}, "credit": "Britain Ops, author unknown",
+      "size": [544, 544], "winter": false, "night": "mp_4p_wolfheze_dusknight_00",
+      "centre": [0, 24], "radius": 92,
+      "headquarters": [{"at": [-15, 37], "toward": [-2, 26]}, {"at": [26, 20], "toward": [14, 30]}, {"at": [7, -5], "toward": [-8, 4]}, {"at": [24, 60], "toward": [34, 50]}],
+      "buildings": {"bank": {"at": [39, 36], "yaw": 45, "clear": 9}, "manor": {"at": [-51, -35], "yaw": -40, "clear": 18}, "church": {"at": [5, 72], "yaw": 45, "clear": 11}, "garage": {"at": [-36, 12], "yaw": -35, "clear": 10}},
+      "ways": [[[122, 194], [64, 192], [28, 166], [26, 118]], [[-88, 108], [-56, 140], [-8, 173], [24, 168], [26, 118]], [[160, 120], [146, 64], [108, 32], [62, 44]], [[62, -54], [94, 2], [108, 32], [62, 44]], [[-132, -166], [-72, -152], [-22, -120], [-43, -76]], [[-154, -90], [-140, -22], [-112, -3], [-76, -16]]]
+    }
+  }
+}

@@ -2,12 +2,14 @@
 // Hedgefire's lobby screen: the stock onlinegamesetup.screen (RelicOnline.sga), which the Skirmish and
 // LAN lobby shows ("OnlineGameSetup"), with eight option rows instead of three (docs/game-options.md,
 // "The lobby layouts"). Hedgefire's executable binds rows cboOption%u, txtOption%u and lblOption%u for
-// u = 0 to 7 (config/executable-patch.json); this screen draws them.
+// u = 0 to 15 (config/executable-patch.json); this screen draws them. Rows 0 to 7 are the ordinary lobby's;
+// rows 8 to 15, the settings of a Stonewall map, stand in the same eight places, and the executable shows one
+// set or the other.
 //
 // The rules panel sits on the bottom bar, so it grows upward by the five new rows, at the stock row
 // spacing. The map information above it makes the room: the map image at a smaller size with its
 // two lines and the MAP INFO button beside it instead of below. Everything else stays stock. Rows
-// 3 to 7 are copies of row 1 (the lowest stock row), renamed, with art ids of their own.
+// 3 to 15 are copies of row 1 (the lowest stock row), renamed, with art ids of their own.
 //
 //   node scripts/build-lobby-screens.js           write the screen
 //   node scripts/build-lobby-screens.js --check   rebuild and compare with the mod source
@@ -25,12 +27,15 @@ const REPORT = path.join(kit, 'reports/lobby-screens.json');
 const PARSE = {luaVersion: '5.1', encodingMode: 'pseudo-latin1', ranges: true, comments: false};
 const lobby = JSON.parse(fs.readFileSync(path.join(kit, 'config/executable-patch.json'), 'utf8')).lobby;
 const ROWS = lobby.rows;
+const SHOWN = lobby.shown_rows; // rows of one set, the places on the panel
 const STOCK_ROWS = lobby.stock_rows;
 // The map image's new height, in screen heights (stock 0.2326): the most that leaves the rules panel's
 // bottom where the stock one is.
 const MAP_IMAGE_HEIGHT = 0.16;
-// The rows on screen from the top: the stock order (2, 0, 1), then the new ones.
-const ROW_ORDER = [2, 0, 1, ...Array.from({length: ROWS - STOCK_ROWS}, (_, i) => STOCK_ROWS + i)];
+// The rows on screen from the top: the stock order (2, 0, 1), then the new ones; the second set in its own order.
+const ROW_ORDER = [2, 0, 1, ...Array.from({length: SHOWN - STOCK_ROWS}, (_, i) => STOCK_ROWS + i)];
+const SECOND_ORDER = Array.from({length: ROWS - SHOWN}, (_, i) => SHOWN + i);
+const placeOf = row => (row < SHOWN ? ROW_ORDER.indexOf(row) : SECOND_ORDER.indexOf(row));
 const LAST_STOCK_ROW = 1;
 const ROW_NAME = /(txt|lbl|cbo)Option1(?![0-9])/g; // for replace: every row 1 name in a copy
 const IS_ROW_NAME = /(txt|lbl|cbo)Option1(?![0-9])/;
@@ -104,7 +109,7 @@ function layout(widgets) {
   const image = {x: at('artMapImage').abs[0], y: at('artMapImage').abs[1], w: size('artMapImage')[0], h: size('artMapImage')[1]};
   const margin = image.y - map.y; // the stock margin above the image, kept around it
   const pitch = (own(`txtOption${LAST_STOCK_ROW}`)[1] - own('txtOption2')[1]) / 2;
-  const growth = (ROWS - STOCK_ROWS) * pitch;
+  const growth = (SHOWN - STOCK_ROWS) * pitch;
 
   // The map block: the image at the left, its two lines, the line and the MAP INFO button beside it.
   const scale = MAP_IMAGE_HEIGHT / image.h;
@@ -209,7 +214,7 @@ function build(source) {
     const separator = source.slice(source.lastIndexOf('\n', original.range[0]) + 1, original.range[0]);
     let inserted = '';
     for (let row = STOCK_ROWS; row < ROWS; row++) {
-      const y = lastRowY + (ROW_ORDER.indexOf(row) - ROW_ORDER.indexOf(LAST_STOCK_ROW)) * L.pitch;
+      const y = lastRowY + (placeOf(row) - placeOf(LAST_STOCK_ROW)) * L.pitch;
       let copy = originalText.slice(0, position[0]) + text(y) + originalText.slice(position[1]);
       const newIds = ids.map(() => nextId++);
       let i = 0;
@@ -273,16 +278,20 @@ function verify(result) {
   const rules = L.box(widgets.get('frames_top'), ART.rulesFrame);
   const map = L.box(widgets.get('frames_top'), ART.mapFrame);
   const stockRules = layout(index(lua.parse(fs.readFileSync(ORIGINAL, 'latin1'), PARSE))).rules;
-  // Rows from the top: win condition, the eight rows, weather; each below the last, inside the panel.
-  const rows = ['WinCondition', ...ROW_ORDER.map(row => `Option${row}`), 'OptionWeather'];
-  let floor = rules.y;
-  for (const row of rows) {
-    for (const kind of ['txt', 'lbl', 'cbo']) {
-      assert(top(`${kind}${row}`) >= floor - 1e-9, `${kind}${row} overlaps the row above it`);
-      assert(top(`${kind}${row}`) + height(`${kind}${row}`) <= rules.y + rules.h + 1e-9, `${kind}${row} leaves the rules panel`);
+  // Rows from the top: win condition, the eight rows of a set, weather; each below the last, inside the panel.
+  const setOf = order => ['WinCondition', ...order.map(row => `Option${row}`), 'OptionWeather'];
+  assert.equal(SECOND_ORDER.length, SHOWN, 'the second set does not fill the places of the first');
+  for (const set of [setOf(ROW_ORDER), setOf(SECOND_ORDER)]) {
+    let floor = rules.y;
+    for (const row of set) {
+      for (const kind of ['txt', 'lbl', 'cbo']) {
+        assert(top(`${kind}${row}`) >= floor - 1e-9, `${kind}${row} overlaps the row above it`);
+        assert(top(`${kind}${row}`) + height(`${kind}${row}`) <= rules.y + rules.h + 1e-9, `${kind}${row} leaves the rules panel`);
+      }
+      floor = top(`cbo${row}`) + height(`cbo${row}`);
     }
-    floor = top(`cbo${row}`) + height(`cbo${row}`);
   }
+  const rows = [...setOf(ROW_ORDER), ...SECOND_ORDER.map(row => `Option${row}`)];
   assert(rules.y + rules.h <= stockRules.y + stockRules.h + 1e-9, 'the rules panel reaches lower than the stock one');
   // No other widget of the column reaches into the rules panel, where its box would take the clicks.
   const panel = new Set(['GameRulesTitle', ...rows.flatMap(row => ['txt', 'lbl', 'cbo'].map(kind => `${kind}${row}`))]);
@@ -305,7 +314,7 @@ function verify(result) {
   }
   assert(image.abs[1] + imageSize[1] <= map.y + map.h + 1e-9, 'the map image leaves its frame');
   // Each dropdown's arrow: its button (btn_<combo>) runs from its x to the combo's right edge.
-  const arrows = rows.filter(row => row !== 'OptionWeather').map(row => {
+  const arrowOf = row => {
     const combo = widgets.get(`cbo${row}`);
     const [w, h] = value(field(combo.node, 'size'));
     let button = null;
@@ -317,15 +326,18 @@ function verify(result) {
     assert(button, `cbo${row} has no button`);
     const [bx] = value(field(button, 'position'));
     return {widget: `cbo${row}`, arrow: [round(combo.abs[0] + bx + (w - bx) / 2), round(combo.abs[1] + h / 2)]};
-  });
-  return {rows: rows.length, rulesTop: rules.y, rulesBottom: rules.y + rules.h, mapBottom: map.y + map.h, image: imageSize, arrows};
+  };
+  const arrows = setOf(ROW_ORDER).filter(row => row !== 'OptionWeather').map(arrowOf);
+  const stonewall = SECOND_ORDER.map(row => arrowOf(`Option${row}`));
+  return {rows: rows.length, rulesTop: rules.y, rulesBottom: rules.y + rules.h, mapBottom: map.y + map.h, image: imageSize, arrows, stonewall};
 }
 
 function report(facts) {
   return JSON.stringify({
-    note: 'Written by scripts/build-lobby-screens.js: the lobby\'s dropdowns from the top, each with the point of its arrow in fractions of the window\'s client area (the screen stretches to the window). Read by scripts/run-runtime-test.py --lobby.',
+    note: 'Written by scripts/build-lobby-screens.js: the lobby\'s dropdowns from the top (the ordinary lobby\'s, then a Stonewall map\'s in the same places), each with the point of its arrow in fractions of the window\'s client area (the screen stretches to the window). Read by scripts/run-runtime-test.py --lobby.',
     screen: 'art/ui/screens/onlinegamesetup.screen',
     dropdowns: facts.arrows,
+    stonewall_dropdowns: facts.stonewall,
   }, null, 2) + '\n';
 }
 

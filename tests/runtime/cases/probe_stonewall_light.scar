@@ -1,0 +1,19 @@
+-- Probe (docs/stonewall.md, "The maps"): how a Stonewall map looks under several weather presets, one capture each over the town and over a road.
+--   python scripts/run-runtime-test.py probe_stonewall_light --map stonewall_castle_war --race axis --enemy-race allies --speed 1
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_MAX_SPEED = 1
+HedgefireSW_Override = HedgefireSW_Override or {}
+HedgefireSW_Override.stay = true
+local SW = HedgefireSW
+local steps = {{name = "start", wait = 1, run = function() TZ_Log("info", "start") SW.next_at = 100000 Camera_FocusOnPosition(SW.At(SW.map.centre), false) end}}
+local function add(name, wait, run) table.insert(steps, {name = name, wait = wait, run = run}) end
+add("own", 3, function() TZ_Capture("own-at-start") end)
+add("own later", 30, function() TZ_Capture("own-later") end)
+for _, preset in ipairs({"sample_cold_dawn", "sample_overcast", "sample_sunny_morning", "sample_sunny", "mp_st_hilaire", "coho_harbourbattle_day", "cxp2_arnhem_midday_00", "mp_4p_ecliptic_midday_00"}) do
+	local name = preset
+	add("load " .. name, 1, function() Game_LoadAtmosphere("data:art/scenarios/presets/atmosphere/" .. name .. ".aps", 0) end)
+	add("shot " .. name, 3, function() TZ_Capture(name) end)
+end
+add("the end", 1, function() TZ_Check("every preset loaded", true, "see the captures") end)
+TZ_Run(steps)

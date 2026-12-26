@@ -41756,7 +41756,7 @@
       "file": "racebps/allied_rifle_company.rgd",
       "from": null,
       "gates": 0,
-      "sha256": "0b5d7c66817cd029241c3d3f02b299eee07061ffcffff8a312b2bc9a60bcdce7"
+      "sha256": "17501008c4188b8f83332762cedc22566afe56a44f982e8406ee6318f5e3631f"
     },
     {
       "file": "racebps/allied_commonwealth.rgd",
@@ -41774,7 +41774,7 @@
       "file": "racebps/axis_infantry_company.rgd",
       "from": null,
       "gates": 0,
-      "sha256": "72ad9747d7029de0d3b75b875e0e6d23515d7c568fdce4f7d01265ae2c48ed62"
+      "sha256": "fa1d98eba89674cf3d44448c06da78020e8264e545cd5176e66c59eb896e652b"
     },
     {
       "file": "racebps/axis_panzer_elite.rgd",

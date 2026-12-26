@@ -22,7 +22,7 @@ function target(relative, data) {
 }
 
 function applySquad(relative, data) {
-  const crew = config.free_crews[relative];
+  const crew = config.free_crews[lib.originOf(relative)];
   if (!crew) return null;
   const from = toRef(crew.from);
   let rows = 0;

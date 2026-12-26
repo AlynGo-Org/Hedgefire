@@ -157,7 +157,8 @@ Until 2026-12-07 (Revision 1) the rule turned each retreat after the engine had 
 The rule runs only in a game with a win condition, that is Skirmish and LAN (the agent's call):
 campaign missions are written around their own retreat points (`sp_retreat_point`, the
 `retreat_target` unit type), load no win condition, and keep the stock retreat. It reads the flag
-both stock win conditions set, `g_CheckAnnihilate`, at every tick.
+both stock win conditions set, `g_CheckAnnihilate`, at every tick. A mode of its own without a win condition
+switches the rule on with `Hedgefire_SmartRetreat.mode = true`, as [Stonewall](stonewall.md) does (2026-12-26).
 
 ### The engine change
 

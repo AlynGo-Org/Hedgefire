@@ -114,6 +114,7 @@ function picksUpInStock(relative, data) {
 // The layer takes every squad the rule gives slots, and a squad it gives none that picks up in stock
 // (a sniper or a flame man alone), which then loses the pick-up.
 function inScope(relative, data) {
+  relative = lib.originOf(relative);
   const slots = slotsFor(relative, data);
   if (slots === null) return false;
   return slots > 0 || picksUpInStock(relative, data);
@@ -184,9 +185,13 @@ function firstFree(table, prefix, relative) {
 
 // The layer, in place. Returns the report entry, or null for a squad out of scope.
 function apply(relative, data) {
+  // A copy that sells elsewhere (scripts/build-stonewall.js) keeps its own conditions; everything else of it is its original's.
+  const asked = lib.originOf(relative) === relative ? null : structuredClone(lib.field(data, 'squad_requirement_ext').value);
+  relative = lib.originOf(relative);
   if (!inScope(relative, data)) return null;
   // The orders a commander node gives the squad stand on its card before the Drop buttons choose their cells.
   companyCommanders.regate(relative, data);
+  if (asked) lib.field(data, 'squad_requirement_ext').value = asked;
   const slotsExt = optional(data, 'squad_item_slot_ext');
   assert(slotsExt, `${relative}: no squad_item_slot_ext`);
   const before = {can_pick_up: optional(slotsExt, 'can_pick_up'), num_slots: optional(slotsExt, 'num_slots')};

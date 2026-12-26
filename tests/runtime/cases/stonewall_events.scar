@@ -1,0 +1,117 @@
+-- Stonewall: every event, boss, reward and mission, and the finale, one after the other, with a few defenders in the town who cannot fall
+-- (docs/stonewall.md). A whole match brings only some of them, by chance; this case brings each once and looks at it.
+--
+--   python scripts/run-runtime-test.py stonewall_events --map stonewall_dawnville --race allies --enemy-race axis --speed 4 --timeout 900 [--part PART]
+--
+-- Parts: events, bosses, missions, finale; none runs all of them.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 2400
+
+HedgefireSW_Override = HedgefireSW_Override or {}
+HedgefireSW_Override.stay = true
+
+local SW, DATA = HedgefireSW, HedgefireSW_Data
+local me = Game_GetLocalPlayer()
+local steps = {}
+local function add(name, wait, run) table.insert(steps, {name = name, wait = wait, run = run}) end
+local function p() return SW.players[1] end
+local function part(name) return TZ_PART == nil or TZ_PART == name end
+local function fine(what) TZ_Check(what .. ": no error of the scripts", SW.errors == 0, tostring(SW.errors) .. " " .. tostring(SW.last_error)) SW.errors = 0 end
+local function enemies() return SGroup_CountSpawned(Player_GetSquads(SW.enemy)) end
+local function clear()
+	SW.spawns, SW.shells = {}, {}
+	local squads = Player_GetSquads(SW.enemy)
+	if SGroup_CountSpawned(squads) > 0 then SGroup_DestroyAllSquads(squads) end
+end
+local function hold() SW.next_at = SW.time + 100000 end
+local function look(place) Camera_FocusOnPosition(SW.At(place), false) end
+local function list(tag)
+	local squads, roles = Player_GetSquads(SW.enemy), {}
+	for i = 1, SGroup_CountSpawned(squads) do local s = SGroup_GetSpawnedSquadAt(squads, i) local r = SW.force[Squad_GetGameID(s)] local q = Squad_GetPosition(s) table.insert(roles, string.gsub(BP_GetName(Squad_GetBlueprint(s)), "^.*[\\/]", "") .. " " .. tostring(r and r.role) .. string.format(" %.0f,%.0f", q.x, q.z)) end
+	TZ_Log("info", tag .. ": " .. table.getn(roles) .. " " .. table.concat(roles, "; "))
+end
+add("start", 1, function() TZ_Log("info", "start") end)
+add("set-up", 4, function()
+	fine("set-up") hold()
+	Player_CompleteUpgrade(me, SW.Upgrade(p().side.roles.engineer.file))
+	EGroup_SetInvulnerable(p().hq, true)
+	sg_case = SGroup_CreateIfNotFound("sg_case")
+	for i = 1, 6 do Util_CreateSquads(me, sg_case, SW.Squad(DATA.sides[SW.race].units[2].squad), SW.At(SW.Near(SW.map.centre, 18)), nil, 1) end
+	for i = 1, table.getn(SW.town) do
+		local g = SGroup_CreateIfNotFound("sg_house_" .. i)
+		Util_CreateSquads(me, g, SW.Squad(DATA.sides[SW.race].units[2].squad), SW.At(SW.Toward(SW.town[i].place, SW.map.centre, 14)), nil, 1)
+		Cmd_InstantGarrison(g, SW.town[i].group, true)
+	end
+	SGroup_SetInvulnerable(sg_case, true)
+end)
+for _, event in ipairs(part("events") and {"night", "paratroopers", "rockets", "saboteurs", "rush"} or {}) do
+	-- A wave of nothing, which does not end while its event is looked at.
+	add("event " .. event, 2, function() SW.wave = {number = 9, phase = "wave", ways = {1}, begun = SW.time + 100000} hold() SW.BeginEvent(event) look(SW.map.centre) end)
+	add("shot " .. event, event == "night" and 14 or 16, function() list(event) TZ_Capture("event-" .. event) end)
+	add("end " .. event, 2, function() SW.EndEvent() fine("event " .. event) TZ_Check("the event " .. event .. " has come", event == "night" or event == "rockets" or enemies() > 0, enemies()) clear() end)
+end
+for _, boss in ipairs(part("bosses") and {"assault", "ace", "battery", "spearhead", "sappers", "command"} or {}) do
+	add("boss " .. boss, 2, function()
+		SW.boss_order = {boss}
+		SW.set.events = false
+		SW.wave = {number = 11, phase = "pause", ways = {1}, begun = SW.time}
+		SW.plan = SW.PlanWave(12)
+		SW.BeginWave(SW.plan)
+	end)
+	add("in " .. boss, 25, function() list(boss) local n, first = SW.BossSquads() TZ_Check("the boss " .. boss .. " has come", n > 0, n) if first then look(SW.Place(Squad_GetPosition(first))) end end)
+	add("shot " .. boss, 2, function() TZ_Capture("boss-" .. boss) end)
+	add("fight " .. boss, 45, function() list(boss .. " later") fine("boss " .. boss) clear() end)
+	add("over " .. boss, 5, function()
+		TZ_Check("the boss " .. boss .. " is over", SW.wave.phase == "pause" or SW.wave.number ~= 12, SW.wave.phase .. " " .. SW.wave.number)
+		TZ_Check("a reward is offered", p().offer ~= nil, tostring(p().offer))
+		SW.wave.phase = "pause"
+		hold()
+	end)
+	add("shot reward " .. boss, 1, function() if boss == "assault" then look(p().home) TZ_Capture("reward") end end)
+	add("reward " .. boss, 3, function() local kind = ({assault = "reward_squads", ace = "reward_battery", battery = "reward_repair"})[boss] or "reward_squads" Cmd_Ability(me, SW.Ability(DATA.buttons[kind][1])) end)
+	add("rewarded " .. boss, 3, function() TZ_Check("the reward is taken", p().offer == nil, tostring(p().offer)) fine("reward " .. boss) clear() if SW.mission then SW.EndMission(false) end end)
+end
+for _, kind in ipairs(part("missions") and {"rescue", "truck", "battery"} or {}) do
+	add("mission " .. kind, 2, function()
+		SW.set.events = true
+		SW.wave = {number = 5, phase = "pause", ways = {1}, begun = SW.time} hold()
+		SW.plan = SW.PlanWave(7)
+		local pick, first = SW.Pick, true
+		SW.Pick = function(l) if first and l[1] == "rescue" then first = false return kind end return pick(l) end
+		SW.last_mission = nil
+		SW.StartMission(6)
+		SW.Pick = pick
+		TZ_Check("the mission " .. kind .. " begins", SW.mission ~= nil and SW.mission.kind == kind, SW.mission and SW.mission.kind or "none")
+		if SW.mission then look(SW.mission.place) end
+	end)
+	add("shot mission " .. kind, 8, function() list("mission " .. kind) TZ_Capture("mission-" .. kind) end)
+	add("solve " .. kind, 3, function()
+		if SW.mission == nil then return end
+		clear()
+		if kind == "rescue" then
+			sg_friend = SGroup_CreateIfNotFound("sg_friend") SGroup_Clear(sg_friend)
+			Util_CreateSquads(me, sg_friend, SW.Squad(DATA.sides[SW.race].units[2].squad), SW.At(SW.Near(SW.mission.place, 6)), nil, 1)
+		elseif kind == "truck" then
+			TZ_Check("the truck waits unhurt", SGroup_CountSpawned(SW.mission.group) == 1 and SGroup_GetAvgHealth(SW.mission.group) >= 0.45, SGroup_GetAvgHealth(SW.mission.group))
+			Cmd_Move(SW.mission.group, SW.At(SW.map.centre))
+		end
+	end)
+	table.insert(steps, {name = "the way of " .. kind, wait = 1, timeout = 150, poll = function() return SW.mission == nil end})
+	add("solved " .. kind, 2, function() TZ_Check("the mission " .. kind .. " is done", SW.mission == nil and (SW.missions_done or 0) > 0, tostring(SW.missions_done)) SW.missions_done = 0 fine("mission " .. kind) end)
+end
+if part("finale") then
+add("the finale", 2, function()
+	SW.set.events = false
+	SW.wave = {number = SW.last - 1, phase = "pause", ways = {1}, begun = SW.time}
+	SW.plan = SW.PlanWave(SW.last)
+	SW.BeginWave(SW.plan)
+end)
+add("shot finale", 25, function() list("finale") TZ_Capture("finale") fine("finale begins") end)
+add("finale cleared", 5, function() clear() end)
+add("the relief", 12, function() TZ_Check("the relief column comes", SW.relief ~= nil and SW.relief.arrived, tostring(SW.relief and SW.relief.arrived)) local g = SGroup_CreateIfNotFound("sg_hedgefire_sw_relief") if SGroup_CountSpawned(g) > 0 then look(SW.Place(Squad_GetPosition(SGroup_GetSpawnedSquadAt(g, 1)))) end end)
+add("shot relief", 1, function() TZ_Capture("relief") end)
+add("won", 15, function() TZ_Check("the town is held", SW.over and SW.result == true, tostring(SW.result)) fine("the end") TZ_Capture("victory") end)
+end
+add("the end", 1, function() fine("the end of the case") end)
+TZ_Run(steps)

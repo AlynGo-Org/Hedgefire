@@ -22,7 +22,7 @@ const SPOTTER_ROW = 'unit_02';
 // The first build's Spotter button, which Revision 2 replaced with the upgrade.
 const RETIRED_BUTTON = 'abilities\\hedgefire_call_spotter.lua';
 
-const listed = relative => SQUADS.has(relative);
+const listed = relative => SQUADS.has(lib.originOf(relative));
 const rank5Marker = relative => listed(relative) ? toRef(config.markers.rank5) : null;
 const abilityRefs = () => [toRef(config.bonus.ability)];
 const upgradeRefs = () => [toRef(config.upgrade.file)];

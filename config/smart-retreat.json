@@ -1095,6 +1095,11 @@
       "kind": "house"
     },
     {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_4x2_civic/hedgefire_sw_bank.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
       "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_4x2_civic/plaster02_4x2_civic.rgd",
       "radius": 25,
       "kind": "house"
@@ -1122,6 +1127,11 @@
     {
       "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_6x3_civic_01/plaster02_6x3_civic_01.rgd",
       "radius": 30,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_6x3_civic_02/hedgefire_sw_manor.rgd",
+      "radius": 25,
       "kind": "house"
     },
     {
@@ -1180,6 +1190,11 @@
       "kind": "house"
     },
     {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x3_indu_01/hedgefire_sw_garage.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
       "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x3_indu_01/plaster03_2x3_indu_01.rgd",
       "radius": 25,
       "kind": "house"
@@ -1216,6 +1231,11 @@
     },
     {
       "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x3_01/plaster03_3x3_01.rgd",
+      "radius": 25,
+      "kind": "house"
+    },
+    {
+      "blueprint": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x3_m10church_01/hedgefire_sw_church.rgd",
       "radius": 25,
       "kind": "house"
     },
@@ -1342,6 +1362,11 @@
     {
       "blueprint": "ebps/races/allies/buildings/barracks_airborne.rgd",
       "radius": 20,
+      "kind": "always"
+    },
+    {
+      "blueprint": "ebps/races/allies/buildings/hedgefire_sw_hq.rgd",
+      "radius": 40,
       "kind": "always"
     },
     {
@@ -1527,6 +1552,11 @@
       "kind": "always"
     },
     {
+      "blueprint": "ebps/races/axis/buildings/hedgefire_sw_hq.rgd",
+      "radius": 40,
+      "kind": "always"
+    },
+    {
       "blueprint": "ebps/races/axis/buildings/hq.rgd",
       "radius": 25,
       "kind": "always"
@@ -1704,12 +1734,18 @@
     "sbps/races/allies/soldiers/engineer_infantry_sp_m01.rgd",
     "sbps/races/allies/soldiers/engineer_infantry_sp_reinforcement.rgd",
     "sbps/races/allies/soldiers/engineer_repair.rgd",
+    "sbps/races/allies/soldiers/hedgefire_sw_engineer_infantry.rgd",
+    "sbps/races/allies/soldiers/hedgefire_sw_engineer_infantry_combat.rgd",
+    "sbps/races/allies/soldiers/hedgefire_sw_engineer_repair.rgd",
     "sbps/races/allies/soldiers/la_fiere_airborne_engineers.rgd",
     "sbps/races/allies_commonwealth/soldiers/engineer_infantry_reinforcement.rgd",
+    "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_sapper_re_squad_build.rgd",
+    "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_sapper_squad.rgd",
     "sbps/races/allies_commonwealth/soldiers/sapper_re_bren_squad.rgd",
     "sbps/races/allies_commonwealth/soldiers/sapper_re_squad_build.rgd",
     "sbps/races/allies_commonwealth/soldiers/sapper_re_squad_glider.rgd",
     "sbps/races/allies_commonwealth/soldiers/sapper_squad.rgd",
+    "sbps/races/axis/soldiers/hedgefire_sw_pioneer_squad.rgd",
     "sbps/races/axis/soldiers/pioneer_squad.rgd",
     "sbps/races/axis/soldiers/sp/pioneer_squad_sp.rgd",
     "sbps/races/axis/soldiers/trun_pioneer_v0_squad.rgd",

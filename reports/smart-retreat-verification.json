@@ -3,15 +3,15 @@
   "design": "docs/smart-retreat.md",
   "settings": "config/smart-retreat.json",
   "points": {
-    "total": 331,
-    "always": 60,
+    "total": 337,
+    "always": 62,
     "trucks": 4,
-    "houses": 261,
+    "houses": 265,
     "upgrades": 2,
     "ground": 4
   },
   "vehicles_left_out": 22,
-  "engineers": 17,
+  "engineers": 23,
   "scar": {
     "module": "Data/scar/hedgefire_smart_retreat.scar",
     "import": "import(\"hedgefire_smart_retreat.scar\")",
@@ -20,7 +20,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_smart_retreat.scar",
-      "sha256": "ae486b091fe895d18bc0c34e53f3972b1fe8e650bdc61498ba1d33ee33d66d93"
+      "sha256": "0a548e4d6150cd6ca730521de8b90dc03c6ec0e0a9445e66cd8632888fb1d3cd"
     },
     {
       "file": "Data/scar/scarutil.scar",

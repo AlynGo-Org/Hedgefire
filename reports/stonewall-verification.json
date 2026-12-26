@@ -1,0 +1,2092 @@
+{
+  "ok": true,
+  "design": "docs/stonewall.md",
+  "settings": "config/stonewall.json",
+  "units": {
+    "us": [
+      "soldiers 1: Engineers (engineer_infantry) 105/0, from the start",
+      "soldiers 2: Riflemen (rifleman_squad) 30/0, from the start",
+      "soldiers 3: Infantry Section (tommy_squad) 40/0, from the start",
+      "soldiers 4: Heavy Machine Gun Team (heavy_machine_gun_section) 30/0, support 1",
+      "soldiers 5: Mortar Team (mortar_section) 45/0, support 1",
+      "soldiers 6: Sniper (sniper_squad) 60/0, infantry 1",
+      "soldiers 7: Sappers (sapper_squad) 65/0, infantry 1",
+      "soldiers 8: Recon Troop (recon_squad) 30/0, infantry 1",
+      "soldiers 9: Lieutenant (lieutenant) 40/0, infantry 2",
+      "soldiers 10: Repair Engineer Team (engineer_repair) 60/0, vehicles 2",
+      "soldiers 11: Canadian Infantry (hedgefire_bk_tommy_squad_canadian) 50/0, infantry 2",
+      "vehicles 1: Jeep (jeep_squad) 50/0, from the start",
+      "vehicles 2: M1 57mm Anti Tank Gun (m1_57mm_at_squad) 150/0, vehicles 2",
+      "vehicles 3: M8 Armored Car (m8_greyhound_squad) 100/10, vehicles 1",
+      "vehicles 4: M3 Halftrack (m3_halftrack_squad) 70/0, vehicles 2",
+      "vehicles 5: M10 Tank Destroyer (m10_tank_destroyer) 175/15, vehicles 4",
+      "vehicles 6: M18 Hellcat Tank Destroyer (m18_hellcat_squad) 185/15, vehicles 4",
+      "vehicles 7: M4 Sherman (m4_sherman_squad) 200/25, vehicles 5",
+      "vehicles 8: Cromwell (cromwell_squad) 200/25, vehicles 5",
+      "vehicles 9: M4A3(76)W Sherman (m4a3_sherman_squad) 240/30, armor 1",
+      "vehicles 10: Sherman Firefly (sherman_firefly_squad) 250/35, armor 2",
+      "vehicles 11: M26 Pershing (m26_pershing_heavy_tank_build) 350/70, armor 5",
+      "elite 1: Rangers (ranger_team_build) 75/0, infantry 2",
+      "elite 2: Airborne (airborne_infantry) 80/0, infantry 3",
+      "elite 3: Anti-Tank Squad (ranger_team_at) 75/0, infantry 2",
+      "elite 4: Assault Squad (tommy_assault_squad) 60/0, infantry 3",
+      "elite 5: Combat Engineers (engineer_infantry_combat) 80/0, infantry 3",
+      "elite 6: Commando Sten SMG Squad (hedgefire_bk_commando_squad) 90/0, infantry 4",
+      "elite 7: Commando Lee Enfield Rifle Squad (commando_lee_enfield_squad) 90/0, infantry 4",
+      "elite 8: Royal Engineer Sappers (sapper_re_squad_build) 90/0, infantry 4",
+      "elite 9: Commando Anti-Tank Squad (hedgefire_bk_commando_piat_squad) 90/0, infantry 5",
+      "elite 10: Ranger Captain (hedgefire_bk_command_platoon) 90/0, infantry 5",
+      "elite 11: Commando Captain (commando_captain_squad) 90/0, infantry 5",
+      "support 1: 37mm M3 L/57 Anti-Tank Gun (m3_37mm_at_squad) 90/0, support 1",
+      "support 2: .30 cal M1919A4 Heavy Machine Gun Team (heavy_machine_gun_section_82nd) 40/0, support 2",
+      "support 3: .50 cal M2HB Heavy Machine Gun Team (heavy_machine_gun_section_m2hb) 45/0, support 2",
+      "support 4: 81mm M1 Mortar Team (mortar_section_m1_81mm) 60/0, support 2",
+      "support 5: Commando .303 cal. Vickers HMG Team (hedgefire_bk_commando_hmg_squad) 45/0, support 3",
+      "support 6: 6 Pounder AT Gun (hedgefire_bk_cw_6_pounder) 150/0, support 3",
+      "support 7: 75mm M1A1 L/16 Pack Howitzer (m1a1_75mm_howitzer_squad) 160/0, support 3",
+      "support 8: 4.2-Inch (107mm) Ordnance ML Mortar Team (mortar_4_2_inch) 90/0, support 4",
+      "support 9: 76mm M5 L/50 Anti-Tank Gun (m5_76mm_at_squad) 210/0, support 4",
+      "support 10: Elite Mortar Section (hedgefire_elite_mortar_section) 120/0, support 5",
+      "support 11: 17 Pounder AT Gun (cw_towed_at_gun_squad) 260/0, support 5",
+      "light 1: Armored Jeep with .50 cal. M2 HMG (jeep_50cal_armored_squad) 70/0, vehicles 1",
+      "light 2: Bren Carrier (bren_carrier_squad) 80/0, vehicles 1",
+      "light 3: Universal Carrier \"Wasp\" (bren_carrier_wasp_squad) 90/0, vehicles 2",
+      "light 4: M20 Command Car (m20_command_vehicle_squad) 80/0, vehicles 2",
+      "light 5: M16 Multiple Gun Motor Carriage (m16_halftrack_squad) 120/10, vehicles 3",
+      "light 6: M3-T48 Gun Motor Carriage (57mm AT) (m3_halftrack_t48_squad) 130/0, vehicles 3",
+      "light 7: T17E1 Staghound Mk.I Armored Car (hedgefire_bk_staghound_armoured_car_squad) 130/0, vehicles 3",
+      "light 8: Stuart Light Tank (stuart_squad) 130/0, vehicles 3",
+      "light 9: Rocket Launcher Jeep (jeep_calliope_squad) 110/5, vehicles 4",
+      "light 10: M24 Chaffee Light Tank (m24_chaffee_squad) 160/10, vehicles 4",
+      "light 11: M8 \"Scott\" Howitzer Motor Carriage (m8_scott_squad) 160/15, vehicles 5",
+      "heavy 1: Infantry Tank Mk.IV (A22) Churchill Mk.IV (churchill_build_squad) 220/25, armor 1",
+      "heavy 2: M21 Mortar Carrier (81mm M1 Mortar) (m21_halftrack_squad) 150/15, armor 1",
+      "heavy 3: M4A3E8(76)W \"Easy Eight\" Sherman (m4a3e8_sherman_squad) 270/40, armor 2",
+      "heavy 4: M4(105) Sherman (m4_sherman105_armor_squad) 270/40, armor 2",
+      "heavy 5: M4A3E2 \"Jumbo\" Sherman (m4a3e2_jumbo_sherman_squad) 290/50, armor 3",
+      "heavy 6: M36 \"Jackson\" Tank Destroyer (m36_jackson_tank_destroyer) 280/45, armor 3",
+      "heavy 7: Churchill AVRE (hedgefire_bk_churchill_avre_squad) 260/40, armor 3",
+      "heavy 8: Infantry Tank Churchill MK VII (churchill_mk_vii_qf_75mm_squad) 310/55, armor 4",
+      "heavy 9: Cruiser Tank Comet I (A34) (comet_squad) 300/55, armor 4",
+      "heavy 10: Sherman Calliope (m4_sherman_squad_calliope) 320/65, armor 4",
+      "heavy 11: Priest Self-Propelled Artillery (priest_infantry_squad) 330/70, armor 5"
+    ],
+    "axis": [
+      "soldiers 1: Pioneers (pioneer_squad) 70/0, from the start",
+      "soldiers 2: Volksgrenadiers (volksgrenadier_squad) 35/0, from the start",
+      "soldiers 3: Panzer Grenadiers (panzer_grenadier_squad) 45/0, from the start",
+      "soldiers 4: MG42 Heavy Machine Gun (heavy_machine_gun_section) 30/0, support 1",
+      "soldiers 5: Gr. 34 8cm Mortar Team (mortar_section) 45/0, support 1",
+      "soldiers 6: Sniper (sniper) 60/0, infantry 1",
+      "soldiers 7: Grenadiers (grenadier_squad) 90/0, infantry 1",
+      "soldiers 8: Volkssturm (volksstrum_squad) 25/0, infantry 1",
+      "soldiers 9: Aufklaerer (aufklaerer_squad) 30/0, infantry 1",
+      "soldiers 10: Officer (officer_squad) 50/0, infantry 2",
+      "soldiers 11: Medics (feldarzt_squad_triage) 45/0, infantry 2",
+      "vehicles 1: Motorcycle (motorcycle_squad) 50/0, from the start",
+      "vehicles 2: Sdkfz 251 Halftrack (halftrack_squad) 75/0, vehicles 1",
+      "vehicles 3: Sdkfz 234 Armored Car (sdkfz_234_armoured_car_squad) 130/0, vehicles 1",
+      "vehicles 4: Marder III Tank Hunter (marderiii_squad) 170/15, vehicles 4",
+      "vehicles 5: Stug IV (stug_iv_squad) 200/20, vehicles 4",
+      "vehicles 6: Panzer IV Infantry Support Tank (panzer_iv_squad_stubby) 210/20, vehicles 4",
+      "vehicles 7: Panzer IV (panzer_iv_squad) 250/25, vehicles 5",
+      "vehicles 8: Ostwind Flakpanzer (ostwind_flak_panzer_squad) 220/20, vehicles 5",
+      "vehicles 9: Hetzer (hetzer_squad_build_pe) 220/25, vehicles 5",
+      "vehicles 10: Panther (panther_squad) 300/55, armor 3",
+      "vehicles 11: Tiger (tiger_squad) 400/80, armor 4",
+      "elite 1: Panzerjaegers (panzerabwehr_squad) 95/0, infantry 2",
+      "elite 2: Light Anti-Tank Squad (panzerbusche39_at_squad) 65/0, infantry 2",
+      "elite 3: Stormtroopers (stormtrooper_squad_barracks) 110/0, infantry 3",
+      "elite 4: Urban Assault Squad (stormtrooper_urban_squad) 110/0, infantry 3",
+      "elite 5: Assault Pioneers (sturmpionier_squad) 100/0, infantry 3",
+      "elite 6: Tank Buster Heavy Infantry (tankbuster_anti_tank_squad) 72/0, infantry 4",
+      "elite 7: Assault Grenadier Heavy Infantry (tankbuster_anti_infantry_squad) 72/0, infantry 4",
+      "elite 8: Panzer Grenadiers (panzer_grenadier_ts_squad) 90/0, infantry 4",
+      "elite 9: Knight's Cross Holders (knights_cross_holder) 120/0, infantry 5",
+      "elite 10: Hauptsturmfuehrer (hauptsturmfuehrer_squad) 100/0, infantry 5",
+      "elite 11: Fallschirmjager (panzer_falschirmjager) 100/0, infantry 5",
+      "support 1: 37mm PaK 36 L/46.5 Anti-Tank Gun (37mm_pak36) 95/0, support 1",
+      "support 2: Pak 38 50mm Anti Tank Gun (50mm_pak38) 150/0, support 2",
+      "support 3: MG42 Heavy Machine Gun (heavy_machine_gun_pe_section) 35/0, support 2",
+      "support 4: Grw.36 5cm Mortar Team (hedgefire_bk_mortar_section) 40/0, support 2",
+      "support 5: 75mm le.IG 18 L/11.2 Light Infantry Gun (75mm_leig18) 160/0, support 3",
+      "support 6: 150mm Nebelwerfer Rocket Battery (150mm_nebelwerfer) 175/0, support 3",
+      "support 7: Sniper (sniper_pe_squad) 65/0, support 3",
+      "support 8: 120mm s.GrW 42 Heavy Mortar Team (mortar_120mm_pe_section) 100/0, support 4",
+      "support 9: 75mm PaK 40 L/46 Anti-Tank Gun (75mm_pak40) 220/0, support 4",
+      "support 10: 210mm Nebelwerfer 42 Rocket Launcher (210mm_nebelwerfer) 260/0, support 5",
+      "support 11: 88mm Pak 43/41 L/71 (88mm_pak43) 320/0, support 5",
+      "light 1: Schwimmwagen Type 166 (axis_schwimmwagen) 50/0, vehicles 1",
+      "light 2: Scout Car (221_armoured_car_squad) 60/0, vehicles 1",
+      "light 3: Armored Car (222_armored_car_squad) 100/0, vehicles 2",
+      "light 4: Infantry Halftrack (250_light_halftrack_squad) 80/0, vehicles 2",
+      "light 5: Sd.Kfz. 251/17 Half-track (20mm FlaK) (halftrack_squad_flak38) 110/0, vehicles 2",
+      "light 6: Mortar Halftrack (250_mortar_halftrack_squad) 120/0, vehicles 3",
+      "light 7: Sd.Kfz. 251/16 Flamethrower Half-track (hedgefire_bk_halftrack_squad_flammenwerfer) 130/0, vehicles 3",
+      "light 8: Sd.Kfz. 251/9 Half-track (75mm KwK) (halftrack_squad_kwk37) 140/0, vehicles 3",
+      "light 9: Hotchkiss Light Tank (hotchkiss_squad) 140/5, vehicles 3",
+      "light 10: Sd.Kfz. 234/2 \"Puma\" Armored Car (50mm Kwk) (sdkfz_234_puma_squad) 180/10, vehicles 4",
+      "light 11: Sd.Kfz. 234/4 Armored Car (75mm PaK) (234_4_pak40_squad) 190/15, vehicles 5",
+      "heavy 1: Pz.Kpfw. IV Ausf. H (panzer_iv_ausf_h_squad) 270/30, armor 1",
+      "heavy 2: Jagdpanzer IV/70(V) (jagdpanzer_iv_squad) 260/35, armor 1",
+      "heavy 3: Sd.Kfz. 251/1-II \"Stuka-zu-Fuss\" Half-track (hedgefire_bk_halftrack_squad_stuka) 240/35, armor 1",
+      "heavy 4: Sturmpanzer IV \"Stupa\" (stup_iv_blitz) 290/45, armor 2",
+      "heavy 5: Opel Maultier with Panzerwerfer 42 (panzerwerfer42_squad) 250/40, armor 2",
+      "heavy 6: Panzerhaubitze II \"Wespe\" (wespe_squad) 270/50, armor 2",
+      "heavy 7: Pz.Kpfw. V Ausf. G Panther (panther_ausfd_ts_squad) 330/60, armor 3",
+      "heavy 8: Jagdpanther (jagdpanther_squad_build_pe) 370/75, armor 4",
+      "heavy 9: Sturmtiger (sturmtiger_squad) 400/90, armor 4",
+      "heavy 10: Jagdpanzer VI Jagdtiger (jagdtiger_squad) 460/100, armor 5",
+      "heavy 11: Pz.Kpfw. VI Ausf. B \"Koenigstiger\" (hedgefire_bk_tiger_ace_squad) 480/110, armor 5"
+    ]
+  },
+  "shared_prices": {
+    "us": [],
+    "axis": []
+  },
+  "strings": [
+    [
+      19024200,
+      "Hold the town"
+    ],
+    [
+      19024202,
+      "The enemy comes in waves by the roads around the town. Keep a headquarters or a special building standing until the last wave is beaten."
+    ],
+    [
+      19024204,
+      "The town stands"
+    ],
+    [
+      19024206,
+      "Next wave"
+    ],
+    [
+      19024208,
+      "The next attack begins when the time is up, or sooner when the last enemy of this one has fallen."
+    ],
+    [
+      19024210,
+      "Hold until the relief column arrives"
+    ],
+    [
+      19024212,
+      "An armored column of your army is on its way to the town. Hold out until it arrives."
+    ],
+    [
+      19024214,
+      "Rescue the encircled squad"
+    ],
+    [
+      19024216,
+      "A squad of your army is cut off outside the town. Reach it, drive the enemy off, and it joins you."
+    ],
+    [
+      19024218,
+      "Bring the supply truck in"
+    ],
+    [
+      19024220,
+      "A truck with munitions and fuel waits at the end of a road, behind a roadblock. It is safe until it sets off: clear the road, then drive it to the middle of the town."
+    ],
+    [
+      19024222,
+      "Destroy the shelling position"
+    ],
+    [
+      19024224,
+      "An enemy battery outside the town shells it. It fires until it is destroyed."
+    ],
+    [
+      19024226,
+      "Wave %1% of %2%"
+    ],
+    [
+      19024228,
+      "Wave %1%"
+    ],
+    [
+      19024230,
+      "Wave %1%: %2%"
+    ],
+    [
+      19024232,
+      "Prepare the defense"
+    ],
+    [
+      19024234,
+      "The enemy comes from the %1%."
+    ],
+    [
+      19024236,
+      "The enemy comes from the %1% and the %2%."
+    ],
+    [
+      19024238,
+      "The enemy comes from all sides."
+    ],
+    [
+      19024240,
+      "north"
+    ],
+    [
+      19024242,
+      "north-east"
+    ],
+    [
+      19024244,
+      "east"
+    ],
+    [
+      19024246,
+      "south-east"
+    ],
+    [
+      19024248,
+      "south"
+    ],
+    [
+      19024250,
+      "south-west"
+    ],
+    [
+      19024252,
+      "west"
+    ],
+    [
+      19024254,
+      "north-west"
+    ],
+    [
+      19024256,
+      "Assault Battalion"
+    ],
+    [
+      19024258,
+      "Elite infantry behind a smoke screen. Machine guns and mortars stop it; tanks alone do not."
+    ],
+    [
+      19024260,
+      "Armored Spearhead"
+    ],
+    [
+      19024262,
+      "Tanks drive straight at one building of the town and stop for nothing. Meet them with guns on the road."
+    ],
+    [
+      19024264,
+      "Siege Battery"
+    ],
+    [
+      19024266,
+      "Rocket launchers and howitzers set up outside the town and shell it until they are destroyed. Go out and take them."
+    ],
+    [
+      19024268,
+      "Tank Ace"
+    ],
+    [
+      19024270,
+      "One heavy tank with an escort. When it is half destroyed it calls a second escort."
+    ],
+    [
+      19024272,
+      "Demolition Column"
+    ],
+    [
+      19024274,
+      "Flamethrowers, demolition engineers and an assault gun that breaks buildings. Do not garrison what they reach."
+    ],
+    [
+      19024276,
+      "Command Group"
+    ],
+    [
+      19024278,
+      "Reinforcements keep coming as long as the command vehicle lives. Find it behind the attack."
+    ],
+    [
+      19024280,
+      "Night attack"
+    ],
+    [
+      19024282,
+      "The enemy uses the dark. Your men see less until the attack is over."
+    ],
+    [
+      19024284,
+      "Paratroopers over the town"
+    ],
+    [
+      19024286,
+      "Enemy troops land inside your lines."
+    ],
+    [
+      19024288,
+      "Saboteurs"
+    ],
+    [
+      19024290,
+      "Demolition engineers slip in from the side, toward a special building."
+    ],
+    [
+      19024292,
+      "Rocket rain"
+    ],
+    [
+      19024294,
+      "The enemy shells the town. Leave the marked places."
+    ],
+    [
+      19024296,
+      "Armor rush"
+    ],
+    [
+      19024298,
+      "Fast vehicles race in from another road."
+    ],
+    [
+      19024300,
+      "Attack from all sides"
+    ],
+    [
+      19024302,
+      "Every road brings enemies."
+    ],
+    [
+      19024304,
+      "Choose your reward"
+    ],
+    [
+      19024306,
+      "The boss is beaten. Three buttons stand beside your minimap: reinforcements, an artillery battery, or repair of the town. Take one."
+    ],
+    [
+      19024308,
+      "Reinforcements are on their way to your headquarters."
+    ],
+    [
+      19024310,
+      "The battery shells the enemy's assembly area in the next three waves."
+    ],
+    [
+      19024312,
+      "The town's buildings and headquarters are repaired."
+    ],
+    [
+      19024314,
+      "Next wave (%1%), from the %2%"
+    ],
+    [
+      19024316,
+      "Infantry %1%, support weapons %2%, light vehicles %3%, tanks %4%"
+    ],
+    [
+      19024318,
+      "A boss comes with it: %1%"
+    ],
+    [
+      19024320,
+      "And: %1%"
+    ],
+    [
+      19024322,
+      "No squad lost: +%1% munitions"
+    ],
+    [
+      19024324,
+      "Supplies are dropped over the town"
+    ],
+    [
+      19024326,
+      "%1% is yours"
+    ],
+    [
+      19024328,
+      "%1% is destroyed"
+    ],
+    [
+      19024330,
+      "A headquarters is destroyed"
+    ],
+    [
+      19024332,
+      "A headquarters is under attack"
+    ],
+    [
+      19024334,
+      "The squad is free and joins you"
+    ],
+    [
+      19024336,
+      "The encircled squad is lost"
+    ],
+    [
+      19024338,
+      "The supplies are in the town"
+    ],
+    [
+      19024340,
+      "The supply truck is lost"
+    ],
+    [
+      19024342,
+      "The shelling position is destroyed"
+    ],
+    [
+      19024344,
+      "The relief column is here"
+    ],
+    [
+      19024346,
+      "The enemy brings more anti-tank weapons against your vehicles."
+    ],
+    [
+      19024348,
+      "The enemy brings more weapons against your infantry."
+    ],
+    [
+      19024350,
+      "The enemy brings more artillery against your guns and bunkers."
+    ],
+    [
+      19024352,
+      "Select your headquarters and choose a role"
+    ],
+    [
+      19024354,
+      "The town is held"
+    ],
+    [
+      19024356,
+      "The town has fallen"
+    ],
+    [
+      19024358,
+      "Boucamps"
+    ],
+    [
+      19024360,
+      "Hold the town square of Boucamps with one to four players against waves of enemies. A free place can be a computer player on your side. Choose the number of waves, the ending, the kind of enemies and the incomes beside the map."
+    ],
+    [
+      19024362,
+      "Urban Battle"
+    ],
+    [
+      19024364,
+      "A dense town where six roads meet. Hold the crossroads with one to four players against waves of enemies. A free place can be a computer player on your side. Choose the number of waves, the ending, the kind of enemies and the incomes beside the map. Map by dogger321."
+    ],
+    [
+      19024366,
+      "Dawnville"
+    ],
+    [
+      19024368,
+      "A ruined village around its church, open fields on every side. Hold it with one to four players against waves of enemies. A free place can be a computer player on your side. Choose the number of waves, the ending, the kind of enemies and the incomes beside the map. Map by chief."
+    ],
+    [
+      19024370,
+      "The Castle War"
+    ],
+    [
+      19024372,
+      "A walled castle in the snow, a moat and four gates. Hold it with one to four players against waves of enemies. A free place can be a computer player on your side. Choose the number of waves, the ending, the kind of enemies and the incomes beside the map. Map by Wolves-69."
+    ],
+    [
+      19024374,
+      "Central Island"
+    ],
+    [
+      19024376,
+      "An island village with four bridges. Hold it with one to four players against waves of enemies. A free place can be a computer player on your side. Choose the number of waves, the ending, the kind of enemies and the incomes beside the map. Map from Britain Ops."
+    ],
+    [
+      19024378,
+      "Bank"
+    ],
+    [
+      19024380,
+      "Manor House"
+    ],
+    [
+      19024382,
+      "Church"
+    ],
+    [
+      19024384,
+      "Garage"
+    ],
+    [
+      19024386,
+      "Infantry Training 1"
+    ],
+    [
+      19024387,
+      "Opens Sniper, Sappers, Recon Troop. Brings Mk2 Grenades."
+    ],
+    [
+      19024388,
+      "Step 1 of 5"
+    ],
+    [
+      19024389,
+      "Infantry Training 2"
+    ],
+    [
+      19024390,
+      "Opens Lieutenant, Canadian Infantry, Rangers, Anti-Tank Squad. Brings Sticky bombs, M1918 Browning Automatic Rifle (BAR)."
+    ],
+    [
+      19024391,
+      "Step 2 of 5"
+    ],
+    [
+      19024392,
+      "Infantry Training 3"
+    ],
+    [
+      19024393,
+      "Opens Airborne, Assault Squad, Combat Engineers. Brings Demolitions, Teller Mines."
+    ],
+    [
+      19024394,
+      "Step 3 of 5"
+    ],
+    [
+      19024395,
+      "Infantry Training 4"
+    ],
+    [
+      19024396,
+      "Opens Commando Sten SMG Squad, Commando Lee Enfield Rifle Squad, Royal Engineer Sappers. Brings M6A3C Bazooka Rocket Launcher."
+    ],
+    [
+      19024397,
+      "Step 4 of 5"
+    ],
+    [
+      19024398,
+      "Infantry Training 5"
+    ],
+    [
+      19024399,
+      "Opens Commando Anti-Tank Squad, Ranger Captain, Commando Captain. Brings Replacement Depot."
+    ],
+    [
+      19024400,
+      "Step 5 of 5"
+    ],
+    [
+      19024401,
+      "Weapons Depot 1"
+    ],
+    [
+      19024402,
+      "Opens Heavy Machine Gun Team, Mortar Team, 37mm M3 L/57 Anti-Tank Gun."
+    ],
+    [
+      19024403,
+      "Weapons Depot 2"
+    ],
+    [
+      19024404,
+      "Opens .30 cal M1919A4 Heavy Machine Gun Team, .50 cal M2HB Heavy Machine Gun Team, 81mm M1 Mortar Team. Brings Weapon Mass Production."
+    ],
+    [
+      19024405,
+      "Weapons Depot 3"
+    ],
+    [
+      19024406,
+      "Opens Commando .303 cal. Vickers HMG Team, 6 Pounder AT Gun, 75mm M1A1 L/16 Pack Howitzer."
+    ],
+    [
+      19024407,
+      "Weapons Depot 4"
+    ],
+    [
+      19024408,
+      "Opens 4.2-Inch (107mm) Ordnance ML Mortar Team, 76mm M5 L/50 Anti-Tank Gun. Brings 101st Weapon Supply Upgrade."
+    ],
+    [
+      19024409,
+      "Weapons Depot 5"
+    ],
+    [
+      19024410,
+      "Opens Elite Mortar Section, 17 Pounder AT Gun."
+    ],
+    [
+      19024411,
+      "Motor Pool 1"
+    ],
+    [
+      19024412,
+      "Opens M8 Armored Car, Armored Jeep with .50 cal. M2 HMG, Bren Carrier."
+    ],
+    [
+      19024413,
+      "Motor Pool 2"
+    ],
+    [
+      19024414,
+      "Opens Repair Engineer Team, M1 57mm Anti Tank Gun, M3 Halftrack, Universal Carrier \"Wasp\", M20 Command Car."
+    ],
+    [
+      19024415,
+      "Motor Pool 3"
+    ],
+    [
+      19024416,
+      "Opens M16 Multiple Gun Motor Carriage, M3-T48 Gun Motor Carriage (57mm AT), T17E1 Staghound Mk.I Armored Car, Stuart Light Tank. Brings Defensive Smoke Screen."
+    ],
+    [
+      19024417,
+      "Motor Pool 4"
+    ],
+    [
+      19024418,
+      "Opens M10 Tank Destroyer, M18 Hellcat Tank Destroyer, Rocket Launcher Jeep, M24 Chaffee Light Tank."
+    ],
+    [
+      19024419,
+      "Motor Pool 5"
+    ],
+    [
+      19024420,
+      "Opens M4 Sherman, Cromwell, M8 \"Scott\" Howitzer Motor Carriage. Brings Advanced Tank Repair Training."
+    ],
+    [
+      19024421,
+      "Armor Command 1"
+    ],
+    [
+      19024422,
+      "Opens M4A3(76)W Sherman, Infantry Tank Mk.IV (A22) Churchill Mk.IV, M21 Mortar Carrier (81mm M1 Mortar). Brings M1A1C 76mm Gun."
+    ],
+    [
+      19024423,
+      "Armor Command 2"
+    ],
+    [
+      19024424,
+      "Opens Sherman Firefly, M4A3E8(76)W \"Easy Eight\" Sherman, M4(105) Sherman. Brings Sherman HVSS Chassis."
+    ],
+    [
+      19024425,
+      "Armor Command 3"
+    ],
+    [
+      19024426,
+      "Opens M4A3E2 \"Jumbo\" Sherman, M36 \"Jackson\" Tank Destroyer, Churchill AVRE."
+    ],
+    [
+      19024427,
+      "Armor Command 4"
+    ],
+    [
+      19024428,
+      "Opens Infantry Tank Churchill MK VII, Cruiser Tank Comet I (A34), Sherman Calliope."
+    ],
+    [
+      19024429,
+      "Armor Command 5"
+    ],
+    [
+      19024430,
+      "Opens M26 Pershing, Priest Self-Propelled Artillery."
+    ],
+    [
+      19024431,
+      "Role: Engineer"
+    ],
+    [
+      19024432,
+      "Engineers, support weapons and guns cost 25 % less. Tool: Repair Crews mend the town's buildings and headquarters. A player has one role; the unlocks appear once it is chosen."
+    ],
+    [
+      19024433,
+      "Choose one role"
+    ],
+    [
+      19024434,
+      "Role: Gunner"
+    ],
+    [
+      19024435,
+      "Mortars, guns and self-propelled artillery cost 25 % less. Tool: an artillery battery outside the map. A player has one role; the unlocks appear once it is chosen."
+    ],
+    [
+      19024436,
+      "Role: Armor"
+    ],
+    [
+      19024437,
+      "Vehicles and tanks cost 15 % less, in manpower and fuel. Tool: a fuel delivery. A player has one role; the unlocks appear once it is chosen."
+    ],
+    [
+      19024438,
+      "Role: Medic"
+    ],
+    [
+      19024439,
+      "Infantry, and its reinforcement, costs 25 % less. Tool: a replacement squad at once. A player has one role; the unlocks appear once it is chosen."
+    ],
+    [
+      19024440,
+      "Opens Sniper, Grenadiers, Volkssturm, Aufklaerer. Brings Veteran Infantry Squads."
+    ],
+    [
+      19024441,
+      "Opens Officer, Medics, Panzerjaegers, Light Anti-Tank Squad. Brings Crack Infantry, Incendiary Grenades, Anti Tank Grenades."
+    ],
+    [
+      19024442,
+      "Opens Stormtroopers, Urban Assault Squad, Assault Pioneers. Brings Elite Infantry, Demolitions."
+    ],
+    [
+      19024443,
+      "Opens Tank Buster Heavy Infantry, Assault Grenadier Heavy Infantry, Panzer Grenadiers. Brings Hardened Infantry, Veteran Sergeant."
+    ],
+    [
+      19024444,
+      "Opens Knight's Cross Holders, Hauptsturmfuehrer, Fallschirmjager. Brings Legendary Infantry, Replacement Depot."
+    ],
+    [
+      19024445,
+      "Opens MG42 Heavy Machine Gun, Gr. 34 8cm Mortar Team, 37mm PaK 36 L/46.5 Anti-Tank Gun. Brings Veteran Support Units."
+    ],
+    [
+      19024446,
+      "Opens Pak 38 50mm Anti Tank Gun, MG42 Heavy Machine Gun, Grw.36 5cm Mortar Team. Brings Crack Support Units."
+    ],
+    [
+      19024447,
+      "Opens 75mm le.IG 18 L/11.2 Light Infantry Gun, 150mm Nebelwerfer Rocket Battery, Sniper. Brings Elite Support Units."
+    ],
+    [
+      19024448,
+      "Opens 120mm s.GrW 42 Heavy Mortar Team, 75mm PaK 40 L/46 Anti-Tank Gun. Brings Hardened Support Units."
+    ],
+    [
+      19024449,
+      "Opens 210mm Nebelwerfer 42 Rocket Launcher, 88mm Pak 43/41 L/71. Brings Legendary Support Units."
+    ],
+    [
+      19024450,
+      "Opens Sdkfz 251 Halftrack, Sdkfz 234 Armored Car, Schwimmwagen Type 166, Scout Car. Brings Veteran Vehicles."
+    ],
+    [
+      19024451,
+      "Opens Armored Car, Infantry Halftrack, Sd.Kfz. 251/17 Half-track (20mm FlaK). Brings Crack Vehicles, Advanced Repair."
+    ],
+    [
+      19024452,
+      "Opens Mortar Halftrack, Sd.Kfz. 251/16 Flamethrower Half-track, Sd.Kfz. 251/9 Half-track (75mm KwK), Hotchkiss Light Tank. Brings Elite Vehicles."
+    ],
+    [
+      19024453,
+      "Opens Marder III Tank Hunter, Stug IV, Panzer IV Infantry Support Tank, Sd.Kfz. 234/2 \"Puma\" Armored Car (50mm Kwk). Brings Hardened Vehicle Crews."
+    ],
+    [
+      19024454,
+      "Opens Panzer IV, Ostwind Flakpanzer, Hetzer, Sd.Kfz. 234/4 Armored Car (75mm PaK). Brings Legendary Vehicle Crews."
+    ],
+    [
+      19024455,
+      "Opens Pz.Kpfw. IV Ausf. H, Jagdpanzer IV/70(V), Sd.Kfz. 251/1-II \"Stuka-zu-Fuss\" Half-track. Brings Veteran Tanks."
+    ],
+    [
+      19024456,
+      "Opens Sturmpanzer IV \"Stupa\", Opel Maultier with Panzerwerfer 42, Panzerhaubitze II \"Wespe\". Brings Crack Tank Crew."
+    ],
+    [
+      19024457,
+      "Opens Panther, Pz.Kpfw. V Ausf. G Panther. Brings Elite Tanks."
+    ],
+    [
+      19024458,
+      "Opens Tiger, Jagdpanther, Sturmtiger. Brings Hardened Tank Crews."
+    ],
+    [
+      19024459,
+      "Opens Jagdpanzer VI Jagdtiger, Pz.Kpfw. VI Ausf. B \"Koenigstiger\". Brings Tank Aces."
+    ],
+    [
+      19024460,
+      "Capacity 1"
+    ],
+    [
+      19024461,
+      "Raises your population cap by 10."
+    ],
+    [
+      19024462,
+      "Step 1 of 12; with more players there are fewer steps for each"
+    ],
+    [
+      19024463,
+      "Capacity 2"
+    ],
+    [
+      19024464,
+      "Step 2 of 12; with more players there are fewer steps for each"
+    ],
+    [
+      19024465,
+      "Capacity 3"
+    ],
+    [
+      19024466,
+      "Step 3 of 12; with more players there are fewer steps for each"
+    ],
+    [
+      19024467,
+      "Capacity 4"
+    ],
+    [
+      19024468,
+      "Step 4 of 12; with more players there are fewer steps for each"
+    ],
+    [
+      19024469,
+      "Capacity 5"
+    ],
+    [
+      19024470,
+      "Step 5 of 12; with more players there are fewer steps for each"
+    ],
+    [
+      19024471,
+      "Capacity 6"
+    ],
+    [
+      19024472,
+      "Step 6 of 12; with more players there are fewer steps for each"
+    ],
+    [
+      19024473,
+      "Capacity 7"
+    ],
+    [
+      19024474,
+      "Step 7 of 12; with more players there are fewer steps for each"
+    ],
+    [
+      19024475,
+      "Capacity 8"
+    ],
+    [
+      19024476,
+      "Step 8 of 12; with more players there are fewer steps for each"
+    ],
+    [
+      19024477,
+      "Capacity 9"
+    ],
+    [
+      19024478,
+      "Step 9 of 12; with more players there are fewer steps for each"
+    ],
+    [
+      19024479,
+      "Capacity 10"
+    ],
+    [
+      19024480,
+      "Step 10 of 12; with more players there are fewer steps for each"
+    ],
+    [
+      19024481,
+      "Capacity 11"
+    ],
+    [
+      19024482,
+      "Step 11 of 12; with more players there are fewer steps for each"
+    ],
+    [
+      19024483,
+      "Capacity 12"
+    ],
+    [
+      19024484,
+      "Step 12 of 12; with more players there are fewer steps for each"
+    ],
+    [
+      19024485,
+      "Soldiers"
+    ],
+    [
+      19024486,
+      "The infantry that holds the line: riflemen, engineers, machine guns, mortars, a sniper."
+    ],
+    [
+      19024487,
+      "11 units"
+    ],
+    [
+      19024488,
+      "Vehicles"
+    ],
+    [
+      19024489,
+      "From the light car to the main battle tank."
+    ],
+    [
+      19024490,
+      "Elite Infantry"
+    ],
+    [
+      19024491,
+      "Assault troops, tank hunters and officers."
+    ],
+    [
+      19024492,
+      "Support Weapons"
+    ],
+    [
+      19024493,
+      "Heavy machine guns, mortars and guns with a crew."
+    ],
+    [
+      19024494,
+      "Light Vehicles"
+    ],
+    [
+      19024495,
+      "Cars, carriers, half-tracks and light tanks."
+    ],
+    [
+      19024496,
+      "Heavy Armor and Artillery"
+    ],
+    [
+      19024497,
+      "Heavy tanks, assault guns and self-propelled artillery."
+    ],
+    [
+      19024498,
+      "Allied Headquarters"
+    ],
+    [
+      19024499,
+      "Sells the units of the US Army and the British Army, and the unlocks that open them. Lose every headquarters and every special building of the town, and the town is lost."
+    ],
+    [
+      19024500,
+      "German Headquarters"
+    ],
+    [
+      19024501,
+      "Sells the units of the Wehrmacht and the Panzer Elite, and the unlocks that open them. Lose every headquarters and every special building of the town, and the town is lost."
+    ],
+    [
+      19024502,
+      "Reconnaissance Flight"
+    ],
+    [
+      19024503,
+      "A plane flies over the roads and shows what the next wave brings and where it comes from."
+    ],
+    [
+      19024504,
+      "Reward: Reinforcements"
+    ],
+    [
+      19024505,
+      "Two squads of the best your army has at this point of the battle arrive at your headquarters, free."
+    ],
+    [
+      19024506,
+      "Reward: Artillery Battery"
+    ],
+    [
+      19024507,
+      "A battery shells the enemy's assembly area in each of the next three waves."
+    ],
+    [
+      19024508,
+      "Reward: Town Repair"
+    ],
+    [
+      19024509,
+      "Every special building and every headquarters of the team is repaired completely."
+    ],
+    [
+      19024510,
+      "Repair Crews"
+    ],
+    [
+      19024511,
+      "For 20 seconds crews mend the town's special buildings and all headquarters."
+    ],
+    [
+      19024512,
+      "Battery Fire"
+    ],
+    [
+      19024513,
+      "A battery outside the map shells the largest group of enemies your team can see."
+    ],
+    [
+      19024514,
+      "Fuel Delivery"
+    ],
+    [
+      19024515,
+      "Brings 40 fuel."
+    ],
+    [
+      19024516,
+      "Replacements"
+    ],
+    [
+      19024517,
+      "An infantry squad of your army arrives at your headquarters at once."
+    ],
+    [
+      19024518,
+      "A special building of the town. Send a squad in and it is yours: it reinforces, sells infantry and pays every player manpower while it stands."
+    ],
+    [
+      19024519,
+      "A special building of the town. Send a squad in and it is yours: it reinforces, sells infantry, houses 10 more men for every player and pays munitions while it stands."
+    ],
+    [
+      19024520,
+      "A special building of the town. Send a squad in and it is yours: it reinforces, sells infantry and heals soldiers near it while it stands."
+    ],
+    [
+      19024521,
+      "A special building of the town. Send a squad in and it is yours: it reinforces, sells infantry, repairs vehicles near it and pays every player fuel while it stands."
+    ]
+  ],
+  "files": [
+    {
+      "file": "sbps/races/allies/soldiers/hedgefire_sw_engineer_infantry.rgd",
+      "sha256": "32d53dc7c4380c9f1386c84c7b809ea972d6422bca3545e58ee2dbfe0d1ce7cb"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/hedgefire_sw_rifleman_squad.rgd",
+      "sha256": "b334db8eed22732949722c5fc5bf0d4eae8fc4ab469740836439a0e94229ed04"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_tommy_squad.rgd",
+      "sha256": "03414b00d9322702d75f59520431be41e35b5cba104860e00ef9df99eb127ed1"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/hedgefire_sw_heavy_machine_gun_section.rgd",
+      "sha256": "ceee20b27d1c8aaca5c5369a93eb7677cf12c7d236a9c12c9017d7d25cc8a5f2"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/hedgefire_sw_mortar_section.rgd",
+      "sha256": "7fe69af20f2e922c3efec3cb3a27002cc4cf9f33e565f460816c163c257f738e"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/hedgefire_sw_sniper_squad.rgd",
+      "sha256": "1a30d44731ff6438d2a875ec3594d62c5a574e47b723810ca4c32c138644b0f2"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_sapper_squad.rgd",
+      "sha256": "b2ddb66d8aa0d3f9c0e1ef9932626fa931c66050d0cbe0ae7e0c341706940260"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/hedgefire_sw_recon_squad.rgd",
+      "sha256": "651829dc3fd84a47d50bf6f68cdd63426cb99ec8eeb8eda63513ac5cc0d8bd6b"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_lieutenant.rgd",
+      "sha256": "283b83a6f6abe01bfcf886a7c8d92f5c50804de4eda72bf6090a22aa4d259630"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/hedgefire_sw_engineer_repair.rgd",
+      "sha256": "1f62213e7f004826759e75c635f367d4d606c94adac012e5044657f3f5339b9f"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_hedgefire_bk_tommy_squad_canadian.rgd",
+      "sha256": "d4b90b41c27b13e8eab0aedd39f0eb520210ccc7114de46a1d63258385a3a906"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_jeep_squad.rgd",
+      "sha256": "e5c1e37927eb44bc381bf674ecd53e8eddffd29c976b1b534905bad8a72d5190"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_m1_57mm_at_squad.rgd",
+      "sha256": "60de56787c72ee0149c34bfe8a9f2c5652265ab6e940efb1b5f566ca1b482f76"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_m8_greyhound_squad.rgd",
+      "sha256": "71afd1bab924d211017e965b0bda78b05bf9128375a98e18139766919831cb08"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_m3_halftrack_squad.rgd",
+      "sha256": "653477e11a0951f67a7fa55204379e6cd4202d6aa764156b62d3be30f706b041"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_m10_tank_destroyer.rgd",
+      "sha256": "f5ac5a3fb6537e66c51f88a4240faeeb47d4e7846e1f7f4c2906a96edb6a0d09"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_m18_hellcat_squad.rgd",
+      "sha256": "14c0cc29583544243edc962355fc6ca18ff04e6e9a7340b70b965ab40251793f"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_m4_sherman_squad.rgd",
+      "sha256": "c99046f80d524b7cda46c973c3a9aa944065ea45d09ed3f8390738afcf77b8ef"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_cromwell_squad.rgd",
+      "sha256": "dfd23f8f5d67cad7684f5e7320b6063b159871d6a95fb61c5529ddc34f4a31f8"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_m4a3_sherman_squad.rgd",
+      "sha256": "bd22025007cb623c324516c67d7f9610f089e9bb75e044e760100f34f7239f2f"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_sherman_firefly_squad.rgd",
+      "sha256": "460447321fe8a842ad446140e947aa52ae01aecde80a2f33a1a043a059675d26"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_m26_pershing_heavy_tank_build.rgd",
+      "sha256": "2f1043208c4cba9a69da2d22b0eeca4c31c612b18a35676db8446f495af9a5d2"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/hedgefire_sw_ranger_team_build.rgd",
+      "sha256": "2903e50d3fdb2aef1c27b5c63de21185bafcd03b28d79ceb6b14e17e8e8fb000"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/hedgefire_sw_airborne_infantry.rgd",
+      "sha256": "4141a2a47acdfd3e8c9153c994eac8f4c8c1a69e828a49d32d415b6f0c6a4aae"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/hedgefire_sw_ranger_team_at.rgd",
+      "sha256": "e652aaabdf987b2365b948fc23b5b7c3fb14a82d7ce4fee794e1aa2d13e53fb1"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_tommy_assault_squad.rgd",
+      "sha256": "3b3e271bd7636e4da5ad6bc458ca2073e2b0d27d12f74c88867b4aafe9072da0"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/hedgefire_sw_engineer_infantry_combat.rgd",
+      "sha256": "3a86bd2c0ab2765be28e27633a2baa6e738e2f5362d4a40c653879f18814d5e1"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_hedgefire_bk_commando_squad.rgd",
+      "sha256": "a276a2acf51443f21833d22dd003574391e1413dea70271c3d5ccdf28d68fe59"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_commando_lee_enfield_squad.rgd",
+      "sha256": "342bfd692906b7698726b0d5e6f9ffc85264cbd5b47c9ad5862149ce0f13b6b6"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_sapper_re_squad_build.rgd",
+      "sha256": "697c0779878a12b5de88488e512fa953d8a7e528d2d3ff2ae541042fecc4d4f4"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_hedgefire_bk_commando_piat_squad.rgd",
+      "sha256": "3a4513783a745874dd6f458f233e692a5d1baa3c7751ab9eb2335d605c09d9e6"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/hedgefire_sw_hedgefire_bk_command_platoon.rgd",
+      "sha256": "757901c3981d5dbc579f6c82c64828085eddd8cd64dc0892eca92bdd5d5c81f0"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_commando_captain_squad.rgd",
+      "sha256": "f16ead27304c8ad459296507d47b032811915d13021b1e1a6b66f98f56dfd22f"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_m3_37mm_at_squad.rgd",
+      "sha256": "370c8e81bd866394ea2d1dffc1d22fbbb5ce1fe2903940fa9d3da6fa76c78f19"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/hedgefire_sw_heavy_machine_gun_section_82nd.rgd",
+      "sha256": "aeb48b24fdfc037e146a65b6e1609c73ce705a21916ef511bc5458fe67c37fc4"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/hedgefire_sw_heavy_machine_gun_section_m2hb.rgd",
+      "sha256": "c400768115c6d5855105651d57e2d13e128b105d1f22a4889ee1422a96a30e26"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/hedgefire_sw_mortar_section_m1_81mm.rgd",
+      "sha256": "c1cedacd38008ba8c304b29bdc82790afeadbd187181344b13efe16cf18179cf"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_hedgefire_bk_commando_hmg_squad.rgd",
+      "sha256": "160f097f9ee281d7b3464197492af8119f728d3d2875be1e316a424578254720"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_hedgefire_bk_cw_6_pounder.rgd",
+      "sha256": "ee6f61c0ca3819dee9693f80eaab2dce6cceba42e4e00faa82feb10df7ec9531"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_m1a1_75mm_howitzer_squad.rgd",
+      "sha256": "fbede2ce740f4637a0ad672584c067aff7db463f9c71642969bc6d94e9da074a"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_mortar_4_2_inch.rgd",
+      "sha256": "a38beb2c5a94bf25b2fca28885de1241279c903192dbb8fc6bd4f92814da4259"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_m5_76mm_at_squad.rgd",
+      "sha256": "ee3b2bc5837b0e9268e50707908fc254b9a3a45f8afc392fd34e1620e1ff0321"
+    },
+    {
+      "file": "sbps/races/allies/soldiers/hedgefire_sw_hedgefire_elite_mortar_section.rgd",
+      "sha256": "d65c2276dae1480259dcf73a6f954a10b28d92555b8ff2e385962467a05769fd"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_cw_towed_at_gun_squad.rgd",
+      "sha256": "956c3fdedd4705d00a3ee5fd5c0c36afbc424380ffb40af80dd509e275c3c96f"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_jeep_50cal_armored_squad.rgd",
+      "sha256": "26e6c0c85ca9485a86fac1013227adaed7b422b852d5d806e226476611c27a01"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_bren_carrier_squad.rgd",
+      "sha256": "fe83306f3c047cdb507fdb1ecd12b72841b7069eb27b14b0cdd61b861969c136"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_bren_carrier_wasp_squad.rgd",
+      "sha256": "b91317ffc0bbeb9e873e0fed09b36428e83b8f3c5df598092994e2892bfc88d7"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_m20_command_vehicle_squad.rgd",
+      "sha256": "5899d6bc86402a01ef7103dec06ac92ddd12186ab34b828fb87f583a366ea7c1"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_m16_halftrack_squad.rgd",
+      "sha256": "4e86662aa9935d518e6e2ef6751c8a97ca1d4e44b76fc3ab7de683c5c9259763"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_m3_halftrack_t48_squad.rgd",
+      "sha256": "fd2b4136ab4a3c71e1a5190b6eb1af989997a629f2df5f1c63b40bcba97e7629"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_hedgefire_bk_staghound_armoured_car_squad.rgd",
+      "sha256": "bab4249959f71392c3956ecf10a35716dcbdd1928bdd1d03448fbdba9a63a577"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_stuart_squad.rgd",
+      "sha256": "4290d9322065569381626ec59abf77d39846032126e8adff62334fc13838b31f"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_jeep_calliope_squad.rgd",
+      "sha256": "870892701bbc7f7e46b690c54f156e7259af11a2e840a4db2a054b6947175e2f"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_m24_chaffee_squad.rgd",
+      "sha256": "31291b24742b0baac673f340c0e7c524ea4186be1b2149460b89205b6c1b7b7c"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_m8_scott_squad.rgd",
+      "sha256": "27c161be34b71bba1de95861e36a9d8751e84405a098da925ed896d22a4130aa"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_churchill_build_squad.rgd",
+      "sha256": "b599a30ba3fb895f767d652908432576b228fc82ebee2444a6fafbdbfcdf607b"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_m21_halftrack_squad.rgd",
+      "sha256": "f3defa2134703525bab6b33bfcf89731599aba219645fb9111b06fb95693273e"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_m4a3e8_sherman_squad.rgd",
+      "sha256": "58c96ad8e9c3af5323c7636c5ddac761428338ac7a18bcec2845ffb14cc7a1e5"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_m4_sherman105_armor_squad.rgd",
+      "sha256": "73e67f8f764f91cabc74710e8db9a8eccddff291fa1c2c971eecc9327cc27c34"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_m4a3e2_jumbo_sherman_squad.rgd",
+      "sha256": "f69b4ae7cb0e03b33e2fe3567fc88ec4f16d5ffe759f5ec1a1664a1295b0267f"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_m36_jackson_tank_destroyer.rgd",
+      "sha256": "6e9b0a492a19c9cd9e3d232ace0315dba78cfeaf8548155cd592dcf3ca806129"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_hedgefire_bk_churchill_avre_squad.rgd",
+      "sha256": "f58e556dbbaf06a6fe258487d1d44410fff7a1ba55ca73a6504d0d9fb4a8d9f8"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_churchill_mk_vii_qf_75mm_squad.rgd",
+      "sha256": "7096558a68761a8737434da3b6ce660509d4c9a6541ce27d0ccd6606a013c405"
+    },
+    {
+      "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_comet_squad.rgd",
+      "sha256": "d05addb9fe6c86d69f2a54851fe588170639da2d081e0f7616fe8febb531d0b0"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_m4_sherman_squad_calliope.rgd",
+      "sha256": "0aac91f8bc601ca7fb6ee15f4d401c6313d449cad144df911fa83c1392dfcb2f"
+    },
+    {
+      "file": "sbps/races/allies/vehicles/hedgefire_sw_priest_infantry_squad.rgd",
+      "sha256": "5f4d7716a31342a0156cb314dafe98ba6c685baa1732d26b19ff0ce510ec4f9b"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/hedgefire_sw_pioneer_squad.rgd",
+      "sha256": "3ec3cb90b8860de92e14963e8a97cca1e40774d82710002286e1dda6032d06a6"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/hedgefire_sw_volksgrenadier_squad.rgd",
+      "sha256": "0188a1f19193d85d9f6de4991a71604e8bc0e9500666f697295e2db2538e9683"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_panzer_grenadier_squad.rgd",
+      "sha256": "3ef76abd4ed37edf6a112bf0af76906d2ba103d4e0a6ea91cd1a286e79d53fb3"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/hedgefire_sw_heavy_machine_gun_section.rgd",
+      "sha256": "571983dadb76ee8b568916f3a43b30511f0dc55b92d0cd51181ab6f69af0b154"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/hedgefire_sw_mortar_section.rgd",
+      "sha256": "7dad85b6da4fb914ed18c3bf0fe227af118212060d42c55f56a34aa370ba1f33"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/hedgefire_sw_sniper.rgd",
+      "sha256": "4099e5df2d2b094697ea2fd3a5d468a3b71d8f955b6aed2eac3596b471e62ce6"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/hedgefire_sw_grenadier_squad.rgd",
+      "sha256": "f36bb799604da854b07a2f9f8fa204b5dc76da24cace89a676d37c965a4ce68d"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/hedgefire_sw_volksstrum_squad.rgd",
+      "sha256": "7df502673cd960ca28dd2ae93fc2aa1a644ce7276f5462d50d509151f24c17d0"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/hedgefire_sw_aufklaerer_squad.rgd",
+      "sha256": "097f9e6f97ceb1d2a76c49280d33a1316dfb5cd3f8455c4e7f3e72ea1f975621"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/hedgefire_sw_officer_squad.rgd",
+      "sha256": "5c83e205ac883700f9a5301a30d6412f7cc2c190c78d627a22b26733703ae76c"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/hedgefire_sw_feldarzt_squad_triage.rgd",
+      "sha256": "7e1bdf7be0d78bcd463c27db962f6f6ff05f62f583a57f295872f6effba623cd"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_sw_motorcycle_squad.rgd",
+      "sha256": "323aae190d3036ad2f5d526a5c70944a46e507e581cc5a60282411a8fdb83986"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_sw_halftrack_squad.rgd",
+      "sha256": "7b207d602acfb588a66c1f80ecf435d967edce677d7c3c43c7556dfc3e91fc9e"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_sw_sdkfz_234_armoured_car_squad.rgd",
+      "sha256": "3ce78d33f2d4f83de4479c7ab087946318a672d5204663bcc18fa654d5caca33"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_marderiii_squad.rgd",
+      "sha256": "7602fe41cd7c7059e0ae58817ea0f899a03e578eefa8a9966b3dfc2e0a47e409"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_sw_stug_iv_squad.rgd",
+      "sha256": "14ed35a9589db8e745b9a6c0357743f6aea8485499519fda7188a46d92451307"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_panzer_iv_squad_stubby.rgd",
+      "sha256": "1475ef07d2acc9688cd736f2b685f89e6f90f3c28dfd472246d4fa854df1c1f2"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_sw_panzer_iv_squad.rgd",
+      "sha256": "576e661b3877216761aae084e63108c71e5a3e434d469ff07f8f67d15ba319a0"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_sw_ostwind_flak_panzer_squad.rgd",
+      "sha256": "5675f34912c82a333b5b8b20348335bb00aab71216636404935fba876f455d04"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_hetzer_squad_build_pe.rgd",
+      "sha256": "fd7c4df80d8a60fb8e8a55f20a51f47864c032e5ef5f3bbbbe295e85a12c822a"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_sw_panther_squad.rgd",
+      "sha256": "281bf76fdb1732f1d04084af2c3a6810ef204a1da6558ef41c2526e4bd11f246"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_sw_tiger_squad.rgd",
+      "sha256": "73c871e16c6b2d2140b313023de8223c467fb56626e60c087083dc2797c103de"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/hedgefire_sw_panzerabwehr_squad.rgd",
+      "sha256": "cca352e1735da91b211dcb75f842cfc25c2ebdda323e07951ce2d9dbb49d5659"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/hedgefire_sw_panzerbusche39_at_squad.rgd",
+      "sha256": "b84c48ca055c1487c32cbb4914c438772b5fe76f9f1001ef92fafa680a4b5147"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/hedgefire_sw_stormtrooper_squad_barracks.rgd",
+      "sha256": "35bf3090b26ff0c29cbb33be07b5a133193a9af6a35e4aeb87618e4d2ef7e675"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/hedgefire_sw_stormtrooper_urban_squad.rgd",
+      "sha256": "2f41b9dd8bd00181bc0213b0fe400b7042a7eec4115ff43f8b194d77388a4928"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_sturmpionier_squad.rgd",
+      "sha256": "ce296175a1456e4c7bdabc3d2a3ff02200506178731ca4d6321044bbe19ca24b"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_tankbuster_anti_tank_squad.rgd",
+      "sha256": "f94a611c68fa700588b59fa1aa232666ba00c2c08eb6fb3e8a9f53855c0605eb"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_tankbuster_anti_infantry_squad.rgd",
+      "sha256": "484e59f43eab87eeab4129682ee15a219b75da7d05ef366e1b782eed3c3a325f"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_panzer_grenadier_ts_squad.rgd",
+      "sha256": "3804c13eec4d2169e671f20dd9db9e8c687d32aba99ee8400cf825e0256b9bc3"
+    },
+    {
+      "file": "sbps/races/axis/soldiers/hedgefire_sw_knights_cross_holder.rgd",
+      "sha256": "f523deba975bc697fa6879e1a04a7be8eba4768c9efdd70013d1d47b348000a9"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_hauptsturmfuehrer_squad.rgd",
+      "sha256": "b0b1150ef0bb211417e2c8a395d4017da44d87fec103bcb21e79b1f37c81e92b"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_panzer_falschirmjager.rgd",
+      "sha256": "20400c80063235fa5e6ee61a0418276bcd5aca3a9775360e582ef2b7b69aba81"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_sw_37mm_pak36.rgd",
+      "sha256": "7314b95495dd4a4dea6f6276a5d1e93bc8021012d2e497caac31fdd120ac6f24"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_sw_50mm_pak38.rgd",
+      "sha256": "1cb5abf2f63930b8995eb4ce2a1e820738ddcccd12dd90a716ec3314285604d3"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_heavy_machine_gun_pe_section.rgd",
+      "sha256": "83b7621f78fc01b114a183d00e05aa8c62b04b5fe13aeb5cad423c8f1399ac6b"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_hedgefire_bk_mortar_section.rgd",
+      "sha256": "98e480a5a49f8dac3d00e168b1ac1c7fe7b6634f0bb35ff2baa1e6b95c311caa"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_sw_75mm_leig18.rgd",
+      "sha256": "6cd0c4d12beb845c66f40dcd5b0cdf0bae9cd3650e5d3857469bd283dfc571e4"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_sw_150mm_nebelwerfer.rgd",
+      "sha256": "182a1683b154372969958425ba993d64c5245b96d9a1e846c0ef560dce8c8a8f"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_sniper_pe_squad.rgd",
+      "sha256": "84264e2e116b76f9640448327f93e004f6774651a845741a52d8564ec37c09c6"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_mortar_120mm_pe_section.rgd",
+      "sha256": "a81a2bcb5b808ed22f761675e14fe893d4a23611e896a7c359021a8d662bdba3"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_sw_75mm_pak40.rgd",
+      "sha256": "9c68e37826106fe48ecf8d24f35711711a3051f5c752f8d95f2ab2a079e892d2"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_210mm_nebelwerfer.rgd",
+      "sha256": "831b5908d529a73c6975ad51b582a631222ef567c95efa97324eee0199002562"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_sw_88mm_pak43.rgd",
+      "sha256": "428f874417a6ec838f5cc7dd6f53d88d130b757502dae6523f9ab040c696e0d1"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_sw_axis_schwimmwagen.rgd",
+      "sha256": "27805691bc12c35844e0f730754f480dadbf09e386b6b900641f633309f2b6ae"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_221_armoured_car_squad.rgd",
+      "sha256": "efc69a440542f1ffb69c5cb2399ec3f6df9d7c6d9177ed5f7f8044be0fc49728"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_222_armored_car_squad.rgd",
+      "sha256": "b68f9d892fcd40d2c0096596eecddee1aed37f5adacf3fd2f424b81cc561c766"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_250_light_halftrack_squad.rgd",
+      "sha256": "1ef592277c4706be508da8000ff73d161c6ba100de56ffdf6babd62d55677c02"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_sw_halftrack_squad_flak38.rgd",
+      "sha256": "70770382cd41775e42ffb38eb8bb47ef2ddfc3c55c6da41f54316380e26b949b"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_250_mortar_halftrack_squad.rgd",
+      "sha256": "357cb254d5fc7b5d8ebab4a00afa52d8d85dd02b40dde4997d39ac1aef6f1d8e"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_sw_hedgefire_bk_halftrack_squad_flammenwerfer.rgd",
+      "sha256": "d83a490ec2a5358cedbc608d231469ab8739faa866224bd22e722281c859b3a2"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_sw_halftrack_squad_kwk37.rgd",
+      "sha256": "b9383232acf4c46557dcd68d0f22da555acc114702ab1725017cbb9134682444"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_hotchkiss_squad.rgd",
+      "sha256": "a9ac447528a58927c540a456bc6d03be13165557f77c1ba217786126205294f3"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_sw_sdkfz_234_puma_squad.rgd",
+      "sha256": "9391afbf4f132878a16b9fabbbedd3e0100d5e7a87b63a02fb026865d704680b"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_234_4_pak40_squad.rgd",
+      "sha256": "5c6fe6b04e3d49f6bdec06fe7b3fe248dd5a8f5fa76dc312d96e62919639935d"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_sw_panzer_iv_ausf_h_squad.rgd",
+      "sha256": "2ed4e5483bd8694b588fb28d245e648c38e25e9bd2449e11cebd7fc597ffd021"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_jagdpanzer_iv_squad.rgd",
+      "sha256": "b9b11cc2e893027356e1838209e8b6fd96098ca1aff8aaccf35edfc35b1ebaf0"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_sw_hedgefire_bk_halftrack_squad_stuka.rgd",
+      "sha256": "6df594d5ae1477825afe50e9d48361c93c78d0ceba7be144ffbc71b1775bb7eb"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_sw_stup_iv_blitz.rgd",
+      "sha256": "b6863243a489a08f0123dda55ccc2801415e5c66311cc99d329bd6ae0fbb2bca"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_sw_panzerwerfer42_squad.rgd",
+      "sha256": "ad1ccef7dab60fa5a0cd45781324210b570a4516a6a37a0c3aeb6115618a0611"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_wespe_squad.rgd",
+      "sha256": "2ac320a618b722380ace45ef43ae7d1935d7aaae86600fdd34a9161d54f503ef"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_panther_ausfd_ts_squad.rgd",
+      "sha256": "2c17699b77dc9734d62f1d9ca17fe66991901ae648ed43b8b426bd00b78c0f69"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_jagdpanther_squad_build_pe.rgd",
+      "sha256": "c67e06bdca38656dd39aadcf4745a5069d248cbb47519f04ec0d6036089d3fa8"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_sw_sturmtiger_squad.rgd",
+      "sha256": "8be70f5064d7a00b1b59c67e70da9a586dfd8c388f22351175d088e93f2aa5ed"
+    },
+    {
+      "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_jagdtiger_squad.rgd",
+      "sha256": "c8248fd048157c916ff6b74131a1312dd87572c05407a72d2551218601a98788"
+    },
+    {
+      "file": "sbps/races/axis/vehicles/hedgefire_sw_hedgefire_bk_tiger_ace_squad.rgd",
+      "sha256": "b80e381d68b099bc3619af6d678446b8136135089b7a369125ebd0a9be5d3c9c"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_allies_weapon_package_bar.rgd",
+      "sha256": "783fa4fa1aa92402cda82a88623c0999856bccf6555b0e44a3053b0270576caa"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_allies_armory_m9_m6a3c.rgd",
+      "sha256": "deef7dc38f9106d9fbbca824ab8d707289a7a87a9a935badf2bb2ac67d6a76f9"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_veteran_infantry_1.rgd",
+      "sha256": "908eb172c71b939784263d6dd170c754b21d8ae50ef2427dfb335ff944932fbb"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_veteran_infantry_2.rgd",
+      "sha256": "7eef1eb99d39dd861dc649efccaaef02f32dcc57ebb3d805dfb32bcd00533a74"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_veteran_infantry_3.rgd",
+      "sha256": "caae5c6541be678223d183d811ad20240ac948e4bebf0060fbfd52f745528e6b"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_hedgefire_veteran_infantry_4.rgd",
+      "sha256": "56096e73d52daef647bbee5ac7c020aa94595d149b75e5a5b4c6d4fd6e3f8b81"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_pe_upgrade_vet_sgt.rgd",
+      "sha256": "3f21ade37146b1adf906fe1974aa8d08cc77ee48108d5e010b27a38cd7220eb3"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_hedgefire_veteran_infantry_5.rgd",
+      "sha256": "ce75e4f1e01dfc5e387bb48eb810fb06b9dc9c8099f733a81f45c5899d48b5e1"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_veteran_support_1.rgd",
+      "sha256": "040a4de18670814acf42fe30900fad366f24522f7f94d774e4576f7947612a11"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_veteran_support_2.rgd",
+      "sha256": "d5d63454b1e0797244f03a157b5702132773b5d56d40ea8b16fd03ec3336c6d1"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_veteran_support_3.rgd",
+      "sha256": "d48cdef83434ce3ce8112f8a579abc285ba0e7d88b2efd7012c27f196b6c22fc"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_hedgefire_veteran_support_4.rgd",
+      "sha256": "05736ff3ef049ae4f72af67bc29d2bda430e237e37078063350e845962babd93"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_hedgefire_veteran_support_5.rgd",
+      "sha256": "f9e9e6c8b57e25da95a41651c3263a0ff58983fc5aa061c33ebb148d62ce7fc6"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_veteran_vehicle_1.rgd",
+      "sha256": "0c527be19e0a3f70222ceca8ea285fd40271b469a862e6f45415e5cd24bf9efc"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_veteran_vehicle_2.rgd",
+      "sha256": "a2249c00d69de31905ea96d725798123b5509fb2d1343f2462ca3d5889da4a87"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_pe_upgrade_advanced_repair.rgd",
+      "sha256": "7393e3fdad583ef03b2f2981c131b673110dfd459dbd965effa9bd65af32947c"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_veteran_vehicle_3.rgd",
+      "sha256": "bb88b2b41a186069c51f0dbf320f50c981608b89d12d446fa4387d17e56b4afb"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_hedgefire_veteran_vehicle_4.rgd",
+      "sha256": "1a5b770c1f6f8e90831fcf7e0600bc3eaba37607882f8b5042db6741f59fd2d5"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_hedgefire_veteran_vehicle_5.rgd",
+      "sha256": "7ec95cd17ecc3a8d77a6c48e0517f6ebcdaf90ee4e666e23dc97968cbc25a04c"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_veteran_tank_1.rgd",
+      "sha256": "a46243331410469f65cac2123258ba80ce85bf536a7ce2d2ce874cc0ab89b93c"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_veteran_tank_2.rgd",
+      "sha256": "d4fb27954cc128b4e351bebb39bdb9634967abdf7366269ba3dd9f1663f7c638"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_veteran_tank_3.rgd",
+      "sha256": "bf857569c98b417869e1490f779cbe366511c30a0185d861d2701fe71082d5d8"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_hedgefire_veteran_tank_4.rgd",
+      "sha256": "4760389bb22adf239bddb5cf0f3768e074ddfb0f9987b08d79ba08465fe5e14c"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_hedgefire_veteran_tank_5.rgd",
+      "sha256": "3165ffea92cf266c9ac81784a1d0b4eef818d4c8d23545945286e2246247bd79"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_us_infantry_1.rgd",
+      "sha256": "a996937cecbd153749661b10ae9bd7c09bac0bc6fa9cadbae8ca60db98289e9e"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_us_infantry_2.rgd",
+      "sha256": "5cbcb893f943c664529622e3cc5ec74a4efadb3f37d9f07f10e7cd402950d562"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_us_infantry_3.rgd",
+      "sha256": "e865b9dd5144d5f232ca7e7fee3d6321cfccdb13dc72af3974d6d3e7f0858b79"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_us_infantry_4.rgd",
+      "sha256": "99319bbbf502731be2edb16a82052a6071b3ada245e98bbd694d8b522a5e8bb0"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_us_infantry_5.rgd",
+      "sha256": "7878ed488a440650baff326371eb7501a146d3f6f2ef142637ef77c7d47e7ccf"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_us_support_1.rgd",
+      "sha256": "a4f0a69c84e52ba33718793977f53659a256d91cd26f4a0dc0e231b9bff7c935"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_us_support_2.rgd",
+      "sha256": "2713a4fc3f2533540f519c036fd81f970e66affc5836188fdc61969f7b364568"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_us_support_3.rgd",
+      "sha256": "4a751ffd2ccabf399de76a1f6162e02dd95a9643e2db7b2650d6633d9fb04e5c"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_us_support_4.rgd",
+      "sha256": "0903bbf23975c01b87e20db516bd25adacd1712c228e87959bbb028b37024d47"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_us_support_5.rgd",
+      "sha256": "b84a25aa6bdcd486a0234506646194237dcd4d060aed2159818da25e306bacdf"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_us_vehicles_1.rgd",
+      "sha256": "5df6a70da953d72acab3af237a9d9183ef652e5afd08a52023b71e74d4827e0a"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_us_vehicles_2.rgd",
+      "sha256": "babf9cf0959d9fe3e0d417c5ac5c289a8fec9ac3d12828d313184693d279d5ef"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_us_vehicles_3.rgd",
+      "sha256": "3d3ddcdd255a4a491da4160429ace61d42885560a4f8f7cb6e4efdb3a76c38fe"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_us_vehicles_4.rgd",
+      "sha256": "a96c81ca2ef4b8e37a2ea22fb4bfbe99d66e5a70ad480ed267c2043b29ca9622"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_us_vehicles_5.rgd",
+      "sha256": "7b16be53abe77ed4e6b6dabd3d9382f466f225a5cda24629e20b5ab6ecb621a8"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_us_armor_1.rgd",
+      "sha256": "35f607047ef54a9c169e7bde068fb8eec3d00a429292db8f6f9cd3d9bf7d1533"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_us_armor_2.rgd",
+      "sha256": "aa9d2e2c3f8a755cd3d3c23cf3466ba6d639e628efaa4392f0efd0a0cad24cda"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_us_armor_3.rgd",
+      "sha256": "9275ee9d19409c949895e01ffe998d18a2515a5af122d9513ad5dadf6b1d5a2c"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_us_armor_4.rgd",
+      "sha256": "57899f7bd9d58be4b8f34f625067cb9c6dbb65b886eb511e24f302fe79daa679"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_us_armor_5.rgd",
+      "sha256": "f7316c68f91dd522d106af2b047e5d90a73eeae121f22049ce0f608780301a0b"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_us_role_engineer.rgd",
+      "sha256": "f6b404e83d63fc7616df706e89f6c6d1e4f33856444e7cf4ec92d9d6aedbbdfa"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_us_role_gunner.rgd",
+      "sha256": "8aa0da2452c76f74151c93b0ff92e8cc6e8b8159142539d57a7f08d16a45685e"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_us_role_armor.rgd",
+      "sha256": "3d836a4be03750026c6613d95030a25ca2d0c01fd6f4d23da53ef566bc1629c3"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_us_role_medic.rgd",
+      "sha256": "4ade8d959fdcc5a4fe1f7b7e78cfa619e030845066eca1c356deae7beff5237f"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_infantry_1.rgd",
+      "sha256": "7bd9fe05f271def48843638fae8269006e93d4d43f74bd8393a0b7c3285da91e"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_infantry_2.rgd",
+      "sha256": "621358cf31a07d11124342f1d6b14a605a2c885cf6645e2397a8bc92cfaa141d"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_infantry_3.rgd",
+      "sha256": "a32ab0522114b9ef817f2fac9df37cd26ef9c60d9a542c6fd70b35d7638076a9"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_infantry_4.rgd",
+      "sha256": "4e7d81afeafe9896f100140cb686aa0d7475ccba867a27499a86cd479cc785c5"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_infantry_5.rgd",
+      "sha256": "9a54902076ac3ca1872acd8818e33bb5875a7192a96336fd0d13a696fc8dc3b7"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_support_1.rgd",
+      "sha256": "4346f610689687e2e68a6a90766ee560271a80c6983d7fae6adb38073ec03431"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_support_2.rgd",
+      "sha256": "e03cd2dd8a440cbdf1ebfdfa83eaaf3323a4d7d391c2af5b18b17a62c0fd67fa"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_support_3.rgd",
+      "sha256": "b9fdda4a26625f090d55f26bddad366d596d640cf84a167f14fa4e59982b19d9"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_support_4.rgd",
+      "sha256": "0aae7d5f9e34a07a8f68e747cf9806f77a0d05c2d42dac9a4728102346a358f6"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_support_5.rgd",
+      "sha256": "81b670b1fa05f8197afa2e9ea97b41051f73a46280470025bfd6d798317035a8"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_vehicles_1.rgd",
+      "sha256": "42e0f0c68852145da468d33ebe0037b18f22fd3332d4940d5bbec6b7e05bf972"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_vehicles_2.rgd",
+      "sha256": "ef11953a66426a8ea34165e0c7f3d31208f3841f89586ca0e08be40309f092a7"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_vehicles_3.rgd",
+      "sha256": "3ec77a5d3aeeedf75afd035201627807f3dc69d0c53d9311dbc7366dbc86df27"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_vehicles_4.rgd",
+      "sha256": "e8141933f111432b784f3f7502d20fe5f9d6e64bb7455ddad9550fbaa189815a"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_vehicles_5.rgd",
+      "sha256": "5bfa5af2378d3bc54ac813cb6d9997ee334312ca59f8be9cf284e8a69d1b6f18"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_armor_1.rgd",
+      "sha256": "56c775b5db38659572ee3dc6c167e5d3de1c77b9f1ad4db5cbfbf957548f6e11"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_armor_2.rgd",
+      "sha256": "da0297cd8ba20e7d253ab1fd9b478c63161c0a51835df0eced44f6204fe5f39b"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_armor_3.rgd",
+      "sha256": "255273605afe044d04da5d054ebf93077171d0583abe6cf357dc719de96df7e1"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_armor_4.rgd",
+      "sha256": "f966b6cac5a4e916ac9cb39a9227b2c1b4319c95c2134e3aff46a23608938493"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_armor_5.rgd",
+      "sha256": "c20e8c7a24b350f4d48b3fd1a8f5c2ff9a9739856fe836460b206f3af88c3284"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_role_engineer.rgd",
+      "sha256": "ae6d95c31179c495290fe80cb6323415d9c2b594ec44c7d9b44ad2fbb3eeefcf"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_role_gunner.rgd",
+      "sha256": "36a834de536a5dba347ae83510b314806f48eec71c2e744918940b7b771bd199"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_role_armor.rgd",
+      "sha256": "0c30bd734cdef032726d92f8bf61082fc4cd5b878d305efe4b47b4c67966b4ba"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_axis_role_medic.rgd",
+      "sha256": "65e848f308e78ea20914703cb409e69fe2445307659ea843c952eb5af571b41a"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_capacity_1.rgd",
+      "sha256": "3d50c3a666de0f89481c024794a53c4fd274757dc2464f3f06df1f5da08ba979"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_capacity_2.rgd",
+      "sha256": "570f465315353d2e61660efcee1ff77eaa428056c086bcd9315495b6e622a49b"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_capacity_3.rgd",
+      "sha256": "e30287f1f02a465abf02b67fb68c52fc384519524c8a3d6d0b69ed3740c1d8b8"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_capacity_4.rgd",
+      "sha256": "8435244a99125d8f0be6c1a4d586797ecea97227be5404c54ea56b3a7d980803"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_capacity_5.rgd",
+      "sha256": "5bdbbefdd1b02b73103ac38ed9b83d5ccb350250017a5e3765a3430635e025d5"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_capacity_6.rgd",
+      "sha256": "e84d58e7fa0056b9096bb8839cd2e6092ac02f1d0620883e1aef49c605b0f839"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_capacity_7.rgd",
+      "sha256": "e324d0760f1e29ecaf46b6115f85246b82e499368217cf5de3626c5e4018d278"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_capacity_8.rgd",
+      "sha256": "6b4dc10fb59948e5f5ba24fb8397af60b74816d4bc4e637426a125c77066b598"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_capacity_9.rgd",
+      "sha256": "c3d7e0ba3858553e3745c25902e11125a9ec24c833030e111430599c16dc7219"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_capacity_10.rgd",
+      "sha256": "728fa60080400199bcbb1595f8ae344d1ebd3778cd5445db203516ff98bb84c4"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_capacity_11.rgd",
+      "sha256": "914484cb8f3da8520dc4de070c5cf3d31fffe477032e095da4c674afe548377b"
+    },
+    {
+      "file": "upgrade/hedgefire_sw_capacity_12.rgd",
+      "sha256": "fc91f250255b8191515b2d8457d4cee3ab795e83e21b4d6f62d1f4c891d98838"
+    },
+    {
+      "file": "ebps/races/allies/buildings/hedgefire_sw_hq.rgd",
+      "sha256": "49a4241ec6e0292458f7a36961d7a458e2460c836ce9181b262c1d10e0122da7"
+    },
+    {
+      "file": "ebps/races/axis/buildings/hedgefire_sw_hq.rgd",
+      "sha256": "cd05c825d9e4cd6169dc63fee1a7eef6abea7380c4bb149c9ec2e6ff114d6ea9"
+    },
+    {
+      "file": "abilities/hedgefire_sw_recon_1.rgd",
+      "sha256": "f777151032acb5099747addb894db951901cf7c8029f91a5dd2af7b5c37492b9"
+    },
+    {
+      "file": "abilities/hedgefire_sw_recon_2.rgd",
+      "sha256": "5a5d8333e783bd03ce69c4d775bbf04cea2d8fa33ddb8fa32348677cabeb900d"
+    },
+    {
+      "file": "abilities/hedgefire_sw_recon_3.rgd",
+      "sha256": "3fa06ada63d59b4f97c0d2959d94c2d51abbd1c301aa9373c44fea84ef906792"
+    },
+    {
+      "file": "abilities/hedgefire_sw_recon_4.rgd",
+      "sha256": "850113dd63d8b08e8b6ee2c5db4a197340bc56b374134e7ad4eae8e588dccdee"
+    },
+    {
+      "file": "abilities/hedgefire_sw_reward_squads_1.rgd",
+      "sha256": "d6b01e8ca2e053b0ffd3c2590b0250e34323551871bbdfe707500d661d50b9c2"
+    },
+    {
+      "file": "abilities/hedgefire_sw_reward_squads_2.rgd",
+      "sha256": "d1384a49c5ec1ed99863e683dca67bc4d5af879b3072ccdec492804093839a66"
+    },
+    {
+      "file": "abilities/hedgefire_sw_reward_squads_3.rgd",
+      "sha256": "ee8a0395c2545dea115c95d0e1cfffdbc82bbab58085c37a39c283496224c185"
+    },
+    {
+      "file": "abilities/hedgefire_sw_reward_squads_4.rgd",
+      "sha256": "366bfe92b43b0c2745559cea306e90cec10073925ed024f5b53e55082074b794"
+    },
+    {
+      "file": "abilities/hedgefire_sw_reward_battery_1.rgd",
+      "sha256": "593f2a559c2444c1c10c7c492214adb9be488425f2e8699e4e7a50c3f6c64bbc"
+    },
+    {
+      "file": "abilities/hedgefire_sw_reward_battery_2.rgd",
+      "sha256": "ce397852542450efc6d0fed4b1f89f0042ee0928c13c9d7ece5c3eb9a699d53c"
+    },
+    {
+      "file": "abilities/hedgefire_sw_reward_battery_3.rgd",
+      "sha256": "d7eaee2efabee12d7a1160128ad832b2da7bacb95d0e9c43e0ae1c59ac1e658a"
+    },
+    {
+      "file": "abilities/hedgefire_sw_reward_battery_4.rgd",
+      "sha256": "e696de79d5f120d65f08261dcce6e364407d7ee1319cfeadb6fbd9f2f66da1cd"
+    },
+    {
+      "file": "abilities/hedgefire_sw_reward_repair_1.rgd",
+      "sha256": "a71263fc649b3bf789148e7ce13502988631360d9529bccbada483196d1920f3"
+    },
+    {
+      "file": "abilities/hedgefire_sw_reward_repair_2.rgd",
+      "sha256": "39943ace578517e4f5b1293c846c13ba5d6bb13c46dbd4cf3a07281cb7b9eaa1"
+    },
+    {
+      "file": "abilities/hedgefire_sw_reward_repair_3.rgd",
+      "sha256": "aa113d1fcfd80e22989bed3879f2c256f8a053a4237090f05df30274ff75d902"
+    },
+    {
+      "file": "abilities/hedgefire_sw_reward_repair_4.rgd",
+      "sha256": "9e54b4822e8c8f01333de6079e4e071fb7210a27f19843bde111ea1685cd08c3"
+    },
+    {
+      "file": "abilities/hedgefire_sw_tool_repair_1.rgd",
+      "sha256": "7cc90549a17bfdeca7ad3d85732253dcf8a2c1f70d05e7dc2fcc39601657e686"
+    },
+    {
+      "file": "abilities/hedgefire_sw_tool_repair_2.rgd",
+      "sha256": "61c327ed771370d38a1ec873d2cced43884af076ef66aebdc5c6194cd8285372"
+    },
+    {
+      "file": "abilities/hedgefire_sw_tool_repair_3.rgd",
+      "sha256": "58dae8818941690c71a540b2bb0acffb717d13004960dba527f4120709378578"
+    },
+    {
+      "file": "abilities/hedgefire_sw_tool_repair_4.rgd",
+      "sha256": "288127c2bb98ebeff745c99c51e362f3052fcf265d985782126e8e679d507a8c"
+    },
+    {
+      "file": "abilities/hedgefire_sw_tool_barrage_1.rgd",
+      "sha256": "5f72cf3b1d99e9463fe5a83f6863253bdb1f577deb25c52323d07a5f5d139bc0"
+    },
+    {
+      "file": "abilities/hedgefire_sw_tool_barrage_2.rgd",
+      "sha256": "fb86143c5171d80661e93b600b3d65f32ed6d2af42653047839cccc6fac3ab40"
+    },
+    {
+      "file": "abilities/hedgefire_sw_tool_barrage_3.rgd",
+      "sha256": "40fec2424416641980d3f6f8b3dce67c7dafc7b5b6e438e666999ea54e49d093"
+    },
+    {
+      "file": "abilities/hedgefire_sw_tool_barrage_4.rgd",
+      "sha256": "342906ddd3f6a1ca9c2fb87d2f053897a85ae155f3fef60ee3ab07b9752098c0"
+    },
+    {
+      "file": "abilities/hedgefire_sw_tool_fuel_1.rgd",
+      "sha256": "f1d44f2dbff713b4c53a8a3ca5953bfd29cb3323f71644709ef74a6c82c204cf"
+    },
+    {
+      "file": "abilities/hedgefire_sw_tool_fuel_2.rgd",
+      "sha256": "c4d986707c9f16e5df2ca38d3dea81fd2f5d4f63cef57df5759a6e04731233aa"
+    },
+    {
+      "file": "abilities/hedgefire_sw_tool_fuel_3.rgd",
+      "sha256": "e7308b510ba68237f9d829df84ef8444c5e537a790f8628b331786368c9ebd7b"
+    },
+    {
+      "file": "abilities/hedgefire_sw_tool_fuel_4.rgd",
+      "sha256": "ae48b01a06bcf9d8b7cb31fe5a85ff8f9e0dbc384793f62716198b7b1150987c"
+    },
+    {
+      "file": "abilities/hedgefire_sw_tool_squad_1.rgd",
+      "sha256": "418f10eccb34de7f0a4c2033cf6c33ee827a617f6a8a9e8b771763026884a6d8"
+    },
+    {
+      "file": "abilities/hedgefire_sw_tool_squad_2.rgd",
+      "sha256": "689cda562c5749214a936bfed8e802c8d5bce92941eed5839c0c0c6b49068f32"
+    },
+    {
+      "file": "abilities/hedgefire_sw_tool_squad_3.rgd",
+      "sha256": "bbb2020e666c4159917aa3a41408a2c66da6fa3af3936f3ae59693511bc5f5b3"
+    },
+    {
+      "file": "abilities/hedgefire_sw_tool_squad_4.rgd",
+      "sha256": "ca23957028d1d592ea3a80f28f6a0d3e8b630dbc7ae621b2fa4a67d9105b5f16"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_4x2_civic/hedgefire_sw_bank.rgd",
+      "sha256": "6fbe0edee3fb55405a69ee5ab121a504f0b68bcd5581caac8597f28dcd4f5631"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_6x3_civic_02/hedgefire_sw_manor.rgd",
+      "sha256": "a1f43bae421d9127b441b2073e2a41782f675d9149178d26d42b74af2ef87f5c"
+    },
+    {
+      "file": "abilities/hedgefire_sw_church_aura.rgd",
+      "sha256": "3c9b90e0811c2e48365ac7b5091694706bb6aa3afa7a6d7f40591a2bf55ff5ef"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x3_m10church_01/hedgefire_sw_church.rgd",
+      "sha256": "7745341118c63a8cab0a513ee54b0bfefd48cb8fe2e4ed0e2a88d9cacab47b4a"
+    },
+    {
+      "file": "abilities/hedgefire_sw_garage_aura.rgd",
+      "sha256": "b1abe60708bffebe84d0a55eae6fbff4d34a0096f3e8e4d8f435ccaa564d15e9"
+    },
+    {
+      "file": "ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x3_indu_01/hedgefire_sw_garage.rgd",
+      "sha256": "270d9e1f74c18c75d064f710bedd1838428ae63e268fdfbe56879025e7f86487"
+    }
+  ],
+  "failures": []
+}

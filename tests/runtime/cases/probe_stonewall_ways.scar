@@ -1,0 +1,70 @@
+-- Probe (docs/stonewall.md, "A new map"): who can walk where in a town, and what stands in the way. One man is put on every place of a grid
+-- around the middle and sent to it; who is still far away after a while stands behind something. Every neutral thing near the middle is told
+-- by name and place. The headquarters of all four seats stand, as in a full match.
+--   python scripts/run-runtime-test.py probe_stonewall_ways --map stonewall_urban_battle --race axis --enemy-race allies --speed 2 [--part clear]
+-- The part clear takes every neutral thing around the middle away first: who still cannot arrive is held by the ground itself.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+HedgefireSW_Override = HedgefireSW_Override or {}
+HedgefireSW_Override.stay = true
+local SW, DATA = HedgefireSW, HedgefireSW_Data
+local me = Game_GetLocalPlayer()
+local STEP, REACH, NEAR = 13, 45, 34
+local walkers, steps = {}, {}
+local function add(name, wait, run) table.insert(steps, {name = name, wait = wait, run = run}) end
+local function sniper()
+	for _, unit in ipairs(DATA.sides[SW.race].units) do if string.find(unit.squad, "sniper") then return unit.squad end end
+end
+add("start", 1, function()
+	TZ_Log("info", "start")
+	SW.next_at = 100000
+	Player_SetPopCapOverride(me, 400)
+	SW.SetCapacity = function() end
+	for i = 1, 4 do
+		if i ~= SW.players[1].seat then
+			local spot = SW.map.headquarters[i]
+			SW.PutHeadquarters(me, EGroup_CreateIfNotFound("eg_seat_" .. i), DATA.sides[SW.race].headquarters, spot)
+		end
+	end
+end)
+add("what stands there", 1, function()
+	local found = EGroup_CreateIfNotFound("eg_found")
+	World_GetNeutralEntitiesNearPoint(found, SW.At(SW.map.centre), NEAR)
+	local counts, text, lines = {}, "", 0
+	for i = 1, EGroup_CountSpawned(found) do
+		local entity = EGroup_GetSpawnedEntityAt(found, i)
+		local place = SW.Place(Entity_GetPosition(entity))
+		text = text .. string.format(" %s %.0f,%.0f;", string.gsub(string.gsub(BP_GetName(Entity_GetBlueprint(entity)), "^.*[\\/]", ""), "%.lua$", ""), place[1], place[2])
+		if string.len(text) > 380 then TZ_Log("info", "neutral:" .. text) text = "" end
+	end
+	TZ_Log("info", "neutral:" .. text)
+	if TZ_PART == "clear" then EGroup_DestroyAllEntities(found) end
+end)
+add("put", 2, function()
+	local middle, squad = SW.map.centre, SW.Squad(sniper())
+	for x = -REACH, REACH, STEP do for z = -REACH, REACH, STEP do
+		if x * x + z * z <= REACH * REACH then
+			local group = SGroup_CreateIfNotFound("sg_way_" .. (table.getn(walkers) + 1))
+			local at = {middle[1] + x, middle[2] + z}
+			-- Inside a house or a wall nobody can be made.
+			if pcall(Util_CreateSquads, me, group, squad, SW.At(at), nil, 1) then table.insert(walkers, {group = group, at = at}) end
+		end
+	end end
+	Camera_FocusOnPosition(SW.At(middle), false)
+end)
+local function here(one) if SGroup_CountSpawned(one.group) > 0 then return SW.Place(Squad_GetPosition(SGroup_GetSpawnedSquadAt(one.group, 1))) end end
+add("placed", 2, function() for _, one in ipairs(walkers) do one.from = here(one) end TZ_Capture("placed") end)
+add("all to the middle", 1, function() for _, one in ipairs(walkers) do Cmd_Move(one.group, SW.At(SW.map.centre)) end end)
+add("seen", 30, function()
+	TZ_Capture("arrived")
+	local held = 0
+	for _, one in ipairs(walkers) do
+		local now = here(one)
+		if now ~= nil and one.from ~= nil and SW.Distance(now, SW.map.centre) > 12 then
+			held = held + 1
+			TZ_Log("info", string.format("asked for %.0f,%.0f, put at %.0f,%.0f, stands at %.0f,%.0f, %.0f m from the middle", one.at[1], one.at[2], one.from[1], one.from[2], now[1], now[2], SW.Distance(now, SW.map.centre)))
+		end
+	end
+	TZ_Check("everybody reaches the middle", held == 0, held .. " of " .. table.getn(walkers) .. " are held")
+end)
+TZ_Run(steps)

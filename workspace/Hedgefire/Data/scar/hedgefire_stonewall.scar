@@ -1,0 +1,583 @@
+----------------------------------------------------------------------------------------------------
+-- Stonewall (docs/stonewall.md): one to four players, people or computers, hold a town against waves
+-- of enemies. This module holds the mode: the lobby's settings, the players and their economy, the
+-- headquarters, the objectives, the beginning and the end. The others:
+--   hedgefire_stonewall_data.scar    what the headquarters sell, the prices, the enemy, the texts (generated)
+--   hedgefire_stonewall_waves.scar   the waves, the bosses, the events
+--   hedgefire_stonewall_enemy.scar   what each enemy squad does
+--   hedgefire_stonewall_town.scar    the special buildings, the missions, the rewards, the roles' tools
+--   hedgefire_stonewall_ally.scar    what a computer teammate buys and where he stands
+--
+-- A map's own script imports this one, gives its places in HedgefireSW_MapData() and calls HedgefireSW_Init()
+-- (scripts/build-stonewall-maps.py writes it). Only those maps load the mode.
+--
+-- In step on every machine of a network game: players by seat, squads in the engine's order, tables keyed by
+-- numbers, World_GetRand for chance; the local player is asked only for what he alone sees.
+-- Nothing here changes health, damage or accuracy, on either side (owner, 2026-12-26).
+----------------------------------------------------------------------------------------------------
+
+import("hedgefire_stonewall_data.scar")
+
+HedgefireSW = {
+	time = 0,
+	errors = 0,
+	started = false,
+	over = false,
+	players = {},
+}
+
+import("hedgefire_stonewall_waves.scar")
+import("hedgefire_stonewall_enemy.scar")
+import("hedgefire_stonewall_town.scar")
+import("hedgefire_stonewall_ally.scar")
+
+local SW = HedgefireSW
+local DATA = HedgefireSW_Data
+local TEXT = DATA.texts
+
+-- The lobby's settings (config/game-options.json): each getter of the engine module gives the place of the chosen
+-- value, counted from 0; without one the defaults hold.
+SW.Settings = {
+	{name = "waves", getter = "Setup_GetHedgefireStonewallWaves", values = {16, 24, 30, 40}, default = 2},
+	{name = "ending", getter = "Setup_GetHedgefireStonewallEnding", values = {"victory", "endless"}, default = 1},
+	{name = "style", getter = "Setup_GetHedgefireStonewallStyle", values = {"mixed", "infantry", "armor", "airborne"}, default = 1},
+	{name = "enemies", getter = "Setup_GetHedgefireStonewallEnemies", values = {0.7, 1, 1.4}, default = 2},
+	{name = "preparation", getter = "Setup_GetHedgefireStonewallPreparation", values = {60, 120, 240}, default = 2},
+	{name = "income", getter = "Setup_GetHedgefireStonewallIncome", values = {0.6, 1, 1.5}, default = 2},
+	{name = "extra", getter = "Setup_GetHedgefireStonewallExtraIncome", values = {"all", "buildings", "crates", "none"}, default = 1},
+	{name = "events", getter = "Setup_GetHedgefireStonewallEvents", values = {true, false}, default = 1},
+}
+
+-- What a player has at the start, earns in a minute, and gets for a wave survived.
+SW.Economy = {
+	start = {manpower = 300, munition = 100, fuel = 40},
+	minute = {manpower = 60, munition = 10, fuel = 5},
+	wave = {manpower = 50, munition = 40, fuel = 15},
+	-- A squad of the enemy destroyed, divided among the players: {manpower, munition, fuel}.
+	kill = {infantry = {30, 4, 0}, support = {34, 6, 0}, light = {40, 8, 0}, medium = {55, 12, 4}, heavy = {80, 18, 8}, artillery = {45, 10, 2}},
+	heavy = {munition = 20, fuel = 10}, -- the bounty on top, for a medium or heavy vehicle
+	clean = {munition = 30}, -- a wave in which a player lost no squad
+}
+SW.CONVERT = "upgrade/convert_ambient_building.lua"
+
+local function resources(player) return {Player_GetResource(player.id, RT_Manpower), Player_GetResource(player.id, RT_Munition), Player_GetResource(player.id, RT_Fuel)} end
+
+-- What engineers cannot build here: a base. Their fortifications stay.
+local BASE_MENUS = {"tp_construction_allied_hq", "tp_construction_axis_hq"}
+local BASE_BUILDINGS = {
+	"ebps/races/axis_panzer_elite/buildings/kampfgruppe_kompanie.lua", "ebps/races/axis_panzer_elite/buildings/logistik_kompanie.lua",
+	"ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.lua", "ebps/races/axis_panzer_elite/buildings/panzer_artillerie_kommand.lua",
+	"ebps/races/allies/buildings/secure_structure.lua", "ebps/races/allies/buildings/checkpoint.lua", "ebps/races/allies/buildings/secure_structure_nest.lua",
+}
+local UPKEEPS = {"modifiers\\income_upkeep_manpower_player_modifier.lua", "modifiers\\income_upkeep_munition_player_modifier.lua", "modifiers\\income_upkeep_fuel_player_modifier.lua"}
+local CONVERSIONS = {"upgrade/convert_ambient_building.lua", "upgrade/convert_ambient_building_panzer_elite.lua", "upgrade/convert_ambient_building_airborne.lua"}
+
+-- --- Small tools ----------------------------------------------------------------------------------
+
+-- An error stops one part of one second and is told in the SCAR log.
+function SW.Guard(name, action, one, two)
+	local ok, problem = pcall(action, one, two)
+	if not ok then
+		SW.errors = SW.errors + 1
+		SW.last_error = name .. ": " .. tostring(problem)
+		if SW.errors <= 20 then print("Hedgefire Stonewall: error in " .. SW.last_error) end
+	end
+	return ok
+end
+
+function SW.Squad(file) return BP_GetSquadBlueprint(file) end
+function SW.Entity(file) return BP_GetEntityBlueprint(file) end
+function SW.Upgrade(file) return BP_GetUpgradeBlueprint(file) end
+function SW.Ability(file) return BP_GetAbilityBlueprint(file) end
+
+-- A place is {x, z} in the tables and a position of the engine in its calls.
+function SW.At(place)
+	return World_Pos(place[1], World_GetHeightAt(place[1], place[2]), place[2])
+end
+function SW.Place(position) return {position.x, position.z} end
+function SW.Distance(one, other)
+	local x, z = one[1] - other[1], one[2] - other[2]
+	return math.sqrt(x * x + z * z)
+end
+-- The place `length` metres from `from` toward `to`.
+function SW.Toward(from, to, length)
+	local far = SW.Distance(from, to)
+	if far < 0.01 then return {from[1], from[2]} end
+	return {from[1] + (to[1] - from[1]) * length / far, from[2] + (to[2] - from[2]) * length / far}
+end
+function SW.Near(place, radius)
+	radius = math.floor(radius) -- World_GetRand takes whole numbers and nothing else
+	local x, z = World_GetRand(-radius, radius), World_GetRand(-radius, radius)
+	return {place[1] + x, place[2] + z}
+end
+function SW.Pick(list) return list[World_GetRand(1, table.getn(list))] end
+function SW.Chance(percent) return World_GetRand(1, 100) <= percent end
+
+local compass = {"east", "north_east", "north", "north_west", "west", "south_west", "south", "south_east"}
+function SW.Direction(place)
+	local centre = SW.map.centre
+	local angle = math.atan2(place[2] - centre[2], place[1] - centre[1])
+	local index = math.mod(math.floor(angle / (math.pi / 4) + 8.5), 8) + 1
+	return compass[index]
+end
+
+function SW.Number(value) return Loc_ConvertNumber(math.floor(value + 0.5)) end
+function SW.Text(id, one, two, three, four)
+	if four ~= nil then return Loc_FormatText(id, one, two, three, four) end
+	if three ~= nil then return Loc_FormatText(id, one, two, three) end
+	if two ~= nil then return Loc_FormatText(id, one, two) end
+	if one ~= nil then return Loc_FormatText(id, one) end
+	return id
+end
+-- A line in the event list of every player, with a click to the place.
+function SW.Tell(title, text, place, seconds)
+	EventCue_Create(CUE.NORMAL, title, text or title, SW.At(place or SW.map.centre), nil, nil, seconds or 20)
+end
+
+-- A group for the next order: the orders take groups.
+function SW.Group(squad)
+	SGroup_Clear(SW.sg_order)
+	SGroup_Add(SW.sg_order, squad)
+	return SW.sg_order
+end
+
+-- --- The settings --------------------------------------------------------------------------------------
+
+function SW.ReadSettings()
+	SW.set = {}
+	for i = 1, table.getn(SW.Settings) do
+		local setting = SW.Settings[i]
+		local index = setting.default
+		local getter = _G[setting.getter]
+		if getter ~= nil then
+			local chosen = getter()
+			if type(chosen) == "number" and setting.values[chosen + 1] ~= nil then index = chosen + 1 end
+		end
+		if HedgefireSW_Override ~= nil and HedgefireSW_Override[setting.name] ~= nil then index = HedgefireSW_Override[setting.name] end
+		SW.set[setting.name] = setting.values[index]
+		print("Hedgefire Stonewall: " .. setting.name .. " = " .. tostring(SW.set[setting.name]))
+	end
+	SW.pays_buildings = SW.set.extra == "all" or SW.set.extra == "buildings"
+	SW.pays_crates = SW.set.extra == "all" or SW.set.extra == "crates"
+end
+
+-- --- The players ----------------------------------------------------------------------------------------
+
+function SW.FindPlayers()
+	local first
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if first == nil and Player_IsHuman(player) then first = player end
+	end
+	if first == nil then first = World_GetPlayerAt(1) end
+	SW.team = Player_GetTeam(first)
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if Player_GetTeam(player) == SW.team then
+			local seat = table.getn(SW.players) + 1
+			local race = Player_GetRaceName(player)
+			if DATA.sides[race] ~= nil and seat <= 4 then
+				SW.players[seat] = {
+					id = player, seat = seat, race = race, side = DATA.sides[race], human = Player_IsHuman(player), kills = 0, lost = 0,
+					hq = EGroup_CreateIfNotFound("eg_hedgefire_sw_hq_" .. seat), steps = {infantry = 0, support = 0, vehicles = 0, armor = 0}, capacity = 0,
+				}
+			end
+		elseif SW.enemy == nil and not Player_IsHuman(player) then
+			SW.enemy = player
+			SW.enemy_race = Player_GetRaceName(player)
+		end
+	end
+	SW.count = table.getn(SW.players)
+	SW.CountStrength()
+	SW.race = SW.players[1].race
+	SW.foe = DATA.waves.sides[SW.enemy_race]
+	SW.own = DATA.waves.defenders[SW.race]
+	print("Hedgefire Stonewall: " .. SW.count .. " defenders (" .. SW.race .. ") against " .. tostring(SW.enemy_race))
+end
+
+-- For how many people the enemy's numbers are: a computer teammate counts less than a person, so that he helps and is no burden, and one whose
+-- headquarters has fallen counts no more, as in the stock mode.
+function SW.CountStrength()
+	local strength = 0
+	for i = 1, SW.count do
+		local player = SW.players[i]
+		if not player.fallen then strength = strength + (player.human and 1 or DATA.waves.budget.computer) end
+	end
+	SW.strength = math.max(1, strength)
+end
+
+-- A person whose connection has ended. One of the machines that are left then has a computer for his army and for every computer his machine had
+-- led, but the engine leaves them switched off (LAN runs of 2026-12-26). Switched on, the new one says so to all machines in one and the same moment, and
+-- from then on he is a teammate like those of the lobby, with the squads, the role and the lines he has. On a machine without that computer, and for a
+-- person who is still there, the switch moves nothing.
+function SW.WatchPeople()
+	for i = 1, SW.count do
+		local player = SW.players[i]
+		if not AI_IsEnabled(player.id) then AI_Enable(player.id, true) end
+		if player.human and not Player_IsHuman(player.id) then
+			print("Hedgefire Stonewall: the computer takes seat " .. i .. " over")
+			player.human = false
+			SW.CountStrength()
+			SW.SetUpAlly(player)
+		end
+	end
+	if AI_IsEnabled(SW.enemy) then AI_Enable(SW.enemy, false) end
+end
+
+function SW.Pay(player, manpower, munition, fuel)
+	if manpower ~= nil and manpower ~= 0 then Player_AddResource(player.id, RT_Manpower, manpower) end
+	if munition ~= nil and munition ~= 0 then Player_AddResource(player.id, RT_Munition, munition) end
+	if fuel ~= nil and fuel ~= 0 then Player_AddResource(player.id, RT_Fuel, fuel) end
+end
+function SW.PayAll(manpower, munition, fuel)
+	for i = 1, SW.count do SW.Pay(SW.players[i], manpower, munition, fuel) end
+end
+
+local function slashes(file) return (string.gsub(file, "/", "\\")) end
+local cost_types = {"modifiers\\cost_manpower_modifier.lua", "modifiers\\cost_fuel_modifier.lua", "modifiers\\cost_munition_modifier.lua"}
+
+-- The mode's prices: each soldier and vehicle costs this much more or less, for this player.
+function SW.SetPrices(player)
+	local prices = player.side.prices
+	for i = 1, table.getn(prices) do
+		local price = prices[i]
+		for kind = 1, 3 do
+			local change = price[kind + 1]
+			if change ~= 0 then
+				Modifier_ApplyToPlayer(Modifier_Create(MAT_EntityType, cost_types[kind], MUT_Addition, false, change, slashes(price[1])), player.id)
+			end
+		end
+	end
+end
+
+-- A role's discount: on what its class of units costs, manpower and fuel.
+function SW.SetRole(player, id)
+	local role = player.side.roles[id]
+	player.role = id
+	local prices = player.side.prices
+	for i = 1, table.getn(prices) do
+		local entity, classes = prices[i][1], prices[i][5]
+		local mine = false
+		for one = 1, table.getn(classes) do
+			for other = 1, table.getn(role.classes) do
+				if classes[one] == role.classes[other] then mine = true end
+			end
+		end
+		if mine then
+			for kind = 1, 2 do Modifier_ApplyToPlayer(Modifier_Create(MAT_EntityType, cost_types[kind], MUT_Multiplication, false, role.discount, slashes(entity)), player.id) end
+		end
+	end
+	Player_AddAbility(player.id, SW.Ability(DATA.buttons["tool_" .. role.tool][player.seat]))
+	print("Hedgefire Stonewall: seat " .. player.seat .. " is " .. id)
+end
+
+function SW.Complete(player, files)
+	for i = 1, table.getn(files) do Player_CompleteUpgrade(player.id, SW.Upgrade(files[i])) end
+end
+
+function SW.SetCapacity(player)
+	local cap = DATA.capacity.start[SW.count] + DATA.capacity.add * player.capacity + (SW.manor_beds or 0)
+	if player.cap ~= cap then
+		player.cap = cap
+		Player_SetPopCapOverride(player.id, cap)
+	end
+end
+
+-- A headquarters on its place. Its units come out on the building's left, on both sides' models (run 20261226T035053Z), so it stands a quarter
+-- turn to the right of the point its door shall face.
+function SW.PutHeadquarters(owner, group, file, spot)
+	local toward = SW.Toward(spot, spot.toward or SW.map.centre, 10)
+	Util_CreateEntities(owner, group, SW.Entity(file), SW.At(spot), 1, SW.At({spot[1] + toward[2] - spot[2], spot[2] - toward[1] + spot[1]}))
+end
+
+function SW.SetUpPlayer(player)
+	local id = player.id
+	Modify_PlayerResourceRate(id, RT_Action, 0)
+	-- No upkeep, as in the stock mode; Hedgefire's later tanks and guns cost fuel and munitions besides, which would eat this mode's small income.
+	for i = 1, table.getn(UPKEEPS) do Modifier_ApplyToPlayer(Modifier_Create(MAT_Player, UPKEEPS[i], MUT_Multiplication, false, 0, ""), id) end
+	Player_SetResource(id, RT_Manpower, SW.Economy.start.manpower)
+	Player_SetResource(id, RT_Munition, SW.Economy.start.munition)
+	Player_SetResource(id, RT_Fuel, SW.Economy.start.fuel)
+	player.counted, player.counted_at = resources(player), World_GetGameTime()
+	for i = 1, table.getn(BASE_MENUS) do Player_SetConstructionMenuAvailability(id, BASE_MENUS[i], ITEM_REMOVED) end
+	for i = 1, table.getn(BASE_BUILDINGS) do Player_SetEntityProductionAvailability(id, SW.Entity(BASE_BUILDINGS[i]), ITEM_REMOVED) end
+	for i = 1, table.getn(CONVERSIONS) do Player_SetUpgradeAvailability(id, SW.Upgrade(CONVERSIONS[i]), ITEM_REMOVED) end
+	for step = DATA.capacity.steps[SW.count] + 1, table.getn(DATA.capacity.files) do Player_SetUpgradeAvailability(id, SW.Upgrade(DATA.capacity.files[step]), ITEM_REMOVED) end
+	SW.SetPrices(player)
+	SW.Complete(player, player.side.research)
+	SW.SetCapacity(player)
+	local spot = SW.map.headquarters[player.seat]
+	SW.PutHeadquarters(id, player.hq, player.side.headquarters, spot)
+	player.home = SW.Toward(spot, spot.toward or SW.map.centre, 14)
+	-- Some purchases of the normal game ask for the base building they are sold beside (the rifle grenades for the Weapons Support Center).
+	-- Every player owns that one outside the world: made in the corner of the map and taken off it at once.
+	local base = EGroup_CreateIfNotFound("eg_hedgefire_sw_base_" .. player.seat)
+	Util_CreateEntities(id, base, SW.Entity(player.side.base), SW.At({World_GetWidth() / 2 - 6, World_GetLength() / 2 - 6}), 1)
+	EGroup_DeSpawn(base)
+	AI_Enable(id, not player.human)
+	if not player.human then SW.SetUpAlly(player) end
+end
+
+function SW.SetUpEnemy()
+	AI_Enable(SW.enemy, false)
+	Player_SetPopCapOverride(SW.enemy, 999)
+	Modify_PlayerResourceRate(SW.enemy, RT_Action, 0)
+	Modify_PlayerResourceRate(SW.enemy, RT_Manpower, 0)
+	Player_SetResource(SW.enemy, RT_Manpower, 0)
+	Player_SetResource(SW.enemy, RT_Munition, 9999)
+	for i = 1, table.getn(SW.foe.research) do Player_CompleteUpgrade(SW.enemy, SW.Upgrade(SW.foe.research[i])) end
+end
+
+-- The mode's income takes the place of the engine's own, as a rate of the engine, so that the panel shows it. A rate is what comes eight
+-- times a second, the army's own plus what is added, times the factors (runs 20261226T022258Z and T023030Z: 1 added gave 8 a second, and a
+-- factor of 0 takes what was added too). So the army's own is measured over the first two seconds, in which nobody can buy, and taken off.
+local TICKS = 8
+function SW.SetIncome(player)
+	local minute, factor = SW.Economy.minute, SW.set.income
+	local kinds, wanted, now = {RT_Manpower, RT_Munition, RT_Fuel}, {minute.manpower, minute.munition, minute.fuel}, resources(player)
+	local seconds = World_GetGameTime() - player.counted_at
+	for i = 1, 3 do
+		local own = seconds > 0 and (now[i] - player.counted[i]) / seconds or 0
+		Modify_PlayerResourceRate(player.id, kinds[i], (wanted[i] * factor / 60 - own) / TICKS, MUT_Addition)
+		if i == 1 then print("Hedgefire Stonewall: seat " .. player.seat .. " earns " .. own .. " a second by himself") end
+	end
+end
+
+-- --- The objectives ---------------------------------------------------------------------------------------
+
+local function objective(title, text, kind)
+	local one = {Title = title, Description = text, TitleEnd = title, Type = kind,
+		SetupUI = function() end, OnStart = function() end, OnComplete = function() end, OnFail = function() end, IsComplete = function() return false end, IsFailed = function() return false end}
+	Objective_Register(one)
+	return one
+end
+
+function SW.RegisterObjectives()
+	SW.objective = {
+		town = objective(TEXT.objective_town_title, TEXT.objective_town_text, OT_Primary),
+		next = objective(TEXT.objective_next_title, TEXT.objective_next_text, OT_Primary),
+		relief = objective(TEXT.objective_relief_title, TEXT.objective_relief_text, OT_Primary),
+		rescue = objective(TEXT.objective_rescue_title, TEXT.objective_rescue_text, OT_Secondary),
+		truck = objective(TEXT.objective_truck_title, TEXT.objective_truck_text, OT_Secondary),
+		battery = objective(TEXT.objective_battery_title, TEXT.objective_battery_text, OT_Secondary),
+	}
+	SW.running = {}
+end
+function SW.StartObjective(name, title)
+	if not SW.running[name] then
+		SW.running[name] = true
+		Objective_Start(SW.objective[name], title == true)
+	end
+end
+function SW.EndObjective(name, won)
+	if SW.running[name] then
+		SW.running[name] = nil
+		if won then Objective_Complete(SW.objective[name], false) else Objective_Fail(SW.objective[name], false) end
+	end
+end
+-- The time to the next wave, in the objective list.
+function SW.ShowTimer(seconds)
+	SW.StartObjective("next")
+	Objective_StopTimer(SW.objective.next)
+	Objective_StartTimer(SW.objective.next, COUNT_DOWN, math.max(1, seconds), 10)
+end
+
+-- --- The beginning, every second, the end -------------------------------------------------------------------
+
+function HedgefireSW_Init()
+	SW.map = HedgefireSW_MapData()
+	SW.sg_order = SGroup_CreateIfNotFound("sg_hedgefire_sw_order")
+	SW.sg_target = SGroup_CreateIfNotFound("sg_hedgefire_sw_target")
+	SW.sg_made = SGroup_CreateIfNotFound("sg_hedgefire_sw_made")
+	Game_FadeToBlack(true, 0)
+	if SW.map.light then Game_LoadAtmosphere(SW.map.day, 0) end -- a map whose own weather is too dark to play in
+	-- Houses and props where the headquarters and the special buildings go.
+	if SW.map.clear ~= nil and not EGroup_IsEmpty(SW.map.clear) then EGroup_DestroyAllEntities(SW.map.clear) end
+	SW.ReadSettings()
+	SW.FindPlayers()
+	Hedgefire_SmartRetreat.mode = true -- which else runs only in games with a win condition
+	EGroup_InstantCaptureStrategicPoint(SW.map.control, SW.players[1].id)
+	FOW_RevealArea(SW.At(SW.map.centre), SW.map.radius, -1)
+	-- A fallen bridge would cut a road.
+	if SW.map.bridges ~= nil and not EGroup_IsEmpty(SW.map.bridges) then EGroup_SetInvulnerable(SW.map.bridges, true) end
+	UI_EnableResourceTypeKicker(RT_Action, false)
+	SW.RegisterObjectives()
+	SW.SetUpEnemy()
+	SW.SetUpTown()
+	for i = 1, SW.count do SW.SetUpPlayer(SW.players[i]) end
+	SW.SetUpWaves()
+	Rule_AddOneShot(HedgefireSW_Start, 2)
+end
+
+function HedgefireSW_Start()
+	Game_FadeToBlack(false, 1)
+	for i = 1, SW.count do SW.Guard("the income", SW.SetIncome, SW.players[i]) end
+	SW.StartObjective("town", true)
+	SW.started = true
+	SW.start_time = World_GetGameTime()
+	SW.ShowTimer(SW.set.preparation)
+	SW.Tell(TEXT.prepare, TEXT.role_wait, SW.map.centre, 30)
+	for i = 1, SW.count do
+		if SW.players[i].human then Player_AddAbility(SW.players[i].id, SW.Ability(DATA.buttons.recon[i])) end
+	end
+	Rule_AddInterval(HedgefireSW_Second, 1)
+end
+
+-- What a player bought at his headquarters since the last second: his role, the steps of his lines, his capacity.
+function SW.WatchPurchases(player)
+	if player.role == nil then
+		local order = {"engineer", "gunner", "armor", "medic"}
+		for i = 1, 4 do
+			if player.role == nil and Player_HasUpgrade(player.id, SW.Upgrade(player.side.roles[order[i]].file)) then SW.SetRole(player, order[i]) end
+		end
+	end
+	local names = {"infantry", "support", "vehicles", "armor"}
+	for i = 1, 4 do
+		local line = player.side.lines[names[i]]
+		local step = player.steps[names[i]]
+		if line.files[step + 1] ~= nil and Player_HasUpgrade(player.id, SW.Upgrade(line.files[step + 1])) then
+			player.steps[names[i]] = step + 1
+			SW.Complete(player, line.research[step + 1])
+			print("Hedgefire Stonewall: seat " .. player.seat .. " has " .. names[i] .. " " .. (step + 1))
+		end
+	end
+	local file = DATA.capacity.files[player.capacity + 1]
+	if file ~= nil and Player_HasUpgrade(player.id, SW.Upgrade(file)) then player.capacity = player.capacity + 1 end
+	SW.SetCapacity(player)
+end
+
+-- A unit can lower its owner's income by itself (the Tiger Ace by 100 manpower a minute, meant for the normal game's income): this mode has no
+-- upkeep, so it is given back for as long as he lives.
+local own_upkeep = nil
+local function give_back(player, sum)
+	if math.abs(sum - (player.given_back or 0)) < 0.0001 then return end
+	if player.back ~= nil then Modifier_Remove(player.back) end
+	player.back = nil
+	if sum > 0 then player.back = Modify_PlayerResourceRate(player.id, RT_Manpower, sum, MUT_Addition) end
+	player.given_back = sum
+end
+local function find_upkeep()
+	own_upkeep = {}
+	for i = 1, SW.count do
+		local units = SW.players[i].side.units
+		for n = 1, table.getn(units) do
+			if units[n].income ~= nil then
+				own_upkeep[BP_GetID(SW.Squad(units[n].squad))] = -units[n].income
+				own_upkeep[BP_GetID(SW.Squad(units[n].origin))] = -units[n].income
+			end
+		end
+	end
+end
+
+-- Where the defenders are, once a second: every other part asks this list.
+function SW.LookAround()
+	if own_upkeep == nil then find_upkeep() end
+	local list, count = {}, 0
+	for i = 1, SW.count do
+		local player = SW.players[i]
+		local squads = Player_GetSquads(player.id)
+		local upkeep = 0
+		for n = 1, SGroup_CountSpawned(squads) do
+			local squad = SGroup_GetSpawnedSquadAt(squads, n)
+			if Squad_Count(squad) > 0 then
+				upkeep = upkeep + (own_upkeep[BP_GetID(Squad_GetBlueprint(squad))] or 0)
+				count = count + 1
+				list[count] = {squad = squad, player = player, place = SW.Place(Squad_GetPosition(squad)), vehicle = Entity_IsVehicle(Squad_EntityAt(squad, 0)), held = Squad_IsInHoldEntity(squad)}
+			end
+		end
+		give_back(player, upkeep)
+	end
+	SW.defence = list
+end
+function SW.NearestDefender(place, radius, kind)
+	local best, distance = nil, radius
+	for i = 1, table.getn(SW.defence) do
+		local one = SW.defence[i]
+		if kind == nil or (kind == "vehicle") == one.vehicle then
+			local far = SW.Distance(place, one.place)
+			if far <= distance then best, distance = one, far end
+		end
+	end
+	return best, distance
+end
+
+function HedgefireSW_Second()
+	if SW.over then return end
+	SW.time = SW.time + 1
+	SW.Guard("the people", SW.WatchPeople)
+	SW.Guard("the look around", SW.LookAround)
+	SW.Guard("the fallen", SW.CountFallen)
+	for i = 1, SW.count do SW.Guard("the purchases", SW.WatchPurchases, SW.players[i]) end
+	SW.Guard("the town", SW.WatchTown)
+	SW.Guard("the missions", SW.WatchMissions)
+	SW.Guard("the waves", SW.WatchWaves)
+	SW.Guard("the enemy", SW.CommandEnemy)
+	SW.Guard("the teammates", SW.CommandAllies)
+	SW.Guard("the end", SW.WatchEnd)
+end
+
+-- Who fell since the last second, on both sides: a squad that was on the list and is there no more. (The engine tells a script of a killed
+-- squad only when the script asked for that very squad; a list needs nothing of each.)
+function SW.CountFallen()
+	for i = 1, SW.count do
+		local player, now = SW.players[i], {}
+		for n = 1, table.getn(SW.defence) do if SW.defence[n].player == player then now[Squad_GetGameID(SW.defence[n].squad)] = true end end
+		for id in pairs(player.roll or {}) do if not now[id] then player.lost = player.lost + 1 end end
+		player.roll = now
+	end
+	local squads, now = Player_GetSquads(SW.enemy), {}
+	for i = 1, SGroup_CountSpawned(squads) do
+		local id = Squad_GetGameID(SGroup_GetSpawnedSquadAt(squads, i))
+		now[id] = true
+		-- One the script did not send in: a paratrooper, a crew.
+		if SW.force[id] == nil then SW.Enlist(id, {role = "assault", class = "infantry", step = 99, next = 0, uses = {}}) end
+	end
+	for i = table.getn(SW.roll), 1, -1 do
+		local id = SW.roll[i]
+		if not now[id] then
+			table.remove(SW.roll, i)
+			local record = SW.force[id]
+			SW.force[id] = nil
+			SW.Fallen(record)
+		end
+	end
+end
+
+function SW.Lost()
+	for i = 1, SW.count do
+		if not EGroup_IsEmpty(SW.players[i].hq) then return false end
+	end
+	for i = 1, table.getn(SW.town) do
+		if SW.town[i].owner ~= nil and not EGroup_IsEmpty(SW.town[i].group) then return false end
+	end
+	return true
+end
+function SW.WatchEnd()
+	for i = 1, SW.count do
+		local player = SW.players[i]
+		if not player.fallen and EGroup_IsEmpty(player.hq) then
+			player.fallen = true
+			SW.CountStrength()
+			SW.Tell(TEXT.headquarters_lost, nil, player.home, 30)
+		elseif not player.fallen and SW.time >= (player.warned or 0) and EGroup_IsUnderAttack(player.hq, ANY, 3) then
+			player.warned = SW.time + 40
+			UI_CreateMinimapBlip(SW.At(player.home), 8, BT_DefendHerePing)
+			SW.Tell(TEXT.headquarters_attacked, nil, player.home, 12)
+		end
+	end
+	if SW.Lost() then SW.Finish(false) elseif SW.won then SW.Finish(true) end
+end
+function SW.Finish(won)
+	SW.over = true
+	SW.result = won
+	Objective_StopTimer(SW.objective.next)
+	SW.EndObjective("next", won)
+	SW.EndObjective("town", won)
+	Util_MissionTitle(won and TEXT.victory or TEXT.defeat)
+	print("Hedgefire Stonewall: " .. (won and "the town is held" or "the town has fallen") .. " in wave " .. SW.wave.number)
+	Rule_AddOneShot(HedgefireSW_Close, 6)
+end
+function HedgefireSW_Close()
+	if HedgefireSW_Override ~= nil and HedgefireSW_Override.stay then return end
+	World_SetTeamWin(SW.result and SW.team or Player_GetTeam(SW.enemy), "ZANNIHILATE")
+end

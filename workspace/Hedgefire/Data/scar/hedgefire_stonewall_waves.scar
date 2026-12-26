@@ -1,0 +1,544 @@
+----------------------------------------------------------------------------------------------------
+-- Stonewall: the waves (docs/stonewall.md; settings: config/stonewall-waves.json, read from
+-- HedgefireSW_Data.waves). A wave is composed, not listed: a budget that grows with its number, the
+-- players (a computer teammate counts 0.6) and the lobby's enemy setting is spent on squads of both armies of the enemy, by the style
+-- chosen in the lobby and by what the defenders have (the enemy learns). Every fourth wave, and the last,
+-- brings a boss of its own kind; other waves can bring an event.
+--
+-- SW.plan is always the next wave, planned when the one before begins, so that the reconnaissance flight
+-- can show it. SW.wave is the one being fought: phase "prepare", "wave" or "pause".
+----------------------------------------------------------------------------------------------------
+
+local SW = HedgefireSW
+local DATA = HedgefireSW_Data
+local TEXT = DATA.texts
+local WAVES = DATA.waves
+
+local BOSS_EVERY = 4
+local BOSSES = {"assault", "ace", "battery", "spearhead", "sappers", "command"}
+local EVENTS = {"night", "paratroopers", "saboteurs", "rockets", "rush", "encircled"}
+local CLASSES = {"infantry", "support", "light", "medium", "heavy", "artillery"}
+local ORDER = {assault = 1, sapper = 2, charge = 3, drive = 3, stand = 4, battery = 5}
+
+function SW.SetUpWaves()
+	SW.wave = {number = 0, phase = "prepare"}
+	SW.last = SW.set.waves
+	SW.next_at = SW.set.preparation
+	SW.spawns = {}
+	SW.shells = {}
+	SW.force = {} -- every squad of the enemy, by its game ID: what SW.CommandEnemy goes by
+	SW.roll = {} -- their IDs in the order they came
+	SW.learned = {tank = 1, men = 1, siege = 1}
+	-- The first boss is the assault, which infantry can stop; the others come in an order drawn at the start.
+	SW.boss_order = {"assault"}
+	local rest = {"ace", "battery", "spearhead", "sappers", "command"}
+	while table.getn(rest) > 0 do table.insert(SW.boss_order, table.remove(rest, World_GetRand(1, table.getn(rest)))) end
+	SW.plan = SW.PlanWave(1)
+end
+
+-- --- The plan --------------------------------------------------------------------------------------------
+
+function SW.Budget(number)
+	local budget = WAVES.budget
+	local value = budget.start + budget.step * (math.min(number, budget.turn) - 1) + budget.step_after * math.max(0, number - budget.turn)
+	return value * math.pow(SW.strength, budget.players_power) * SW.set.enemies
+end
+
+-- A class's share at this wave: a line from wave 1 to 12 and to 24.
+local function share(row, number)
+	if number <= 12 then return row[1] + (row[2] - row[1]) * (number - 1) / 11 end
+	if number <= 24 then return row[2] + (row[3] - row[2]) * (number - 12) / 12 end
+	return row[3]
+end
+
+-- Squads for `budget`: drawn one by one, each class by its share and each squad by what the defenders' force calls for.
+-- Once the budget is great the cheap ones stay out, so that a late wave is strong and not only long.
+local function compose(budget, number, limit)
+	local squads, left = {}, budget
+	local weights = WAVES.weights[SW.set.style]
+	local floor = budget / (limit * 1.7)
+	local dearest = 0
+	for i = 1, table.getn(SW.foe.units) do
+		local unit = SW.foe.units[i]
+		if number >= unit.first and number <= unit.last then dearest = math.max(dearest, WAVES.kinds[unit.squad].cost) end
+	end
+	floor = math.min(floor, dearest * 0.6)
+	while table.getn(squads) < limit do
+		local open, sizes, total = {}, {}, 0
+		for i = 1, table.getn(CLASSES) do sizes[CLASSES[i]] = 0 end
+		for i = 1, table.getn(SW.foe.units) do
+			local unit = SW.foe.units[i]
+			local kind = WAVES.kinds[unit.squad]
+			if number >= unit.first and number <= unit.last and kind.cost <= left and (kind.cost >= floor or kind.class == "support") then
+				sizes[kind.class] = sizes[kind.class] + 1
+				table.insert(open, {unit = unit, kind = kind})
+			end
+		end
+		for i = 1, table.getn(open) do
+			local one = open[i]
+			local weight = share(weights[one.kind.class], number) / sizes[one.kind.class]
+			if one.unit.tags.tank then weight = weight * SW.learned.tank end
+			if one.unit.tags.men then weight = weight * SW.learned.men end
+			if one.unit.tags.siege then weight = weight * SW.learned.siege end
+			one.weight = math.floor(weight * 10000)
+			total = total + one.weight
+		end
+		if total < 1 then break end
+		local drawn, chosen = World_GetRand(1, total), nil
+		for i = 1, table.getn(open) do
+			drawn = drawn - open[i].weight
+			if chosen == nil and drawn <= 0 then chosen = open[i] end
+		end
+		table.insert(squads, {squad = chosen.unit.squad, role = chosen.kind.role, class = chosen.kind.class})
+		left = left - chosen.kind.cost
+	end
+	return squads
+end
+
+-- The roads: the first is, every other time once the enemy has learned the town, the one the defenders watch least.
+local function choose_ways(count, first)
+	local open, ways = {}, {}
+	for i = 1, table.getn(SW.map.ways) do table.insert(open, i) end
+	if first ~= nil then
+		for i = 1, table.getn(open) do if open[i] == first then table.remove(open, i) break end end
+		table.insert(ways, first)
+	end
+	while table.getn(ways) < count and table.getn(open) > 0 do table.insert(ways, table.remove(open, World_GetRand(1, table.getn(open)))) end
+	return ways
+end
+local function weakest_way()
+	local best, least = nil, nil
+	for i = 1, table.getn(SW.map.ways) do
+		local points = SW.map.ways[i].points
+		local gate, near = points[table.getn(points)], 0
+		for n = 1, table.getn(SW.defence or {}) do if SW.Distance(SW.defence[n].place, gate) < 45 then near = near + 1 end end
+		if least == nil or near < least then best, least = i, near end
+	end
+	return best
+end
+
+function SW.IsBoss(number) return math.mod(number, BOSS_EVERY) == 0 or (SW.set.ending == "victory" and number == SW.last) end
+local function tier(number) return number <= 8 and "early" or (number <= 18 and "middle" or "late") end
+SW.Tier = tier
+
+-- What a boss brings himself: {squad, role, mark}. `mark` is what SW.WatchBoss looks for.
+local function boss_squads(kind, number)
+	local list, boss, players = {}, SW.foe.bosses[kind], math.floor(SW.strength + 0.5)
+	local function add(squad, role, mark, count)
+		for i = 1, count or 1 do table.insert(list, {squad = squad, role = role or WAVES.kinds[squad].role, class = WAVES.kinds[squad].class, mark = mark}) end
+	end
+	local step = math.floor(number / 8)
+	if kind == "assault" then
+		for i = 1, 2 + players + step do add(SW.Pick(boss.squads), "assault", "boss") end
+	elseif kind == "spearhead" then
+		local tanks = boss[tier(number)]
+		for i = 1, 1 + players + step do add(tanks[math.mod(i, table.getn(tanks)) + 1], "charge", "boss") end
+	elseif kind == "battery" then
+		for i = 1, 1 + math.ceil(players / 2) + step do add(boss.guns[math.mod(i, table.getn(boss.guns)) + 1], "siege", "boss") end
+		for i = 1, 1 + players do add(boss.guards[math.mod(i, table.getn(boss.guards)) + 1], "guard") end
+	elseif kind == "ace" then
+		add(boss[tier(number)], "drive", "boss", number >= 24 and players >= 3 and 2 or 1)
+		for i = 1, 1 + players do add(boss.escort[math.mod(i, table.getn(boss.escort)) + 1]) end
+	elseif kind == "sappers" then
+		add(boss[tier(number)], "drive", "boss", math.ceil(players / 2))
+		for i = 1, 1 + players + step do add(boss.squads[math.mod(i, table.getn(boss.squads)) + 1], nil, "boss") end
+	else
+		add(boss.vehicle, "command", "boss")
+		for i = 1, 1 + players do add(boss.guards[math.mod(i, table.getn(boss.guards)) + 1], "guard") end
+	end
+	return list
+end
+
+function SW.PlanWave(number)
+	local plan = {number = number, groups = {}, counts = {infantry = 0, support = 0, light = 0, armor = 0}}
+	plan.final = SW.set.ending == "victory" and number >= SW.last
+	if SW.IsBoss(number) then
+		plan.boss = plan.final and "ace" or SW.boss_order[math.mod(number / BOSS_EVERY - 1, table.getn(SW.boss_order)) + 1]
+	elseif SW.set.events and number >= 3 and SW.Chance(45) then
+		plan.event = SW.Pick(EVENTS)
+		if plan.event == SW.last_event then plan.event = nil end
+		SW.last_event = plan.event or SW.last_event
+	end
+	local roads = 1
+	if number >= 4 then roads = 2 end
+	if number >= 12 then roads = 3 end
+	if SW.count == 1 then roads = math.max(1, roads - 1) elseif SW.count >= 4 and number >= 6 then roads = roads + 1 end
+	if plan.event == "encircled" then roads = table.getn(SW.map.ways) end
+	plan.ways = choose_ways(math.min(roads, table.getn(SW.map.ways)), number >= 6 and SW.Chance(50) and weakest_way() or nil)
+	local budget = SW.Budget(number)
+	if plan.boss ~= nil then
+		budget = budget * WAVES.budget.boss_share
+		table.insert(plan.groups, {way = plan.ways[1], boss = true, squads = boss_squads(plan.boss, number)})
+	end
+	-- As many groups as roads, and as it takes to carry the budget at the price of this wave's usual squad.
+	local groups = math.max(table.getn(plan.ways), math.ceil(budget / (WAVES.budget.squads_per_group * math.min(4.5, 1 + number * 0.13))))
+	for i = 1, groups do
+		local way = plan.ways[math.mod(i - 1, table.getn(plan.ways)) + 1]
+		table.insert(plan.groups, {way = way, squads = compose(budget / groups, number, WAVES.budget.squads_per_group)})
+	end
+	for i = 1, table.getn(plan.groups) do
+		for n = 1, table.getn(plan.groups[i].squads) do
+			local class = plan.groups[i].squads[n].class
+			local name = (class == "medium" or class == "heavy") and "armor" or (class == "artillery" and "support" or class)
+			plan.counts[name] = plan.counts[name] + 1
+		end
+	end
+	return plan
+end
+
+-- What the defenders have decides what the enemy buys more of, by a third at most each way.
+local function learn()
+	local vehicles, men, guns, all = 0, 0, 0, 0
+	for i = 1, table.getn(SW.defence) do
+		local one = SW.defence[i]
+		all = all + 1
+		if one.vehicle then vehicles = vehicles + 1 elseif one.held or Squad_HasTeamWeapon(one.squad) then guns = guns + 1 else men = men + 1 end
+	end
+	if all < 3 then return nil end
+	local before = SW.learned.told
+	SW.learned.tank = 0.6 + 2 * vehicles / all
+	SW.learned.men = 0.6 + 1.2 * men / all
+	SW.learned.siege = 0.6 + 1.6 * guns / all
+	local told = nil
+	if vehicles / all > 0.45 then told = "learned_tanks" elseif guns / all > 0.5 then told = "learned_guns" elseif men / all > 0.75 then told = "learned_infantry" end
+	SW.learned.told = told
+	return told ~= before and told or nil
+end
+
+-- --- The wave ------------------------------------------------------------------------------------------------
+
+local function directions(plan)
+	if table.getn(plan.ways) == 1 then return SW.Text(TEXT.from_one, TEXT[SW.Direction(SW.map.ways[plan.ways[1]].points[1])]) end
+	local one, two = SW.Direction(SW.map.ways[plan.ways[1]].points[1]), SW.Direction(SW.map.ways[plan.ways[2]].points[1])
+	if table.getn(plan.ways) == 2 then
+		if one == two then return SW.Text(TEXT.from_one, TEXT[one]) end
+		return SW.Text(TEXT.from_two, TEXT[one], TEXT[two])
+	end
+	return TEXT.from_many
+end
+SW.Directions = directions
+
+function SW.BeginWave(plan)
+	local wave = {number = plan.number, phase = "wave", boss = plan.boss, event = plan.event, final = plan.final, begun = SW.time, ways = plan.ways, made = 0}
+	SW.wave = wave
+	for i = 1, SW.count do SW.players[i].lost = 0 end
+	local when = SW.time
+	for i = 1, table.getn(plan.groups) do
+		local group = plan.groups[i]
+		table.sort(group.squads, function(one, other) return (ORDER[one.role] or 3) < (ORDER[other.role] or 3) end)
+		local start = when + (i - 1) * math.max(8, 20 - 2 * SW.count)
+		for n = 1, table.getn(group.squads) do
+			local one = group.squads[n]
+			table.insert(SW.spawns, {time = start + (n - 1) * 2, squad = one.squad, role = one.role, class = one.class, way = group.way, mark = one.mark, group = i})
+		end
+	end
+	wave.squads = table.getn(SW.spawns)
+	wave.length = 70 + math.min(80, 3 * wave.squads) + math.min(40, 2 * plan.number) + (plan.boss ~= nil and 45 or 0)
+	SW.next_at = SW.time + wave.length
+	SW.boss = plan.boss ~= nil and {kind = plan.boss, way = plan.ways[1], begun = SW.time, again = SW.time + 25, alive = true} or nil
+	SW.Guard("the learning", function()
+		local told = learn()
+		if told ~= nil then SW.Tell(TEXT[told], nil, nil, 15) end
+	end)
+	if not plan.final then SW.plan = SW.PlanWave(plan.number + 1) end
+	-- What tells of the wave and what comes with it: a fault in one of these may not hold up the battle.
+	SW.Guard("the finale", function() if plan.final then SW.BeginFinale() else SW.ShowTimer(wave.length) end end)
+	SW.Guard("the announcement", SW.Announce, plan)
+	SW.Guard("the reward's battery", SW.FireBattery, plan.ways)
+	if plan.event ~= nil then SW.Guard("the event " .. plan.event, SW.BeginEvent, plan.event) end
+	print("Hedgefire Stonewall: wave " .. plan.number .. " with " .. wave.squads .. " squads" .. (plan.boss and ", boss " .. plan.boss or "") .. (plan.event and ", event " .. plan.event or "") .. ", " .. wave.length .. " s")
+end
+
+function SW.Announce(plan)
+	local title
+	if plan.boss ~= nil then title = SW.Text(TEXT.wave_boss, SW.Number(plan.number), TEXT["boss_" .. plan.boss])
+	elseif SW.set.ending == "victory" then title = SW.Text(TEXT.wave_of, SW.Number(plan.number), SW.Number(SW.last))
+	else title = SW.Text(TEXT.wave, SW.Number(plan.number)) end
+	Util_MissionTitle(title)
+	local gate = SW.map.ways[plan.ways[1]].points
+	SW.Tell(title, directions(plan), gate[1], 25)
+	if plan.boss ~= nil then SW.Tell(TEXT["boss_" .. plan.boss], TEXT["boss_" .. plan.boss .. "_hint"], gate[1], 35) end
+	for i = 1, table.getn(plan.ways) do UI_CreateMinimapBlip(SW.At(SW.map.ways[plan.ways[i]].points[1]), 15, BT_AttackHerePing) end
+end
+
+function SW.Enlist(id, record)
+	record.born = SW.time
+	SW.force[id] = record
+	table.insert(SW.roll, id)
+end
+
+-- One squad of the enemy enters. `record` is what SW.CommandEnemy goes by: role, way, step, class, mark.
+function SW.Enter(squad, place, toward, record)
+	SGroup_Clear(SW.sg_made)
+	Util_CreateSquads(SW.enemy, SW.sg_made, SW.Squad(squad), SW.At(place), nil, 1, nil, nil, nil, nil, SW.At(toward))
+	if SGroup_CountSpawned(SW.sg_made) < 1 then return nil end
+	local made = SGroup_GetSpawnedSquadAt(SW.sg_made, 1)
+	record.squad = squad
+	record.uses = WAVES.kinds[squad] ~= nil and WAVES.kinds[squad].uses or {}
+	record.class = record.class or (WAVES.kinds[squad] ~= nil and WAVES.kinds[squad].class) or "infantry"
+	record.step = record.step or 2
+	record.next = SW.time + 1
+	SW.Enlist(Squad_GetGameID(made), record)
+	SW.wave.made = (SW.wave.made or 0) + 1
+	return made
+end
+
+-- As many enemies at once as the game carries well; the others wait at the edge.
+local function room() return 16 + 6 * SW.count end
+-- The enemies of the wave: those of a mission outside the town do not hold it open.
+local function count_alive()
+	local squads, count = Player_GetSquads(SW.enemy), 0
+	for i = 1, SGroup_CountSpawned(squads) do
+		local record = SW.force[Squad_GetGameID(SGroup_GetSpawnedSquadAt(squads, i))]
+		if record == nil or record.mark ~= "mission" then count = count + 1 end
+	end
+	return count
+end
+local function spawn_due()
+	local alive = count_alive()
+	for i = table.getn(SW.spawns), 1, -1 do
+		local one = SW.spawns[i]
+		if one.time <= SW.time and alive < room() then
+			table.remove(SW.spawns, i)
+			local points = SW.map.ways[one.way].points
+			SW.Enter(one.squad, SW.Near(points[1], 5), points[2], {role = one.role, class = one.class, way = one.way, mark = one.mark, group = one.group, target = one.target, step = one.step})
+			alive = alive + 1
+		end
+	end
+	return alive
+end
+
+-- What stayed outside with a boss joins the next attack once his wave is over, so that no battle ends in a stalemate.
+function SW.ReleaseCamps()
+	local squads = Player_GetSquads(SW.enemy)
+	for i = 1, SGroup_CountSpawned(squads) do
+		local record = SW.force[Squad_GetGameID(SGroup_GetSpawnedSquadAt(squads, i))]
+		if record ~= nil and record.mark ~= "mission" and (record.role == "siege" or record.role == "guard" or record.role == "command") then
+			record.role = (record.class == "artillery" or record.role == "siege") and "battery" or ((record.class == "infantry" or record.class == "support") and "assault" or "drive")
+			record.mark, record.post, record.born, record.next = nil, nil, SW.time, SW.time
+		end
+	end
+end
+
+function SW.EndWave(survived)
+	local wave = SW.wave
+	local pay = SW.Economy.wave
+	SW.PayAll(pay.manpower, pay.munition, pay.fuel)
+	if SW.pays_crates then
+		for i = 1, SW.count do
+			if SW.players[i].lost == 0 then
+				SW.Pay(SW.players[i], 0, SW.Economy.clean.munition, 0)
+				if SW.players[i].id == Game_GetLocalPlayer() then SW.Tell(SW.Text(TEXT.bonus_clean, SW.Number(SW.Economy.clean.munition)), nil, SW.players[i].home, 12) end
+			end
+		end
+	end
+	SW.boss = nil
+	SW.Guard("the event's end", SW.EndEvent)
+	if wave.boss ~= nil then SW.Guard("the reward", SW.OfferRewards) end
+	SW.Guard("the camps", SW.ReleaseCamps)
+	SW.Guard("the mission", SW.StartMission, wave.number)
+	if survived == "clear" then
+		local pause = (wave.boss ~= nil or SW.IsBoss(wave.number + 1)) and 25 or 12
+		wave.phase = "pause"
+		SW.next_at = SW.time + pause
+		SW.ShowTimer(pause)
+	else
+		SW.BeginWave(SW.plan)
+	end
+end
+
+function SW.WatchWaves()
+	local wave = SW.wave
+	if wave.phase == "wave" then
+		local alive = spawn_due()
+		SW.WatchBoss()
+		SW.WatchEvent()
+		if table.getn(SW.spawns) == 0 and SW.time >= wave.begun + 5 then
+			if wave.final then
+				SW.WatchFinale(alive)
+			elseif alive == 0 then
+				SW.EndWave("clear")
+			elseif SW.time >= SW.next_at then
+				SW.EndWave("time")
+			end
+		end
+	elseif SW.time >= SW.next_at then
+		SW.BeginWave(SW.plan)
+	end
+	SW.FireShells()
+end
+
+-- --- The bosses' own rules ------------------------------------------------------------------------------------------
+
+-- The living squads that carry the boss's mark, with the first of them.
+function SW.BossSquads()
+	local squads, count, first = Player_GetSquads(SW.enemy), 0, nil
+	for i = 1, SGroup_CountSpawned(squads) do
+		local squad = SGroup_GetSpawnedSquadAt(squads, i)
+		local record = SW.force[Squad_GetGameID(squad)]
+		if record ~= nil and record.mark == "boss" then
+			count = count + 1
+			first = first or squad
+		end
+	end
+	return count, first
+end
+
+function SW.WatchBoss()
+	local boss = SW.boss
+	if boss == nil or not boss.alive then return end
+	local count, first = SW.BossSquads()
+	if count == 0 then
+		if SW.time > boss.begun + 12 then
+			for i = 1, table.getn(SW.spawns) do if SW.spawns[i].mark == "boss" then return end end
+			boss.alive = false
+		end
+		return
+	end
+	local points = SW.map.ways[boss.way].points
+	if boss.kind == "assault" then
+		-- A smoke screen on the last stretch of the road, while the squads come up.
+		if SW.time >= boss.again and SW.time < boss.begun + 90 then
+			boss.again = SW.time + 18
+			Cmd_Ability(SW.enemy, SW.Ability(SW.foe.smoke), SW.At(SW.Near(points[table.getn(points)], 10)), nil, true)
+		end
+	elseif boss.kind == "battery" then
+		-- Shells on the town as long as a launcher stands.
+		if SW.time >= boss.again then
+			boss.again = SW.time + 16
+			for i = 1, 1 + math.floor(SW.count / 2) do SW.Shell(SW.SomeTarget(), 3, 14) end
+		end
+	elseif boss.kind == "ace" then
+		if not boss.called and Squad_GetHealthPercentage(first) < 0.5 then
+			boss.called = true
+			local escort = SW.foe.bosses.ace.escort
+			for i = 1, 1 + SW.count do table.insert(SW.spawns, {time = SW.time + i * 2, squad = escort[math.mod(i, table.getn(escort)) + 1], role = WAVES.kinds[escort[math.mod(i, table.getn(escort)) + 1]].role, class = "infantry", way = boss.way, group = 1}) end
+		end
+	elseif boss.kind == "command" then
+		if SW.time >= boss.again then
+			boss.again = SW.time + 35
+			for i = 1, math.max(1, math.floor(SW.count * 0.75 + 0.5)) do
+				local squad = SW.Pick(SW.foe.bosses.command.calls)
+				table.insert(SW.spawns, {time = SW.time + i * 2, squad = squad, role = "assault", class = "infantry", way = boss.way, group = 1})
+			end
+		end
+	end
+end
+
+-- Something of the defenders to shoot at: a building or a squad of theirs.
+function SW.SomeTarget()
+	if table.getn(SW.defence) > 0 and SW.Chance(65) then return SW.Pick(SW.defence).place end
+	local targets = SW.Targets()
+	if table.getn(targets) > 0 then return SW.Pick(targets).place end
+	return SW.map.centre
+end
+
+-- `count` shells around `place`, one after the other, the first after `delay` seconds; the place is marked for everybody.
+function SW.Shell(place, count, spread, delay, owner, ability)
+	local start = SW.time + (delay or 4)
+	UI_CreateMinimapBlip(SW.At(place), 6, BT_CombatPing)
+	for i = 1, count do table.insert(SW.shells, {time = start + i, place = SW.Near(place, spread), owner = owner or SW.enemy, ability = ability or SW.foe.shells}) end
+end
+function SW.FireShells()
+	for i = table.getn(SW.shells), 1, -1 do
+		local shell = SW.shells[i]
+		if shell.time <= SW.time then
+			table.remove(SW.shells, i)
+			Cmd_Ability(shell.owner, SW.Ability(shell.ability), SW.At(shell.place), nil, true)
+		end
+	end
+end
+
+-- --- The events --------------------------------------------------------------------------------------------------------
+
+local function other_way(used)
+	local open = {}
+	for i = 1, table.getn(SW.map.ways) do
+		local taken = false
+		for n = 1, table.getn(used) do if used[n] == i then taken = true end end
+		if not taken then table.insert(open, i) end
+	end
+	if table.getn(open) == 0 then return used[1] end
+	return SW.Pick(open)
+end
+
+function SW.BeginEvent(kind)
+	SW.event = {kind = kind, begun = SW.time}
+	SW.Tell(TEXT["event_" .. kind], TEXT["event_" .. kind .. "_hint"], SW.map.centre, 25)
+	if kind == "night" then
+		if SW.map.night ~= nil then Game_LoadAtmosphere(SW.map.night, 12) end
+		SW.event.sight = {}
+		for i = 1, SW.count do SW.event.sight[i] = Modify_PlayerSightRadius(SW.players[i].id, 0.65) end
+	elseif kind == "paratroopers" then
+		for i = 1, 1 + SW.count do
+			local group = SGroup_CreateIfNotFound("sg_hedgefire_sw_drop_" .. i)
+			SGroup_Clear(group)
+			Util_Paradrop(SW.enemy, group, SW.Squad(SW.Pick(SW.foe.paratroopers)), SW.At(SW.Near(SW.map.centre, SW.map.radius * 0.6)), 1)
+		end
+	elseif kind == "saboteurs" then
+		local way = other_way(SW.wave.ways)
+		for i = 1, 1 + math.floor(SW.count / 2) do table.insert(SW.spawns, {time = SW.time + 10 + i * 3, squad = SW.foe.saboteurs[1], role = "sneak", class = "infantry", way = way, group = 90}) end
+	elseif kind == "rockets" then
+		for i = 1, 2 + SW.count do SW.Shell(SW.SomeTarget(), 4, 12, 8 + 6 * i) end
+	elseif kind == "rush" then
+		local way = other_way(SW.wave.ways)
+		local top = SW.wave.number <= 6 and 2 or table.getn(SW.foe.rush)
+		for i = 1, 1 + SW.count do table.insert(SW.spawns, {time = SW.time + 6 + i, squad = SW.foe.rush[World_GetRand(1, top)], role = "drive", class = "light", way = way, group = 91}) end
+	end
+end
+function SW.WatchEvent() end
+function SW.EndEvent()
+	local event = SW.event
+	SW.event = nil
+	if event == nil or event.kind ~= "night" then return end
+	if SW.map.day ~= nil then Game_LoadAtmosphere(SW.map.day, 12) end
+	for i = 1, table.getn(event.sight) do Modifier_Remove(event.sight[i]) end
+end
+
+-- --- The finale: hold the last wave until the relief column drives in -------------------------------------------------------
+
+local RELIEF_AFTER = 200
+function SW.BeginFinale()
+	SW.relief = {at = SW.time + RELIEF_AFTER, arrived = false}
+	SW.EndObjective("next", true)
+	SW.StartObjective("relief", true)
+	Objective_StartTimer(SW.objective.relief, COUNT_DOWN, RELIEF_AFTER, 20)
+end
+function SW.WatchFinale(alive)
+	local relief = SW.relief
+	if not relief.arrived and (SW.time >= relief.at or (alive == 0 and SW.time >= SW.wave.begun + 20)) then
+		relief.arrived = true
+		relief.time = SW.time
+		SW.EndObjective("relief", true)
+		SW.SendRelief()
+	end
+	if relief.arrived and alive == 0 and SW.time >= relief.time + 8 then SW.won = true end
+end
+function SW.SendRelief()
+	-- By the road with the fewest enemies, for the first player; a group of its own drives to the middle of the town.
+	local best, least = 1, nil
+	local squads = Player_GetSquads(SW.enemy)
+	for i = 1, table.getn(SW.map.ways) do
+		local near = 0
+		for n = 1, SGroup_CountSpawned(squads) do
+			if SW.Distance(SW.Place(Squad_GetPosition(SGroup_GetSpawnedSquadAt(squads, n))), SW.map.ways[i].points[1]) < 70 then near = near + 1 end
+		end
+		if least == nil or near < least then best, least = i, near end
+	end
+	local points = SW.map.ways[best].points
+	local group = SGroup_CreateIfNotFound("sg_hedgefire_sw_relief")
+	for i = 1, table.getn(SW.own.relief) do Util_CreateSquads(SW.players[1].id, group, SW.Squad(SW.own.relief[i]), SW.At(SW.Near(points[1], 7)), nil, 1, nil, nil, nil, nil, SW.At(points[2])) end
+	Cmd_AttackMove(group, SW.At(SW.map.centre))
+	SW.Tell(TEXT.relief_arrived, nil, points[1], 30)
+	UI_CreateMinimapBlip(SW.At(points[1]), 20, BT_GeneralPing)
+end
+
+-- --- What a destroyed squad of the enemy pays ------------------------------------------------------------------------------------
+
+function SW.Fallen(record)
+	SW.killed = (SW.killed or 0) + 1
+	local class = record.class
+	local pay = SW.Economy.kill[class]
+	SW.PayAll(math.ceil(pay[1] / SW.count), math.ceil(pay[2] / SW.count), math.ceil(pay[3] / SW.count))
+	if SW.pays_crates and (class == "medium" or class == "heavy") then SW.PayAll(0, math.ceil(SW.Economy.heavy.munition / SW.count), math.ceil(SW.Economy.heavy.fuel / SW.count)) end
+end

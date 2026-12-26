@@ -129,7 +129,7 @@ function Hedgefire_SmartRetreat_Publish()
 end
 
 function Hedgefire_SmartRetreat_Step()
-	if g_CheckAnnihilate ~= true or not Hedgefire_SmartRetreat_CanPublish() then return end
+	if (g_CheckAnnihilate ~= true and Hedgefire_SmartRetreat.mode ~= true) or not Hedgefire_SmartRetreat_CanPublish() then return end
 	Hedgefire_SmartRetreat_Publish()
 end
 

@@ -130,33 +130,197 @@
     [
       19020732,
       "Infantry soldiers your army can still field. Each soldier made or reinforced takes one; at zero no infantry can be made or reinforced."
+    ],
+    [
+      19020733,
+      "Waves"
+    ],
+    [
+      19020734,
+      "How many waves the town must hold."
+    ],
+    [
+      19020735,
+      "16 waves"
+    ],
+    [
+      19020736,
+      "24 waves"
+    ],
+    [
+      19020737,
+      "30 waves"
+    ],
+    [
+      19020738,
+      "40 waves"
+    ],
+    [
+      19020739,
+      "Ending"
+    ],
+    [
+      19020740,
+      "Victory after the last wave, or waves without end until the town falls."
+    ],
+    [
+      19020741,
+      "Victory"
+    ],
+    [
+      19020742,
+      "Endless"
+    ],
+    [
+      19020743,
+      "Attacks"
+    ],
+    [
+      19020744,
+      "What the enemy attacks with most."
+    ],
+    [
+      19020745,
+      "Mixed"
+    ],
+    [
+      19020746,
+      "Infantry"
+    ],
+    [
+      19020747,
+      "Armor"
+    ],
+    [
+      19020748,
+      "Airborne"
+    ],
+    [
+      19020749,
+      "Enemies"
+    ],
+    [
+      19020750,
+      "How strong the waves are. Health and damage are always those of a normal match."
+    ],
+    [
+      19020751,
+      "Few"
+    ],
+    [
+      19020752,
+      "Normal"
+    ],
+    [
+      19020753,
+      "Many"
+    ],
+    [
+      19020754,
+      "Preparation"
+    ],
+    [
+      19020755,
+      "The time before the first wave."
+    ],
+    [
+      19020756,
+      "1 minute"
+    ],
+    [
+      19020757,
+      "2 minutes"
+    ],
+    [
+      19020758,
+      "4 minutes"
+    ],
+    [
+      19020759,
+      "Base income"
+    ],
+    [
+      19020760,
+      "What every player earns by himself."
+    ],
+    [
+      19020761,
+      "Low"
+    ],
+    [
+      19020762,
+      "Normal"
+    ],
+    [
+      19020763,
+      "High"
+    ],
+    [
+      19020764,
+      "Extra income"
+    ],
+    [
+      19020765,
+      "What the special buildings of the town pay, and the crates and bounties of the battle."
+    ],
+    [
+      19020766,
+      "All"
+    ],
+    [
+      19020767,
+      "Buildings"
+    ],
+    [
+      19020768,
+      "Crates and bounties"
+    ],
+    [
+      19020769,
+      "None"
+    ],
+    [
+      19020770,
+      "Events and missions"
+    ],
+    [
+      19020771,
+      "Night attacks, paratroopers, saboteurs, rockets, and missions outside the town between waves."
+    ],
+    [
+      19020772,
+      "On"
+    ],
+    [
+      19020773,
+      "Off"
     ]
   ],
   "counts": {
     "infantry_only": {
       "allies": {
-        "squads": 91,
+        "squads": 118,
         "emplacements": 13
       },
       "allies_commonwealth": {
-        "squads": 83,
+        "squads": 94,
         "emplacements": 5
       },
       "axis": {
-        "squads": 133,
+        "squads": 158,
         "emplacements": 16
       },
       "axis_panzer_elite": {
-        "squads": 97,
+        "squads": 112,
         "emplacements": 8
       }
     },
     "callins": 46,
     "reserve_squads": {
-      "allies": 120,
-      "allies_commonwealth": 101,
-      "axis": 122,
-      "axis_panzer_elite": 73
+      "allies": 140,
+      "allies_commonwealth": 115,
+      "axis": 143,
+      "axis_panzer_elite": 85
     },
     "not_soldiers": 85,
     "commander_tree": {
@@ -200,6 +364,33 @@
           "sbps/races/allies/vehicles/eselschreck_squad.rgd",
           "sbps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad.rgd",
           "sbps/races/allies/vehicles/hedgefire_fhq_jeep_50cal_armored_squad.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_jeep_50cal_armored_squad.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_jeep_calliope_squad.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_jeep_squad.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_m10_tank_destroyer.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_m16_halftrack_squad.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_m18_hellcat_squad.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_m1_57mm_at_squad.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_m1a1_75mm_howitzer_squad.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_m20_command_vehicle_squad.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_m21_halftrack_squad.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_m24_chaffee_squad.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_m26_pershing_heavy_tank_build.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_m36_jackson_tank_destroyer.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_m3_37mm_at_squad.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_m3_halftrack_squad.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_m3_halftrack_t48_squad.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_m4_sherman105_armor_squad.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_m4_sherman_squad.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_m4_sherman_squad_calliope.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_m4a3_sherman_squad.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_m4a3e2_jumbo_sherman_squad.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_m4a3e8_sherman_squad.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_m5_76mm_at_squad.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_m8_greyhound_squad.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_m8_scott_squad.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_priest_infantry_squad.rgd",
+          "sbps/races/allies/vehicles/hedgefire_sw_stuart_squad.rgd",
           "sbps/races/allies/vehicles/jeep_50cal_armored_squad.rgd",
           "sbps/races/allies/vehicles/jeep_50cal_squad.rgd",
           "sbps/races/allies/vehicles/jeep_calliope_squad.rgd",
@@ -343,6 +534,17 @@
           "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_cw_6_pounder.rgd",
           "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_staghound_armoured_car_squad.rgd",
           "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_tetrarch_squad.rgd",
+          "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_bren_carrier_squad.rgd",
+          "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_bren_carrier_wasp_squad.rgd",
+          "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_churchill_build_squad.rgd",
+          "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_churchill_mk_vii_qf_75mm_squad.rgd",
+          "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_comet_squad.rgd",
+          "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_cromwell_squad.rgd",
+          "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_cw_towed_at_gun_squad.rgd",
+          "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_hedgefire_bk_churchill_avre_squad.rgd",
+          "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_hedgefire_bk_cw_6_pounder.rgd",
+          "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_hedgefire_bk_staghound_armoured_car_squad.rgd",
+          "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_sherman_firefly_squad.rgd",
           "sbps/races/allies_commonwealth/vehicles/kangaroo_carrier_squad.rgd",
           "sbps/races/allies_commonwealth/vehicles/kangaroo_carrier_squad_build.rgd",
           "sbps/races/allies_commonwealth/vehicles/m10_achilles.rgd",
@@ -449,6 +651,31 @@
           "sbps/races/axis/vehicles/hedgefire_bk_tiger_ace_squad.rgd",
           "sbps/races/axis/vehicles/hedgefire_bk_tiger_squad.rgd",
           "sbps/races/axis/vehicles/hedgefire_bk_tiger_squad_spg_ace.rgd",
+          "sbps/races/axis/vehicles/hedgefire_sw_150mm_nebelwerfer.rgd",
+          "sbps/races/axis/vehicles/hedgefire_sw_37mm_pak36.rgd",
+          "sbps/races/axis/vehicles/hedgefire_sw_50mm_pak38.rgd",
+          "sbps/races/axis/vehicles/hedgefire_sw_75mm_leig18.rgd",
+          "sbps/races/axis/vehicles/hedgefire_sw_75mm_pak40.rgd",
+          "sbps/races/axis/vehicles/hedgefire_sw_88mm_pak43.rgd",
+          "sbps/races/axis/vehicles/hedgefire_sw_axis_schwimmwagen.rgd",
+          "sbps/races/axis/vehicles/hedgefire_sw_halftrack_squad.rgd",
+          "sbps/races/axis/vehicles/hedgefire_sw_halftrack_squad_flak38.rgd",
+          "sbps/races/axis/vehicles/hedgefire_sw_halftrack_squad_kwk37.rgd",
+          "sbps/races/axis/vehicles/hedgefire_sw_hedgefire_bk_halftrack_squad_flammenwerfer.rgd",
+          "sbps/races/axis/vehicles/hedgefire_sw_hedgefire_bk_halftrack_squad_stuka.rgd",
+          "sbps/races/axis/vehicles/hedgefire_sw_hedgefire_bk_tiger_ace_squad.rgd",
+          "sbps/races/axis/vehicles/hedgefire_sw_motorcycle_squad.rgd",
+          "sbps/races/axis/vehicles/hedgefire_sw_ostwind_flak_panzer_squad.rgd",
+          "sbps/races/axis/vehicles/hedgefire_sw_panther_squad.rgd",
+          "sbps/races/axis/vehicles/hedgefire_sw_panzer_iv_ausf_h_squad.rgd",
+          "sbps/races/axis/vehicles/hedgefire_sw_panzer_iv_squad.rgd",
+          "sbps/races/axis/vehicles/hedgefire_sw_panzerwerfer42_squad.rgd",
+          "sbps/races/axis/vehicles/hedgefire_sw_sdkfz_234_armoured_car_squad.rgd",
+          "sbps/races/axis/vehicles/hedgefire_sw_sdkfz_234_puma_squad.rgd",
+          "sbps/races/axis/vehicles/hedgefire_sw_stug_iv_squad.rgd",
+          "sbps/races/axis/vehicles/hedgefire_sw_stup_iv_blitz.rgd",
+          "sbps/races/axis/vehicles/hedgefire_sw_sturmtiger_squad.rgd",
+          "sbps/races/axis/vehicles/hedgefire_sw_tiger_squad.rgd",
           "sbps/races/axis/vehicles/hotchkiss_squad.rgd",
           "sbps/races/axis/vehicles/howitzer_single_squad.rgd",
           "sbps/races/axis/vehicles/howitzer_squad.rgd",
@@ -586,6 +813,21 @@
           "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_hotchkiss_squad.rgd",
           "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_panzer_iv_squad.rgd",
           "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_wirblewind_flak_panzer_squad.rgd",
+          "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_210mm_nebelwerfer.rgd",
+          "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_221_armoured_car_squad.rgd",
+          "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_222_armored_car_squad.rgd",
+          "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_234_4_pak40_squad.rgd",
+          "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_250_light_halftrack_squad.rgd",
+          "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_250_mortar_halftrack_squad.rgd",
+          "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_hetzer_squad_build_pe.rgd",
+          "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_hotchkiss_squad.rgd",
+          "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_jagdpanther_squad_build_pe.rgd",
+          "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_jagdpanzer_iv_squad.rgd",
+          "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_jagdtiger_squad.rgd",
+          "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_marderiii_squad.rgd",
+          "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_panther_ausfd_ts_squad.rgd",
+          "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_panzer_iv_squad_stubby.rgd",
+          "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_wespe_squad.rgd",
           "sbps/races/axis_panzer_elite/vehicles/henschel_ground_squad.rgd",
           "sbps/races/axis_panzer_elite/vehicles/hetzer_flamm_squad.rgd",
           "sbps/races/axis_panzer_elite/vehicles/hetzer_squad.rgd",
@@ -758,6 +1000,22 @@
         "sbps/races/allies/soldiers/hedgefire_bk_mortar_section_airborne.rgd",
         "sbps/races/allies/soldiers/hedgefire_bk_rifleman_squad_reinforcement.rgd",
         "sbps/races/allies/soldiers/hedgefire_elite_mortar_section.rgd",
+        "sbps/races/allies/soldiers/hedgefire_sw_airborne_infantry.rgd",
+        "sbps/races/allies/soldiers/hedgefire_sw_engineer_infantry.rgd",
+        "sbps/races/allies/soldiers/hedgefire_sw_engineer_infantry_combat.rgd",
+        "sbps/races/allies/soldiers/hedgefire_sw_engineer_repair.rgd",
+        "sbps/races/allies/soldiers/hedgefire_sw_heavy_machine_gun_section.rgd",
+        "sbps/races/allies/soldiers/hedgefire_sw_heavy_machine_gun_section_82nd.rgd",
+        "sbps/races/allies/soldiers/hedgefire_sw_heavy_machine_gun_section_m2hb.rgd",
+        "sbps/races/allies/soldiers/hedgefire_sw_hedgefire_bk_command_platoon.rgd",
+        "sbps/races/allies/soldiers/hedgefire_sw_hedgefire_elite_mortar_section.rgd",
+        "sbps/races/allies/soldiers/hedgefire_sw_mortar_section.rgd",
+        "sbps/races/allies/soldiers/hedgefire_sw_mortar_section_m1_81mm.rgd",
+        "sbps/races/allies/soldiers/hedgefire_sw_ranger_team_at.rgd",
+        "sbps/races/allies/soldiers/hedgefire_sw_ranger_team_build.rgd",
+        "sbps/races/allies/soldiers/hedgefire_sw_recon_squad.rgd",
+        "sbps/races/allies/soldiers/hedgefire_sw_rifleman_squad.rgd",
+        "sbps/races/allies/soldiers/hedgefire_sw_sniper_squad.rgd",
         "sbps/races/allies/soldiers/la_fiere_able_company_3man.rgd",
         "sbps/races/allies/soldiers/la_fiere_able_company_craft.rgd",
         "sbps/races/allies/soldiers/la_fiere_able_company_v0.rgd",
@@ -795,6 +1053,10 @@
         "sbps/races/allies/soldiers/sp_m02_airborne_infantry_at.rgd",
         "sbps/races/allies/soldiers/tank_commander.rgd",
         "sbps/races/allies/vehicles/hedgefire_bk_m2a1_105mm_howitzer_squad.rgd",
+        "sbps/races/allies/vehicles/hedgefire_sw_m1_57mm_at_squad.rgd",
+        "sbps/races/allies/vehicles/hedgefire_sw_m1a1_75mm_howitzer_squad.rgd",
+        "sbps/races/allies/vehicles/hedgefire_sw_m3_37mm_at_squad.rgd",
+        "sbps/races/allies/vehicles/hedgefire_sw_m5_76mm_at_squad.rgd",
         "sbps/races/allies/vehicles/la_fiere_m1_57mm_at_squad_paradrop.rgd",
         "sbps/races/allies/vehicles/m1_57mm_at_squad.rgd",
         "sbps/races/allies/vehicles/m1_57mm_at_squad_paradrop.rgd",
@@ -872,6 +1134,18 @@
         "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_commando_squad_sniper_sp.rgd",
         "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_tommy_squad_canadian.rgd",
         "sbps/races/allies_commonwealth/soldiers/hedgefire_fhq_tommy_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_commando_captain_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_commando_lee_enfield_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_hedgefire_bk_commando_hmg_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_hedgefire_bk_commando_piat_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_hedgefire_bk_commando_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_hedgefire_bk_tommy_squad_canadian.rgd",
+        "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_lieutenant.rgd",
+        "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_mortar_4_2_inch.rgd",
+        "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_sapper_re_squad_build.rgd",
+        "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_sapper_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_tommy_assault_squad.rgd",
+        "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_tommy_squad.rgd",
         "sbps/races/allies_commonwealth/soldiers/infantry_piper_squad.rgd",
         "sbps/races/allies_commonwealth/soldiers/lieutenant.rgd",
         "sbps/races/allies_commonwealth/soldiers/lieutenant_sp_m08.rgd",
@@ -911,6 +1185,8 @@
         "sbps/races/allies_commonwealth/vehicles/cw_towed_at_gun_squad.rgd",
         "sbps/races/allies_commonwealth/vehicles/cw_towed_at_squad.rgd",
         "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_cw_6_pounder.rgd",
+        "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_cw_towed_at_gun_squad.rgd",
+        "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_hedgefire_bk_cw_6_pounder.rgd",
         "sbps/races/allies_commonwealth/vehicles/m1a1_75mm_howitzer_squad.rgd"
       ],
       "axis": [
@@ -963,6 +1239,21 @@
         "sbps/races/axis/soldiers/heavy_weapon_capture_squad_quad.rgd",
         "sbps/races/axis/soldiers/heavy_weapon_capture_squad_quad_20mm_axis.rgd",
         "sbps/races/axis/soldiers/hedgefire_bk_stormtrooper_squad.rgd",
+        "sbps/races/axis/soldiers/hedgefire_sw_aufklaerer_squad.rgd",
+        "sbps/races/axis/soldiers/hedgefire_sw_feldarzt_squad_triage.rgd",
+        "sbps/races/axis/soldiers/hedgefire_sw_grenadier_squad.rgd",
+        "sbps/races/axis/soldiers/hedgefire_sw_heavy_machine_gun_section.rgd",
+        "sbps/races/axis/soldiers/hedgefire_sw_knights_cross_holder.rgd",
+        "sbps/races/axis/soldiers/hedgefire_sw_mortar_section.rgd",
+        "sbps/races/axis/soldiers/hedgefire_sw_officer_squad.rgd",
+        "sbps/races/axis/soldiers/hedgefire_sw_panzerabwehr_squad.rgd",
+        "sbps/races/axis/soldiers/hedgefire_sw_panzerbusche39_at_squad.rgd",
+        "sbps/races/axis/soldiers/hedgefire_sw_pioneer_squad.rgd",
+        "sbps/races/axis/soldiers/hedgefire_sw_sniper.rgd",
+        "sbps/races/axis/soldiers/hedgefire_sw_stormtrooper_squad_barracks.rgd",
+        "sbps/races/axis/soldiers/hedgefire_sw_stormtrooper_urban_squad.rgd",
+        "sbps/races/axis/soldiers/hedgefire_sw_volksgrenadier_squad.rgd",
+        "sbps/races/axis/soldiers/hedgefire_sw_volksstrum_squad.rgd",
         "sbps/races/axis/soldiers/knights_cross_holder.rgd",
         "sbps/races/axis/soldiers/knights_cross_holder_single.rgd",
         "sbps/races/axis/soldiers/luftwaffe_trun_v0_squad.rgd",
@@ -1032,6 +1323,12 @@
         "sbps/races/axis/vehicles/goliath_remote_controlled_bomb_squad.rgd",
         "sbps/races/axis/vehicles/hedgefire_bk_88_flak_squad.rgd",
         "sbps/races/axis/vehicles/hedgefire_bk_howitzer_squad.rgd",
+        "sbps/races/axis/vehicles/hedgefire_sw_150mm_nebelwerfer.rgd",
+        "sbps/races/axis/vehicles/hedgefire_sw_37mm_pak36.rgd",
+        "sbps/races/axis/vehicles/hedgefire_sw_50mm_pak38.rgd",
+        "sbps/races/axis/vehicles/hedgefire_sw_75mm_leig18.rgd",
+        "sbps/races/axis/vehicles/hedgefire_sw_75mm_pak40.rgd",
+        "sbps/races/axis/vehicles/hedgefire_sw_88mm_pak43.rgd",
         "sbps/races/axis/vehicles/howitzer_single_squad.rgd",
         "sbps/races/axis/vehicles/howitzer_squad.rgd",
         "sbps/races/axis/vehicles/trun_50mm_pak38.rgd",
@@ -1077,6 +1374,17 @@
         "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_quad_20mm_axis.rgd",
         "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_luftwaffe_squad.rgd",
         "sbps/races/axis_panzer_elite/soldiers/hedgefire_bk_mortar_section.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_hauptsturmfuehrer_squad.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_heavy_machine_gun_pe_section.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_hedgefire_bk_mortar_section.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_mortar_120mm_pe_section.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_panzer_falschirmjager.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_panzer_grenadier_squad.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_panzer_grenadier_ts_squad.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_sniper_pe_squad.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_sturmpionier_squad.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_tankbuster_anti_infantry_squad.rgd",
+        "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_tankbuster_anti_tank_squad.rgd",
         "sbps/races/axis_panzer_elite/soldiers/luftwaffe_squad.rgd",
         "sbps/races/axis_panzer_elite/soldiers/luftwaffe_trun_v0_squad.rgd",
         "sbps/races/axis_panzer_elite/soldiers/medic_squad.rgd",
@@ -1110,6 +1418,7 @@
         "sbps/races/axis_panzer_elite/vehicles/flak38_quad20mm_aagun_squad_starting_position.rgd",
         "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_88_flak_squad.rgd",
         "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_flak38_quad20mm_aagun_squad.rgd",
+        "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_210mm_nebelwerfer.rgd",
         "sbps/races/axis_panzer_elite/vehicles/villers_bocage_flak38_aagun_squad.rgd"
       ]
     },
@@ -1423,7 +1732,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_game_options.scar",
-      "sha256": "dd66e311f4749b61750fd42938cc9f89d50e8cf9e90247f120c1322453979443"
+      "sha256": "a64dab39cfa30266af538d924bbd724e885829457a577b20e126c46f4a9a3e4e"
     },
     {
       "file": "Data/scar/scarutil.scar",

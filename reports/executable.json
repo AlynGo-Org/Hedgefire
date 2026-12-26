@@ -1,21 +1,21 @@
 {
   "stock_sha256": "3eaa2d28b4566de167d4141f38221af0699139bd19706121d0b92967902332b3",
   "output": "RelicCOH.exe",
-  "output_sha256": "d98da08d4a60ca5021bc42b78e4eae199be9a2a7d97061c74ed24f9fdf2d4dbc",
-  "output_bytes": 9263616,
-  "version": 4,
+  "output_sha256": "3e335bcf884c08e919f7cf88919f9a57ae55a650e05fce6a6d39b920261ae0dd",
+  "output_bytes": 9264128,
+  "version": 5,
   "game_version": "2.604.0.199",
   "section_va": "0x00D6B000",
   "disconnect_seconds": 180,
   "lobby": {
-    "rows": 8,
-    "form_bytes": "0x6140 -> 0x81c0",
+    "rows": 16,
+    "form_bytes": "0x6140 -> 0xa240",
     "panel_offsets": {
       "labels": "0x4e50",
-      "combos": "0x54d0",
-      "texts": "0x6850"
+      "combos": "0x5b50",
+      "texts": "0x8250"
     },
-    "list": "0x00D6B200",
+    "list": "0x00D6B400",
     "ids": [
       "SLOC",
       "RSST",
@@ -24,13 +24,21 @@
       "HFIN",
       "HFIO",
       "HFRS",
-      "HFCM"
+      "HFCM",
+      "SWWV",
+      "SWEN",
+      "SWST",
+      "SWNE",
+      "SWPR",
+      "SWIN",
+      "SWXI",
+      "SWEV"
     ],
     "sites": 41
   },
   "net": {
     "library": "Hedgefire\\HedgefireNet.dll",
-    "library_va": "0x00D6B220"
+    "library_va": "0x00D6B460"
   },
   "routines": [
     {
@@ -78,12 +86,60 @@
     {
       "name": "load_net",
       "va": "0x00D6B1A0",
-      "bytes": 26,
+      "bytes": 29,
       "anchor": 5,
       "register": "eax"
+    },
+    {
+      "name": "stonewall_rows",
+      "va": "0x00D6B200",
+      "bytes": 131,
+      "anchor": null,
+      "register": null
+    },
+    {
+      "name": "hide_second_rows",
+      "va": "0x00D6B2A0",
+      "bytes": 80,
+      "anchor": null,
+      "register": null
+    },
+    {
+      "name": "ticker_choice",
+      "va": "0x00D6B320",
+      "bytes": 31,
+      "anchor": null,
+      "register": null
+    },
+    {
+      "name": "ticker_text",
+      "va": "0x00D6B350",
+      "bytes": 34,
+      "anchor": null,
+      "register": null
     }
   ],
   "branches": [
+    {
+      "va": "0x00836B2F",
+      "to": "stonewall_rows",
+      "purpose": "0x836AB0, the match categories that hide every row (2, 4, 5): hide them, then show the Stonewall rows for category 2"
+    },
+    {
+      "va": "0x00836D54",
+      "to": "hide_second_rows",
+      "purpose": "0x836AB0, categories 0 and 1, after the loop that shows the ordinary rows: the Stonewall rows stay hidden"
+    },
+    {
+      "va": "0x008367F2",
+      "to": "ticker_choice",
+      "purpose": "0x836770, whether the ticker's dropdown shows: never on a Stonewall map"
+    },
+    {
+      "va": "0x0083699F",
+      "to": "ticker_text",
+      "purpose": "0x8368C0, whether the ticker's text shows: never on a Stonewall map"
+    },
     {
       "va": "0x00835553",
       "to": "construct_rows",

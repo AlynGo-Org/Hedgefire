@@ -1,6 +1,6 @@
 """Hedgefire's executable, the game's own RelicCOH.exe (the untouched original kept as RelicCOH.exe.original):
 the stock RelicCOH.exe 2.602 with the disconnect
-grace of _DisconnectTimeout, the version 2.604, the lobby's option panel with eight rows instead
+grace of _DisconnectTimeout, the version 2.604, the lobby's option panel with sixteen rows, eight shown at a time, instead
 of three (docs/game-options.md, "The executable"), and the loader of the link layer that carries the
 game's datagrams to RustDesk's tunnels (docs/rustdesk-play.md, "Loading it"). Sites:
 config/executable-patch.json; routines: scripts/templates/lobby-rows.asm, net-loader.asm; shared
@@ -101,10 +101,10 @@ def lobby_value(kind: str, old: int, spec: dict, layout: dict) -> int:
         if old != expected:
             raise ValueError(f'{old:#x} is not the distance from a text to its label ({expected:#x})')
         return (layout['labels'] - layout['texts']) & 0xFFFFFFFF
-    if kind == 'rows':
+    if kind in ('rows', 'shown_rows'):
         if old != stock_rows:
             raise ValueError(f'{old:#x} is not the row count')
-        return rows
+        return spec[kind]
     if kind == 'list_bytes':
         if old != 4 * stock_rows:
             raise ValueError(f'{old:#x} is not the id list size')
@@ -138,9 +138,10 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
     if found != [fourcc(text) for text in lobby['list']['stock_ids']]:
         raise ValueError(f"0x{session_list:08X}: the session's stock id list is not {lobby['list']['stock_ids']}")
     settings = json.loads((KIT / lobby['list']['settings']).read_text(encoding='utf-8'))
-    ids = lobby['list']['stock_ids'] + [option['id'] for option in settings['options']]
-    if len(ids) != lobby['rows']:
-        raise ValueError(f"{len(ids)} options for {lobby['rows']} rows")
+    ids = lobby['list']['stock_ids'] + [option['id'] for option in settings['options'] + settings['stonewall']]
+    shown = lobby['shown_rows']
+    if len(ids) != lobby['rows'] or ids[shown:] != [option['id'] for option in settings['stonewall']]:
+        raise ValueError(f"{len(ids)} options for {lobby['rows']} rows, the first {shown} of the ordinary lobby")
 
     cave_rva = pe.OPTIONAL_HEADER.SizeOfImage
     cave_size, list_offset = int(config['section']['virtual_size'], 16), int(lobby['list']['offset'], 16)
@@ -149,7 +150,10 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
     template = '\n'.join((KIT / path).read_text(encoding='ascii') for path in config['templates'])
     imports = {name: int(slot, 16) for name, slot in config['imports'].items()}
     constants = {'rows': lobby['rows'], 'stock_rows': lobby['stock_rows'], 'module_options': lobby['module_options'],
-                 **{h['name']: layout[h['name']] for h in lobby['holders']}}
+                 **{h['name']: layout[h['name']] for h in lobby['holders']},
+                 # The rows past the ordinary lobby's: how many, and where their labels and dropdowns begin.
+                 'second_rows': lobby['rows'] - shown, 'labels_to_texts': layout['texts'] - layout['labels'],
+                 **{f"second_{h['name']}": layout[h['name']] + shown * int(h['size'], 16) for h in lobby['holders']}}
     code, placed = assemble(routines(template), cave, list_offset, {**imports, 'net_library': cave + library_offset}, constants)
     id_list = struct.pack(f'<{len(ids)}I', *(fourcc(text) for text in ids))
     body = code + b'\xCC' * (list_offset - len(code)) + id_list

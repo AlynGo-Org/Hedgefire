@@ -60,7 +60,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_sniper_spotter.scar",
-      "sha256": "6b8a763853ea378b4e2526ddb7e8bcecc6ee6d089196cf9ca52e3aa5449f3126"
+      "sha256": "37c85d95736ff931d92157affe0ec0878b9097a9d133381a9c924591662c59c9"
     },
     {
       "file": "Data/scar/scarutil.scar",

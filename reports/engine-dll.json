@@ -1,35 +1,51 @@
 {
   "stock_sha256": "ccd48859a1d8167d6a0e0f7f4d27b3218e36ae7629808f36d04f829651854436",
   "output": "Hedgefire/HedgefireMod.dll",
-  "output_sha256": "eac0f3eed4c21d1572774c3293adc6ac984638119868c6cd1e950e017c70bfac",
-  "output_bytes": 7119872,
-  "version": 9,
+  "output_sha256": "a20637e40a4789d88cee16f61d586c75f511d0622d834395c245b34e56288154",
+  "output_bytes": 7121920,
+  "version": 10,
   "section_va": "0x10665000",
-  "data_section_va": "0x10666000",
-  "relocations": 227076,
+  "data_section_va": "0x10667000",
+  "relocations": 227084,
   "symbols": {
-    "name_add_retreat_point": "0x106662CC",
-    "name_clear_retreat_points": "0x106662AC",
-    "name_hfcm": "0x1066628C",
-    "name_hfin": "0x10666234",
-    "name_hfio": "0x10666250",
-    "name_hfpc": "0x10666218",
-    "name_hfrs": "0x10666270",
-    "name_press_ability": "0x106666F4",
-    "options": "0x10666000",
-    "retreat_chosen": "0x106666F0",
-    "retreat_count": "0x106662E8",
-    "retreat_owner": "0x106662EC",
-    "retreat_points": "0x106662F0",
-    "sender": "0x1066670C",
-    "tickers": "0x10666200",
-    "value_hfcm": "0x106661FC",
-    "value_hfin": "0x106661F0",
-    "value_hfio": "0x106661F4",
-    "value_hfpc": "0x106661EC",
-    "value_hfrs": "0x106661F8",
-    "values": "0x106661EC",
-    "values_by_index": "0x106661D0"
+    "name_add_retreat_point": "0x10667558",
+    "name_clear_retreat_points": "0x10667538",
+    "name_hfcm": "0x106673F0",
+    "name_hfin": "0x10667398",
+    "name_hfio": "0x106673B4",
+    "name_hfpc": "0x1066737C",
+    "name_hfrs": "0x106673D4",
+    "name_press_ability": "0x10667980",
+    "name_swen": "0x10667434",
+    "name_swev": "0x10667514",
+    "name_swin": "0x106674C8",
+    "name_swne": "0x1066747C",
+    "name_swpr": "0x106674A0",
+    "name_swst": "0x10667458",
+    "name_swwv": "0x10667410",
+    "name_swxi": "0x106674EC",
+    "options": "0x10667000",
+    "retreat_chosen": "0x1066797C",
+    "retreat_count": "0x10667574",
+    "retreat_owner": "0x10667578",
+    "retreat_points": "0x1066757C",
+    "sender": "0x10667998",
+    "tickers": "0x10667364",
+    "value_hfcm": "0x10667340",
+    "value_hfin": "0x10667334",
+    "value_hfio": "0x10667338",
+    "value_hfpc": "0x10667330",
+    "value_hfrs": "0x1066733C",
+    "value_swen": "0x10667348",
+    "value_swev": "0x10667360",
+    "value_swin": "0x10667358",
+    "value_swne": "0x10667350",
+    "value_swpr": "0x10667354",
+    "value_swst": "0x1066734C",
+    "value_swwv": "0x10667344",
+    "value_swxi": "0x1066735C",
+    "values": "0x10667330",
+    "values_by_index": "0x10667314"
   },
   "options": [
     {
@@ -89,6 +105,46 @@
     },
     {
       "id": "HFCM",
+      "values": 2,
+      "default": 0
+    },
+    {
+      "id": "SWWV",
+      "values": 4,
+      "default": 1
+    },
+    {
+      "id": "SWEN",
+      "values": 2,
+      "default": 0
+    },
+    {
+      "id": "SWST",
+      "values": 4,
+      "default": 0
+    },
+    {
+      "id": "SWNE",
+      "values": 3,
+      "default": 1
+    },
+    {
+      "id": "SWPR",
+      "values": 3,
+      "default": 1
+    },
+    {
+      "id": "SWIN",
+      "values": 3,
+      "default": 1
+    },
+    {
+      "id": "SWXI",
+      "values": 4,
+      "default": 0
+    },
+    {
+      "id": "SWEV",
       "values": 2,
       "default": 0
     }
@@ -160,7 +216,7 @@
     {
       "name": "reset_options",
       "va": "0x10665380",
-      "bytes": 49,
+      "bytes": 43,
       "anchor": 6,
       "register": "eax"
     },
@@ -202,7 +258,7 @@
     {
       "name": "register_getters",
       "va": "0x10665480",
-      "bytes": 607,
+      "bytes": 596,
       "anchor": 5,
       "register": "stack"
     },
@@ -282,6 +338,76 @@
       "bytes": 32,
       "anchor": 10,
       "register": "ecx"
+    },
+    {
+      "name": "reset_stonewall",
+      "va": "0x10666000",
+      "bytes": 99,
+      "anchor": 6,
+      "register": "eax"
+    },
+    {
+      "name": "get_swwv",
+      "va": "0x10666080",
+      "bytes": 13,
+      "anchor": 5,
+      "register": "eax"
+    },
+    {
+      "name": "get_swen",
+      "va": "0x106660A0",
+      "bytes": 13,
+      "anchor": 5,
+      "register": "eax"
+    },
+    {
+      "name": "get_swst",
+      "va": "0x106660C0",
+      "bytes": 13,
+      "anchor": 5,
+      "register": "eax"
+    },
+    {
+      "name": "get_swne",
+      "va": "0x106660E0",
+      "bytes": 13,
+      "anchor": 5,
+      "register": "eax"
+    },
+    {
+      "name": "get_swpr",
+      "va": "0x10666100",
+      "bytes": 13,
+      "anchor": 5,
+      "register": "eax"
+    },
+    {
+      "name": "get_swin",
+      "va": "0x10666120",
+      "bytes": 13,
+      "anchor": 5,
+      "register": "eax"
+    },
+    {
+      "name": "get_swxi",
+      "va": "0x10666140",
+      "bytes": 13,
+      "anchor": 5,
+      "register": "eax"
+    },
+    {
+      "name": "get_swev",
+      "va": "0x10666160",
+      "bytes": 13,
+      "anchor": 5,
+      "register": "eax"
+    },
+    {
+      "name": "register_stonewall",
+      "va": "0x10666180",
+      "bytes": 607,
+      "anchor": 8,
+      "register": "stack"
     }
   ],
   "sites": [

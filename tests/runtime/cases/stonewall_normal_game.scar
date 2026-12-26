@@ -1,0 +1,106 @@
+-- Stonewall: what Hedgefire gives the normal game holds here too (docs/stonewall.md): a special building repaired from inside by engineers with
+-- the Structure Repair Kit, men brought back beside it and beside the headquarters, a retreat to the nearest of them, the crates of a reward,
+-- and no base to build: the engineers' first build menu is shown once.
+--
+--   python scripts/run-runtime-test.py stonewall_normal_game --map stonewall_boucamps_town --race allies --enemy-race axis --speed 4
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 900
+
+HedgefireSW_Override = HedgefireSW_Override or {}
+HedgefireSW_Override.stay = true
+
+local SW, DATA = HedgefireSW, HedgefireSW_Data
+local me = Game_GetLocalPlayer()
+local KIT, CREW = BP_GetUpgradeBlueprint("upgrade/hedgefire_structure_repair_kit.lua"), BP_GetUpgradeBlueprint("upgrade/hedgefire_repair_crew.lua")
+local TOGGLE = BP_GetAbilityBlueprint("abilities/hedgefire_structure_repair_converted.lua")
+local side = DATA.sides[SW.race]
+local ENGINEERS, RIFLES = SW.Squad(side.units[1].squad), SW.Squad(side.units[2].squad)
+local steps, seen = {}, {}
+local function add(name, wait, run) table.insert(steps, {name = name, wait = wait, run = run}) end
+local function await(name, timeout, poll) table.insert(steps, {name = name, wait = 1, timeout = timeout, poll = poll}) end
+local function group(name) local sg = SGroup_CreateIfNotFound(name) return sg end
+local function one(name) return SGroup_GetSpawnedSquadAt(group(name), 1) end
+local function resources() return Player_GetResource(me, RT_Manpower) + Player_GetResource(me, RT_Munition) + Player_GetResource(me, RT_Fuel) end
+local bank
+local function building() return EGroup_GetSpawnedEntityAt(bank.group, 1) end
+
+add("start", 1, function() TZ_Log("info", "start") end)
+add("set-up", 3, function()
+	SW.next_at = SW.time + 100000
+	Player_CompleteUpgrade(me, SW.Upgrade(side.roles.engineer.file))
+	Player_SetResource(me, RT_Manpower, 2000) Player_SetResource(me, RT_Munition, 500)
+	for i = 1, table.getn(SW.town) do if SW.town[i].id == "bank" then bank = SW.town[i] end end
+	Util_CreateSquads(me, group("sg_engineers"), ENGINEERS, SW.At(SW.Toward(bank.place, SW.map.centre, 14)), nil, 1)
+	Cmd_InstantGarrison(group("sg_engineers"), bank.group, true)
+end)
+await("the bank is converted", 15, function() return EGroup_HasUpgrade(bank.group, SW.Upgrade(SW.CONVERT), ANY) end)
+add("the kit", 1, function() Cmd_InstantUpgrade(group("sg_engineers"), KIT) end)
+await("the crew marks the bank", 10, function() return Entity_HasUpgrade(building(), CREW) end)
+add("damaged", 1, function() Entity_SetHealth(building(), 0.6) end)
+add("before the order", 2, function() seen.health = Entity_GetHealth(building()) Cmd_Ability(bank.group, TOGGLE) end)
+-- What each link says when the health does not rise: the order inside, and how far from the middle of the house the squad stands.
+local ORDER = BP_GetSlotItemBlueprint("slot_item/hedgefire_repair_order.lua")
+add("the order inside", 3, function()
+	local squad = one("sg_engineers")
+	TZ_Check("the squad inside is ordered to repair", Squad_GetNumSlotItem(squad, ORDER) > 0, string.format("%d orders, %.1f m from the middle, health %.0f", Squad_GetNumSlotItem(squad, ORDER),
+		SW.Distance(SW.Place(Squad_GetPosition(squad)), SW.Place(Entity_GetPosition(building()))), Entity_GetHealth(building())))
+end)
+add("repaired from inside", 10, function()
+	local gained = Entity_GetHealth(building()) - seen.health
+	TZ_Check("engineers inside repair the bank", gained > 25, string.format("%.0f hit points in 13 s", gained))
+	Misc_SelectEntity(building())
+	Camera_FocusOnPosition(Entity_GetPosition(building()), false)
+end)
+add("its panel", 2, function() TZ_Capture("bank") end)
+-- Men back beside the headquarters.
+add("a squad short of men", 1, function()
+	Util_CreateSquads(me, group("sg_short"), RIFLES, SW.At(SW.players[1].home), nil, 1)
+end)
+add("two fall", 2, function()
+	local squad = one("sg_short")
+	seen.men = Squad_Count(squad)
+	Entity_Kill(Squad_EntityAt(squad, 0)) Entity_Kill(Squad_EntityAt(squad, 1))
+end)
+add("reinforce", 2, function()
+	TZ_Log("info", "men " .. Squad_Count(one("sg_short")) .. " of " .. seen.men)
+	Cmd_ReinforceUnit(group("sg_short"), 1) Cmd_ReinforceUnit(group("sg_short"), 1)
+end)
+await("the men are back", 60, function() return Squad_Count(one("sg_short")) == seen.men end)
+-- A retreat to the nearer place that reinforces: the squad stands beside the bank, away from the headquarters.
+add("beside the bank", 1, function()
+	seen.from = SW.Toward(bank.place, SW.map.centre, -45)
+	Util_CreateSquads(me, group("sg_retreat"), RIFLES, SW.At(seen.from), nil, 1)
+end)
+add("retreat", 3, function() seen.start = SW.Place(Squad_GetPosition(one("sg_retreat"))) Cmd_Retreat(group("sg_retreat")) end)
+add("it runs", 3, function() TZ_Check("the squad retreats", Squad_IsRetreating(one("sg_retreat")), string.format("from %.0f,%.0f", seen.start[1], seen.start[2])) end)
+await("it has arrived", 60, function() return not Squad_IsRetreating(one("sg_retreat")) end)
+add("where it went", 1, function()
+	local here = SW.Place(Squad_GetPosition(one("sg_retreat")))
+	local bank_far, home_far = SW.Distance(here, bank.place), SW.Distance(here, SW.players[1].home)
+	TZ_Check("the retreat ends at the nearer of the two", bank_far < 30 or home_far < 30, string.format("%.0f m from the bank, %.0f m from the headquarters", bank_far, home_far))
+end)
+-- The crates of a reward.
+add("the reward", 1, function() seen.resources = resources() seen.at = World_GetGameTime() SW.OfferRewards() Camera_FocusOnPosition(SW.At(SW.map.centre), false) end)
+add("crates in the air", 12, function() TZ_Capture("crates") end)
+add("crates on the ground", 14, function()
+	local around = EGroup_CreateIfNotFound("eg_around") EGroup_Clear(around)
+	World_GetEntitiesNearPoint(me, around, SW.At(SW.map.centre), 45, OT_Neutral)
+	local names, crates = {}, 0
+	for i = 1, EGroup_CountSpawned(around) do
+		local name = string.gsub(BP_GetName(Entity_GetBlueprint(EGroup_GetSpawnedEntityAt(around, i))), "^.*[\\/]", "")
+		if string.find(name, "crate") or string.find(name, "supply") or string.find(name, "resource") or string.find(name, "drop") then crates = crates + 1 names[name] = (names[name] or 0) + 1 seen.crate = SW.Place(Entity_GetPosition(EGroup_GetSpawnedEntityAt(around, i))) end
+	end
+	local text = ""
+	for name, count in pairs(names) do text = text .. " " .. name .. " x" .. count end
+	TZ_Check("crates lie in the town", crates > 0, text)
+	TZ_Capture("crates-down")
+end)
+-- No base to build: the engineers' panel, their first menu open.
+add("the builders", 1, function()
+	Util_CreateSquads(me, group("sg_builders"), ENGINEERS, SW.At(SW.players[1].home), nil, 1)
+end)
+add("select them", 2, function() Misc_SelectSquad(one("sg_builders"), true) Camera_FocusOnPosition(SW.At(SW.players[1].home), false) end)
+add("their panel", 2, function() TZ_Capture("builders") end)
+add("the end", 2, function() TZ_Check("no part of the scripts failed", SW.errors == 0, SW.errors .. " " .. tostring(SW.last_error)) end)
+TZ_Run(steps)

@@ -304,9 +304,9 @@
       "written_by": "its own build (it applies scripts/lib/crew-flight.js)"
     }
   ],
-  "squads": 162,
+  "squads": 180,
   "capture_squads": 8,
-  "without_retreat": 122,
+  "without_retreat": 133,
   "scar": {
     "module": "Data/scar/hedgefire_crew_flight.scar",
     "import": "import(\"hedgefire_crew_flight.scar\")",
@@ -405,7 +405,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_crew_flight.scar",
-      "sha256": "c0171858895baf206aef30b84d7205ca2486e5f88346e2cc3c204b8d52aae8bc"
+      "sha256": "3e682a2bd510de825a99c0da094d859f30fd549309a5aec08280b422541fa80e"
     },
     {
       "file": "Data/scar/scarutil.scar",

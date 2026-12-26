@@ -1476,6 +1476,51 @@ build_menu_commands =
 	}
 }
 
+function make_squad_menu_commands(target_, menu_index_)
+
+	return
+	{
+		{
+			bind = "production_repeat",
+			target = target_,
+			type = "squad",
+			group = "command_panel",
+			menu_index = menu_index_,
+			uilist =
+			{
+				command_buttons[1],
+				command_buttons[2],
+				command_buttons[3],
+				command_buttons[4],
+				command_buttons[5],
+				command_buttons[6],
+				command_buttons[7],
+				command_buttons[8],
+				command_buttons[10],
+				command_buttons[11],
+				command_buttons[12],
+			},
+			content =
+			{
+				{ bind = "production_button",
+					hover_texture = { file = "", art = "icon_hover" },
+					disabled_texture = { file = "", art = "icon_disabled" },
+					tt = tt_help_box },
+			},
+		},
+
+		{
+			bind = "menu_cancel", ui = command_buttons_row3[1], hk = "escape",
+			texture = { file = "commands/icon_command_back", art = "icon" },
+			disabled_texture = { file = "commands/icon_command_back", art = "icon_disabled" },
+			hover_texture = { file = "commands/icon_command_back_hover", art = "icon_hover" },
+			tt = tooltip_desc("$40881", "$40882"),
+		}
+
+	}
+
+end
+
 function make_veterancy_menu_commands(target_)
 
 	return
@@ -1657,6 +1702,41 @@ entity_commands =
 		tt = tooltip_desc("$40890", "$40891"),
 	},
 
+	-- the unit pages of the Operations modes (Hedgefire: docs/stonewall.md)
+	{ bind = "squad_production_menu_button", name = "entity_squad_production_menu_button_01",
+		disabled_texture = { file = "", art = "icon_disabled" }, ui = command_buttons[1],
+		submenu = "build_submenu_squads_01", menu_index = 1, tt = tt_help_box },
+	{ bind = "squad_production_menu_button", name = "entity_squad_production_menu_button_02",
+		disabled_texture = { file = "", art = "icon_disabled" }, ui = command_buttons[2],
+		submenu = "build_submenu_squads_02", menu_index = 2, tt = tt_help_box },
+	{ bind = "squad_production_menu_button", name = "entity_squad_production_menu_button_03",
+		disabled_texture = { file = "", art = "icon_disabled" }, ui = command_buttons[3],
+		submenu = "build_submenu_squads_03", menu_index = 3, tt = tt_help_box },
+	{ bind = "squad_production_menu_button", name = "entity_squad_production_menu_button_04",
+		disabled_texture = { file = "", art = "icon_disabled" }, ui = command_buttons[4],
+		submenu = "build_submenu_squads_04", menu_index = 4, tt = tt_help_box },
+	{ bind = "squad_production_menu_button", name = "entity_squad_production_menu_button_05",
+		disabled_texture = { file = "", art = "icon_disabled" }, ui = command_buttons[5],
+		submenu = "build_submenu_squads_05", menu_index = 5, tt = tt_help_box },
+	{ bind = "squad_production_menu_button", name = "entity_squad_production_menu_button_06",
+		disabled_texture = { file = "", art = "icon_disabled" }, ui = command_buttons[6],
+		submenu = "build_submenu_squads_06", menu_index = 6, tt = tt_help_box },
+	{ bind = "squad_production_menu_button", name = "entity_squad_production_menu_button_07",
+		disabled_texture = { file = "", art = "icon_disabled" }, ui = command_buttons[7],
+		submenu = "build_submenu_squads_07", menu_index = 7, tt = tt_help_box },
+	{ bind = "squad_production_menu_button", name = "entity_squad_production_menu_button_08",
+		disabled_texture = { file = "", art = "icon_disabled" }, ui = command_buttons[8],
+		submenu = "build_submenu_squads_08", menu_index = 8, tt = tt_help_box },
+	{ bind = "squad_production_menu_button", name = "entity_squad_production_menu_button_09",
+		disabled_texture = { file = "", art = "icon_disabled" }, ui = command_buttons[9],
+		submenu = "build_submenu_squads_09", menu_index = 9, tt = tt_help_box },
+	{ bind = "squad_production_menu_button", name = "entity_squad_production_menu_button_10",
+		disabled_texture = { file = "", art = "icon_disabled" }, ui = command_buttons[10],
+		submenu = "build_submenu_squads_10", menu_index = 10, tt = tt_help_box },
+	{ bind = "squad_production_menu_button", name = "entity_squad_production_menu_button_11",
+		disabled_texture = { file = "", art = "icon_disabled" }, ui = command_buttons[11],
+		submenu = "build_submenu_squads_11", menu_index = 11, tt = tt_help_box },
+
 	-- build menu
 	{ 
 		bind = "build_menu_repeat",
@@ -1761,6 +1841,17 @@ taskbar_entity_cmd_panel =
 		bind = "modal_switch",
 		build_menu_modal = build_menu_commands,
 		build_veteran_squads = make_veterancy_menu_commands("entity"),
+		build_submenu_squads_01 = make_squad_menu_commands("entity", 1),
+		build_submenu_squads_02 = make_squad_menu_commands("entity", 2),
+		build_submenu_squads_03 = make_squad_menu_commands("entity", 3),
+		build_submenu_squads_04 = make_squad_menu_commands("entity", 4),
+		build_submenu_squads_05 = make_squad_menu_commands("entity", 5),
+		build_submenu_squads_06 = make_squad_menu_commands("entity", 6),
+		build_submenu_squads_07 = make_squad_menu_commands("entity", 7),
+		build_submenu_squads_08 = make_squad_menu_commands("entity", 8),
+		build_submenu_squads_09 = make_squad_menu_commands("entity", 9),
+		build_submenu_squads_10 = make_squad_menu_commands("entity", 10),
+		build_submenu_squads_11 = make_squad_menu_commands("entity", 11),
 		basic_modal = basic_modal_commands,
 		confirm_retire_modal = confirm_retire_modal_commands,
 		other = entity_commands,
@@ -1812,6 +1903,17 @@ taskbar_hold_cmd_panel =
 				bind = "modal_switch",
 				build_menu_modal = build_menu_commands,
 				build_veteran_squads = make_veterancy_menu_commands("entity"),
+				build_submenu_squads_01 = make_squad_menu_commands("entity", 1),
+				build_submenu_squads_02 = make_squad_menu_commands("entity", 2),
+				build_submenu_squads_03 = make_squad_menu_commands("entity", 3),
+				build_submenu_squads_04 = make_squad_menu_commands("entity", 4),
+				build_submenu_squads_05 = make_squad_menu_commands("entity", 5),
+				build_submenu_squads_06 = make_squad_menu_commands("entity", 6),
+				build_submenu_squads_07 = make_squad_menu_commands("entity", 7),
+				build_submenu_squads_08 = make_squad_menu_commands("entity", 8),
+				build_submenu_squads_09 = make_squad_menu_commands("entity", 9),
+				build_submenu_squads_10 = make_squad_menu_commands("entity", 10),
+				build_submenu_squads_11 = make_squad_menu_commands("entity", 11),
 				basic_modal = basic_modal_commands,
 				confirm_retire_modal = confirm_retire_modal_commands,
 				other =

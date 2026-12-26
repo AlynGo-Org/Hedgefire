@@ -11,7 +11,7 @@ const lib = require('./rgd-edit');
 const RACES = {allies: 'allied_rifle_company', allies_commonwealth: 'allied_commonwealth', axis: 'axis_infantry_company', axis_panzer_elite: 'axis_panzer_elite'};
 const ROOTS = [lib.source, lib.vanilla];
 // The campaign's and other modes' files, the captured weapons' crews, what only shows another page or face.
-const SKIP = /_sp_|\/sp_|_sp\.|\/sp\/|trun_|_trun|villers_|la_fiere|campaign|stonne|hells_highway|caen|_wreck|test_|noreqs|starting|heavy_weapon_capture|hq_\d/;
+const SKIP = /_sp_|\/sp_|_sp\.|\/sp\/|trun_|_trun|villers_|la_fiere|campaign|stonne|hells_highway|caen|_wreck|test_|noreqs|starting|heavy_weapon_capture|hq_\d|hedgefire_sw_/;
 const MARKS = /weapons_page|hedgefire_weapon|hedgefire_drop|hedgefire_squad|_remove\b|_remove_|submenue|facing_|lock_out|antispam|garrison|_setup|_unsetup|_mark\b|toggle_off/;
 const SKIP_FIELDS = /requirement|rebuilt_squad|retreat_building|type_name|ambient_building|modifiers/;
 

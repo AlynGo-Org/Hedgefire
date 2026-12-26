@@ -6,10 +6,8 @@ verification; what is built is listed in [`changes.md`](changes.md).
 
 ## Stonewall (asked 2026-12-25)
 
-More and more varied waves, varied incomes, four new maps, and soldiers and vehicles as hard to kill
-as in a normal match. Researched; the owner has decided the maps, the health and that the rest is set
-in the lobby, and brings more ideas before the design is closed: [stonewall.md](stonewall.md). First of
-all, Stonewall does not start under Hedgefire today (a black screen).
+Built on 2026-12-26 in one run and tested by the agent in the game ([stonewall.md](stonewall.md)); left: the owner's own play, a LAN match with several
+people, and the balance as people feel it. Its rulings for the owner to review: [the plan](plans/2026-12-26-stonewall.md#rulings).
 
 ## Batch of 2026-12-05
 

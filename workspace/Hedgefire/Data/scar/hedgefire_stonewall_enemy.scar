@@ -1,0 +1,299 @@
+----------------------------------------------------------------------------------------------------
+-- Stonewall: what each squad of the enemy does (docs/stonewall.md). The enemy player's own AI is off;
+-- every squad has a record in SW.force (keyed by its game ID, made by SW.Enter) with its role:
+--   assault  goes in by its road, attacking what it meets, then to its goal
+--   sapper   the same, but its goal is a building; as a boss or late in the battle it sets charges
+--   sneak    walks in without a fight and sets charges at a special building
+--   drive    a vehicle: by the road, then hunts what is near, then its goal
+--   charge   a tank of the spearhead: drives past everything to one building
+--   stand    machine guns, guns with a crew, snipers: set up short of the goal, facing it
+--   battery  mortars and rocket launchers: stay at the range of their barrage
+--   siege    a battery outside the town, which does not come nearer; guard, command: stay with it
+-- One quarter of the squads is looked at every second. Throws, shots and barrages are the squad's own
+-- abilities, at the ranges of its own files.
+----------------------------------------------------------------------------------------------------
+
+local SW = HedgefireSW
+local DATA = HedgefireSW_Data
+
+local SLICE = 4
+local CHARGES_FROM = 12 -- the wave from which plain sappers set charges
+local PATIENCE = 240 -- seconds after which a squad that stands off goes in: no wave ends in a stalemate
+local GOES_IN = {stand = true, battery = true}
+
+-- What stands in the town: special buildings and headquarters, {group, place, kind}.
+function SW.Targets()
+	local list = {}
+	for i = 1, table.getn(SW.town) do
+		local one = SW.town[i]
+		if not one.gone and one.owner ~= nil and not EGroup_IsEmpty(one.group) then table.insert(list, one) end
+	end
+	for i = 1, SW.count do
+		local player = SW.players[i]
+		if not player.fallen and not EGroup_IsEmpty(player.hq) then table.insert(list, {group = player.hq, place = player.home, kind = "headquarters"}) end
+	end
+	return list
+end
+
+-- A squad's goal: most take what lies nearest to their gate, the others anything; it is kept until it falls.
+local function goal_of(record, here)
+	if record.goal ~= nil and not EGroup_IsEmpty(record.goal.group) then return record.goal end
+	local targets = SW.Targets()
+	if table.getn(targets) == 0 then return nil end
+	if SW.Chance(40) then
+		record.goal = SW.Pick(targets)
+	else
+		local best, near = nil, nil
+		for i = 1, table.getn(targets) do
+			local far = SW.Distance(here, targets[i].place)
+			if near == nil or far < near then best, near = targets[i], far end
+		end
+		record.goal = best
+	end
+	return record.goal
+end
+
+-- The next stretch of the road; false once the squad is through its gate. A squad that does not come forward for half a minute and
+-- does not fight takes the next point.
+local function follow(squad, record, here, reach, fighting)
+	if record.way == nil then return false end
+	local points = SW.map.ways[record.way].points
+	local count = table.getn(points)
+	if record.step > count then return false end
+	local busy = Squad_IsAttacking(squad, 3)
+	if record.seen == nil or SW.Distance(here, record.seen) > 6 or busy then record.seen, record.seen_at = here, SW.time end
+	if SW.Distance(here, points[record.step]) < reach or SW.time - record.seen_at > 30 then
+		record.step = record.step + 1
+		record.seen_at = SW.time
+		if record.step > count then return false end
+	end
+	if record.sent ~= record.step or (SW.time >= (record.again or 0) and not busy) then
+		local spot = SW.At(SW.Near(points[record.step], 5))
+		if fighting then Cmd_AttackMove(SW.Group(squad), spot) else Cmd_Move(SW.Group(squad), spot) end
+		record.sent = record.step
+		record.again = SW.time + 15
+	end
+	record.next = SW.time + 2
+	return true
+end
+
+local function attack_to(squad, record, place, pause)
+	Cmd_AttackMove(SW.Group(squad), SW.At(place))
+	record.next = SW.time + (pause or 12)
+end
+
+-- Charges on a building: set, then fired after `fuse` seconds, if the sappers were not driven off before they were set.
+local FUSE = 16
+local function set_charges(squad, record, goal)
+	if record.charge ~= nil then
+		if SW.time >= record.charge then
+			record.charge = nil
+			if not EGroup_IsEmpty(goal.group) then Cmd_DetonateDemolitions(SW.enemy, goal.group) end
+			record.next = SW.time + 6
+		end
+		return true
+	end
+	local building = EGroup_GetSpawnedEntityAt(goal.group, 1)
+	if not Entity_SupportsDemolition(building) then return false end
+	Cmd_SetDemolitions(SW.Group(squad), goal.group, true)
+	record.charge = SW.time + FUSE
+	record.next = SW.time + 2
+	UI_CreateMinimapBlip(SW.At(goal.place), FUSE, BT_DefendHerePing)
+	return true
+end
+
+local ROLES = {}
+
+function ROLES.assault(squad, record, here)
+	if follow(squad, record, here, 14, true) then return end
+	local near = SW.NearestDefender(here, 38)
+	if near ~= nil then return attack_to(squad, record, near.place, 10) end
+	local goal = goal_of(record, here)
+	if goal == nil then return attack_to(squad, record, SW.map.centre) end
+	if SW.Distance(here, goal.place) > 24 then return attack_to(squad, record, SW.Near(goal.place, 10)) end
+	Cmd_Attack(SW.Group(squad), goal.group)
+	record.next = SW.time + 15
+end
+
+function ROLES.sapper(squad, record, here)
+	if follow(squad, record, here, 14, true) then return end
+	local goal = goal_of(record, here)
+	if goal == nil then return attack_to(squad, record, SW.map.centre) end
+	if SW.Distance(here, goal.place) > 22 then return attack_to(squad, record, SW.Near(goal.place, 8), 8) end
+	if (record.mark == "boss" or SW.wave.number >= CHARGES_FROM) and set_charges(squad, record, goal) then return end
+	Cmd_Attack(SW.Group(squad), goal.group)
+	record.next = SW.time + 15
+end
+
+function ROLES.sneak(squad, record, here)
+	if record.goal == nil then
+		local open = {}
+		for i = 1, table.getn(SW.town) do if not SW.town[i].gone then table.insert(open, SW.town[i]) end end
+		record.goal = table.getn(open) > 0 and SW.Pick(open) or nil
+	end
+	if follow(squad, record, here, 14, false) then return end
+	local goal = goal_of(record, here)
+	if goal == nil then return attack_to(squad, record, SW.map.centre) end
+	if SW.Distance(here, goal.place) > 20 then
+		Cmd_Move(SW.Group(squad), SW.At(SW.Near(goal.place, 6)))
+		record.next = SW.time + 6
+		return
+	end
+	if not set_charges(squad, record, goal) then record.role = "assault" end
+end
+
+function ROLES.drive(squad, record, here)
+	if follow(squad, record, here, 20, true) then return end
+	local near = SW.NearestDefender(here, 55)
+	if near ~= nil then return attack_to(squad, record, near.place, 12) end
+	local goal = goal_of(record, here)
+	if goal == nil then return attack_to(squad, record, SW.map.centre) end
+	if SW.Distance(here, goal.place) > 40 then return attack_to(squad, record, SW.Near(goal.place, 14)) end
+	Cmd_Attack(SW.Group(squad), goal.group)
+	record.next = SW.time + 14
+end
+
+function ROLES.charge(squad, record, here)
+	-- The whole spearhead has one goal, the building nearest to its gate.
+	if SW.boss ~= nil and SW.boss.goal == nil then
+		local points = SW.map.ways[SW.boss.way].points
+		SW.boss.goal = goal_of({}, points[table.getn(points)])
+	end
+	if record.goal == nil and SW.boss ~= nil then record.goal = SW.boss.goal end
+	if follow(squad, record, here, 24, false) then return end
+	local goal = goal_of(record, here)
+	if goal == nil then return ROLES.drive(squad, record, here) end
+	if SW.Distance(here, goal.place) > 38 then
+		Cmd_Move(SW.Group(squad), SW.At(SW.Near(goal.place, 16)))
+		record.next = SW.time + 6
+		return
+	end
+	Cmd_Attack(SW.Group(squad), goal.group)
+	record.next = SW.time + 16
+end
+
+-- Set up `far` metres short of the goal, facing it; nearer once nobody has been in reach for `patience` seconds.
+local function set_up(squad, record, here, far, patience)
+	local goal = goal_of(record, here)
+	local face = goal ~= nil and goal.place or SW.map.centre
+	record.far = record.far or far
+	if record.post == nil or (SW.time >= record.moved and SW.NearestDefender(here, 60) == nil) then
+		if record.post ~= nil then record.far = math.max(18, record.far - 14) end
+		record.post = SW.Distance(here, face) > record.far and SW.Near(SW.Toward(face, here, record.far), 5) or here
+		record.moved = SW.time + patience
+		Cmd_Move(SW.Group(squad), SW.At(record.post), false, nil, SW.At(face))
+	end
+	record.next = SW.time + 5
+end
+
+function ROLES.stand(squad, record, here)
+	if record.post == nil then
+		local goal = goal_of(record, here)
+		local short = goal ~= nil and SW.Distance(here, goal.place) < 46
+		if not short and SW.NearestDefender(here, 40) == nil and follow(squad, record, here, 14, true) then return end
+	end
+	set_up(squad, record, here, 36, 35)
+end
+
+function ROLES.battery(squad, record, here)
+	if record.post == nil then
+		local range = 70
+		for i = 1, table.getn(record.uses) do if record.uses[i].use == "area" then range = math.min(110, record.uses[i].range * 0.8) end end
+		local goal = goal_of(record, here)
+		record.range = range
+		if (goal == nil or SW.Distance(here, goal.place) > range) and follow(squad, record, here, 14, true) then return end
+	end
+	set_up(squad, record, here, math.max(30, record.range or 60), 60)
+end
+
+-- At the camp outside the town: the second place of the road.
+local function camp(squad, record, here, spread)
+	if record.post == nil then
+		local points = SW.map.ways[record.way or 1].points
+		record.post = record.camp or SW.Near(points[2] or points[1], spread)
+		Cmd_AttackMove(SW.Group(squad), SW.At(record.post))
+		record.again = SW.time + 25
+	elseif SW.time >= record.again and SW.Distance(here, record.post) > 14 and not Squad_IsAttacking(squad, 4) then
+		Cmd_AttackMove(SW.Group(squad), SW.At(record.post))
+		record.again = SW.time + 25
+	end
+	record.next = SW.time + 4
+end
+function ROLES.siege(squad, record, here) camp(squad, record, here, 9) end
+function ROLES.guard(squad, record, here)
+	camp(squad, record, here, 16)
+end
+function ROLES.command(squad, record, here) camp(squad, record, here, 7) end
+
+-- Where most of the defenders stand together, `from` to `to` metres away.
+function SW.Cluster(here, from, to)
+	local best, most = nil, 0
+	for i = 1, table.getn(SW.defence) do
+		local place = SW.defence[i].place
+		local far = SW.Distance(here, place)
+		if far >= from and far <= to then
+			local count = 1
+			for n = 1, table.getn(SW.defence) do if n ~= i and SW.Distance(place, SW.defence[n].place) < 14 then count = count + 1 end end
+			if count > most then best, most = place, count end
+		end
+	end
+	return best, most
+end
+
+-- One of the squad's own abilities, when something is in its reach; true when it was ordered.
+local function use_ability(squad, record, here)
+	if table.getn(record.uses) == 0 or SW.time < (record.rest or 0) then return false end
+	for i = 1, table.getn(record.uses) do
+		local use = record.uses[i]
+		record.ready = record.ready or {}
+		if SW.time >= (record.ready[i] or 0) then
+			local done = false
+			if use.use == "men" then
+				local one, far = SW.NearestDefender(here, use.range + 2, "men")
+				if one ~= nil and far > 5 and SW.Chance(60) then Cmd_Ability(SW.Group(squad), SW.Ability(use.file), SW.At(one.place), nil, true) done = true end
+			elseif use.use == "vehicle" then
+				local one = SW.NearestDefender(here, use.range + 2, "vehicle")
+				if one ~= nil then
+					SGroup_Clear(SW.sg_target)
+					SGroup_Add(SW.sg_target, one.squad)
+					Cmd_Ability(SW.Group(squad), SW.Ability(use.file), SW.sg_target, nil, true)
+					done = true
+				end
+			elseif use.use == "building" then
+				local goal = record.goal
+				if goal ~= nil and not EGroup_IsEmpty(goal.group) and SW.Distance(here, goal.place) <= use.range + 8 then Cmd_Ability(SW.Group(squad), SW.Ability(use.file), goal.group, nil, true) done = true end
+			else
+				local place = SW.Cluster(here, 22, use.range)
+				if place == nil then
+					local goal = goal_of(record, here)
+					if goal ~= nil and SW.Distance(here, goal.place) <= use.range and SW.Distance(here, goal.place) > 22 then place = goal.place end
+				end
+				if place ~= nil then Cmd_Ability(SW.Group(squad), SW.Ability(use.file), SW.At(SW.Near(place, 5)), nil, true) done = true end
+			end
+			if done then
+				record.ready[i] = SW.time + math.floor(use.pause * 1.4) + World_GetRand(0, 12)
+				record.rest = SW.time + 8
+				record.next = math.max(record.next, SW.time + (use.use == "area" and 14 or 5))
+				return true
+			end
+			record.ready[i] = SW.time + 3
+		end
+	end
+	return false
+end
+
+function SW.CommandSquad(squad)
+	if Squad_Count(squad) == 0 or Squad_IsRetreating(squad) then return end
+	local record = SW.force[Squad_GetGameID(squad)]
+	if record == nil then return end
+	local here = SW.Place(Squad_GetPosition(squad))
+	if GOES_IN[record.role] and SW.time > (record.born or 0) + PATIENCE then record.role = "assault" end
+	if use_ability(squad, record, here) then return end
+	if SW.time < record.next then return end
+	ROLES[record.role](squad, record, here)
+end
+
+function SW.CommandEnemy()
+	local squads = Player_GetSquads(SW.enemy)
+	for i = math.mod(SW.time, SLICE) + 1, SGroup_CountSpawned(squads), SLICE do SW.Guard("a squad of the enemy", SW.CommandSquad, SGroup_GetSpawnedSquadAt(squads, i)) end
+end

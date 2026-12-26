@@ -96,6 +96,7 @@
     "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_cw_6_pounder.rgd": {"glider": true},
     "sbps/races/allies_commonwealth/vehicles/cw_towed_at_gun_squad.rgd": {"glider": true}
   },
+  "houses_note": "style_01: a house a player converts. style_06: the special buildings of the Stonewall towns (docs/stonewall.md), which sell what the stock mode's do.",
   "houses": {
     "racebps/allied_rifle_company.rgd": {
       "style_01": [
@@ -113,6 +114,10 @@
         "sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad.rgd",
         "sbps/races/allies/vehicles/jeep_50cal_squad.rgd",
         "sbps/races/allies/soldiers/hedgefire_bk_command_platoon.rgd"
+      ],
+      "style_06": [
+        "sbps/races/allies/soldiers/hedgefire_sw_rifleman_squad.rgd",
+        "sbps/races/allies/soldiers/hedgefire_sw_ranger_team_build.rgd"
       ]
     },
     "racebps/axis_infantry_company.rgd": {
@@ -128,6 +133,10 @@
         "sbps/races/axis/vehicles/50mm_pak38.rgd",
         "sbps/races/axis/vehicles/75mm_pak40.rgd",
         "sbps/races/axis/vehicles/75mm_leig18.rgd"
+      ],
+      "style_06": [
+        "sbps/races/axis/soldiers/hedgefire_sw_volksgrenadier_squad.rgd",
+        "sbps/races/axis/soldiers/hedgefire_sw_grenadier_squad.rgd"
       ]
     },
     "racebps/axis_panzer_elite.rgd": {

@@ -43,6 +43,7 @@ Hedgefire_SniperSpotter = {
 	-- The US sniper squads.
 	squads = {
 		"sbps/races/allies/soldiers/sniper_squad.lua",
+		"sbps/races/allies/soldiers/hedgefire_sw_sniper_squad.lua",
 		"sbps/races/allies/soldiers/sniper_squad_sp_m07.lua",
 		"sbps/races/allies/soldiers/sniper_squad_sp_reinforcement.lua",
 	},

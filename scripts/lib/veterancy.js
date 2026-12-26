@@ -397,6 +397,7 @@ function buildRank(rank3, name, threshold, content, label) {
 // --- The layer ----------------------------------------------------------------------------------
 // What `apply` would add to this squad, or null when the squad is not in scope.
 function plan(relative, data, resolve = defaultResolve) {
+  relative = lib.originOf(relative);
   if (!inScopePath(relative)) return null;
   const ranks = stockRanks(data);
   assert(!rankEntries(data).some(entry => NEW_RANKS.includes(entry.name)), `${relative} already has rank 4 or 5`);
@@ -430,6 +431,7 @@ const lines = content => [...content.modifiers.map(m => `${short(m.name)} ${m.us
 // Add ranks 4 and 5 (and listed path upgrades) to `data` in place. Returns the report entry, or
 // null for a squad out of scope.
 function apply(relative, data, resolve = defaultResolve) {
+  relative = lib.originOf(relative);
   const planned = plan(relative, data, resolve);
   if (!planned) return null;
   const info = lib.fieldAt(data, ['squad_veterancy_ext', 'veterancy_rank_info']).value;

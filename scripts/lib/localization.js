@@ -27,6 +27,7 @@ const RANGES = {
   'blitzkrieg-vehicles': [19022000, 19023999],
   'defences': [19024000, 19024099],
   'commander-texts': [19024100, 19024199],
+  'stonewall': [19024200, 19024999],
 };
 
 function readEntries() {

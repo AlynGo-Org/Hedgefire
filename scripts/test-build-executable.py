@@ -26,9 +26,11 @@ TOOL = GAME / '_DisconnectTimeout/Set-DisconnectTimeout.ps1'
 STOCK_SHA256 = '3eaa2d28b4566de167d4141f38221af0699139bd19706121d0b92967902332b3'
 
 # The layout the lobby needs (docs/game-options.md, "The executable"): the form, 0x6140 bytes with
-# its panel at +0x12F0, grows by eight rows of labels (0xD0), dropdowns (0x270) and texts (0xD0).
+# its panel at +0x12F0, grows by sixteen rows of labels (0xD0), dropdowns (0x270) and texts (0xD0): the ordinary
+# lobby's eight and a Stonewall map's eight.
 FORM, PANEL = 0x6140, 0x12F0
-NEW = {'labels': 0x4E50, 'combos': 0x54D0, 'texts': 0x6850}
+ROWS, SHOWN = 16, 8
+NEW = {'labels': 0x4E50, 'combos': 0x5B50, 'texts': 0x8250}
 STOCK_ARRAYS = {'labels': (0x18, 0xD0), 'combos': (0x288, 0x270), 'texts': (0x9D8, 0xD0)}
 LIST, LIST_END = 0x9DA9E0, 0x9DA9EC
 
@@ -242,11 +244,11 @@ class ExecutableBuildTests(unittest.TestCase):
         # The main menu's label: push 0x25C, then "%d.%d.%d".
         self.assertIn(b'\x68\x5C\x02\x00\x00', self.output[0x463F1F:0x463F24])
 
-    # The lobby's eight rows ------------------------------------------------------------------
+    # The lobby's sixteen rows, eight shown at a time -----------------------------------------
 
-    def test_the_form_grows_by_eight_rows(self):
-        self.assertEqual(self.site_value(CONFIG['lobby']['form_size']), FORM + 8 * (0xD0 + 0x270 + 0xD0))
-        self.assertEqual(FORM + 8 * (0xD0 + 0x270 + 0xD0), PANEL + NEW['texts'] + 8 * 0xD0)
+    def test_the_form_grows_by_sixteen_rows(self):
+        self.assertEqual(self.site_value(CONFIG['lobby']['form_size']), FORM + ROWS * (0xD0 + 0x270 + 0xD0))
+        self.assertEqual(FORM + ROWS * (0xD0 + 0x270 + 0xD0), PANEL + NEW['texts'] + ROWS * 0xD0)
 
     def test_row_accesses_reach_the_new_rows(self):
         sites = self.lobby_sites('holder')
@@ -262,22 +264,45 @@ class ExecutableBuildTests(unittest.TestCase):
         for site in sites:
             self.assertEqual(self.site_value(site), (NEW['labels'] - NEW['texts']) & 0xFFFFFFFF, site['va'])
 
-    def test_loops_count_eight_rows(self):
+    def test_loops_count_all_rows_and_the_ordinary_lobby_shows_eight(self):
         for site in self.lobby_sites('rows'):
-            self.assertEqual(self.site_value(site), 8, site['va'])
+            self.assertEqual(self.site_value(site), ROWS, site['va'])
         for site in self.lobby_sites('list_bytes'):
-            self.assertEqual(self.site_value(site), 0x20, site['va'])
-        # Five loops of the panel; the lobby session's list (0x883550) takes its size from the module.
-        self.assertEqual(len(self.lobby_sites('rows')), 5)
+            self.assertEqual(self.site_value(site), 4 * ROWS, site['va'])
+        # Four loops of the panel over every row, one that shows the ordinary lobby's (match categories 0 and 1);
+        # the lobby session's list (0x883550) takes its size from the module.
+        self.assertEqual(len(self.lobby_sites('rows')), 4)
         self.assertEqual(len(self.lobby_sites('list_bytes')), 2)
+        shown = self.lobby_sites('shown_rows')
+        self.assertEqual([(site['va'], self.site_value(site)) for site in shown], [('0x00836CD4', SHOWN)])
+
+    def test_a_stonewall_map_shows_the_second_eight_rows(self):
+        # stonewall_rows (match category 2) shows rows 8 to 15 and hide_second_rows (categories 0 and 1) hides them: both
+        # begin at the ninth label and dropdown, reach a text from its label, and count eight.
+        labels, combos = NEW['labels'] + SHOWN * 0xD0, NEW['combos'] + SHOWN * 0x270
+        for name in ('stonewall_rows', 'hide_second_rows'):
+            code = self.routine_bytes(name)
+            self.assertIn(b'\x8D\xBE' + struct.pack('<I', labels), code, f'{name}: lea edi, [esi + the ninth label]')
+            self.assertIn(b'\x8D\xAE' + struct.pack('<I', combos), code, f'{name}: lea ebp, [esi + the ninth dropdown]')
+            self.assertIn(b'\x8D\x8F' + struct.pack('<I', NEW['texts'] - NEW['labels']), code, f'{name}: lea ecx, [edi + the distance to its text]')
+        self.assertIn(bytes.fromhex('83F802'), self.routine_bytes('stonewall_rows'), 'cmp eax, 2: the Stonewall category')
+        self.assertIn(b'\x6A\x08', self.routine_bytes('stonewall_rows'), 'push 8, the count')
+        self.assertIn(b'\xBB\x08\x00\x00\x00', self.routine_bytes('hide_second_rows'), 'mov ebx, 8, the count')
+        # The host's and the others' values, and the hiding of every row first.
+        for target in (0x834FA0, 0x836770, 0x8368C0):
+            self.assertEqual(len(self.calls('stonewall_rows', target)), 1, hex(target))
+        # The ticker shows itself with the first victory condition; on a Stonewall map (the category at +0x4E40) never.
+        for name in ('ticker_choice', 'ticker_text'):
+            self.assertIn(bytes.fromhex('83BA404E000002'), self.routine_bytes(name), f'{name}: cmp dword ptr [edx + 0x4E40], 2')
 
     def test_the_session_lists_hedgefires_options_only_with_hedgefires_module(self):
         # session_rows asks the engine module for its option count (slot +0xC0) and gives the list
-        # eight pairs from twelve options on, three below; session_loop_end runs for the list's size.
+        # sixteen pairs from twenty options on, three below; session_loop_end runs for the list's size.
         rows = self.routine_bytes('session_rows')
         self.assertIn(bytes.fromhex('FF90C0000000'), rows)  # call dword ptr [eax+0C0h]
-        self.assertIn(bytes.fromhex('83F80C'), rows)        # cmp eax, 12
-        self.assertIn(bytes.fromhex('BA08000000'), rows)    # mov edx, 8
+        self.assertIn(bytes.fromhex('83F814'), rows)        # cmp eax, 20
+        self.assertEqual(20, 7 + len(OPTIONS['options']) + len(OPTIONS['stonewall']))
+        self.assertIn(bytes.fromhex('BA10000000'), rows)    # mov edx, 16
         self.assertIn(bytes.fromhex('BA03000000'), rows)    # mov edx, 3
         end = self.routine_bytes('session_loop_end')
         self.assertIn(bytes.fromhex('8B54244C'), end)       # mov edx, [esp+4Ch]
@@ -287,26 +312,27 @@ class ExecutableBuildTests(unittest.TestCase):
             target = va + 5 + struct.unpack_from('<i', self.image, va - BASE + 1)[0]
             self.assertEqual(target, int(self.routines[name]['va'], 16), name)
 
-    def test_the_lobby_session_lists_all_eight_options(self):
+    def test_the_lobby_session_lists_all_options(self):
         # 0x883550 makes the session's option list from the id list; a dropdown's choice is kept only
-        # for an option in that list (0x882CD0), so both reads must point at the eight-entry list.
+        # for an option in that list (0x882CD0), so both reads must point at the panel's list.
         list_va = int(self.report['lobby']['list'], 16)
         sites = self.lobby_sites('session_list')
         self.assertEqual(sorted(site['va'] for site in sites), ['0x008835F0', '0x0088360D'])
         for site in sites:
             self.assertEqual(self.dword(int(site['va'], 16) + site['at']), list_va, site['va'])
 
-    def test_the_id_list_holds_eight_options_with_the_ticker_third(self):
+    def test_the_id_list_holds_every_option_with_the_ticker_third(self):
         list_va = int(self.report['lobby']['list'], 16)
         cave = self.sections['.hfcave']
         self.assertTrue(BASE + cave.VirtualAddress <= list_va < BASE + cave.VirtualAddress + 0x1000)
-        ids = [self.dword(list_va + 4 * i).to_bytes(4, 'big').decode('ascii') for i in range(8)]
-        self.assertEqual(ids, ['SLOC', 'RSST', 'VPTK'] + [o['id'] for o in OPTIONS['options']])
+        ids = [self.dword(list_va + 4 * i).to_bytes(4, 'big').decode('ascii') for i in range(ROWS)]
+        self.assertEqual(ids, ['SLOC', 'RSST', 'VPTK'] + [o['id'] for o in OPTIONS['options'] + OPTIONS['stonewall']])
+        self.assertEqual(ids[SHOWN:], [o['id'] for o in OPTIONS['stonewall']], 'the second eight are the Stonewall maps\'')
         self.assertEqual(ids[2], 'VPTK', 'match category 3 shows row 2 by fixed offsets')
 
     def test_list_references_point_at_the_new_list_and_keep_their_relocation(self):
         list_va = int(self.report['lobby']['list'], 16)
-        expected = {'list': list_va, 'list_end': list_va + 0x20}
+        expected = {'list': list_va, 'list_end': list_va + 4 * ROWS}
         sites = self.lobby_sites('list') + self.lobby_sites('list_end')
         self.assertEqual(len(sites), 5)
         for site in sites:
@@ -346,11 +372,11 @@ class ExecutableBuildTests(unittest.TestCase):
         return [i for i in range(len(code) - 4)
                 if code[i] == 0xE8 and start + i + 5 + struct.unpack_from('<i', code, i + 1)[0] == target]
 
-    def test_rows_are_made_and_destroyed_eight_at_a_time(self):
+    def test_rows_are_made_and_destroyed_together(self):
         self.assertEqual(len(self.calls('construct_rows', 0x5F7D5C)), 3, 'the vector constructor, once per array')
         self.assertEqual(len(self.calls('destroy_rows', 0x5F7CF2)), 3, 'the vector destructor, once per array')
         for name in ('construct_rows', 'destroy_rows'):
-            self.assertEqual(self.routine_bytes(name).count(b'\x6A\x08'), 3, f'{name}: push 8 for each array')
+            self.assertEqual(self.routine_bytes(name).count(b'\x6A\x10'), 3, f'{name}: push 16 for each array')
         for name, value in NEW.items():
             displacement = b'\x8D\x86' + struct.pack('<I', value)  # lea eax, [esi + new]
             self.assertIn(displacement, self.routine_bytes('construct_rows'), name)
@@ -391,7 +417,7 @@ class ExecutableBuildTests(unittest.TestCase):
         ends = [int(r['va'], 16) + r['bytes'] for r in self.report['routines']]
         starts = [int(r['va'], 16) for r in self.report['routines']][1:] + [int(self.report['lobby']['list'], 16)]
         self.assertTrue(all(end <= start for end, start in zip(ends, starts)))
-        self.assertGreaterEqual(int(self.report['net']['library_va'], 16), int(self.report['lobby']['list'], 16) + 4 * 8)
+        self.assertGreaterEqual(int(self.report['net']['library_va'], 16), int(self.report['lobby']['list'], 16) + 4 * ROWS)
 
     def test_routines_hold_no_absolute_import_address(self):
         cave = self.sections['.hfcave']

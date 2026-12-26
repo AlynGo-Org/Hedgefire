@@ -34,7 +34,7 @@
 
 Hedgefire_SmartRetreat = {
 	interval = 0.25,
-	-- Reinforcement points {blueprint, reinforce radius, kind[, upgrade]}: 331, of them 4 British trucks, 261 houses, 2 made by an upgrade and 4 by the ground they stand on.
+	-- Reinforcement points {blueprint, reinforce radius, kind[, upgrade]}: 337, of them 4 British trucks, 265 houses, 2 made by an upgrade and 4 by the ground they stand on.
 	points = {
 		{"ebps/environment/art_ambient/buildings/holland/buildings/alms_brick_2x2_01/alms_brick_2x2_01.lua", 25, "house"},
 		{"ebps/environment/art_ambient/buildings/holland/buildings/alms_brick_2x3_01/alms_brick_2x3_01.lua", 25, "house"},
@@ -252,12 +252,14 @@ Hedgefire_SmartRetreat = {
 		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_2x3_civicmid_01/plaster02_2x3_civicmid_01.lua", 25, "house"},
 		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_2x3_civicright_01/plaster02_2x3_civicright_01.lua", 25, "house"},
 		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_3x3_01/plaster02_3x3_01.lua", 25, "house"},
+		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_4x2_civic/hedgefire_sw_bank.lua", 25, "house"},
 		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_4x2_civic/plaster02_4x2_civic.lua", 25, "house"},
 		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_5x2_01/plaster02_5x2_01.lua", 25, "house"},
 		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_5x2_m06_01/plaster02_5x2_m06_01.lua", 25, "house"},
 		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_5x3_manor_01/plaster02_5x3_manor_01.lua", 25, "house"},
 		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_5x3_manor_02/plaster02_5x3_manor_02.lua", 25, "house"},
 		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_6x3_civic_01/plaster02_6x3_civic_01.lua", 30, "house"},
+		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_6x3_civic_02/hedgefire_sw_manor.lua", 25, "house"},
 		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_6x3_civic_02/plaster02_6x3_civic_02.lua", 25, "house"},
 		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_6x3_civic_02/plaster02_6x3_civic_02_hq.lua", 25, "house"},
 		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster02_7x3_m06_01/plaster02_7x3_m06_01.lua", 25, "house"},
@@ -269,6 +271,7 @@ Hedgefire_SmartRetreat = {
 		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x2_01/plaster03_2x2_01.lua", 25, "house"},
 		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x2_arch_03/plaster03_2x2_arch_03.lua", 25, "house"},
 		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x2_ruin_01/plaster03_2x2_ruin_01.lua", 25, "house"},
+		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x3_indu_01/hedgefire_sw_garage.lua", 25, "house"},
 		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_2x3_indu_01/plaster03_2x3_indu_01.lua", 25, "house"},
 		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x1_garage_01/plaster03_3x1_garage_01.lua", 25, "house"},
 		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x1_hangar_01/plaster03_3x1_hangar_01.lua", 25, "house"},
@@ -277,6 +280,7 @@ Hedgefire_SmartRetreat = {
 		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x2_02/plaster03_3x2_02.lua", 25, "house"},
 		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x2_barn_01/plaster03_3x2_barn_01.lua", 25, "house"},
 		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x3_01/plaster03_3x3_01.lua", 25, "house"},
+		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x3_m10church_01/hedgefire_sw_church.lua", 25, "house"},
 		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_3x3_m10church_01/plaster03_3x3_m10church_01.lua", 25, "house"},
 		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_4x2_01/plaster03_4x2_01.lua", 25, "house"},
 		{"ebps/environment/art_ambient/buildings/normandy_urban/buildings/plaster03_4x3_indu_01/plaster03_4x3_indu_01.lua", 25, "house"},
@@ -302,6 +306,7 @@ Hedgefire_SmartRetreat = {
 		{"ebps/races/allies/buildings/2nd_motorpool_sp_m06.lua", 20, "always"},
 		{"ebps/races/allies/buildings/barracks.lua", 20, "always"},
 		{"ebps/races/allies/buildings/barracks_airborne.lua", 20, "always"},
+		{"ebps/races/allies/buildings/hedgefire_sw_hq.lua", 40, "always"},
 		{"ebps/races/allies/buildings/hq.lua", 25, "always"},
 		{"ebps/races/allies/buildings/hq_2.lua", 25, "always"},
 		{"ebps/races/allies/buildings/hq_3.lua", 25, "always"},
@@ -338,6 +343,7 @@ Hedgefire_SmartRetreat = {
 		{"ebps/races/axis/buildings/battalion_support_building_sp_noreqs.lua", 20, "always"},
 		{"ebps/races/axis/buildings/company_support_building.lua", 20, "always"},
 		{"ebps/races/axis/buildings/company_support_building_sp_noreqs.lua", 20, "always"},
+		{"ebps/races/axis/buildings/hedgefire_sw_hq.lua", 40, "always"},
 		{"ebps/races/axis/buildings/hq.lua", 25, "always"},
 		{"ebps/races/axis/buildings/hq_2.lua", 25, "always"},
 		{"ebps/races/axis/buildings/hq_3.lua", 25, "always"},
@@ -473,7 +479,7 @@ function Hedgefire_SmartRetreat_Publish()
 end
 
 function Hedgefire_SmartRetreat_Step()
-	if g_CheckAnnihilate ~= true or not Hedgefire_SmartRetreat_CanPublish() then return end
+	if (g_CheckAnnihilate ~= true and Hedgefire_SmartRetreat.mode ~= true) or not Hedgefire_SmartRetreat_CanPublish() then return end
 	Hedgefire_SmartRetreat_Publish()
 end
 

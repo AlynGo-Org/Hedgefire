@@ -250,6 +250,42 @@
       "population": 6
     },
     {
+      "squad": "sbps/races/allies/soldiers/hedgefire_sw_heavy_machine_gun_section.rgd",
+      "weapon": "ebps/gameplay/props/m1917_30cal_hmg.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/hedgefire_sw_heavy_machine_gun_section_82nd.rgd",
+      "weapon": "ebps/gameplay/props/m1919a4_30cal_hmg.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/hedgefire_sw_heavy_machine_gun_section_m2hb.rgd",
+      "weapon": "ebps/gameplay/props/m2hb_50cal_hmg.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/hedgefire_sw_hedgefire_elite_mortar_section.rgd",
+      "weapon": "ebps/props/hedgefire_heavy_mortar.rgd",
+      "men": 6,
+      "population": 6
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/hedgefire_sw_mortar_section.rgd",
+      "weapon": "ebps/props/m2_60mm_mortar.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/soldiers/hedgefire_sw_mortar_section_m1_81mm.rgd",
+      "weapon": "ebps/props/m1_80mm_mortar.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
       "squad": "sbps/races/allies/soldiers/la_fiere_heavy_machine_gun_section_airborne.rgd",
       "weapon": "ebps/gameplay/props/la_fiere_m1917_30cal_hmg.rgd",
       "men": 3,
@@ -320,6 +356,30 @@
       "emplacements": [
         "ebps/races/allies/buildings/howitzer_gun_nest.rgd"
       ]
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/hedgefire_sw_m1_57mm_at_squad.rgd",
+      "weapon": "ebps/races/allies/vehicles/m1_57mm_towed_at_gun.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/hedgefire_sw_m1a1_75mm_howitzer_squad.rgd",
+      "weapon": "ebps/races/allies/vehicles/m1a1_75mm_howitzer.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/hedgefire_sw_m3_37mm_at_squad.rgd",
+      "weapon": "ebps/races/allies/vehicles/m3_37mm_at_gun.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies/vehicles/hedgefire_sw_m5_76mm_at_squad.rgd",
+      "weapon": "ebps/races/allies/vehicles/m5_76mm_towed_at_gun.rgd",
+      "men": 5,
+      "population": 5
     },
     {
       "squad": "sbps/races/allies/vehicles/la_fiere_m1_57mm_at_squad_paradrop.rgd",
@@ -631,6 +691,18 @@
       "population": 3
     },
     {
+      "squad": "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_hedgefire_bk_commando_hmg_squad.rgd",
+      "weapon": "ebps/gameplay/props/cw_vickers_303_mg_commando.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/soldiers/hedgefire_sw_mortar_4_2_inch.rgd",
+      "weapon": "ebps/props/cw_4_2_inch_mortar.rgd",
+      "men": 4,
+      "population": 4
+    },
+    {
       "squad": "sbps/races/allies_commonwealth/soldiers/mortar_4_2_inch.rgd",
       "weapon": "ebps/props/cw_4_2_inch_mortar.rgd",
       "men": 4,
@@ -758,6 +830,18 @@
     },
     {
       "squad": "sbps/races/allies_commonwealth/vehicles/hedgefire_bk_cw_6_pounder.rgd",
+      "weapon": "ebps/races/allies_commonwealth/vehicles/cw_6pounder_at_gun.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_cw_towed_at_gun_squad.rgd",
+      "weapon": "ebps/races/allies_commonwealth/vehicles/cw_towed_at_gun_move.rgd",
+      "men": 5,
+      "population": 5
+    },
+    {
+      "squad": "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_hedgefire_bk_cw_6_pounder.rgd",
       "weapon": "ebps/races/allies_commonwealth/vehicles/cw_6pounder_at_gun.rgd",
       "men": 3,
       "population": 3
@@ -1007,6 +1091,18 @@
       "population": 0
     },
     {
+      "squad": "sbps/races/axis/soldiers/hedgefire_sw_heavy_machine_gun_section.rgd",
+      "weapon": "ebps/props/mg42_hmg.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/soldiers/hedgefire_sw_mortar_section.rgd",
+      "weapon": "ebps/props/granatewerfer_34_81mm_mortar.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
       "squad": "sbps/races/axis/soldiers/mortar_section.rgd",
       "weapon": "ebps/props/granatewerfer_34_81mm_mortar.rgd",
       "men": 3,
@@ -1188,6 +1284,42 @@
       "emplacements": [
         "ebps/races/axis/buildings/hedgefire_bk_axis_howitzer_gun_nest.rgd"
       ]
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/hedgefire_sw_150mm_nebelwerfer.rgd",
+      "weapon": "ebps/races/axis/vehicles/150mm_nebelwerfer.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/hedgefire_sw_37mm_pak36.rgd",
+      "weapon": "ebps/races/axis/vehicles/37mm_pak36.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/hedgefire_sw_50mm_pak38.rgd",
+      "weapon": "ebps/races/axis/vehicles/50mm_pak38.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/hedgefire_sw_75mm_leig18.rgd",
+      "weapon": "ebps/races/axis/vehicles/75mm_leig18.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/hedgefire_sw_75mm_pak40.rgd",
+      "weapon": "ebps/races/axis/vehicles/75mm_pak40.rgd",
+      "men": 5,
+      "population": 5
+    },
+    {
+      "squad": "sbps/races/axis/vehicles/hedgefire_sw_88mm_pak43.rgd",
+      "weapon": "ebps/races/axis/vehicles/88mm_pak43.rgd",
+      "men": 6,
+      "population": 6
     },
     {
       "squad": "sbps/races/axis/vehicles/howitzer_single_squad.rgd",
@@ -1403,6 +1535,24 @@
       "population": 3
     },
     {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_heavy_machine_gun_pe_section.rgd",
+      "weapon": "ebps/props/mg42_hmg.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_hedgefire_bk_mortar_section.rgd",
+      "weapon": "ebps/props/granatewerfer_36_50mm_mortar.rgd",
+      "men": 3,
+      "population": 3
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_mortar_120mm_pe_section.rgd",
+      "weapon": "ebps/props/granatewerfer_42_120mm_mortar.rgd",
+      "men": 5,
+      "population": 5
+    },
+    {
       "squad": "sbps/races/axis_panzer_elite/soldiers/mortar_120mm_pe_section.rgd",
       "weapon": "ebps/props/granatewerfer_42_120mm_mortar.rgd",
       "men": 5,
@@ -1485,6 +1635,12 @@
       "emplacements": [
         "ebps/races/axis_panzer_elite/buildings/flakvierling_gun_nest.rgd"
       ]
+    },
+    {
+      "squad": "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_210mm_nebelwerfer.rgd",
+      "weapon": "ebps/races/axis_panzer_elite/vehicles/300mm_nebelwerfer.rgd",
+      "men": 4,
+      "population": 4
     },
     {
       "squad": "sbps/races/axis_panzer_elite/vehicles/villers_bocage_flak38_aagun_squad.rgd",

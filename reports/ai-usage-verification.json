@@ -104,7 +104,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_ai_orders.scar",
-      "sha256": "c3bd1e320e0d17aaaabbee363a56a538b2b57617666c783ca544f7ae566bc3be"
+      "sha256": "795e1674e2489d019cdf771c8f99ed4c82d8a4c7fa90ddbf1c8bff8d362c8737"
     },
     {
       "file": "Data/scar/scarutil.scar",

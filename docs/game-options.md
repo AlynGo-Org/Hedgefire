@@ -198,6 +198,8 @@ describes the patch section):
 
 Labels and value names are Hedgefire strings in `Locale/English`.
 
+The Stonewall lobby's eight options came beside these on 2026-12-26 ([below](#the-stonewall-rows)); the numbers of this part are those of version 3.
+
 **As built (2026-12-06, engine module version 3).** `scripts/build-engine-dll.py` adds two sections
 after `.hfcave`: `.hfdata` (read/write data) with the option table, its twelve value lists, the five
 new values, the ticker's six points and the getters' names, all from
@@ -389,9 +391,29 @@ for the runner's lobby check. The options' labels and values are written into th
   it all eight did (`163702Z`); a skirmish started from the lobby with Population cap 150 and
   Reserves 100 logged `Hedgefire game options: population cap 150, ..., reserves 100` (scratch
   probe of 2026-12-07, the game left at its press-any-key screen).
+### The Stonewall rows
+
+The lobby of a Stonewall map ([stonewall.md](stonewall.md#how-a-match-goes)) has eight rows of its own in the places of the ordinary
+eight: Waves, Ending, Attacks, Enemies, Preparation, Base income, Extra income, Events and missions (`stonewall` in
+`config/game-options.json`). Built on 2026-12-26 beside the ordinary options, which keep their numbers and ids:
+
+- **The engine module (patch version 10):** the option table holds twenty options, the eight after Hedgefire's five
+  (`SWWV`, `SWEN`, `SWST`, `SWNE`, `SWPR`, `SWIN`, `SWXI`, `SWEV`); the code section grew to 0x2000 bytes. Not every default is the first value, so
+  the setup's constructor writes them (`reset_stonewall`), and eight getters give a value's index to the script
+  (`Setup_GetHedgefireStonewallWaves` and so on; `scripts/templates/stonewall-options.asm`).
+- **The executable (patch version 5):** sixteen rows of widgets, eight shown at a time. The stock function that shows the rows by the map's
+  match category (0x836AB0) hides them all for the Operations; for category 2, Stonewall, `stonewall_rows` then shows rows 8 to 15, and
+  `hide_second_rows` hides them again in the ordinary lobby. The ticker's row showed by itself with the first win condition, in two functions;
+  `ticker_choice` and `ticker_text` keep it away from a Stonewall map (`scripts/templates/stonewall-rows.asm`).
+- **The screen:** rows 8 to 15 are drawn in the same eight places (`scripts/build-lobby-screens.js`).
+- Seen in the real lobby on 2026-12-26 by posted clicks: the eight rows with their defaults, values chosen in five of them kept, a computer
+  in the fourth place, and the match started from there logged the values chosen (16 waves, armor, few enemies, one minute, buildings).
+  A guest sees the eight values as text (two copies, `20261226T084352Z`), and the ordinary lobby's eight rows still change by clicks
+  (`--lobby`, `20261226T085242Z`).
+
 - The LAN host's lobby is the same form and screen; reaching it takes a typed game name (Create
-  Game stays disabled without one), so it is not driven by clicks. A client's view (the values as
-  text) needs a second machine and is part of the LAN check by hand.
+  Game stays disabled without one). The two-copy match (`--lan`, [runtime-testing.md](runtime-testing.md#the-lan-match)) goes that way by
+  posted clicks and characters since 2026-12-25.
 
 ### The SCAR module
 

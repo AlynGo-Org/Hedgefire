@@ -8,7 +8,8 @@
 ; a data symbol or an import slot; {name_d} is `+ delta` or `- delta`, for a routine too.
 ;
 ; Option indices: 0 to 6 the stock options (AIDF, RSST, LKTM, CHEA, SLOC, GSPD, VPTK), 7 to 11
-; Hedgefire's (HFPC, HFIN, HFIO, HFRS, HFCM), in the order of config/game-options.json.
+; Hedgefire's (HFPC, HFIN, HFIO, HFRS, HFCM), 12 to 19 the Stonewall lobby's (stonewall-options.asm),
+; in the order of config/game-options.json.
 
 ;@routine set_option 0x300 anchor=5:eax
 ; The setter (ModDllSetup slot +0xE4, 0x10356470) has found the option and checked the index below
@@ -19,7 +20,7 @@
     call set_option_pc
 set_option_pc:
     pop eax
-    cmp edi, 11
+    cmp edi, 19
     ja set_option_unhandled
     mov dword ptr [eax + edi*4 {values_by_index_d}], ecx
     pop edi
@@ -58,6 +59,7 @@ ticker_value_pc:
 ; The game setup's constructor (0x10086A90) zeroes the stock options (+0x708 to +0x724, ebx = 0).
 ; Its last store (0x10086B66: mov dword ptr [esi + 0x724], ebx) branches here: the five new
 ; values are zeroed too, 0 being each one's default (its first value). Every register is kept.
+; reset_stonewall goes on with the Stonewall lobby's values and the replaced store.
     push eax
     call reset_options_pc
 reset_options_pc:
@@ -68,8 +70,7 @@ reset_options_pc:
     mov dword ptr [eax {value_hfrs_d}], ebx
     mov dword ptr [eax {value_hfcm_d}], ebx
     pop eax
-    mov dword ptr [esi + 0x724], ebx
-    jmp 0x10086B6C
+    jmp {reset_stonewall}
 
 ;@routine get_hfpc 0x3C0 anchor=5:eax
 ; Setup_GetHedgefirePopCap(): the Population cap option's value index, as a number (fild, as the
@@ -128,7 +129,7 @@ get_hfcm_pc:
 ; Entity_Kill (0x1005EE40, at 0x1005DD4F); each binder builds its binding at ebx, as 0x100203A0 does.
 ; The last is Hedgefire_PressAbility(entity, ability, flag), with the module's own binder
 ; (bind_press_ability, press-ability.asm): the stock's of that signature holds its one function's name.
-; At the end the replaced instructions run and the registration returns as before.
+; register_stonewall goes on with the Stonewall lobby's getters and the replaced instructions.
     call register_getters_pc
 register_getters_pc:
     mov eax, dword ptr [esp]
@@ -283,9 +284,4 @@ register_getters_pc:
     mov eax, dword ptr [esp]
     call dword ptr [eax {binding_release_d}]
 
-    add esp, 4
-    mov ecx, dword ptr [esp + 0x74]
-    pop edi
-    pop esi
-    mov al, 1
-    jmp 0x10063EB4
+    jmp {register_stonewall}

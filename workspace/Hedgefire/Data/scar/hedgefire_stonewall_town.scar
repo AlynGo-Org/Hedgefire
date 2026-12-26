@@ -1,0 +1,370 @@
+----------------------------------------------------------------------------------------------------
+-- Stonewall: the town and what the players get besides their headquarters (docs/stonewall.md):
+-- the four special buildings and their income, the crates after a boss, the choice of a reward, the
+-- roles' tools, the reconnaissance flight, the missions between waves.
+--
+-- A button of the ability bar calls a function of this module by its name, HedgefireSW_Press_<button>_<seat>
+-- (abilities/hedgefire_sw_<button>_<seat>.rgd): the engine tells it nothing, so that every seat has its own.
+----------------------------------------------------------------------------------------------------
+
+local SW = HedgefireSW
+local DATA = HedgefireSW_Data
+local TEXT = DATA.texts
+
+local BUILDINGS = {"bank", "manor", "church", "garage"}
+-- What a special building pays every player each 30 seconds.
+local PAYS = {bank = {8, 0, 0}, manor = {0, 4, 0}, church = {0, 0, 0}, garage = {0, 0, 3}}
+local PAY_EVERY = 30
+local MANOR_BEDS = 10
+local OFFER_SECONDS = 60
+local REWARDS = {"reward_squads", "reward_battery", "reward_repair"}
+
+function SW.SetUpTown()
+	SW.town = {}
+	SW.later = {}
+	for i = 1, table.getn(BUILDINGS) do
+		local id = BUILDINGS[i]
+		-- The map holds the building itself, or its place and the way it looks.
+		local group = SW.map.buildings[id]
+		if type(group) == "table" and group.look ~= nil then
+			local place, look = group, group.look
+			group = EGroup_CreateIfNotFound("eg_hedgefire_sw_" .. id)
+			Util_CreateEntities(nil, group, SW.Entity(DATA.buildings[id].file), SW.At(place), 1, SW.At({place[1] + look[1] * 10, place[2] + look[2] * 10}))
+		end
+		if group ~= nil and not EGroup_IsEmpty(group) then
+			table.insert(SW.town, {id = id, kind = "town", group = group, place = SW.Place(EGroup_GetPosition(group)), title = DATA.buildings[id].title})
+		end
+	end
+end
+
+-- Something to do in `seconds`.
+function SW.Later(seconds, action) table.insert(SW.later, {time = SW.time + seconds, action = action}) end
+
+-- A player's squad inside makes a special building his: it is converted at once and free, as in the stock mode. The conversion is kept
+-- from every other house by the players' availability, which is lifted for the moment of the order.
+local function take(one, player)
+	one.owner = player
+	one.taken = SW.time
+	local convert = SW.Upgrade(SW.CONVERT)
+	Player_SetUpgradeAvailability(player.id, convert, ITEM_DEFAULT)
+	Cmd_InstantUpgrade(one.group, convert, 1)
+	SW.Later(3, function() Player_SetUpgradeAvailability(player.id, convert, ITEM_REMOVED) end)
+	SW.Tell(SW.Text(TEXT.building_taken, one.title), nil, one.place, 12)
+	print("Hedgefire Stonewall: seat " .. player.seat .. " takes the " .. one.id)
+end
+
+function SW.WatchTown()
+	for i = table.getn(SW.later), 1, -1 do
+		if SW.later[i].time <= SW.time then
+			local action = SW.later[i].action
+			table.remove(SW.later, i)
+			action()
+		end
+	end
+	SW.manor_beds = 0
+	for i = 1, table.getn(SW.town) do
+		local one = SW.town[i]
+		if not one.gone then
+			if EGroup_IsEmpty(one.group) then
+				one.gone = true
+				one.owner = nil
+				SW.Tell(SW.Text(TEXT.building_lost, one.title), nil, one.place, 15)
+			elseif one.owner == nil then
+				for n = 1, SW.count do
+					if one.owner == nil and Player_OwnsEGroup(SW.players[n].id, one.group, ANY) then take(one, SW.players[n]) end
+				end
+			else
+				if one.id == "manor" then SW.manor_beds = MANOR_BEDS end
+				if SW.pays_buildings and math.mod(SW.time, PAY_EVERY) == 0 then SW.PayAll(PAYS[one.id][1], PAYS[one.id][2], PAYS[one.id][3]) end
+			end
+		end
+	end
+	if SW.mending ~= nil then
+		if SW.time > SW.mending then SW.mending = nil else SW.Mend(0.02) end
+	end
+	for i = 1, SW.count do
+		local player = SW.players[i]
+		if player.offer ~= nil and SW.time >= player.offer then SW.TakeReward(player, "reward_squads") end
+	end
+end
+
+-- Part of the full health of every special building and headquarters back.
+function SW.Mend(part)
+	local targets = SW.Targets()
+	for i = 1, table.getn(targets) do
+		local health = EGroup_GetAvgHealth(targets[i].group)
+		if health < 1 then EGroup_SetAvgHealth(targets[i].group, math.min(1, health + part)) end
+	end
+end
+
+-- --- The buttons ------------------------------------------------------------------------------------------------------
+
+function SW.Spawn(player, squad, place)
+	Util_CreateSquads(player.id, SW.sg_made, SW.Squad(squad), SW.At(SW.Near(place or player.home, 5)), nil, 1)
+end
+
+-- The three buttons of the reward: given once, then shown and taken away by the player's availability (no function takes an ability back).
+local function show_rewards(player, on)
+	for n = 1, 3 do
+		local ability = SW.Ability(DATA.buttons[REWARDS[n]][player.seat])
+		if on and not player.has_rewards then Player_AddAbility(player.id, ability) end
+		Player_SetAbilityAvailability(player.id, ability, on and ITEM_DEFAULT or ITEM_REMOVED)
+	end
+	player.has_rewards = true
+end
+
+function SW.OfferRewards()
+	if SW.pays_crates then
+		SW.Tell(TEXT.crates, nil, SW.map.centre, 20)
+		Cmd_Ability(SW.players[1].id, SW.Ability("abilities/ally_paradrop_ability_supplies.lua"), SW.At(SW.map.centre), nil, true)
+	end
+	for i = 1, SW.count do
+		local player = SW.players[i]
+		if player.human then
+			show_rewards(player, true)
+			player.offer = SW.time + OFFER_SECONDS
+			if player.id == Game_GetLocalPlayer() then
+				SW.Tell(TEXT.reward_title, TEXT.reward_text, player.home, 40)
+				player.flashing = {}
+				for n = 1, 3 do player.flashing[n] = UI_FlashAbilityButton(SW.Ability(DATA.buttons[REWARDS[n]][player.seat]), true, BT_UI_Strong_AbilityBtn) end
+			end
+		else
+			local worst = 1
+			local targets = SW.Targets()
+			for n = 1, table.getn(targets) do worst = math.min(worst, EGroup_GetAvgHealth(targets[n].group)) end
+			player.offer = SW.time + OFFER_SECONDS
+			SW.TakeReward(player, worst < 0.5 and "reward_repair" or SW.Pick({"reward_squads", "reward_squads", "reward_battery"}))
+		end
+	end
+end
+
+function SW.TakeReward(player, kind)
+	if player.offer == nil then return end
+	player.offer = nil
+	if player.human then show_rewards(player, false) end
+	for n = 1, table.getn(player.flashing or {}) do UI_StopFlashing(player.flashing[n]) end
+	player.flashing = nil
+	if kind == "reward_squads" then
+		local squads = SW.own.reward[SW.Tier(SW.wave.number)]
+		for i = 1, table.getn(squads) do SW.Spawn(player, squads[i]) end
+	elseif kind == "reward_battery" then
+		SW.battery = {waves = 3, owner = player.id}
+	else
+		SW.Mend(1)
+	end
+	if player.id == Game_GetLocalPlayer() then SW.Tell(TEXT[kind .. "_taken"], nil, player.home, 15) end
+	print("Hedgefire Stonewall: seat " .. player.seat .. " takes " .. kind)
+end
+
+-- The reward's battery shells the first places of the wave's roads, where the enemy assembles.
+function SW.FireBattery(ways)
+	if SW.battery == nil then return end
+	SW.battery.waves = SW.battery.waves - 1
+	for i = 1, table.getn(ways) do
+		if i <= 3 then
+			local points = SW.map.ways[ways[i]].points
+			SW.Shell(SW.Toward(points[1], points[2], SW.Distance(points[1], points[2]) * 0.5), 8, 12, 14 + 4 * i, SW.battery.owner, SW.own.shells)
+		end
+	end
+	if SW.battery.waves <= 0 then SW.battery = nil end
+end
+
+-- What the next wave brings: told to the player who paid, shown over the roads to everybody.
+function SW.Recon(player)
+	local plan = SW.wave.final and nil or SW.plan
+	if plan == nil then return end
+	local first = SW.map.ways[plan.ways[1]].points
+	for i = 1, table.getn(plan.ways) do
+		local points = SW.map.ways[plan.ways[i]].points
+		FOW_RevealArea(SW.At(points[1]), 45, 25)
+		if player.id == Game_GetLocalPlayer() then UI_CreateMinimapBlip(SW.At(points[1]), 25, BT_GeneralPing) end
+	end
+	Cmd_Ability(player.id, SW.Ability("abilities/ally_air_recon_ability.lua"), SW.At(first[1]), SW.At(SW.map.centre), true)
+	if player.id == Game_GetLocalPlayer() then
+		local counts = plan.counts
+		SW.Tell(SW.Directions(plan), SW.Text(TEXT.recon_units, SW.Number(counts.infantry), SW.Number(counts.support), SW.Number(counts.light), SW.Number(counts.armor)), first[1], 40)
+		if plan.boss ~= nil then SW.Tell(SW.Text(TEXT.recon_boss, TEXT["boss_" .. plan.boss]), TEXT["boss_" .. plan.boss .. "_hint"], first[1], 40) end
+		if plan.event ~= nil then SW.Tell(SW.Text(TEXT.recon_event, TEXT["event_" .. plan.event]), TEXT["event_" .. plan.event .. "_hint"], first[1], 40) end
+	end
+end
+
+-- The largest group of enemies the player's team sees.
+function SW.SeenEnemies(player)
+	local squads, places = Player_GetSquads(SW.enemy), {}
+	for i = 1, SGroup_CountSpawned(squads) do
+		local position = Squad_GetPosition(SGroup_GetSpawnedSquadAt(squads, i))
+		if Player_CanSeePosition(player.id, position) then table.insert(places, SW.Place(position)) end
+	end
+	local best, most = nil, 0
+	for i = 1, table.getn(places) do
+		local count = 0
+		for n = 1, table.getn(places) do if SW.Distance(places[i], places[n]) < 16 then count = count + 1 end end
+		if count > most then best, most = places[i], count end
+	end
+	return best, most
+end
+
+function SW.Press(button, seat)
+	local player = SW.players[seat]
+	if player == nil or SW.over then return end
+	if button == "recon" then
+		SW.Recon(player)
+	elseif button == "tool_repair" then
+		SW.mending = SW.time + 20
+	elseif button == "tool_barrage" then
+		local place = SW.SeenEnemies(player)
+		if place ~= nil then SW.Shell(place, 8, 8, 2, player.id, SW.own.shells) else SW.Pay(player, 0, 100, 0) end
+	elseif button == "tool_fuel" then
+		SW.Pay(player, 0, 0, 40)
+	elseif button == "tool_squad" then
+		local tier = SW.Tier(SW.wave.number)
+		SW.Spawn(player, SW.own.replacements[tier == "early" and 1 or (tier == "middle" and 2 or 3)])
+	else
+		SW.TakeReward(player, button)
+	end
+	print("Hedgefire Stonewall: seat " .. seat .. " presses " .. button)
+end
+for button in pairs(DATA.buttons) do
+	for seat = 1, 4 do
+		local name, place = button, seat
+		_G["HedgefireSW_Press_" .. button .. "_" .. seat] = function() SW.Guard("the button " .. name, SW.Press, name, place) end
+	end
+end
+
+-- --- The missions between waves ----------------------------------------------------------------------------------------
+
+local MISSIONS = {"rescue", "truck", "battery"}
+local MISSION_EVERY, MISSION_AT = 4, 2 -- after waves 2, 6, 10, ...: never beside a boss
+local MISSION_SECONDS = 180
+
+-- A road the next wave does not use, and a place on it outside the town.
+local function mission_place()
+	local open = {}
+	for i = 1, table.getn(SW.map.ways) do
+		local used = false
+		for n = 1, table.getn(SW.plan.ways) do if SW.plan.ways[n] == i then used = true end end
+		if not used then table.insert(open, i) end
+	end
+	local way = table.getn(open) > 0 and SW.Pick(open) or 1
+	local points = SW.map.ways[way].points
+	return way, SW.Toward(points[2], points[1], math.min(30, SW.Distance(points[1], points[2]) * 0.4))
+end
+local function mission_player()
+	-- People first, in turn.
+	local people = {}
+	for i = 1, SW.count do if SW.players[i].human then table.insert(people, SW.players[i]) end end
+	if table.getn(people) == 0 then people = SW.players end
+	SW.mission_turn = (SW.mission_turn or 0) + 1
+	return people[math.mod(SW.mission_turn - 1, table.getn(people)) + 1]
+end
+local function besiege(way, place, squads, count, role)
+	for i = 1, count do
+		SW.Enter(squads[math.mod(i - 1, table.getn(squads)) + 1], SW.Near(place, 14), place, {role = role, way = way, camp = SW.Near(place, 12), mark = "mission", group = 95})
+	end
+end
+
+function SW.StartMission(number)
+	if not SW.set.events or SW.mission ~= nil or SW.plan == nil or math.mod(number, MISSION_EVERY) ~= MISSION_AT then return end
+	local kind = SW.Pick(MISSIONS)
+	if kind == SW.last_mission then kind = MISSIONS[math.mod(World_GetRand(1, 2) + (kind == "rescue" and 0 or (kind == "truck" and 1 or 2)), 3) + 1] end
+	SW.last_mission = kind
+	local way, place = mission_place()
+	local player = mission_player()
+	local mission = {kind = kind, way = way, place = place, player = player, ends = SW.time + MISSION_SECONDS, group = SGroup_CreateIfNotFound("sg_hedgefire_sw_mission")}
+	SGroup_Clear(mission.group)
+	if kind == "rescue" then
+		-- The squad is the player's from the first moment, but waits for him: it cannot be ordered, nor destroyed by its besiegers.
+		Util_CreateSquads(player.id, mission.group, SW.Squad(SW.Pick(SW.own.rescued)), SW.At(place), nil, 1)
+		SGroup_SetSelectable(mission.group, false)
+		SGroup_SetInvulnerable(mission.group, 0.35)
+		besiege(way, place, SW.foe.besiegers, 1 + math.ceil(SW.count / 2), "guard")
+	elseif kind == "truck" then
+		-- It waits at the end of the road, behind a roadblock, and cannot be destroyed before it has set off or a friend has come: the men of
+		-- the roadblock shot one in eight seconds (run 20261226T023552Z).
+		place = SW.map.ways[way].points[1]
+		mission.place = place
+		Util_CreateSquads(player.id, mission.group, SW.Squad(SW.own.truck), SW.At(place), nil, 1, nil, nil, nil, nil, SW.At(SW.map.ways[way].points[2]))
+		SGroup_SetInvulnerable(mission.group, 0.5)
+		mission.kept = true
+		besiege(way, SW.map.ways[way].points[2], SW.foe.besiegers, 1 + math.floor(SW.count / 2), "guard")
+		if not player.human then Cmd_Move(mission.group, SW.At(SW.map.centre)) end
+	else
+		besiege(way, place, SW.foe.position, 1 + math.ceil(SW.count / 2) + (number > 12 and 1 or 0), "siege")
+		mission.ends = nil
+		mission.again = SW.time + 20
+	end
+	SW.mission = mission
+	SW.StartObjective(kind, true)
+	if mission.ends ~= nil then Objective_StartTimer(SW.objective[kind], COUNT_DOWN, MISSION_SECONDS, 20) end
+	mission.blip = SW.time
+	print("Hedgefire Stonewall: mission " .. kind .. " for seat " .. player.seat)
+end
+
+local function mission_enemies(place, radius)
+	local squads, count = Player_GetSquads(SW.enemy), 0
+	for i = 1, SGroup_CountSpawned(squads) do
+		local squad = SGroup_GetSpawnedSquadAt(squads, i)
+		local record = SW.force[Squad_GetGameID(squad)]
+		if record ~= nil and record.mark == "mission" and (radius == nil or SW.Distance(SW.Place(Squad_GetPosition(squad)), place) <= radius) then count = count + 1 end
+	end
+	return count
+end
+
+function SW.EndMission(won, text)
+	local mission = SW.mission
+	SW.mission = nil
+	SW.missions_done = (SW.missions_done or 0) + (won and 1 or 0)
+	SW.EndObjective(mission.kind, won)
+	if text ~= nil then SW.Tell(text, nil, mission.place, 20) end
+	print("Hedgefire Stonewall: mission " .. mission.kind .. (won and " done" or " failed"))
+end
+
+function SW.WatchMissions()
+	local mission = SW.mission
+	if mission == nil then return end
+	if SW.time >= mission.blip then
+		mission.blip = SW.time + 20
+		UI_CreateMinimapBlip(SW.At(mission.place), 12, BT_ObjectivePrimary)
+	end
+	if mission.kind == "battery" then
+		local guns = mission_enemies(mission.place)
+		if guns == 0 and SW.time > mission.again - 15 then
+			SW.PayAll(40, 50, 0)
+			return SW.EndMission(true, TEXT.battery_done)
+		end
+		if SW.time >= mission.again then
+			mission.again = SW.time + 22
+			SW.Shell(SW.SomeTarget(), 2, 12)
+		end
+		return
+	end
+	if SGroup_CountSpawned(mission.group) == 0 then return SW.EndMission(false, TEXT[mission.kind .. "_failed"]) end
+	local squad = SGroup_GetSpawnedSquadAt(mission.group, 1)
+	local here = SW.Place(Squad_GetPosition(squad))
+	local id, friend = Squad_GetGameID(squad), false
+	for i = 1, table.getn(SW.defence) do
+		local one = SW.defence[i]
+		if Squad_GetGameID(one.squad) ~= id and SW.Distance(one.place, here) < 20 then friend = true end
+	end
+	if mission.kept and (friend or SW.Distance(here, mission.place) > 12) then
+		mission.kept = nil
+		SGroup_SetInvulnerable(mission.group, false)
+	end
+	if mission.kind == "rescue" then
+		if friend and mission_enemies(here, 30) == 0 then
+			SGroup_SetInvulnerable(mission.group, false)
+			SGroup_SetSelectable(mission.group, true)
+			SW.PayAll(0, 30, 0)
+			return SW.EndMission(true, TEXT.rescue_done)
+		end
+	elseif SW.Distance(here, SW.map.centre) < 22 then
+		Squad_Destroy(squad)
+		SW.PayAll(0, 75, 30)
+		return SW.EndMission(true, TEXT.truck_done)
+	end
+	if SW.time >= mission.ends then
+		if mission.kind == "rescue" then SGroup_SetInvulnerable(mission.group, false) end
+		SGroup_DestroyAllSquads(mission.group)
+		return SW.EndMission(false, TEXT[mission.kind .. "_failed"])
+	end
+end

@@ -88,7 +88,7 @@ class EngineBuildTests(unittest.TestCase):
         self.assertEqual(int(self.routines['seat']['va'], 16), self.cave)
         for name, routine in self.routines.items():
             self.assertGreaterEqual(int(routine['va'], 16), self.cave, name)
-            self.assertLess(int(routine['va'], 16) + routine['bytes'], self.cave + 0x1000, name)
+            self.assertLessEqual(int(routine['va'], 16) + routine['bytes'], self.cave + int(CONFIG['section']['virtual_size'], 16), name)
 
     def test_anchors_point_after_a_call_to_the_next_instruction(self):
         for name, routine in self.routines.items():
@@ -107,7 +107,7 @@ class EngineBuildTests(unittest.TestCase):
         cave, data, reloc = (self.sections[n] for n in ('.hfcave', '.hfdata', '.hfreloc'))
         self.assertEqual(cave.VirtualAddress, self.stock_pe.OPTIONAL_HEADER.SizeOfImage)
         self.assertEqual(cave.Characteristics, 0x60000020)
-        self.assertEqual(data.VirtualAddress, cave.VirtualAddress + 0x1000)
+        self.assertEqual(data.VirtualAddress, cave.VirtualAddress + int(CONFIG['section']['virtual_size'], 16))
         self.assertEqual(data.Characteristics, 0xC0000040, 'read/write initialized data')
         self.assertEqual(reloc.VirtualAddress, data.VirtualAddress + 0x1000)
         self.assertEqual(reloc.Characteristics, 0x42000040)
@@ -172,8 +172,8 @@ class EngineBuildTests(unittest.TestCase):
         table = self.symbols['options']
         self.assertEqual(table, BASE + self.sections['.hfdata'].VirtualAddress)
         image, stock_image = self.pe.get_memory_mapped_image(), self.stock_pe.get_memory_mapped_image()
-        ids = []
-        for index in range(count + len(self.options['options'])):
+        ids, added = [], self.options['options'] + self.options['stonewall']
+        for index in range(count + len(added)):
             fields = struct.unpack_from('<7I', image, table - BASE + index * size)
             ids.append(fields[0].to_bytes(4, 'big').decode('ascii'))
             values = list(struct.unpack_from(f'<{fields[4]}I', image, fields[6] - BASE))
@@ -184,11 +184,12 @@ class EngineBuildTests(unittest.TestCase):
                 if ids[-1] != CONFIG['options']['ticker']:
                     self.assertEqual(values, list(struct.unpack_from(f'<{stock[4]}I', stock_image, stock[6] - BASE)), ids[-1])
             else:
-                option = self.options['options'][index - count]
+                option = added[index - count]
                 first = self.options['first_string_id']
                 self.assertEqual(fields[1:6], (first + option['label'], first + option['help'], option['default'], len(option['values']), 0))
                 self.assertEqual(values, [first + v for v in option['values']], ids[-1])
-        self.assertEqual(ids, ['AIDF', 'RSST', 'LKTM', 'CHEA', 'SLOC', 'GSPD', 'VPTK', 'HFPC', 'HFIN', 'HFIO', 'HFRS', 'HFCM'])
+        self.assertEqual(ids, ['AIDF', 'RSST', 'LKTM', 'CHEA', 'SLOC', 'GSPD', 'VPTK', 'HFPC', 'HFIN', 'HFIO', 'HFRS', 'HFCM',
+                               'SWWV', 'SWEN', 'SWST', 'SWNE', 'SWPR', 'SWIN', 'SWXI', 'SWEV'])
 
     def test_the_ticker_has_six_points_with_its_stock_default(self):
         ticker = next(o for o in self.report['options'] if o['id'] == 'VPTK')
@@ -225,21 +226,35 @@ class EngineBuildTests(unittest.TestCase):
                 and stock_table <= struct.unpack_from('<I', image, va - BASE)[0] < end]
         self.assertEqual(left, [])
 
-    def test_immediate_sites_count_twelve_options(self):
-        numbers = {'option_count': 12, 'table_bytes': 12 * CONFIG['options']['entry_size']}
+    def test_immediate_sites_count_twenty_options(self):
+        # The stock seven, Hedgefire's five and the Stonewall lobby's eight.
+        self.assertEqual((len(self.options['options']), len(self.options['stonewall'])), (5, 8))
+        numbers = {'option_count': 20, 'table_bytes': 20 * CONFIG['options']['entry_size']}
         for site in CONFIG['imm_sites']:
             at = self.offset(int(site['va'], 16))
             self.assertEqual(struct.unpack_from('<I', self.output, at + site['at'])[0], numbers[site['value']], site['va'])
 
     def test_getters_are_registered_with_their_names(self):
         image = self.pe.get_memory_mapped_image()
-        for option in self.options['options']:
+        for option in self.options['options'] + self.options['stonewall']:
             va = self.symbols[f"name_{option['id'].lower()}"]
             self.assertEqual(image[va - BASE:va - BASE + len(option['getter']) + 1], option['getter'].encode('ascii') + b'\0')
-        code = self.routine_bytes('register_getters')
-        start = int(self.routines['register_getters']['va'], 16)
-        calls = [i for i in range(len(code) - 4) if code[i] == 0xE8 and start + i + 5 + struct.unpack_from('<i', code, i + 1)[0] == 0x100203A0]
-        self.assertEqual(len(calls), 5, 'one binding per getter')
+        self.assertEqual(len(self.calls_to('register_getters', 0x100203A0)), 5, 'one binding per getter')
+        self.assertEqual(len(self.calls_to('register_stonewall', 0x100203A0)), 8, 'one binding per getter of the Stonewall lobby')
+
+    def test_a_new_setup_holds_the_stonewall_defaults(self):
+        # reset_stonewall writes each option's default into its value, which its getter reads.
+        routine = self.routines['reset_stonewall']
+        code, anchor = self.routine_bytes('reset_stonewall'), int(routine['va'], 16) + routine['anchor']
+        written = {}
+        for i in range(len(code) - 9):
+            if code[i:i + 2] == b'\xC7\x80':  # mov dword ptr [eax + disp32], imm32
+                written[anchor + struct.unpack_from('<i', code, i + 2)[0]] = struct.unpack_from('<I', code, i + 6)[0]
+        self.assertEqual(written, {self.symbols[f"value_{option['id'].lower()}"]: option['default'] for option in self.options['stonewall']})
+        for option in self.options['stonewall']:
+            name = f"get_{option['id'].lower()}"
+            getter, start = self.routine_bytes(name), int(self.routines[name]['va'], 16) + self.routines[name]['anchor']
+            self.assertEqual(start + struct.unpack_from('<i', getter, getter.index(b'\xDB\x80') + 2)[0], self.symbols[f"value_{option['id'].lower()}"], name)
 
     def calls_to(self, name, target):
         """The offsets in routine `name` of a call rel32 to `target`."""

@@ -1,0 +1,7 @@
+function OnInitID()
+
+	eg_sw_control = EGroup_CreateIfNotFound("eg_sw_control")
+	eg_sw_clear = EGroup_CreateIfNotFound("eg_sw_clear")
+	eg_sw_bridges = EGroup_CreateIfNotFound("eg_sw_bridges")
+
+end

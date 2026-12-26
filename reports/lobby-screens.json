@@ -1,5 +1,5 @@
 {
-  "note": "Written by scripts/build-lobby-screens.js: the lobby's dropdowns from the top, each with the point of its arrow in fractions of the window's client area (the screen stretches to the window). Read by scripts/run-runtime-test.py --lobby.",
+  "note": "Written by scripts/build-lobby-screens.js: the lobby's dropdowns from the top (the ordinary lobby's, then a Stonewall map's in the same places), each with the point of its arrow in fractions of the window's client area (the screen stretches to the window). Read by scripts/run-runtime-test.py --lobby.",
   "screen": "art/ui/screens/onlinegamesetup.screen",
   "dropdowns": [
     {
@@ -60,6 +60,64 @@
     },
     {
       "widget": "cboOption7",
+      "arrow": [
+        0.83293,
+        0.79502
+      ]
+    }
+  ],
+  "stonewall_dropdowns": [
+    {
+      "widget": "cboOption8",
+      "arrow": [
+        0.83293,
+        0.55135
+      ]
+    },
+    {
+      "widget": "cboOption9",
+      "arrow": [
+        0.83293,
+        0.58616
+      ]
+    },
+    {
+      "widget": "cboOption10",
+      "arrow": [
+        0.83293,
+        0.62097
+      ]
+    },
+    {
+      "widget": "cboOption11",
+      "arrow": [
+        0.83293,
+        0.65578
+      ]
+    },
+    {
+      "widget": "cboOption12",
+      "arrow": [
+        0.83293,
+        0.69059
+      ]
+    },
+    {
+      "widget": "cboOption13",
+      "arrow": [
+        0.83293,
+        0.7254
+      ]
+    },
+    {
+      "widget": "cboOption14",
+      "arrow": [
+        0.83293,
+        0.76021
+      ]
+    },
+    {
+      "widget": "cboOption15",
       "arrow": [
         0.83293,
         0.79502
