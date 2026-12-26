@@ -3,7 +3,7 @@
 --
 -- SCAR print goes to LogFiles/scarlog.<session>.txt in the profile folder. Every result line has
 -- the form  Hedgefire-TEST|<run id>|<kind>|<text>  so that scripts/run-runtime-test.py can read it.
--- Kinds: info, pass, fail, done, capture (TZ_Capture) and forbid (TZ_ForbidLog).
+-- Kinds: info, pass, fail, done, capture (TZ_Capture), close (TZ_CloseFromOutside) and forbid (TZ_ForbidLog).
 --
 -- Inert unless the game was started for a test run (-hedgefire_test <run id>), so a bootstrap left
 -- behind by a crashed run cannot affect a normal game.
@@ -127,6 +127,14 @@ function TZ_Finish()
 	end
 	TZ_Log("done", "checks=" .. TZ.checks .. "|failures=" .. TZ.failures .. "|time=" .. World_GetGameTime())
 	Game_QuitApp()
+end
+-- For a case that brings the match to its own end: the game's dialog then holds the simulation, and no rule runs any more. The result is told
+-- now, and the runner closes the game `seconds` later, after a picture of what it shows then.
+function TZ_CloseFromOutside(seconds)
+	if TZ.finished then return end
+	TZ.finished = true
+	TZ_Log("done", "checks=" .. TZ.checks .. "|failures=" .. TZ.failures .. "|time=" .. World_GetGameTime())
+	TZ_Log("close", tostring(seconds))
 end
 
 -- Steps run in order, driven by one interval rule (rules are keyed by function, so no rule is

@@ -531,7 +531,7 @@ class StubWatcher:
     """A watcher that sees a fatal error from a given second of the fake clock on (None: never)."""
 
     def __init__(self, clock, fatal_at):
-        self.clock, self.fatal_at, self.fatal = clock, fatal_at, None
+        self.clock, self.fatal_at, self.fatal, self.close_at = clock, fatal_at, None, None
 
     def start(self, started):
         pass
@@ -539,6 +539,15 @@ class StubWatcher:
     def poll(self, pid):
         if self.fatal_at is not None and self.clock[0] >= self.fatal_at:
             self.fatal = {'log': 'ailog.2026-12-10.00-40-54.txt', 'second': self.clock[0], 'line': AI_ERROR}
+
+
+class CloseLineTests(unittest.TestCase):
+    def test_the_line_sets_the_moment(self):
+        watcher = runner.SessionWatcher('T120000', Path('unused'))
+        watcher.timeline = []
+        with patch.object(runner.time, 'monotonic', return_value=100.0):
+            watcher.case_line('Hedgefire-TEST|T120000|close|8', 90.0, 4711)
+        self.assertEqual(watcher.close_at, 108.0)
 
 
 class FatalErrorLaunchTests(unittest.TestCase):
@@ -565,6 +574,16 @@ class FatalErrorLaunchTests(unittest.TestCase):
         self.assertGreaterEqual(self.now[0], 50 + runner.FATAL_GRACE, 'the lines written with the error reach the log first')
         self.assertLess(self.now[0], 50 + runner.FATAL_GRACE + 1)
         self.assertEqual(len(attempts), 1, 'a fatal error is not a start-up crash and is not retried')
+
+    def test_a_case_whose_game_stops_by_itself_is_closed_when_it_asked_and_counts_as_exited(self):
+        watcher = StubWatcher(self.now, None)
+        watcher.close_at, watcher.pictures = 20, []
+        watcher.take_picture = lambda name, _pid: watcher.pictures.append((name, self.game.killed))
+        status, _, _ = runner.launch(['RelicCOH.exe'], 600, watcher)
+        self.assertEqual(status, 'exited')
+        self.assertTrue(self.game.killed)
+        self.assertLess(self.now[0], 22)
+        self.assertEqual(watcher.pictures, [('at the close', False)], 'the last picture comes before the close')
 
     def test_without_one_the_run_waits_for_its_timeout(self):
         status, _, _ = runner.launch(['RelicCOH.exe'], 600, StubWatcher(self.now, None))

@@ -16,6 +16,7 @@ without ending the game, closes the game at once and fails the run.
     python scripts/run-runtime-test.py --lobby        the skirmish lobby, every dropdown opened by posted clicks
     python scripts/run-runtime-test.py --lan tunnel   a LAN match between two copies on this PC (lan_match.py)
     python scripts/run-runtime-test.py --lan plain --stonewall   the same in Stonewall, with a computer teammate
+    python scripts/run-runtime-test.py --lan plain --stonewall leave   and the guest's game is closed in the middle of it
 
 Documentation: docs/runtime-testing.md. Artifacts: reports/runtime/<run id>/ (not tracked).
 """
@@ -364,7 +365,8 @@ class SessionWatcher:
     every Hedgefire-TEST|<token>|capture|<name> line, posts a click into it for every click|<fx>,<fy> line
     (fractions of its client area; never the physical mouse), and notes the wall-clock second (after the game's
     start, at the 0.5 s poll interval) at which each of the run's lines was first seen, which is how
-    game time is compared with real time (the scarlog has no clock). In the scarlog and the AI log it
+    game time is compared with real time (the scarlog has no clock). A close|<seconds> line asks for the
+    game to be closed that much later, after a last picture. In the scarlog and the AI log it
     notes the first fatal error (FATAL_ERRORS), on which launch closes the game."""
 
     def __init__(self, token: str, run_dir: Path, description: bool = False):
@@ -376,10 +378,11 @@ class SessionWatcher:
         self.screens: list[dict] = []
         self.timeline: list[list] = []
         self.fatal: dict | None = None
+        self.close_at: float | None = None
 
     def start(self, started: datetime) -> None:
         """Called at each start of the game; the timeline and the fatal error describe the latest start."""
-        self.started, self.tails, self.fatal = started, {}, None
+        self.started, self.tails, self.fatal, self.close_at = started, {}, None, None
         self.clock, self.timeline = time.monotonic(), []
         self.next_press = None
 
@@ -432,9 +435,12 @@ class SessionWatcher:
             except (OSError, RuntimeError) as error:
                 self.timeline.append([seen, f'info|click not posted: {error}'])
             return
-        if not match[1].startswith('capture|'):
-            return
-        name = match[1].split('|')[1]
+        if match[1].startswith('close|'):
+            self.close_at = time.monotonic() + float(match[1].split('|')[1])
+        elif match[1].startswith('capture|'):
+            self.take_picture(match[1].split('|')[1], pid)
+
+    def take_picture(self, name: str, pid: int) -> None:
         file = self.run_dir / 'screens' / f'{len(self.screens) + 1:02d}-{re.sub(r"[^A-Za-z0-9_-]+", "-", name)}.png'
         try:
             self.screens.append({'name': name, 'file': file.relative_to(self.run_dir).as_posix(), 'method': capture(pid, file, whole=True)})
@@ -450,8 +456,8 @@ def stop(process: subprocess.Popen) -> None:
 
 def launch(command: list[str], timeout: int, watcher: SessionWatcher | None = None) -> tuple[str, int, list[dict]]:
     """Start the game, retrying starts that crash in the first seconds. Returns the status
-    (exited, timeout, or fatal_error when the watcher saw one), the exit code and the attempts. The
-    watcher takes requested screenshots and finds fatal errors."""
+    (exited, also when the case asked to be closed; timeout; or fatal_error when the watcher saw one), the exit
+    code and the attempts. The watcher takes requested screenshots and finds fatal errors."""
     attempts = []
     for _ in range(ATTEMPTS):
         started = datetime.now(timezone.utc)
@@ -471,6 +477,10 @@ def launch(command: list[str], timeout: int, watcher: SessionWatcher | None = No
                     time.sleep(FATAL_GRACE)
                     stop(process)
                     status = 'fatal_error'
+                    break
+                if watcher.close_at is not None and time.monotonic() >= watcher.close_at:
+                    watcher.take_picture('at the close', process.pid)
+                    stop(process)
                     break
             time.sleep(0.5)
         seconds = (datetime.now(timezone.utc) - started).total_seconds()
@@ -817,18 +827,18 @@ def lobby(check_deployment: bool = True, executable: Path = EXECUTABLE) -> dict:
     return result
 
 
-def lan(mode: str, check_deployment: bool = True, executable: Path = EXECUTABLE, stonewall: bool = False) -> dict:
+def lan(mode: str, check_deployment: bool = True, executable: Path = EXECUTABLE, stonewall: str | None = None) -> dict:
     """A LAN match between two copies of the game on this PC, through a stand-in tunnel or without one (lan_match.py)."""
     if game_running():
         raise RuntimeError('Company of Heroes is running. Runtime tests never start beside it; close it first.')
     if check_deployment:
         deployment_ok()
     now = datetime.now(timezone.utc)
-    run_id = now.strftime('%Y%m%dT%H%M%SZ') + f'-lan-{mode}' + ('-stonewall' if stonewall else '')
+    run_id = now.strftime('%Y%m%dT%H%M%SZ') + f'-lan-{mode}' + (f'-{lan_match.SCENES[stonewall].replace("_", "-")}' if stonewall else '')
     run_dir = RUNS / run_id
     for folder in ('logs', 'screens'):
         (run_dir / folder).mkdir(parents=True)
-    with lan_match.MatchFiles(profile(), executable, 'stonewall' if stonewall else 'pace') as files:
+    with lan_match.MatchFiles(profile(), executable, lan_match.SCENES[stonewall]) as files:
         result = lan_match.play(mode, files, run_dir, 'L' + now.strftime('%H%M%S'), SYNC_ERRORS, stonewall)
     result = {'run_id': run_id, 'deployment_checked': check_deployment, 'executable': executable.name,
               'crash_reporters_closed': close_crash_reporters(now), **result}
@@ -917,8 +927,9 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
                         help='instead of a case: drive the real front end to the skirmish lobby by posted clicks and capture it with every dropdown open')
     parser.add_argument('--lan', choices=['tunnel', 'plain'],
                         help='instead of a case: a LAN match between two copies on this PC, through a stand-in for a RustDesk tunnel, or without one, as on a network')
-    parser.add_argument('--stonewall', action='store_true',
-                        help='with --lan: the two hold the town of Stonewall with a computer teammate, through every event, boss, reward and mission')
+    parser.add_argument('--stonewall', nargs='?', const='whole', choices=[name for name in lan_match.SCENES if name],
+                        help='with --lan: the two hold the town of Stonewall with a computer teammate: "whole" (default) through every event, boss, reward '
+                             'and mission, "leave" until the guest\'s game is closed, and on without him')
     parser.add_argument('--map', default=None,
                         help=f'multiplayer scenario name (default: {DEFAULT_MAP}, or {TEAM_MAP} with --ally-race)')
     parser.add_argument('--race', choices=RACES, default='allies', help='race of the tester (default: %(default)s)')

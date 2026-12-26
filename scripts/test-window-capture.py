@@ -28,6 +28,14 @@ class PngTests(unittest.TestCase):
                                       0, 255, 0, 0, 30, 20, 10]))   # filter 0, red, (30, 20, 10)
 
 
+class CutTests(unittest.TestCase):
+
+    def test_the_client_area_is_cut_out_of_the_window(self):
+        # 4 by 3 pixels, each marked by its column and row; the client area begins below the first row and right of the first column.
+        whole = b''.join(bytes([x, y, 0, 255]) for y in range(3) for x in range(4))
+        self.assertEqual(window_capture.cut(whole, 4, 1, 1, 2, 2), b''.join(bytes([x, y, 0, 255]) for y in (1, 2) for x in (1, 2)))
+
+
 class WindowTests(unittest.TestCase):
 
     def test_a_process_without_a_window_has_none(self):

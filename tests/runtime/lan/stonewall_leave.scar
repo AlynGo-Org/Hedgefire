@@ -1,0 +1,56 @@
+-- Stonewall when a person's connection ends (docs/stonewall.md, "Tests"; run-runtime-test.py --lan plain --stonewall leave): the runner closes the
+-- guest's game once both copies have said "ready". The host's game waits for him, then the engine gives his army to the computer, and from there on
+-- the mode has to treat him as a teammate: he counts as one in the enemy's numbers, and the mode buys for him.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+HedgefireSW_Override = HedgefireSW_Override or {}
+HedgefireSW_Override.stay = true
+
+local SW = HedgefireSW
+local WAIT, WATCH = 60, 60 -- game seconds: until the engine gives his place away, and what is watched after that
+local ready, left, strength, squads, told, done = nil, nil, nil, nil, 0, false
+
+local function count(player) return SGroup_CountSpawned(Player_GetSquads(player.id)) end
+local function state(player)
+	return string.format("a person %s, alive %s, a computer %s; %s, %d squads, %.0f manpower, bought %d; the enemy counts %.1f people", tostring(Player_IsHuman(player.id)),
+		tostring(Player_IsAlive(player.id)), tostring(AI_IsAIPlayer(player.id)), tostring(player.role), count(player), Player_GetResource(player.id, RT_Manpower), player.units or 0, SW.strength)
+end
+local function check(name, ok, detail) TZ_Log(ok and "pass" or "fail", name .. "|" .. tostring(detail)) end
+local function finish()
+	check("no part of the scripts failed", SW.errors == 0, SW.errors .. " " .. tostring(SW.last_error))
+	TZ_Log("done", "game second " .. World_GetGameTime())
+	done = true
+end
+
+function TZ_LanClock() TZ_Log("clock", tostring(World_GetGameTime())) end
+function TZ_LanStep()
+	local now, guest = World_GetGameTime(), SW.players[2]
+	if done or not SW.started or now < 8 then return end
+	if ready == nil then
+		ready, strength = now, SW.strength
+		SW.next_at = SW.time + 100000 -- no wave: only the teammate is looked at
+		for i = 1, 2 do Player_CompleteUpgrade(SW.players[i].id, SW.Upgrade(SW.players[i].side.roles.gunner.file)) end
+		Player_SetResource(guest.id, RT_Manpower, 600)
+		TZ_Log("info", "ready|" .. state(guest))
+	elseif left == nil then
+		if not Player_IsHuman(guest.id) then
+			left, squads = now, count(guest)
+			TZ_Log("info", "he is gone at " .. now .. "|" .. state(guest))
+		elseif now > ready + WAIT then
+			check("the engine gives his place to the computer", false, state(guest))
+			finish()
+		end
+	elseif now >= left + 20 * (told + 1) then
+		told = told + 1
+		TZ_Log("info", 20 * told .. " s later|" .. state(guest))
+		if 20 * told >= WATCH then
+			check("the mode takes him for a teammate", guest.human == false, state(guest))
+			check("he keeps his role", guest.role == "gunner", tostring(guest.role))
+			check("the enemy counts him as a computer", SW.strength < strength, strength .. " before, " .. SW.strength .. " now")
+			check("the mode buys for him", (guest.units or 0) > 0 and count(guest) > squads, squads .. " squads before, " .. count(guest) .. " now")
+			finish()
+		end
+	end
+end
+Rule_AddInterval(TZ_LanClock, 1)
+Rule_Add(TZ_LanStep)

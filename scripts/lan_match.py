@@ -4,7 +4,8 @@
              (tunnel_standin.py); after a minute the line is cut for a while (docs/rustdesk-play.md, "Verification")
     plain    no tunnel: they hear each other as two PCs on one network do, and the link layer only stands by
 
-With --stonewall the two hold the town of Hedgefire's Stonewall with a computer teammate, through the scene tests/runtime/lan/stonewall.scar.
+With --stonewall the two hold the town of Hedgefire's Stonewall with a computer teammate, through the scene tests/runtime/lan/stonewall.scar;
+with --stonewall leave the guest's game is closed in the middle of the match, and the host's goes on without him (stonewall_leave.scar).
 
 Each copy has ports and a documents folder of its own from a test-only library (tests/net/shim.c), which stands first in
 the imports of a copy of the deployed executable; Hedgefire's own files are the deployed ones. The lobby is driven by
@@ -76,7 +77,9 @@ LOADED = r'GAME -- Loading completed'
 FULL_PACE, LEAST_PACE = 8, 7.5      # simulation frames a second
 PLAY_SECONDS, CUT_SECONDS, AFTER_SECONDS = 60, 20, 30
 PLAIN_SECONDS = 30
+SCENES = {None: 'pace', 'whole': 'stonewall', 'leave': 'stonewall_leave'}  # what the two play, by the runner's --stonewall
 SCENE_SECONDS = 1500                # the longest the Stonewall scene may take
+LEAVE_SECONDS = 420                 # and what follows the end of the guest's game: the engine waits 180 s for him (game-options.md)
 VK_RETURN, VK_SNAPSHOT = 0x0D, 0x2C
 
 
@@ -338,8 +341,8 @@ class Match:
             self.check(f"the {copy.name}'s pace {what}", frames >= LEAST_PACE, f'{frames:.1f} of {FULL_PACE} frames a second')
         self.pictures(what.replace(' ', '-'))
 
-    def play_scene(self) -> None:
-        """The Stonewall scene to its end in both copies: the map's description passed by a key, then every line of the scene."""
+    def start_scene(self) -> None:
+        """The map's description is passed by a key, then the scene speaks in both logs."""
         since = time.monotonic()
         for copy in self.copies:
             while not copy.scene_lines():
@@ -349,6 +352,15 @@ class Match:
                     post_key(one.process.pid, VK_RETURN)
                 self.pause(8)
         self.step('the scene begins')
+
+    def check_scene(self, copy: Copy) -> None:
+        lines = copy.scene_lines()
+        failed = [line for line in lines if line.startswith('fail|')]
+        self.check(f"the scene in the {copy.name}'s game", not failed, failed[0] if failed else f"{sum(line.startswith('pass|') for line in lines)} checks passed")
+
+    def play_scene(self) -> None:
+        """The Stonewall scene to its end in both copies, every line of it the same."""
+        self.start_scene()
         began, told = time.monotonic(), 0
         while not all(any(line.startswith('done|') for line in copy.scene_lines()) for copy in self.copies):
             if time.monotonic() - began > SCENE_SECONDS:
@@ -359,12 +371,30 @@ class Match:
                 self.pictures(f'minute-{told}')
         self.pictures('end')
         for copy in self.copies:
-            lines = copy.scene_lines()
-            failed = [line for line in lines if line.startswith('fail|')]
-            self.check(f"the scene in the {copy.name}'s game", not failed, failed[0] if failed else f"{sum(line.startswith('pass|') for line in lines)} checks passed")
+            self.check_scene(copy)
             self.step(f"the {copy.name}'s pace: {pace(copy.clock, began):.1f} of {FULL_PACE} frames a second")
         told = [[line for line in copy.scene_lines() if not line.startswith(('click|', 'info|harness', 'info|speed'))] for copy in self.copies]
         self.check('both machines tell the same', told[0] == told[1], next((f'{one} / {other}' for one, other in zip(*told) if one != other), f'{len(told[0])} lines'))
+
+    def play_leave(self) -> None:
+        """The guest's game ends in the middle of the match; the host's goes on with the computer in his place."""
+        self.start_scene()
+        since = time.monotonic()
+        while not all(any(line.startswith('info|ready') for line in copy.scene_lines()) for copy in self.copies):
+            if time.monotonic() - since > 120:
+                raise Failed('the scene never said that it is ready')
+            self.pause(0.5)
+        self.guest.stop()
+        self.copies = [self.host]  # nobody looks at the closed one any more
+        self.step("the guest's game is closed")
+        closed = time.monotonic()
+        while not any(line.startswith('done|') for line in self.host.scene_lines()):
+            if time.monotonic() - closed > LEAVE_SECONDS:
+                raise Failed(f"the host's scene did not end within {LEAVE_SECONDS} s of the guest's going")
+            self.pause(1)
+        self.pictures('end')
+        self.step("the host's scene ends")
+        self.check_scene(self.host)
 
     def cut(self, tunnel: Tunnel) -> None:
         """The internet goes for CUT_SECONDS; the match waits and goes on."""
@@ -382,7 +412,7 @@ class Match:
         self.pause(3)
 
 
-def play(mode: str, files: MatchFiles, run_dir: Path, token: str, sync_errors: re.Pattern[str], stonewall: bool = False) -> dict:
+def play(mode: str, files: MatchFiles, run_dir: Path, token: str, sync_errors: re.Pattern[str], stonewall: str | None = None) -> dict:
     """One match in the given mode; what happened, and whether it passed."""
     if mode == 'plain':
         settings, line = ON_A_NETWORK, contextlib.nullcontext()
@@ -396,12 +426,14 @@ def play(mode: str, files: MatchFiles, run_dir: Path, token: str, sync_errors: r
             for name, own in zip(('host', 'guest'), settings, strict=True):
                 copies.append(Copy(name, files, run_dir, own, token))
                 time.sleep(4)
-            match = Match(copies, stonewall)
+            match = Match(copies, stonewall is not None)
             address = match.meet()
             through_link = address.startswith('127.77.')
             match.check('the way the guest came', through_link == (mode == 'tunnel'), address)
             match.begin()
-            if stonewall:
+            if stonewall == 'leave':
+                match.play_leave()
+            elif stonewall:
                 match.play_scene()
             elif mode == 'tunnel':
                 match.play(PLAY_SECONDS, 'before the cut')

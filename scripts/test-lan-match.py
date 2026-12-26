@@ -195,6 +195,28 @@ class StonewallTests(unittest.TestCase):
         match, _ = self.played(['info|start', line, 'done|600'], ['info|start', line, 'done|600'])
         self.assertEqual([check['detail'] for check in match.checks if not check['ok']], [line, line])
 
+    def left(self, host):
+        copies = [self.copy('host', host), self.copy('guest', ['info|ready'])]
+        closed = []
+        copies[1].stop = lambda: closed.append('guest')
+        def gone():
+            if closed:
+                raise lan_match.Failed('the closed game was looked at')
+        copies[1].alive = gone
+        match = lan_match.Match(copies, stonewall=True)
+        with patch.object(lan_match.time, 'sleep'), patch.object(lan_match, 'print', create=True):
+            match.play_leave()
+        return match, closed
+
+    def test_the_guests_game_is_closed_and_the_hosts_judged_alone(self):
+        match, closed = self.left(['info|ready', 'pass|the mode buys for him|1', 'done|600'])
+        self.assertEqual(closed, ['guest'])
+        self.assertEqual([(check['name'], check['ok']) for check in match.checks], [("the scene in the host's game", True)])
+
+    def test_a_teammate_nobody_buys_for_fails_the_match(self):
+        match, _ = self.left(['info|ready', 'fail|the mode buys for him|0', 'done|600'])
+        self.assertEqual([check['ok'] for check in match.checks], [False])
+
 
 if __name__ == '__main__':
     unittest.main()

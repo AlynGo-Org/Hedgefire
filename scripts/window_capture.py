@@ -83,6 +83,11 @@ def _pixels(source_dc, width: int, height: int, copy) -> bytes:
         gdi32.DeleteDC(memory_dc)
 
 
+def cut(bgra: bytes, width: int, left: int, top: int, new_width: int, new_height: int) -> bytes:
+    """The part of a picture `width` pixels wide that begins at `left`, `top`."""
+    return b''.join(bgra[(y * width + left) * 4:(y * width + left + new_width) * 4] for y in range(top, top + new_height))
+
+
 def write_png(path: Path, width: int, height: int, bgra: bytes) -> None:
     rows = bytearray()
     for y in range(height):
@@ -138,36 +143,36 @@ def changed_pixels(first: Path, second: Path, box: tuple[float, float, float, fl
 def capture(pid: int, path: Path, whole: bool = False) -> str:
     """Save the window of `pid` to `path`; returns the method used, or raises RuntimeError.
 
-    PrintWindow draws the window from its title bar down, so that a picture of the client area's size ends that much above the
-    bottom (on a small screen that cut the command card's last row, 2026-12-22). `whole`: the picture takes the whole window. The
-    lobby check keeps the client size, which its places are fractions of."""
+    PrintWindow draws the window with its title bar and borders. `whole`: the picture keeps them. Otherwise it is cut to the
+    client area, the game's own picture, of which the lobby's places and the posted clicks are fractions. (Until 2026-12-26 it
+    began at the title bar: on a screen 1920 pixels wide the lobby check then measured the row above.)"""
     hwnd = main_window(pid)
     if hwnd is None:
         raise RuntimeError(f'No visible window for process {pid}')
-    rect = wintypes.RECT()
-    user32.GetClientRect(hwnd, ctypes.byref(rect))
-    width, height = rect.right, rect.bottom
-    if width <= 0 or height <= 0:
+    client, frame, origin = wintypes.RECT(), wintypes.RECT(), wintypes.POINT(0, 0)
+    user32.GetClientRect(hwnd, ctypes.byref(client))
+    if client.right <= 0 or client.bottom <= 0:
         raise RuntimeError('The window has no client area')
-    if whole:
-        user32.GetWindowRect(hwnd, ctypes.byref(rect))
-        width, height = rect.right - rect.left, rect.bottom - rect.top
+    user32.GetWindowRect(hwnd, ctypes.byref(frame))
+    user32.ClientToScreen(hwnd, ctypes.byref(origin))
+    width, height = frame.right - frame.left, frame.bottom - frame.top
     window_dc = user32.GetDC(hwnd)
     try:
         pixels = _pixels(window_dc, width, height, lambda dc: user32.PrintWindow(hwnd, dc, PW_RENDERFULLCONTENT))
         method = 'PrintWindow'
         if not any(pixels[i] for i in range(0, len(pixels), 97)):
-            origin = wintypes.POINT(0, 0)
-            user32.ClientToScreen(hwnd, ctypes.byref(origin))
             screen_dc = user32.GetDC(None)
             try:
                 pixels = _pixels(screen_dc, width, height,
-                                 lambda dc: gdi32.BitBlt(dc, 0, 0, width, height, screen_dc, origin.x, origin.y, SRCCOPY))
+                                 lambda dc: gdi32.BitBlt(dc, 0, 0, width, height, screen_dc, frame.left, frame.top, SRCCOPY))
                 method = 'screen copy'
             finally:
                 user32.ReleaseDC(None, screen_dc)
     finally:
         user32.ReleaseDC(hwnd, window_dc)
+    if not whole:
+        pixels = cut(pixels, width, origin.x - frame.left, origin.y - frame.top, client.right, client.bottom)
+        width, height = client.right, client.bottom
     path.parent.mkdir(parents=True, exist_ok=True)
     write_png(path, width, height, pixels)
     return method
