@@ -1,0 +1,97 @@
+-- Stonewall: what soldiers and the commander's staff say (docs/unit-voices.md). One thing at a time happens: a unit is ready, it is selected, it gets orders by clicks on its card; then,
+-- far from the camera and with nothing selected, the headquarters is attacked and a squad is lost. Music and effects are turned off, so that whatever is heard is speech. The case checks only that each thing happens; what is said is
+-- in a recording of the game's own sound, laid beside the times this case logs ("said after").
+--
+--   python scripts/run-runtime-test.py stonewall_warnings --map stonewall_urban_battle --race allies --enemy-race axis --speed 1 --sound --timeout 300
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 260
+TZ_MAX_SPEED = 1
+
+HedgefireSW_Override = HedgefireSW_Override or {}
+HedgefireSW_Override.stay = true
+
+local SW = HedgefireSW
+local me, enemy = Game_GetLocalPlayer(), SW.enemy
+local steps, seen = {}, {}
+local STOP, RETREAT = 1, 4 -- cells of a squad's card
+local function add(name, wait, run) table.insert(steps, {name = name, wait = wait, run = run}) end
+local function mark(what) TZ_Log("info", string.format("said after|%s|%.2f", what, World_GetGameTime())) end
+local function p() return SW.players[1] end
+local ENEMY = SW.race == "axis" and "sbps/races/allies/vehicles/m4_sherman_squad.lua" or "sbps/races/axis/vehicles/panzer_iv_squad.lua"
+local function sgroup(name) return SGroup_CreateIfNotFound("sg_warnings_" .. name) end
+-- The corner of the map that is farthest from the headquarters: nothing is heard there but voices.
+local function look_away()
+	pcall(Misc_ClearSelection)
+	local home, best, far = p().home, nil, 0
+	for i = 1, 4 do
+		local corner = {(math.mod(i, 2) == 0 and 1 or -1) * (World_GetWidth() / 2 - 40), (i > 2 and 1 or -1) * (World_GetLength() / 2 - 40)}
+		if SW.Distance(corner, home) > far then best, far = corner, SW.Distance(corner, home) end
+	end
+	Camera_FocusOnPosition(SW.At(best), false)
+end
+local function tanks(name, place, from) Util_CreateSquads(enemy, sgroup(name), SW.Squad(ENEMY), SW.At(SW.Toward(place, from, 24)), nil, 2) end
+
+add("start", 1, function() TZ_Log("info", "start") end)
+add("set-up", 1, function()
+	SW.next_at = SW.time + 100000
+	TZ_ForbidLog("Missing character code")
+	Player_SetResource(me, RT_Manpower, 5000) Player_SetResource(me, RT_Fuel, 500) Player_SetResource(me, RT_Munition, 500)
+	Player_CompleteUpgrade(me, SW.Upgrade(p().side.roles.engineer.file))
+	SW.SetCapacity = function() end
+	Player_SetPopCapOverride(me, 400)
+	Sound_SetVolume("Music", 0, 0)
+	Sound_SetVolume("SFXMaster", 0, 0)
+	Camera_FocusOnPosition(SW.At(p().home), false)
+end)
+add("the headquarters", 2, function() Misc_SelectEntity(EGroup_GetSpawnedEntityAt(p().hq, 1)) end)
+add("the menu", 1.5, function() TZ_Click(1) end)
+add("engineers bought", 1.5, function()
+	seen.squads, seen.before = SGroup_CountSpawned(Player_GetSquads(me)), {}
+	for i = 1, seen.squads do seen.before[Squad_GetGameID(SGroup_GetSpawnedSquadAt(Player_GetSquads(me), i))] = true end
+	TZ_Click(1)
+	mark("a unit is bought")
+end)
+add("the first page", 1, function() TZ_Click(9) end)
+add("away", 1, look_away)
+add("the unit is ready", 26, function()
+	mark("a unit came, some time before")
+	TZ_Check("a unit came", SGroup_CountSpawned(Player_GetSquads(me)) > seen.squads, SGroup_CountSpawned(Player_GetSquads(me)))
+end)
+add("select the engineers", 2, function()
+	local all = Player_GetSquads(me)
+	for i = 1, SGroup_CountSpawned(all) do local squad = SGroup_GetSpawnedSquadAt(all, i) if not seen.before[Squad_GetGameID(squad)] then seen.new = squad end end
+	TZ_Check("the engineers are there", seen.new ~= nil, tostring(seen.new ~= nil))
+	if seen.new ~= nil then Misc_SelectSquad(seen.new, true) end
+	mark("the engineers are selected")
+end)
+add("stop", 5, function() TZ_Click(STOP) mark("they are told to stop") end)
+add("back", 5, function() TZ_Click(RETREAT) mark("they are called back") end)
+add("nothing selected", 5, look_away)
+add("tanks come to the headquarters", 8, function()
+	seen.health = EGroup_GetAvgHealth(p().hq)
+	mark("two tanks at the headquarters")
+	tanks("hq", p().home, SW.map.centre)
+end)
+add("they shoot at it", 1.5, function() Cmd_Attack(sgroup("hq"), p().hq) end)
+add("it was hit", 22, function()
+	TZ_Check("the headquarters was hit", EGroup_GetAvgHealth(p().hq) < seen.health, EGroup_GetAvgHealth(p().hq))
+	SGroup_DestroyAllSquads(sgroup("hq"))
+end)
+add("a squad stands in the middle", 1.5, function() Util_CreateSquads(me, sgroup("own"), SW.Squad(p().side.units[2].squad), SW.At(SW.map.centre), nil, 1) end)
+add("a squad is attacked", 3, function()
+	mark("two tanks at a weak squad")
+	TZ_Check("a squad stands in the middle", SGroup_CountSpawned(sgroup("own")) == 1, SGroup_CountSpawned(sgroup("own")))
+	if SGroup_CountSpawned(sgroup("own")) == 1 then Squad_SetHealth(SGroup_GetSpawnedSquadAt(sgroup("own"), 1), 0.1) end
+	tanks("field", SW.map.centre, p().home)
+end)
+add("it fell", 20, function()
+	TZ_Check("the squad fell", SGroup_CountSpawned(sgroup("own")) == 0, SGroup_CountSpawned(sgroup("own")))
+	SGroup_DestroyAllSquads(sgroup("field"))
+end)
+add("the end", 6, function()
+	mark("the end")
+	TZ_Check("no part of the scripts failed", SW.errors == 0, tostring(SW.errors) .. " " .. tostring(SW.last_error))
+end)
+add("a moment more", 5, function() end) -- for whoever turned the game's sound down for the recording
+TZ_Run(steps)

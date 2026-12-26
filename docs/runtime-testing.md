@@ -51,7 +51,7 @@ python .\scripts\run-runtime-test.py --boots 20
 | `--frontend-screens SECONDS` | | Instead of a case, the front-end check: start the game's own front end (no scripted launcher), capture its window at these seconds after the start (for example `22,30`), then close the game the check started. The window is not capturable for roughly the first 20 s; the start-up loading screen shows until about 35 s; after that the installed game opens its disc prompt and the Relic Online login over the main menu, which only input dismisses (the lobby check's first posted click, `--lobby`) |
 | `--movies` | off | With `--frontend-screens`: let the intro movies play (no `-nomovies`), for intro checks |
 | `--mod NAME` | `Hedgefire` | With `--frontend-screens`: another installed mod, or `stock` for the original game; everything starts from the executable Hedgefire patches. `result.json` lists what the link layer logged (`links`) |
-| `--lan plain --stonewall` | | The LAN match in Hedgefire's Stonewall: the host makes that kind of game and puts a computer on a free place, and both copies run the scene `tests/runtime/lan/stonewall.scar` (every event, boss, reward and mission, and the finale, in ten minutes), which acts by the game's clock and the players' seats; what one person does goes through clicks posted into his window. It passes when no sync error came, the scene's checks passed and both copies told the same. `--stonewall leave` is a short one (`stonewall_leave.scar`): once both say that they are ready the guest's game is closed, and the host's, which waits 180 s for him and goes on with a computer in his place, is judged alone |
+| `--lan plain --stonewall` | | The LAN match in Hedgefire's Stonewall: the host makes that kind of game and puts a computer on a free place, and both copies run the scene `tests/runtime/lan/stonewall.scar` (every event, boss, reward and mission, and the finale, in ten minutes), which acts by the game's clock and the players' seats; what one person does goes through clicks posted into his window. It passes when no sync error came, the scene's checks passed and both copies told the same. `--stonewall leave` is a short one (`stonewall_leave.scar`): once both say that they are ready the guest's game is closed, and the host's, which waits 180 s for him and goes on with a computer in his place, is judged alone. `--stonewall lobby` stays in the lobby: two people and two computers change sides, one computer gets another level, and all change back, with pictures of both machines |
 | `--lan tunnel`, `--lan plain` | | Instead of a case, a LAN match between two copies of the game on this PC: through the link layer and a stand-in for a RustDesk tunnel, or without one, as on a network ([below](#the-lan-match)) |
 | `--lobby` | | Instead of a case, the lobby check: start the real front end and drive it by clicks posted into the test game's window (`scripts/window_input.py`; the disc prompt's Continue once the game's log says that the menu is ready, then Skirmish), capture the lobby, open every option row's dropdown with a capture of the open list, choose one of its items that is not the row's default (the win condition's list is only closed: another one hides the ticker's row), then close the game. It fails unless every chosen row's value changed: at least 50 pixels of the value's box, from the lobby's first capture to the capture after the choice, moved by more than 80 in a colour value (`changed_pixels`; stock rows 126 to 784, an unchanged row 0 to 5). The dropdowns' arrows come from the lobby screen's build (`reports/lobby-screens.json`, [game-options.md](game-options.md#the-lobby-layouts)); `result.json` lists each row under `choices`, and the captures are looked at too |
 | `--map` | `2p_argentan_crossroads`, or `4p_bedum` with `--ally-race` | Multiplayer scenario name |
@@ -64,7 +64,7 @@ python .\scripts\run-runtime-test.py --boots 20
 | `--timeout` | 300 | Wall-clock seconds before the game is closed |
 | `--speed` | 8 | With a case: game seconds per real second, 1 to 16; 1 is real time. Screenshots are taken at real time ([Speed](#speed)) |
 | `--no-deployment-check` | off | Bisection only (rule 3) |
-| `--sound` | off | With a case: the game's sound on. A case runs silent (`-nosound`), and a silent game opens no sound file, so its sound log never names one it could not open: a case that forbids a sound's name (`TZ_ForbidLog`) runs with it (`blitzkrieg_effects`) |
+| `--sound` | off | With a case: the game's sound on. A case runs silent (`-nosound`), and a silent game opens no sound file, so its sound log never names one it could not open: a case that forbids a sound's name (`TZ_ForbidLog`) runs with it (`blitzkrieg_effects`). With `--lan`: both games' sound on, and the match fails when a unit that speaks has no voice |
 | `--stock-executable` | off | Start the untouched original, `RelicCOH.exe.original`, instead of Hedgefire's build in `RelicCOH.exe`, to compare the two (for example `--boots 30` on each) |
 | `--record NAME` | none | With a case: when the run passes, keep the game's recording (the profile's `playback/temp.rec`, which the next game overwrites) as `playback/NAME.rec` |
 | `--playback NAME` | none | With a case: play `playback/NAME.rec` back instead of a new game (the front end's `SetGamePlayback("playback:NAME.rec")`), running the same case, which must therefore act the same in both (players by index, not the local player: `options_replay`). The recording brings its map, players, options and win condition, so no `--game-option` or `--win-condition` goes with it. The run fails unless the logs say the playback began (`GAME -- Beginning playback`) and hold no sync error (`REC -- SyncCmd Checksum Error`, `simulation is out of sync`); `result.json` lists them under `playback` |
@@ -570,6 +570,18 @@ A case runs faster than real time: `--speed 8` by default. Measured on 2026-12-0
   with posted input, and whether `SCRIPT_After` returning true then starts another game is unknown.
   The owner chose to stop there and keep one case per game at speed 8 (2026-12-02).
 
+### Hearing what the game plays
+
+A picture shows what is drawn. For what is heard, `dotnet run scripts/record-game-sound.cs -- OUT.wav SECONDS` records the sound of the game that starts next, and nothing else that sounds
+on this PC (Windows' process loopback). Start it before the runner, which needs `--sound`. Its first line gives the time of day at which the file begins; the warnings log has the one at
+which the match began ("GAME -- Starting mission"), so that a place in the file is a second of the match.
+
+- **Speech alone:** a case turns the other kinds down with `Sound_SetVolume("Music", 0, 0)` and `Sound_SetVolume("SFXMaster", 0, 0)`; the engine's kinds are Music, Menu, LoadScreen,
+  SFXMaster, Speech and SinglePlayerSpeech. Then whatever sounds is a voice, and a speech recogniser reads it (faster-whisper, large-v3, each stretch of sound by itself):
+  `stonewall_warnings` and [unit-voices.md](unit-voices.md#proof).
+- **Quietly:** the game may play at 4 % of its volume in Windows' mixer. The recording is taken after that volume, in floating point, and loses nothing. Windows remembers it for the
+  game's file, so set it back to 100 % before the run ends (the case waits five seconds after its last line for that).
+
 ### A click from the case itself
 
 `TZ_Click(cell)` presses a cell of the command panel (1 to 12) of what is selected: the case logs the request and the runner posts the
@@ -650,6 +662,17 @@ and fails the run. The start-up check (`--boots N`) does not retry: it measures 
 `scripts/read-crash-dumps.py` names, for each dump, the faulting module and offset and the data
 files on the crashing thread's stack, which usually include the file being loaded (setup of its
 git-ignored Python environment in the script's header).
+
+### Leaving a match with soldiers in houses (2026-12-26)
+
+- **Symptom.** A Stonewall match of 29 minutes passed all its checks and then ended with 0xFFFFFFFD (`stonewall_match`, run `20261226T152845Z`): an access violation at
+  `SimEngine.dll+0x691d4`, reading through 0.
+- **Cause.** As a match is left the engine deletes its houses, and whoever stands in one dies with it. Some soldiers put their weapon on the ground as they die (Volkssturm,
+  Panzerjaegers, Stormtroopers, Rangers, Assault Squads, Canadians, ...: `health_ext.death_actions` with `action\ability_action\spawn_entity`, copied from Blitzkrieg). A world that is
+  being deleted makes nothing (`EntityManager::CreateEntity` gives 0), and `SpawnEntityAction` (`WW2Mod.dll` 0x101E3510) handed that 0 on. So every kind of match could end that way, for a
+  player who quits as for one who has won.
+- **Reproduced** by `stonewall_leave`: such a squad in each of four houses, then the end (`20261226T154339Z`).
+- **Cure.** Hedgefire's engine module ends the action where nothing was made (`scripts/templates/leaving-world.asm`, module version 13).
 
 ### Overrides of buildings with panel data (2026-11-09 to 2026-11-12)
 

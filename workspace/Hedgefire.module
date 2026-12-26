@@ -15,7 +15,7 @@ Description = Company of Heroes: Hedgefire by AlynGame. (c) 2026 AlynGo Ltd. - a
 DllName = Hedgefire\HedgefireMod
 ModVersion = 0.1
 ScenarioPackFolder = WW2\Scenarios
-SpeechManagerCache = SpeechManagerHedgefire.cache
+SpeechManagerCache = SpeechManagerCoH.cache
 
 [game]
 PlayerDropBehavior = aitakeover

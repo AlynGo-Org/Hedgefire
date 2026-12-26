@@ -9,7 +9,8 @@ retreats go to the nearest reinforcement point that the smart retreat publishes
 press one of the local player's ability buttons (docs/menu-reset.md;
 scripts/templates/press-ability.asm); whose crews' picked-up weapons go to their free men
 (docs/squad-weapons.md; scripts/templates/crew-weapons.asm); and whose map shows the experience a kill
-earns also once the commander tree is complete (docs/company-commanders.md). Sites and templates: config/engine-patch.json.
+earns also once the commander tree is complete (docs/company-commanders.md); and whose units speak with the voice of their
+own army, whoever's they are (docs/unit-voices.md; scripts/templates/unit-voices.asm). Sites and templates: config/engine-patch.json.
 
 The templates' routines are assembled into a new code section (.hfcave), each at its own offset;
 each code site branches to its routine, and each pointer site (a vtable slot) points at its
@@ -129,6 +130,17 @@ def press_data(at: int, spec: dict) -> tuple[bytes, dict]:
     return bytes(data + bytes(4)), {'name_press_ability': name, 'sender': at + len(data)}
 
 
+def voice_data(at: int) -> tuple[bytes, dict]:
+    """The two voice codes ({letters, their address, the next code}) that the units' voices make for a lookup
+    (docs/unit-voices.md), from virtual address `at`. Returns their bytes and their symbols."""
+    data = bytearray(align(at, 4) - at)
+    symbols = {}
+    for symbol in ('voice_key', 'soldier_key'):
+        symbols[symbol] = at + len(data)
+        data += bytes(12)
+    return bytes(data), symbols
+
+
 def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
     """The patched module and its report. Raises ValueError on any unexpected input."""
     if sha256(stock) != config['stock']['sha256']:
@@ -155,6 +167,9 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
     press, press_symbols = press_data(data_va + len(content), config['press'])
     content += press
     symbols.update(press_symbols)
+    voices, voice_symbols = voice_data(data_va + len(content))
+    content += voices
+    symbols.update(voice_symbols)
     if len(content) > data_size:
         raise ValueError(f'the data ({len(content)} bytes) does not fit its section ({data_size:#x})')
     template = '\n'.join((KIT / path).read_text(encoding='ascii') for path in config['templates'])

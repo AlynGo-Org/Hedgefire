@@ -1,0 +1,65 @@
+-- A match is left while soldiers who drop their weapon as they die stand in houses (docs/runtime-testing.md, "Crashes"): Volkssturm, Panzerjaegers and Stormtroopers, Rangers and
+-- Assault Squads. The engine deletes the houses with the world, their soldiers die in them, and the action that puts the weapon on the ground asked a world that makes nothing any more
+-- for it: the game crashed on its way out (stonewall_match, run 20261226T152845Z). The runner fails the run when the game does not end by itself.
+--
+--   python scripts/run-runtime-test.py stonewall_leave --map stonewall_urban_battle --race axis --enemy-race allies --speed 4 --timeout 240
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 200
+
+HedgefireSW_Override = HedgefireSW_Override or {}
+HedgefireSW_Override.stay = true
+
+local SW = HedgefireSW
+local me = Game_GetLocalPlayer()
+local SQUADS = SW.race == "axis" and {"sbps/races/axis/soldiers/volksstrum_squad.lua", "sbps/races/axis/soldiers/panzerabwehr_squad.lua", "sbps/races/axis/soldiers/stormtrooper_squad_barracks.lua", "sbps/races/axis/soldiers/volksstrum_squad.lua"}
+	or {"sbps/races/allies/soldiers/ranger_team_at.lua", "sbps/races/allies_commonwealth/soldiers/tommy_assault_squad.lua", "sbps/races/allies_commonwealth/soldiers/hedgefire_bk_tommy_squad_canadian.lua", "sbps/races/allies/soldiers/ranger_team_at.lua"}
+local steps = {}
+-- Weapons that lie around a place, nobody's.
+local function weapons(place)
+	local around, count, names = EGroup_CreateIfNotFound("eg_leave_around"), 0, ""
+	EGroup_Clear(around)
+	World_GetNeutralEntitiesNearPoint(around, SW.At(place), 22)
+	for i = 1, EGroup_CountSpawned(around) do
+		local name = string.gsub(BP_GetName(Entity_GetBlueprint(EGroup_GetSpawnedEntityAt(around, i))), "^.*[\\/]", "")
+		if string.find(name, "_item$") then count = count + 1 names = names .. " " .. name end
+	end
+	return count, names
+end
+local seen = {}
+table.insert(steps, {name = "start", wait = 1, run = function() TZ_Log("info", "start") end})
+table.insert(steps, {name = "into the houses", wait = 3, run = function()
+	SW.next_at = 100000
+	SW.SetCapacity = function() end
+	Player_SetPopCapOverride(me, 400)
+	for i = 1, table.getn(SW.town) do
+		local group = SGroup_CreateIfNotFound("sg_leave_" .. i)
+		Util_CreateSquads(me, group, SW.Squad(SQUADS[i]), SW.At(SW.Toward(SW.town[i].place, SW.map.centre, 14)), nil, 1)
+		Cmd_InstantGarrison(group, SW.town[i].group, true)
+	end
+end})
+-- In the open the weapons still fall.
+table.insert(steps, {name = "others in the open", wait = 1, run = function()
+	seen.place = SW.Toward(SW.map.centre, SW.players[1].home, 6)
+	seen.before = weapons(seen.place)
+	for i = 1, 8 do Util_CreateSquads(me, SGroup_CreateIfNotFound("sg_leave_open"), SW.Squad(SQUADS[math.mod(i, 2) + 1]), SW.At(SW.Near(seen.place, 5)), nil, 1) end
+end})
+table.insert(steps, {name = "they fall", wait = 3, run = function()
+	local group = SGroup_CreateIfNotFound("sg_leave_open")
+	for i = SGroup_CountSpawned(group), 1, -1 do local squad = SGroup_GetSpawnedSquadAt(group, i) for n = Squad_Count(squad) - 1, 0, -1 do Entity_Kill(Squad_EntityAt(squad, n)) end end
+end})
+table.insert(steps, {name = "their weapons lie there", wait = 5, run = function()
+	local count, names = weapons(seen.place)
+	TZ_Check("soldiers who fall in the open leave weapons", count > seen.before, count - seen.before .. " more:" .. names)
+	Camera_FocusOnPosition(SW.At(seen.place), false)
+end})
+table.insert(steps, {name = "shot weapons", wait = 1, run = function() TZ_Capture("weapons") end})
+table.insert(steps, {name = "they stand inside", wait = 6, run = function()
+	local inside = 0
+	for i = 1, table.getn(SW.town) do
+		local group = SGroup_CreateIfNotFound("sg_leave_" .. i)
+		if SGroup_CountSpawned(group) > 0 and Squad_IsInHoldEntity(SGroup_GetSpawnedSquadAt(group, 1)) then inside = inside + 1 end
+	end
+	TZ_Check("a squad stands in every house as the match is left", inside == table.getn(SW.town), inside .. " of " .. table.getn(SW.town))
+end})
+TZ_Run(steps)

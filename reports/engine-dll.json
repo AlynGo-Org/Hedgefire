@@ -1,9 +1,9 @@
 {
   "stock_sha256": "ccd48859a1d8167d6a0e0f7f4d27b3218e36ae7629808f36d04f829651854436",
   "output": "Hedgefire/HedgefireMod.dll",
-  "output_sha256": "a20637e40a4789d88cee16f61d586c75f511d0622d834395c245b34e56288154",
-  "output_bytes": 7121920,
-  "version": 10,
+  "output_sha256": "b834f6817b04a5c362d104677997fb6926b1020f16309250115effe9627a9565",
+  "output_bytes": 7122944,
+  "version": 14,
   "section_va": "0x10665000",
   "data_section_va": "0x10667000",
   "relocations": 227084,
@@ -30,6 +30,7 @@
     "retreat_owner": "0x10667578",
     "retreat_points": "0x1066757C",
     "sender": "0x10667998",
+    "soldier_key": "0x106679A8",
     "tickers": "0x10667364",
     "value_hfcm": "0x10667340",
     "value_hfin": "0x10667334",
@@ -45,7 +46,8 @@
     "value_swwv": "0x10667344",
     "value_swxi": "0x1066735C",
     "values": "0x10667330",
-    "values_by_index": "0x10667314"
+    "values_by_index": "0x10667314",
+    "voice_key": "0x1066799C"
   },
   "options": [
     {
@@ -408,6 +410,104 @@
       "bytes": 607,
       "anchor": 8,
       "register": "stack"
+    },
+    {
+      "name": "army_of_letter",
+      "va": "0x10666400",
+      "bytes": 87,
+      "anchor": 6,
+      "register": "ebx"
+    },
+    {
+      "name": "squad_letter",
+      "va": "0x10666460",
+      "bytes": 43,
+      "anchor": 6,
+      "register": "ebx"
+    },
+    {
+      "name": "speaker_army",
+      "va": "0x106664A0",
+      "bytes": 41,
+      "anchor": null,
+      "register": null
+    },
+    {
+      "name": "voice_known",
+      "va": "0x106664E0",
+      "bytes": 50,
+      "anchor": 6,
+      "register": "ebx"
+    },
+    {
+      "name": "voice_table",
+      "va": "0x10666520",
+      "bytes": 157,
+      "anchor": 6,
+      "register": "ebx"
+    },
+    {
+      "name": "soldier_voice",
+      "va": "0x106665C0",
+      "bytes": 65,
+      "anchor": 6,
+      "register": "ebx"
+    },
+    {
+      "name": "voice_letter",
+      "va": "0x10666620",
+      "bytes": 21,
+      "anchor": null,
+      "register": null
+    },
+    {
+      "name": "voice_folder",
+      "va": "0x10666640",
+      "bytes": 21,
+      "anchor": null,
+      "register": null
+    },
+    {
+      "name": "plain_code",
+      "va": "0x10666660",
+      "bytes": 73,
+      "anchor": null,
+      "register": null
+    },
+    {
+      "name": "voice_number",
+      "va": "0x106666B0",
+      "bytes": 8,
+      "anchor": null,
+      "register": null
+    },
+    {
+      "name": "squad_number",
+      "va": "0x106666C0",
+      "bytes": 8,
+      "anchor": null,
+      "register": null
+    },
+    {
+      "name": "upgrade_panel",
+      "va": "0x106666E0",
+      "bytes": 37,
+      "anchor": null,
+      "register": null
+    },
+    {
+      "name": "made_entity",
+      "va": "0x10666720",
+      "bytes": 19,
+      "anchor": null,
+      "register": null
+    },
+    {
+      "name": "computer_level",
+      "va": "0x10666740",
+      "bytes": 40,
+      "anchor": null,
+      "register": null
     }
   ],
   "sites": [
@@ -512,6 +612,66 @@
       "branch": "jmp",
       "to": "member_joins",
       "purpose": "a member joins the squad's item list, where he takes the first waiting weapon: not a gun, which joins each time it is set up"
+    },
+    {
+      "va": "0x1014784C",
+      "branch": "call",
+      "to": "voice_table",
+      "purpose": "the lookup of a voice code (0x10147820): the list of the army that the code names, or of the one of the side that knows it, instead of the player's"
+    },
+    {
+      "va": "0x10147AFF",
+      "branch": "call",
+      "to": "soldier_voice",
+      "purpose": "a soldier's own chatter (0x101479C0), the first of its two lookups: in the list of his squad's army"
+    },
+    {
+      "va": "0x10147B50",
+      "branch": "call",
+      "to": "soldier_voice",
+      "purpose": "the second of them"
+    },
+    {
+      "va": "0x1018027D",
+      "branch": "call",
+      "to": "voice_letter",
+      "purpose": "the making of a voice's name (0x10180120): the letter of the army whose voice the speaker has"
+    },
+    {
+      "va": "0x10180377",
+      "branch": "call",
+      "to": "voice_folder",
+      "purpose": "the same function: that army's folder"
+    },
+    {
+      "va": "0x1014B29A",
+      "branch": "call",
+      "to": "voice_number",
+      "purpose": "a voice code's number among those the engine knows (0x1014B290): without the letter of its army"
+    },
+    {
+      "va": "0x10180AE2",
+      "branch": "call",
+      "to": "squad_number",
+      "purpose": "the same search, written out in the function for a squad's events (0x10180740)"
+    },
+    {
+      "va": "0x101C68A0",
+      "branch": "call",
+      "to": "upgrade_panel",
+      "purpose": "an upgrade's file (0x101C6800): the number of the panel it names (ui_group); hero_panel is one too"
+    },
+    {
+      "va": "0x101E35E6",
+      "branch": "jmp",
+      "to": "made_entity",
+      "purpose": "the action that makes a thing (SpawnEntityAction, 0x101E3510), right after it asked for it: a world that is being deleted makes none, and the action ends instead of putting nothing into the world"
+    },
+    {
+      "va": "0x10329E4D",
+      "branch": "jmp",
+      "to": "computer_level",
+      "purpose": "a script's AI_GetDifficulty for a player whose computer is on another machine: the level the game's setup gave him instead of an error"
     }
   ],
   "pointer_sites": [
@@ -630,6 +790,21 @@
       "va": "0x10187FD3",
       "bytes": "9090",
       "purpose": "the number over a kill (0x10187F10): the stock game skips the experience once the player owns every upgrade of his commander tree (0x10242730)"
+    },
+    {
+      "va": "0x101CF39E",
+      "bytes": "83F803740240C333C0C3",
+      "purpose": "the panel an upgrade tells a list of the bar (cmp eax, 3; je none; inc eax; ret; none: xor eax, eax; ret): 0 to 2 are 1 to 3 as before, hero_panel (4) is 5, an unknown name (3) stays 0"
+    },
+    {
+      "va": "0x101CF94E",
+      "bytes": "83F803740240C333C0C3",
+      "purpose": "the same of the second kind of upgrade"
+    },
+    {
+      "va": "0x101D5DDE",
+      "bytes": "83F803740240C333C0C3",
+      "purpose": "the same of the third kind"
     }
   ]
 }

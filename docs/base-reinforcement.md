@@ -138,7 +138,8 @@ into a data section and the base relocation table rewritten into a section of it
 function that presses one of the local player's ability buttons ([menu-reset.md](menu-reset.md);
 `scripts/templates/press-ability.asm`); and a crew's picked-up weapons go to its free men, not to the gun or
 the men serving it ([squad-weapons.md](squad-weapons.md#crews-at-their-gun-found-and-fixed-2026-12-16);
-`scripts/templates/crew-weapons.asm`).
+`scripts/templates/crew-weapons.asm`). Since then also the voices ([unit-voices.md](unit-voices.md)), the panel of a unit's levels ([stonewall.md](stonewall.md#the-levels)) and the way out
+of a match with soldiers in houses ([runtime-testing.md](runtime-testing.md#leaving-a-match-with-soldiers-in-houses-2026-12-26)).
 Nothing else in the engine changes; `config/engine-patch.json` carries a version raised with every
 change to its sites.
 

@@ -1,7 +1,7 @@
 {
   "note": "Hedgefire's engine module: the stock WW2Mod.dll 2.602 whose reinforcement code lets a held squad reinforce wherever it could outside, while its hold has room for one soldier more, and seats the new soldier inside (docs/base-reinforcement.md); whose retreating squads take a new retreat order (docs/smart-retreat.md); whose lobby options include Hedgefire's (docs/game-options.md); whose scripts can press one of the local player's ability buttons (docs/menu-reset.md); and whose crews' picked-up weapons go to their free men, not to the gun or the men serving it (docs/squad-weapons.md); and whose map shows the experience a kill earns also once the whole commander tree is bought (docs/company-commanders.md). Addresses are virtual addresses at the preferred base 0x10000000.",
-  "version": 10,
-  "version_note": "Raised with every change to the sites: 1, held squads reinforce (2026-11-30); 2, a retreating squad takes a new retreat order (2026-12-05); 3, Hedgefire's lobby options (2026-12-06); 4, a retreat's target is the nearest reinforcement point the smart retreat publishes (2026-12-07); 5, that point's position is the target, so the retreat ends well inside its radius (2026-12-11); 6, a script presses one of the local player's ability buttons, sent to every machine as a click is (2026-12-16); 7, a crew's picked-up weapons go to its free men, not to the gun or the men serving it (2026-12-16); 8, the experience of a kill is shown also once the whole commander tree is bought (2026-12-17); 9, the point itself is the target again and the retreat to it ends 3 to 8 m from its edge, so that no small squad stops half way (2026-12-24); 10, the eight options of the Stonewall lobby (2026-12-26).",
+  "version": 14,
+  "version_note": "Raised with every change to the sites: 1, held squads reinforce (2026-11-30); 2, a retreating squad takes a new retreat order (2026-12-05); 3, Hedgefire's lobby options (2026-12-06); 4, a retreat's target is the nearest reinforcement point the smart retreat publishes (2026-12-07); 5, that point's position is the target, so the retreat ends well inside its radius (2026-12-11); 6, a script presses one of the local player's ability buttons, sent to every machine as a click is (2026-12-16); 7, a crew's picked-up weapons go to its free men, not to the gun or the men serving it (2026-12-16); 8, the experience of a kill is shown also once the whole commander tree is bought (2026-12-17); 9, the point itself is the target again and the retreat to it ends 3 to 8 m from its edge, so that no small squad stops half way (2026-12-24); 10, the eight options of the Stonewall lobby (2026-12-26); 11, every unit speaks with the voice of its own army, whoever's it is (2026-12-26). 12, an upgrade can stand in the heroes' panel (docs/stonewall.md, 2026-12-26); 13, a match can be left while soldiers who drop their weapon stand in houses (2026-12-26); 14, AI_GetDifficulty answers on every machine of a network game, with the level chosen in the lobby (2026-12-26).",
   "stock": {"file": "WW2Mod.dll", "sha256": "ccd48859a1d8167d6a0e0f7f4d27b3218e36ae7629808f36d04f829651854436"},
   "output": "Hedgefire/HedgefireMod.dll",
   "sites": [
@@ -21,13 +21,27 @@
     {"va": "0x1025F771", "stock": "85C07465E8E6060B00", "branch": "jmp", "to": "free_man", "purpose": "the search for a picked-up weapon's holder (0x1025F6D0), per member of the squad: a gun and a man serving one are passed over; with no man left the weapon waits in the squad's list, as a spare one does (docs/squad-weapons.md, 'Crews at their gun')"},
     {"va": "0x102EAC70", "stock": "558BEC83E4F88B4614", "branch": "jmp", "to": "crew_tick", "purpose": "a crewman's update, each tick and as he takes his place: serving, he gives a weapon he holds back to the squad and his own is put away"},
     {"va": "0x102EAC57", "stock": "C6454000C7451400000000", "branch": "jmp", "to": "crew_leaves", "purpose": "the end of leaving a gun (0x102EAB60): a living man without a weapon takes a waiting one"},
-    {"va": "0x1025F4C0", "stock": "6AFF64A100000000", "branch": "jmp", "to": "member_joins", "purpose": "a member joins the squad's item list, where he takes the first waiting weapon: not a gun, which joins each time it is set up"}
+    {"va": "0x1025F4C0", "stock": "6AFF64A100000000", "branch": "jmp", "to": "member_joins", "purpose": "a member joins the squad's item list, where he takes the first waiting weapon: not a gun, which joins each time it is set up"},
+    {"va": "0x1014784C", "stock": "8B85F4010000", "branch": "call", "to": "voice_table", "purpose": "the lookup of a voice code (0x10147820): the list of the army that the code names, or of the one of the side that knows it, instead of the player's"},
+    {"va": "0x10147AFF", "stock": "E81CFDFFFF", "branch": "call", "to": "soldier_voice", "purpose": "a soldier's own chatter (0x101479C0), the first of its two lookups: in the list of his squad's army"},
+    {"va": "0x10147B50", "stock": "E8CBFCFFFF", "branch": "call", "to": "soldier_voice", "purpose": "the second of them"},
+    {"va": "0x1018027D", "stock": "05FC060000", "branch": "call", "to": "voice_letter", "purpose": "the making of a voice's name (0x10180120): the letter of the army whose voice the speaker has"},
+    {"va": "0x10180377", "stock": "05E1050000", "branch": "call", "to": "voice_folder", "purpose": "the same function: that army's folder"},
+    {"va": "0x1014B29A", "stock": "81C140C30500", "branch": "call", "to": "voice_number", "purpose": "a voice code's number among those the engine knows (0x1014B290): without the letter of its army"},
+    {"va": "0x10180AE2", "stock": "8B96880A0000", "branch": "call", "to": "squad_number", "purpose": "the same search, written out in the function for a squad's events (0x10180740)"},
+    {"va": "0x101C68A0", "stock": "E84BFBFFFF", "branch": "call", "to": "upgrade_panel", "purpose": "an upgrade's file (0x101C6800): the number of the panel it names (ui_group); hero_panel is one too"},
+    {"va": "0x101E35E6", "stock": "8BF85783C104", "branch": "jmp", "to": "made_entity", "purpose": "the action that makes a thing (SpawnEntityAction, 0x101E3510), right after it asked for it: a world that is being deleted makes none, and the action ends instead of putting nothing into the world"},
+    {"va": "0x10329E4D", "stock": "8B168B42088BCE", "branch": "jmp", "to": "computer_level", "purpose": "a script's AI_GetDifficulty for a player whose computer is on another machine: the level the game's setup gave him instead of an error"}
   ],
   "section": {"name": ".hfcave", "characteristics": "0x60000020", "virtual_size": "0x2000"},
   "data_section": {"name": ".hfdata", "characteristics": "0xC0000040", "virtual_size": "0x1000"},
   "reloc_section": {"name": ".hfreloc", "characteristics": "0x42000040"},
   "reloc_note": "The base relocation table, rewritten whole into .hfreloc with the data section's pointers added (each option's value list); the data directory points at it. The stock .reloc stays in the file, unread.",
   "imports": {
+    "speech_tuning": "0x105D4D68",
+    "group_manager": "0x10404768",
+    "group_count": "0x104047D4",
+    "group_at": "0x104047D0",
     "qi_slot": "0x104045A4",
     "cast_slot": "0x10404730",
     "group_begin": "0x1040477C",
@@ -59,7 +73,8 @@
   "retreat": {"capacity": 128, "clear": "Hedgefire_ClearRetreatPoints", "add": "Hedgefire_AddRetreatPoint",
               "note": "The table the smart retreat's SCAR module fills (docs/smart-retreat.md, 'Revision 2'): up to capacity entries {Player *owner, entity id}; Hedgefire_ClearRetreatPoints(player) removes the player's entries and makes it the owner of the next additions, Hedgefire_AddRetreatPoint(entity) adds one. The SCAR names are written into the data section."},
   "templates": ["scripts/templates/seat-held-squad.asm", "scripts/templates/retreat-command.asm", "scripts/templates/game-options.asm", "scripts/templates/retreat-target.asm", "scripts/templates/press-ability.asm", "scripts/templates/crew-weapons.asm", "scripts/templates/retreat-approach.asm",
-    "scripts/templates/stonewall-options.asm"],
+    "scripts/templates/stonewall-options.asm", "scripts/templates/unit-voices.asm",
+    "scripts/templates/unit-levels.asm", "scripts/templates/leaving-world.asm", "scripts/templates/computer-level.asm"],
   "templates_note": "The routines of every template, in this order, at increasing offsets of the section.",
   "pointer_sites": [
     {"va": "0x104ADD84", "stock": "0x102B19D0", "to": "retreat_command", "purpose": "SquadStateRetreat's command filter, vtable 0x104ADD74 slot +0x10: the stock one (mov al, 1; ret 8) swallows every command while a squad retreats; retreat_command lets a new retreat order through (docs/smart-retreat.md). The slot carries a relocation, so the new pointer is rebased with the image"}
@@ -73,7 +88,10 @@
     "note": "ModDllSetup's option table: per option its id, label, help, default value, value count, a flag for numeric values (0: string ids) and its value list. Moved into .hfdata with Hedgefire's five options after the stock seven, and the ticker's list extended (docs/game-options.md, 'What exists')."
   },
   "byte_sites": [
-    {"va": "0x10187FD3", "stock": "751F", "bytes": "9090", "purpose": "the number over a kill (0x10187F10): the stock game skips the experience once the player owns every upgrade of his commander tree (0x10242730)"}
+    {"va": "0x10187FD3", "stock": "751F", "bytes": "9090", "purpose": "the number over a kill (0x10187F10): the stock game skips the experience once the player owns every upgrade of his commander tree (0x10242730)"},
+    {"va": "0x101CF39E", "stock": "83E800741983E801740E", "bytes": "83F803740240C333C0C3", "purpose": "the panel an upgrade tells a list of the bar (cmp eax, 3; je none; inc eax; ret; none: xor eax, eax; ret): 0 to 2 are 1 to 3 as before, hero_panel (4) is 5, an unknown name (3) stays 0"},
+    {"va": "0x101CF94E", "stock": "83E800741983E801740E", "bytes": "83F803740240C333C0C3", "purpose": "the same of the second kind of upgrade"},
+    {"va": "0x101D5DDE", "stock": "83E800741983E801740E", "bytes": "83F803740240C333C0C3", "purpose": "the same of the third kind"}
   ],
   "disp_sites": [
     {"va": "0x1035490D", "stock": "8B048DE0974910", "at": 3, "field": 0, "purpose": "slot +0xC4: an option's id by index"},

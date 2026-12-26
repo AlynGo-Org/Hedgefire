@@ -78,7 +78,6 @@ def initialize() -> None:
     text = re.sub(r"(?m)^UIName\s*=.*$", "UIName = Hedgefire", text, count=1)
     text = re.sub(r"(?m)^Description\s*=.*$", "Description = Hedgefire by AlynGame. (c) 2026 AlynGo Ltd. - alyngo.com", text, count=1)
     text = re.sub(r"(?m)^ModVersion\s*=.*$", "ModVersion = 0.1", text, count=1)
-    text = text.replace("SpeechManagerCoH.cache", "SpeechManagerHedgefire.cache")
     text = re.sub(r"(\[attrib:common\]\s*\n)folder\s*=\s*\n", lambda m: m[1] + "folder = Hedgefire\\DataAttrib\n", text, count=1)
     text = re.sub(r"\[data:common:(\d+)\]", lambda m: f"[data:common:{int(m[1]) + 1:02d}]", text)
     text = text.replace("[data:common:02]", "[data:common:01]\nfolder = Hedgefire\\Data\n\n[data:common:02]", 1)
@@ -293,6 +292,19 @@ def net_library_problems(library: Path, report: Path, sources: Path) -> list[str
     return []
 
 
+def speech_problems(module: configparser.ConfigParser, stock: configparser.ConfigParser) -> list[str]:
+    """The list of the game's voices the module names has to be the stock game's: it lies in the game's archives, and with a name that
+    is nowhere no soldier speaks and no warning sounds. Hedgefire adds no voices, so that it needs no list of its own. (It named
+    SpeechManagerHedgefire.cache until 2026-12-26, and every match was mute.)"""
+    own, right = (each["global"].get("SpeechManagerCache") for each in (module, stock))
+    return [] if own == right else [f"The module names {own} as the list of voices; the game's is {right}: no soldier would speak."]
+
+
+def line_end_problems(name: str, data: bytes) -> list[str]:
+    """The engine reads a module file with Windows line ends only: with others it ends at once with exit code 2 (2026-12-26)."""
+    return [f"{name} has lines without CRLF; the game would not start."] if data.count(b"\n") != data.count(b"\r\n") else []
+
+
 def check() -> None:
     pairs = list(deployment_files())
     found = hashes(path for pair in pairs for path in pair)
@@ -306,11 +318,13 @@ def check() -> None:
         source = SOURCE / name
         target = GAME / name
         module = parse_module(source)
+        problems += line_end_problems(name, source.read_bytes())
         if name != MODULES[0] and module["global"].get("Parent") != NAME:
             problems.append(f"Incorrect parent: {name}")
         if not target.is_file() or sha256(source) != sha256(target):
             problems.append(f"Source/deployment mismatch: {name}")
     main = parse_module(SOURCE / MODULES[0])
+    problems += speech_problems(main, parse_module(GAME / "RelicCoH.module"))
     if main["attrib:common"].get("folder") != f"{NAME}\\DataAttrib":
         problems.append("Attribute override folder is missing.")
     if main["data:common:01"].get("folder") != f"{NAME}\\Data":

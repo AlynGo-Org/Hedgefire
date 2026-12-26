@@ -1,0 +1,56 @@
+-- Stonewall: every unit of the headquarters answers with the voice of its own army (docs/unit-voices.md). Each is made for the tester and selected; the engine
+-- draws the name of every voice it plays (Speech_EnableDrawCodes), and says in its log which unit has none ("Missing character code").
+--
+--   python scripts/run-runtime-test.py stonewall_voices --map stonewall_boucamps_town --race allies --enemy-race axis --speed 1 --sound
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 600
+TZ_MAX_SPEED = 1
+
+HedgefireSW_Override = HedgefireSW_Override or {}
+HedgefireSW_Override.stay = true
+
+local SW, DATA = HedgefireSW, HedgefireSW_Data
+local me = Game_GetLocalPlayer()
+local steps = {}
+local function add(name, wait, run) table.insert(steps, {name = name, wait = wait, run = run}) end
+local units = DATA.sides[SW.race].units
+local GROUP = 11
+
+add("start", 1, function() TZ_Log("info", "start") end)
+add("set-up", 3, function()
+	SW.next_at = 100000
+	TZ_ForbidLog("Missing character code")
+	-- The console's own switch: it is no function of the scripts.
+	local drawn, why = pcall(Scar_DebugConsoleExecute, "Speech_EnableDrawCodes(true)")
+	TZ_Log("info", "codes drawn: " .. tostring(drawn) .. " " .. tostring(why))
+	TZ_Log("info", "speech debug: " .. tostring(pcall(Misc_SetSpeechDebugEnabled, true)))
+	Player_SetPopCapOverride(me, 900)
+end)
+for first = 1, table.getn(units), GROUP do
+	local from, to = first, math.min(first + GROUP - 1, table.getn(units))
+	add("make " .. from, 1, function()
+		sg_voices = SGroup_CreateIfNotFound("sg_voices")
+		SGroup_DestroyAllSquads(sg_voices)
+		SGroup_Clear(sg_voices)
+		local home = SW.players[1].home
+		for i = from, to do
+			local one = SGroup_CreateIfNotFound("sg_voice_" .. i)
+			Util_CreateSquads(me, one, SW.Squad(units[i].squad), SW.At({home[1] + 7 * (math.mod(i - from, 4) - 1.5), home[2] + 7 * (math.floor((i - from) / 4) - 1)}), nil, 1)
+			SGroup_AddGroup(sg_voices, one)
+		end
+		Camera_FocusOnPosition(SW.At(home), false)
+	end)
+	for i = from, to do
+		add("select " .. units[i].id, i == from and 2 or 1.4, function()
+			local one = SGroup_CreateIfNotFound("sg_voice_" .. i)
+			if SGroup_CountSpawned(one) == 0 then return TZ_Check(units[i].id .. " stands there", false, "gone") end
+			pcall(Misc_ClearSelection)
+			Misc_SelectSquad(SGroup_GetSpawnedSquadAt(one, 1), true)
+			TZ_Log("info", "voice " .. units[i].id)
+		end)
+	end
+	add("shot " .. from, 0.3, function() TZ_Capture("voices-" .. from) end)
+end
+add("the end", 2, function() TZ_Check("the case's units answered: no error of the scripts", SW.errors == 0, tostring(SW.errors) .. " " .. tostring(SW.last_error)) end)
+TZ_Run(steps)

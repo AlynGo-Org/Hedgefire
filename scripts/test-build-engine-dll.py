@@ -68,7 +68,7 @@ class EngineBuildTests(unittest.TestCase):
                 self.assertEqual(va + 6 + struct.unpack('<i', self.output[at + 2:at + 6])[0], target, site['va'])
                 length = 6
             else:
-                self.assertEqual(self.output[at], 0xE9, site['va'])
+                self.assertEqual(self.output[at], {'jmp': 0xE9, 'call': 0xE8}[site['branch']], site['va'])
                 self.assertEqual(va + 5 + struct.unpack('<i', self.output[at + 1:at + 5])[0], target, site['va'])
                 length = 5
             self.assertEqual(self.output[at + length:at + size], b'\x90' * (size - length), site['va'])
@@ -372,6 +372,94 @@ class EngineBuildTests(unittest.TestCase):
         self.assertIn(stock['crew_leaves'][4:], self.routine_bytes('crew_leaves'), "the state's clearing runs")
         self.assertEqual(len(self.calls_to('crew_tick', 0x10260030)), 1, 'a held weapon goes back to the squad')
         self.assertEqual(len(self.calls_to('crew_leaves', 0x1025F4C0)), 1, 'a waiting weapon is taken')
+
+    # The units' voices (docs/unit-voices.md) --------------------------------------------------------
+
+    def test_an_army_is_found_by_the_letter_of_its_voices(self):
+        find = self.routine_bytes('army_of_letter')
+        self.assertIn(bytes.fromhex('39B8FC060000'), find, 'cmp [eax + 6FCh], edi: race_path.speech_code of an army')
+        self.assertEqual(find.count(b'\x6A\x06'), 2, 'the blueprints of kind 6, the armies: their number, and one of them')
+        self.stock_pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY['IMAGE_DIRECTORY_ENTRY_IMPORT']])
+        names = {one.address: one.name for entry in self.stock_pe.DIRECTORY_ENTRY_IMPORT for one in entry.imports}
+        self.assertEqual({key: names[int(CONFIG['imports'][key], 16)] for key in ('group_manager', 'group_count', 'group_at', 'squad_pbg')},
+                         {'group_manager': b'?Instance@PropertyBagGroupManager@@SGAAV1@XZ',
+                          'group_count': b'?GetGroupCount@PropertyBagGroupManager@@QBEII@Z',
+                          'group_at': b'?GetGroup@PropertyBagGroupManager@@QBEPBVPropertyBagGroup@@II@Z',
+                          'squad_pbg': b'?GetPropertyBagGroup@@YGPBVPropertyBagGroup@@PBVSquad@@@Z'})
+        table = self.routine_bytes('voice_table')
+        for letter, other in ('lc', 'cl', 'xp', 'px'):
+            self.assertIn(b'\xB0' + other.encode() + b'\x80\xF9' + letter.encode(), table, f"{letter}: the side's other army is {other}")
+
+    def test_a_code_loses_only_an_armys_letter(self):
+        # The routine's own compares, played: which third letters it takes off (0x1014B290 knows codes of two letters).
+        self.assertTrue(self.routine_bytes('voice_number').startswith(bytes.fromhex('81C140C30500')), 'the replaced add ecx, 5C340h')
+        self.assertTrue(self.routine_bytes('squad_number').startswith(bytes.fromhex('8B96880A0000')), 'the replaced mov edx, [esi + A88h]')
+        code, taken = self.routine_bytes('plain_code'), set()
+        for third in range(256):
+            edx, at, below = 0x6261 | third << 16, 0, False
+            while code[at] != 0xC3:
+                if code[at:at + 2] == b'\x81\xFA':  # cmp edx, n
+                    below, at = edx < struct.unpack_from('<I', code, at + 2)[0], at + 6
+                elif code[at] in (0x72, 0x73):  # jb, jae
+                    jump = below == (code[at] == 0x72)
+                    at += 2 + (struct.unpack_from('<b', code, at + 1)[0] if jump else 0)
+                elif code[at:at + 6] == bytes.fromhex('81E2FFFF0000'):  # and edx, FFFFh
+                    taken.add(chr(third)); edx, at = edx & 0xFFFF, at + 6
+                else:
+                    self.fail(f'an instruction the test does not know at +{at:#x}')
+        self.assertEqual(taken, set('lcxp'))
+
+    def test_the_voice_sites_keep_the_stock_way_for_a_unit_of_its_player(self):
+        table, letter, folder = (self.routine_bytes(name) for name in ('voice_table', 'voice_letter', 'voice_folder'))
+        self.assertTrue(table.endswith(bytes.fromhex('8B85F4010000C3')), "mov eax, [ebp + 1F4h]: the player's army")
+        self.assertTrue(letter.endswith(bytes.fromhex('05FC060000C3')), 'add eax, 6FCh, on whichever army')
+        self.assertTrue(folder.endswith(bytes.fromhex('05E1050000C3')))
+        self.assertEqual(self.stock[self.offset(0x10147AFF)], 0xE8)
+        for site in (0x10147AFF, 0x10147B50):
+            target = site + 5 + struct.unpack('<i', self.stock[self.offset(site) + 1:self.offset(site) + 5])[0]
+            self.assertEqual(target, 0x10147820, 'both calls ask the lookup in the stock module')
+        soldier = self.routine_bytes('soldier_voice')
+        start = int(self.routines['soldier_voice']['va'], 16)
+        self.assertEqual(start + len(soldier) + struct.unpack('<i', soldier[-4:])[0], 0x10147820, 'and still do, by way of the routine')
+
+    def test_an_upgrade_can_stand_in_the_heroes_panel(self):
+        # The routine's compares, played with the names a file can hold.
+        code = self.routine_bytes('upgrade_panel')
+        words = [struct.unpack_from('<I', code, at)[0] for at in (2, 2 + 6 + 3, 2 + 6 + 3 + 6 + 3)]
+        self.assertEqual(struct.pack('<II', *words[:2]) + struct.pack('<I', words[2])[1:], b'hero_panel\0')
+        self.assertIn(bytes.fromhex('B804000000C3'), code, 'mov eax, 4; ret')
+        start = int(self.routines['upgrade_panel']['va'], 16)
+        self.assertEqual(start + len(code) + struct.unpack('<i', code[-4:])[0], 0x101C63F0, 'every other name goes to the stock function')
+        for va in (0x101CF39E, 0x101CF94E, 0x101D5DDE):
+            told = self.output[self.offset(va):self.offset(va) + 10]
+            for stored, wanted in ((0, 1), (1, 2), (2, 3), (3, 0), (4, 5)):
+                # cmp eax, 3 | je +2 | inc eax | ret | xor eax, eax | ret
+                self.assertEqual(told, bytes.fromhex('83F803740240C333C0C3'))
+                self.assertEqual(0 if stored == 3 else stored + 1, wanted)
+
+    def test_nothing_is_put_into_a_world_that_makes_nothing(self):
+        # A soldier's dropped weapon while the match is taken down: the action ends where no entity was made, and goes on as before where one was.
+        code = self.routine_bytes('made_entity')
+        start = int(self.routines['made_entity']['va'], 16)
+        self.assertEqual(code[:6], bytes.fromhex('89C785FF0F84'), 'mov edi, eax | test edi, edi | je')
+        self.assertEqual(start + 10 + struct.unpack_from('<i', code, 6)[0], 0x101E3564, 'the end the action takes where its file names nothing')
+        self.assertEqual(code[10:15], bytes.fromhex('5783C104E9'), 'push edi | add ecx, 4 | jmp: the stock instructions')
+        self.assertEqual(start + 19 + struct.unpack_from('<i', code, 15)[0], 0x101E35EC)
+        # That end is the stock one: xor eax, eax, then the frame taken down, ret 8.
+        self.assertEqual(self.stock[self.offset(0x101E3564):self.offset(0x101E3564) + 2], bytes.fromhex('33C0'))
+        self.assertEqual(self.stock[self.offset(0x101E3574):self.offset(0x101E3574) + 9], bytes.fromhex('5F5E5B8BE55DC20800'))
+
+    def test_every_machine_hears_a_computers_level(self):
+        code = self.routine_bytes('computer_level')
+        start = int(self.routines['computer_level']['va'], 16)
+        self.assertEqual(code[:8], bytes.fromhex('8B86E001000085C0'), "mov eax, the player's level | test eax, eax")
+        self.assertIn(bytes.fromhex('83BE5808000000'), code, 'cmp the AI type, 0')
+        self.assertIn(bytes.fromhex('B8020000005EC20400'), code, 'mov eax, 2 | pop esi | ret 4')
+        self.assertEqual(start + len(code) + struct.unpack('<i', code[-4:])[0], 0x10329E54, 'a person goes on into the stock error')
+        # The two places the routine relies on: the setup's own writing of the level, and the computer's reading of it, 2 where there is none.
+        self.assertEqual(self.stock[self.offset(0x10242376):self.offset(0x10242376) + 6], bytes.fromhex('8986E0010000'))
+        self.assertEqual(self.stock[self.offset(0x1034C90C):self.offset(0x1034C90C) + 6], bytes.fromhex('8B80E0010000'))
+        self.assertEqual(self.stock[self.offset(0x1034C916):self.offset(0x1034C916) + 5], bytes.fromhex('B802000000'))
 
     def test_deterministic(self):
         again, _ = build_engine_dll.build(self.stock, CONFIG)

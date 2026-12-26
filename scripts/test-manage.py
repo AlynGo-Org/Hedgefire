@@ -1,4 +1,5 @@
 """Headless checks for manage.py deployment into a temporary game folder."""
+import configparser
 import hashlib
 import json
 from pathlib import Path
@@ -25,6 +26,27 @@ class IdentityCheckWiringTests(unittest.TestCase):
         problems = manage.identity_problems(Path(tempfile.gettempdir()) / 'no-such-identity-terms.txt')
         self.assertEqual(len(problems), 1)
         self.assertIn('Identity check not possible', problems[0])
+
+
+class SpeechTests(unittest.TestCase):
+    """The module has to name the stock game's list of voices, or every match is mute."""
+
+    @staticmethod
+    def module(cache):
+        parsed = configparser.ConfigParser()
+        parsed.read_string(f'[global]\nName = X\nSpeechManagerCache = {cache}\n')
+        return parsed
+
+    def test_the_stock_list_passes_and_one_of_our_own_name_does_not(self):
+        stock = self.module('SpeechManagerCoH.cache')
+        self.assertEqual(manage.speech_problems(self.module('SpeechManagerCoH.cache'), stock), [])
+        self.assertIn('no soldier would speak', manage.speech_problems(self.module('SpeechManagerHedgefire.cache'), stock)[0])
+
+
+class LineEndTests(unittest.TestCase):
+    def test_a_module_file_with_other_line_ends_is_a_problem(self):
+        self.assertEqual(manage.line_end_problems('X.module', b'[global]\r\nName = X\r\n'), [])
+        self.assertIn('would not start', manage.line_end_problems('X.module', b'[global]\nName = X\r\n')[0])
 
 
 class OriginalFileTests(unittest.TestCase):
