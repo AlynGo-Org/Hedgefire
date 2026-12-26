@@ -91,9 +91,9 @@
     "icon_archive": "WW2/Archives/WW2Art.sga",
     "icon_folder": "Data\\art\\ui\\ingame",
     "squad_search": {
-      "radius": 5,
+      "radius": 15,
       "unit_type": "infantry",
-      "note": "The forward HQ precedent reaches the squads inside a house with these settings."
+      "note": "From the structure's middle to a man of the squad. The forward HQ precedent takes 5 m, which reaches nobody in a large house: in a 4x2 house the men stand 6 to 9 m away, in a 6x3 house 7 to 13 m (probe_house_repair_sizes, run 20261226T033256Z)."
     }
   },
   "converted_toggle": {

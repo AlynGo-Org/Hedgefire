@@ -1,0 +1,39 @@
+-- Probe (docs/garrison-repair.md, "Large houses"): does the repair order of a converted house reach the engineers inside whatever the house's size? One house of
+-- each size is converted, engineers with the Structure Repair Kit go in, the toggle is switched on, and the order, the squad's distance from the
+-- house's middle and the health gained are logged. Found in Stonewall, whose bank is a 4x2 house (run 20261226T032857Z).
+--   python scripts/run-runtime-test.py probe_house_repair_sizes --race allies --speed 4
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+local me = Game_GetLocalPlayer()
+local ROOT = "ebps/environment/art_ambient/buildings/"
+local HOUSES = {
+	{"2x1", ROOT .. "holland/buildings/plaster_2x1_01/plaster_2x1_01.lua"},
+	{"4x2", ROOT .. "normandy_urban/buildings/plaster02_4x2_civic/plaster02_4x2_civic.lua"},
+	{"6x3", ROOT .. "normandy_urban/buildings/plaster02_6x3_civic_02/plaster02_6x3_civic_02.lua"},
+	{"2x3", ROOT .. "normandy_urban/buildings/plaster03_2x3_indu_01/plaster03_2x3_indu_01.lua"},
+	{"3x3", ROOT .. "normandy_urban/buildings/plaster03_3x3_m10church_01/plaster03_3x3_m10church_01.lua"},
+}
+local CONVERT, KIT = BP_GetUpgradeBlueprint("upgrade/convert_ambient_building.lua"), BP_GetUpgradeBlueprint("upgrade/hedgefire_structure_repair_kit.lua")
+local CREW, ORDER = BP_GetUpgradeBlueprint("upgrade/hedgefire_repair_crew.lua"), BP_GetSlotItemBlueprint("slot_item/hedgefire_repair_order.lua")
+local TOGGLE, ENGINEERS = BP_GetAbilityBlueprint("abilities/hedgefire_structure_repair_converted.lua"), BP_GetSquadBlueprint("sbps/races/allies/soldiers/engineer_infantry.lua")
+local steps = {}
+for n, item in ipairs(HOUSES) do
+	local name, file, health = item[1], item[2], 0
+	local eg, sg = EGroup_Create("eg_size_" .. n), SGroup_Create("sg_size_" .. n)
+	local function house() return EGroup_GetSpawnedEntityAt(eg, 1) end
+	local function squad() return SGroup_GetSpawnedSquadAt(sg, 1) end
+	local function add(what, wait, run) table.insert(steps, {name = name .. ": " .. what, wait = wait, run = run}) end
+	add("house", 1, function() Util_CreateEntities(me, eg, BP_GetEntityBlueprint(file), TZ_NearStart(30, 0), 1) end)
+	add("engineers", 1, function() Cmd_InstantUpgrade(eg, CONVERT) Util_CreateSquads(me, sg, ENGINEERS, TZ_NearStart(10, 0)) end)
+	add("in", 1, function() Cmd_InstantUpgrade(sg, KIT) Cmd_InstantGarrison(sg, eg, true) end)
+	add("damaged", 3, function() Entity_SetHealth(house(), 0.5) end)
+	add("on", 1, function() health = Entity_GetHealth(house()) Cmd_Ability(eg, TOGGLE) end)
+	add("result", 10, function()
+		local at, here = Entity_GetPosition(house()), Squad_GetPosition(squad())
+		local far, men = math.sqrt((at.x - here.x) ^ 2 + (at.z - here.z) ^ 2), ""
+		for i = 0, Squad_Count(squad()) - 1 do local p = Entity_GetPosition(Squad_EntityAt(squad(), i)) men = men .. string.format(" %.1f", math.sqrt((at.x - p.x) ^ 2 + (at.z - p.z) ^ 2)) end
+		TZ_Check(name .. ": the order reaches the squad", Squad_GetNumSlotItem(squad(), ORDER) > 0, string.format("crew mark %s, squad %.1f m from the middle, men%s, %.0f hit points in 10 s", tostring(Entity_HasUpgrade(house(), CREW)), far, men, Entity_GetHealth(house()) - health))
+	end)
+	add("away", 1, function() SGroup_DestroyAllSquads(sg) EGroup_DestroyAllEntities(eg) end)
+end
+TZ_Run(steps)

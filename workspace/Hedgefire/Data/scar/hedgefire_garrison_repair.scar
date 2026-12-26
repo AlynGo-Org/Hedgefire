@@ -109,7 +109,8 @@ function Hedgefire_GarrisonRepair_Step()
 		if toggle ~= nil and Entity_GetHealthPercentage(structure) >= 1 then
 			-- Entity_BuildingReset rebuilds every wall and keeps the conversion, the owner, the squads
 			-- inside and the production queue (probe_house_reset).
-			if toggle == data.house_toggle then Entity_BuildingReset(structure) end
+			-- Only when a wall is missing: the order also reaches engineers in a house beside the one that is repaired.
+			if toggle == data.house_toggle and Entity_GetUndestroyedPanelCount(structure) < Entity_GetTotalPanelCount(structure) then Entity_BuildingReset(structure) end
 			-- Three arguments: with two the engine raises "invalid number of arguments"; false and
 			-- true both switch the toggle off (probe_stop_ability).
 			Entity_StopAbility(structure, toggle, false)

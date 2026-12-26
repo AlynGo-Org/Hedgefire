@@ -11,6 +11,7 @@ released yet (releases are on hold until the owner says so).
 
 | Change | Since | Release | Details |
 | --- | --- | --- | --- |
+| Engineers with the repair kit repair a large converted house from inside too: in houses of 4x2 and 6x3 the order reached nobody, and the lit Repair button did nothing | 2026-12-26 | next | [garrison-repair.md](garrison-repair.md#houses) |
 | Blitzkrieg's officers: the US Ranger Captain, the Terror Doctrine's Officer and the Panzer Elite's Hauptsturmführer with their guards, and new powers for the stock Officer, Captain and Lieutenant: stronger infantry within 40 m (more with rank), squads and fire they call, a retreat point they set for 50 munitions | 2026-12-24 | next | [officers-and-retreat-points.md](officers-and-retreat-points.md#as-built-2026-12-24) |
 | The Panzer Elite's 120 mm mortar obeys after its airburst fuze is switched in a fight (Blitzkrieg's own switch pinned the team for good), and the AI uses the fuze | 2026-12-24 | next | [blitzkrieg-weapons.md](blitzkrieg-weapons.md#the-120-mm-mortars-fuze) |
 | US Engineers, Pioneers and Commandos close to half their weapons' range also when a fight begins within it; at times they stayed 13 to 17 m away, too far for their submachine guns | 2026-12-24 | next | [infantry-behaviour.md](infantry-behaviour.md#when-a-plans-move-runs) |

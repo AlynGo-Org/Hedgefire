@@ -532,11 +532,11 @@
     },
     {
       "file": "abilities/hedgefire_structure_repair.rgd",
-      "sha256": "2749e6cc77146ef092e642383594670bac24ebaaba7f9c72f1d2fb0056fb43b8"
+      "sha256": "a813e9518939068191de118a3d1e16253a397a4ed4adbd3d2a804bc3ab03a92d"
     },
     {
       "file": "abilities/hedgefire_structure_repair_converted.rgd",
-      "sha256": "b31df91df15b00a7f92546bbfc5b2b85a6c6c840d9e2d1fa3a61c0052bbfe22c"
+      "sha256": "9380a0a60d8b7f8b84ca7d7bb030a59d159976b47582bd7c7b17cfc7ad7ad84e"
     },
     {
       "file": "upgrade/hedgefire_repair_crew.rgd",
@@ -1702,7 +1702,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_garrison_repair.scar",
-      "sha256": "02241b233cf07165cdea0f6e03439f791d25fe15a3e0da9f6e6ab2f2b266105c"
+      "sha256": "0a90433d61b7b9904feb19d0048b998f245ea19208098affb309b2fdee021e17"
     },
     {
       "file": "Data/scar/scarutil.scar",

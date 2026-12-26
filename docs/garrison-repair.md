@@ -136,6 +136,13 @@ panel data too, were rebuilt with the fix (the 7 bunkers and nests carry none).
 structure decorator's only art object (`boobytrap`, which the booby trap uses) showed nothing above
 a garrisoned house, so the house toggle pulses the "Repairing" kicker (`probe_house_kicker`).
 
+**Large houses (2026-12-26).** The toggle gives its order to every squad with a man within a radius of the structure's middle, and until this day
+that radius was 5 m, the forward HQ's. In a large house no man stands so near: 6 to 9 m away in a 4x2 house, 7 to 13 m in a 6x3 house, so that
+the button lit up, "Repairing" showed and nothing was repaired. Found in Stonewall, whose bank is a 4x2 house; one house of each of
+five sizes measured by `probe_house_repair_sizes` (run `20261226T033256Z`: 2x1, 2x3 and 3x3 repaired, 4x2 and 6x3 not). The radius is
+15 m now, for houses and structures alike. The order then also reaches engineers in a house beside it, who repair theirs as well while the toggle is
+on; the SCAR rule puts walls back only where one is missing, so such a house at full health is left alone. After the change all five sizes are repaired (run `20261226T035634Z`).
+
 ## History
 
 - **Revisions 1-4** used a separate timed **Repair Structure** ability that healed the occupied
