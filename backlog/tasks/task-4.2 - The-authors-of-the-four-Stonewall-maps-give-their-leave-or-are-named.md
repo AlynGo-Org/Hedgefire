@@ -2,8 +2,10 @@
 id: TASK-4.2
 title: The authors of the four Stonewall maps give their leave, or are named
 status: Clarifying
-assignee: []
+assignee:
+  - '@claude'
 created_date: '2026-12-26T10:19:51Z'
+updated_date: '2026-12-27T00:28:17Z'
 labels:
   - release
   - maps
@@ -27,3 +29,11 @@ Urban Battle (dogger321), Dawnville (chief), The Castle War (Wolves-69) and Cent
 - [ ] #1 The owner has decided: ask, name, or leave a map out of the public package
 - [ ] #2 The package and the game's own texts do what was decided
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+The owner, 2026-12-27: this comes next. The facts first, then their decisions; the release itself stays on hold.
+
+**The topics, read on 2026-12-27:** none of the four says anything about reuse. Urban Battle: "I made this map" (dogger321, 2007). Dawnville: signed Robin "Chi3f" Dahl (chief, 2010). The Castle War: Wolves-69 (2008) does not say that he made it. Central Island: author unknown. Only the forum's profiles as a way to reach them.
+<!-- SECTION:NOTES:END -->
