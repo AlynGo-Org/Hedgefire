@@ -16,7 +16,8 @@ The test's package has data folders of its own (Hedgefire.E2E, Core/LauncherPath
 never touched.
 
 Needs a clean, committed tree (release.py's preconditions), the package of 1.0.1 in releases/feed, and
-about ten minutes. Not part of the fast suite. The result goes to releases/e2e-<stamp>/result.json.
+about a quarter of an hour. Not part of the fast suite. The result goes to releases/e2e-<stamp>/result.json,
+in a folder of about 9 GB that is best deleted afterwards.
 
     python scripts/test-release-e2e.py
 """

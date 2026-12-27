@@ -326,7 +326,9 @@ local ARMIES = {
 		officers = {},
 		panels = {
 			{name = "platoon_support_building", kind = "building", at = {30, 25}, submenu = "abilities/building_submenue.lua"},
-			{name = "company_support_building", kind = "building", at = {30, 65}, submenu = "abilities/building_submenue.lua"},
+			{name = "company_support_building", kind = "building", at = {30, 65}, submenu = "abilities/building_submenue.lua",
+				-- Not every start has 30, 65 in its territory (run 20261227T022802Z).
+				spots = {{30, 65}, {30, 50}, {15, 60}, {45, 45}, {15, 45}, {-15, 45}}},
 			-- In the player's territory, as its squads require: the first of its spots there (65 m out and 30 m out
 			-- 30 m aside it stood beyond it, every button greyed: runs 20261210T103224Z, 111539Z).
 			{name = "battalion_support_building", kind = "building", at = {30, -30},
@@ -477,8 +479,10 @@ end
 -- the runner ends and fails such a run (docs/runtime-testing.md, "Fatal errors").
 
 local function f(value) return string.format("%.1f", value) end
--- --part <phase>: that phase alone, without the panels and the fire after it.
-if TZ_PART ~= nil and army ~= nil then
+-- --part <phase>: that phase alone, without the panels and the fire after it; --part panels: the panels alone.
+if TZ_PART == "panels" and army ~= nil then
+	army.phases, army.vehicles = {}, {}
+elseif TZ_PART ~= nil and army ~= nil then
 	local phases = {}
 	for _, phase in ipairs(army.phases) do if phase.name == TZ_PART then table.insert(phases, phase) end end
 	army.phases, army.panels, army.panel_doctrines, army.vehicles = phases, {}, {}, {}
@@ -723,7 +727,7 @@ TZ_Append(steps, {
 					local there = TZ_NearStart(at[1], at[2])
 					if World_IsInSupply(me, there) then spot = there; break end
 				end
-				TZ_Check("the tester's " .. p.name .. " stands in its territory", World_IsInSupply(me, spot), "")
+				TZ_Check("the tester's " .. p.name .. " stands in its territory", World_IsInSupply(me, spot), "at " .. f(spot.x) .. " " .. f(spot.z))
 				Util_CreateEntities(me, panels[p.name], BP_GetEntityBlueprint(army.buildings .. p.name .. ".lua"), spot, 1)
 			elseif p.kind == "start" then
 				local found = TZ_FindOwnEntity(Player_GetStartingPosition(me), 40, {BP_GetEntityBlueprint(army.start)})

@@ -1,11 +1,11 @@
 ---
 id: TASK-4.7
 title: The mod's texts show in a game of another language
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-27T00:56:10Z'
-updated_date: '2026-12-27T02:23:46Z'
+updated_date: '2026-12-27T02:52:06Z'
 labels:
   - release
 dependencies: []

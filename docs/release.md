@@ -78,7 +78,8 @@ over them. The development copy stays loose, for a changed file must be playable
 - **Made by the game's `Archive.exe`**, compressed like Blitzkrieg's: 9,020 files, 887 MB, become 9 archives, 506 MB, in a minute; the whole payload is 47 files, 588 MB. The tool ends with -3 or an access violation, without a word, at a path of more than 259 characters (that, and not
   the number of files, is what stopped it in 2026-11), so it is shown the folders through junctions in a short place. For a player it is a gain: loose, the longest name is 158 characters under the mod's folder, and a long user name in front of it in the
   launcher's own folder is enough to pass the same limit.
-- **The same files make the same archive**, bit for bit: every file goes in with one fixed time, 2026-01-01. So an update carries only the archives that changed. The time must lie after the stock files' own, the last of which is of 2011-04:
+- **The same files make the same archive**, bit for bit: every file goes in with one fixed time, 2026-01-01. So an update carries only the archives that changed: on the test releases of 2026-12-27 the whole package is
+  608 MB and its installer 616 MB, and the update to a release with one changed script is 242 KB. From 1.0.1 it is the whole package. The time must lie after the stock files' own, the last of which is of 2011-04:
   an older one leaves houses their stock health ([crashes](runtime-testing.md#overrides-of-buildings-with-panel-data-2026-11-09-to-2026-11-12)).
 - **From 1.0.1**, a release of loose files, the launcher's sync removes the old files and the folders they leave empty, and writes the archives.
 - **In the game**: a release runs in a game folder of its own, in which there is nothing but the stock game and it ([the packed form](runtime-testing.md#the-packed-form)).
@@ -141,14 +142,14 @@ did (the same fingerprint in the runs `20261226T161328Z` and `20261226T215732Z`,
 Since version 16 of the engine module (2026-12-27, `scripts/templates/own-release.asm`) the fingerprint holds the scripts always, of the scenarios those of the mod's own maps alone, so that friends may have different maps of
 their own, and a stamp of the module's own build. A game of another release is not in the guest's list at all ("0 games listed, 1 filtered" below it): a friend who does not see the game has another release. Two copies in the
 network test (`--lan plain --other-release`, the guest with one script more): before, the guest joined (`20261227T010027Z`); after, it does not (`20261227T011159Z`), and two equal copies play as ever (`20261227T011418Z`). The
-fingerprint takes the game a tenth of a second at its start. The development copy and a release made of the same source have the same one.
+fingerprint takes the game a tenth of a second at its start. The development copy and a release made of the same source have the same one (`d3274794` in the menus of both, 2026-12-27).
 
 ## Testing the pipeline
 
 `python -m unittest test-release` (from `scripts`) checks the script with every command faked.
 
 `python .\scripts\test-release-e2e.py` checks the whole update path on this PC, without a window.
-It takes about ten minutes and needs a clean, committed tree. The test packs three test releases
+It takes about a quarter of an hour and needs a clean, committed tree. The test packs three test releases
 (`0.0.1-e2e` to `0.0.3-e2e`, package id `AlynGame.Hedgefire.E2E`) into a local feed and serves
 only the newest release's files over a local HTTP server, as GitHub's `releases/latest/download/`
 does. It then:
@@ -160,8 +161,8 @@ does. It then:
 - updates from two versions behind, which must fall back to the full package;
 - uninstalls, after which the game's own executable is back.
 
-The result goes to `releases/e2e-<stamp>/result.json`. The first run, `e2e-20261114T191717Z`,
-passed all 21 checks. With the intermediate delta missing (404), Velopack fetched the newest full
+The result goes to `releases/e2e-<stamp>/result.json`, in a folder of about 9 GB; delete it afterwards. The first run,
+`e2e-20261114T191717Z`, passed all 21 checks, the one of the archives, `e2e-20261227T023638Z`, all 24, in 14 minutes. With the intermediate delta missing (404), Velopack fetched the newest full
 package.
 
 These options exist for that test: `--feed-dir DIR` packs into a local feed folder instead of
