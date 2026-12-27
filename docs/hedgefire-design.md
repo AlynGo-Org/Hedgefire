@@ -71,7 +71,7 @@ Anti-goals (failure even if everything else works):
 
 ## 4. Constraints and facts
 
-- The mod is loose files: 478 files, about 220 MB (RGT textures 110 MB, TGA 41 MB, RGD 47 MB, one
+- The mod is loose files (as of 2026-11-14; a release holds archives since 2026-12-27, [release.md](release.md#the-archives)): 478 files, about 220 MB (RGT textures 110 MB, TGA 41 MB, RGD 47 MB, one
   23 MB map). It runs with `RelicCOH.exe -mod <Name> -dev`; Blitzkrieg ships a .NET launcher that
   uses `-mod Blitzkrieg -dev -nomovies` (precedent, `docs/blitzkrieg-architecture.md`).
 - The game has no install registry key on the development PC (the install is not a retail one), so
