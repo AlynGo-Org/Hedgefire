@@ -57,7 +57,9 @@ CLEAN = ['-map_metadata', '-1', '-fflags', '+bitexact', '-flags:v', '+bitexact',
 
 
 def run(*args: object) -> bytes:
-    return subprocess.run([str(FFMPEG), '-v', 'error', '-y', *map(str, args)], check=True, capture_output=True).stdout
+    """ffmpeg, in a folder of its own: its MPEG-4 encoder leaves notes, xvidff.*, in the current one. Every path in `args` is absolute."""
+    with tempfile.TemporaryDirectory(prefix='build-intro-') as folder:
+        return subprocess.run([str(FFMPEG), '-v', 'error', '-y', *map(str, args)], check=True, capture_output=True, cwd=folder).stdout
 
 
 def lua_text(movie: str, audio: str = '') -> str:

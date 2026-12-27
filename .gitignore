@@ -11,6 +11,8 @@
 /reports/branding-update-pending.json
 /reports/menu-before-fix.png
 /reports/runtime/
+# Notes the video encoder left in the current folder until 2026-12-27 (scripts/build-intro.py).
+xvidff.*
 # Local secrets: only the inventory and placeholder examples are tracked. Ignore the contents, not
 # the folder, so the negations below still apply.
 /.secrets/**
