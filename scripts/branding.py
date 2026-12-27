@@ -178,8 +178,8 @@ def listed_programs() -> list[tuple[int, str]]:
         kernel.CloseHandle(snapshot)
 
 
-def is_game(name: str) -> bool:
-    return name.lower() in {executable.lower() for executable in GAME_EXECUTABLES}
+def is_game(name: str, executables: tuple[str, ...] = GAME_EXECUTABLES) -> bool:
+    return name.lower() in {executable.lower() for executable in executables}
 
 
 def running_programs() -> set[str]:
@@ -187,9 +187,9 @@ def running_programs() -> set[str]:
     return {name for process, name in listed_programs() if not is_game(name) or not has_ended(process)}
 
 
-def ended_games() -> list[int]:
+def ended_games(executables: tuple[str, ...] = GAME_EXECUTABLES) -> list[int]:
     """The copies of the game that have ended and are still listed."""
-    return [process for process, name in listed_programs() if is_game(name) and has_ended(process)]
+    return [process for process, name in listed_programs() if is_game(name, executables) and has_ended(process)]
 
 
 def game_running():

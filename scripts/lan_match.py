@@ -137,6 +137,26 @@ def refuse_foreign(path: Path, first_line: str | None = None) -> None:
         raise RuntimeError(f'{path.name} in the game folder belongs to someone else; move it away first.')
 
 
+def make_test_copy(executable: Path, target: Path) -> None:
+    """A copy of the game's executable that keeps apart from the player's game: the shim beside it stands first in its imports, and NVIDIA's own library after it."""
+    compile_c([SHIM_SOURCE], target.with_name(SHIM))
+    card = [NVIDIA.name, 'nvapi_QueryInterface'] if NVIDIA.is_file() else []
+    subprocess.run([ENGINE_PYTHON, KIT / 'scripts' / 'lan_test_executable.py', executable, target, SHIM, SHIM_SYMBOL, *card], check=True)
+
+
+def copy_profile(profile: Path, documents: Path) -> Path:
+    """The parts of the player's profile a copy needs, in a documents folder of its own. Returns the profile there."""
+    target = documents / 'My Games' / 'Company of Heroes'
+    target.mkdir(parents=True)
+    for part in PROFILE_PARTS:
+        source = profile / part
+        if source.is_dir():
+            shutil.copytree(source, target / part)
+        elif source.is_file():
+            shutil.copy2(source, target / part)
+    return target
+
+
 class MatchFiles:
     """What the match needs beside the deployed game, present for one run only: in the game folder the test copy of the
     executable, the shim and the harness's bootstrap; in the user's temporary folder a documents folder per copy. The paths
@@ -157,11 +177,9 @@ class MatchFiles:
         try:
             self.remove()  # what a killed run left
             shutil.copy2(source, self.bootstrap)
-            compile_c([SHIM_SOURCE], self.own[1])
-            card = [NVIDIA.name, 'nvapi_QueryInterface'] if NVIDIA.is_file() else []
-            subprocess.run([ENGINE_PYTHON, KIT / 'scripts' / 'lan_test_executable.py', self.executable, self.own[0], SHIM, SHIM_SYMBOL, *card], check=True)
+            make_test_copy(self.executable, self.own[0])
             for name in ('host', 'guest'):
-                self.prepare_documents(self.documents(name) / 'My Games' / 'Company of Heroes')
+                self.prepare_documents(self.documents(name))
             if self.scene == 'other-release':
                 other = self.documents('guest') / 'My Games' / 'Company of Heroes' / 'Hedgefire' / 'Data' / 'scar' / OTHER_SCRIPT
                 other.write_text('-- A script that the host does not have (scripts/lan_match.py, --other-release).\n', encoding='utf-8')
@@ -178,14 +196,8 @@ class MatchFiles:
             path.unlink(missing_ok=True)
         shutil.rmtree(self.root, ignore_errors=True)
 
-    def prepare_documents(self, target: Path) -> None:
-        target.mkdir(parents=True)
-        for part in PROFILE_PARTS:
-            source = self.profile / part
-            if source.is_dir():
-                shutil.copytree(source, target / part)
-            elif source.is_file():
-                shutil.copy2(source, target / part)
+    def prepare_documents(self, documents: Path) -> None:
+        target = copy_profile(self.profile, documents)
         write_size(target / 'configuration.lua', WINDOW)
         scar = target / 'Hedgefire' / 'Data' / 'scar' / 'hedgefire_runtime'
         scar.mkdir(parents=True)

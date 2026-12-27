@@ -1,0 +1,52 @@
+-- A map loads and is played on: every place has its base and its first squad, there are points to take, and the computers send their squads out. The picture of the
+-- start is looked at by a person or an agent (missing textures, holes in the ground).
+-- Run: python scripts/run-runtime-test.py map_loads --map 6p_lyon
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+
+local me = Game_GetLocalPlayer()
+local first = {}
+
+local function squadsOf(player)
+	local group = SGroup_CreateIfNotFound("map_loads_" .. tostring(World_GetPlayerIndex(player)))
+	SGroup_Clear(group)
+	Player_GetAll(player, group)
+	return group
+end
+
+TZ_Run({
+	{name = "the start", wait = 3, run = function()
+		local players, without = World_GetPlayerCount(), {}
+		for i = 1, players do
+			local player = World_GetPlayerAt(i)
+			local squads = squadsOf(player)
+			if SGroup_IsEmpty(squads) or EGroup_IsEmpty(Player_GetEntities(player)) then
+				table.insert(without, i)
+			else
+				first[i] = SGroup_GetPosition(squads)
+			end
+		end
+		TZ_Check("every place has a base and a squad", table.getn(without) == 0, players .. " places, without: " .. table.concat(without, ","))
+		local points = 0
+		for i = 0, World_GetNumEntities() - 1 do
+			local ok, entity = pcall(World_GetEntity, i)
+			if ok and entity ~= nil and Entity_IsStrategicPoint(entity) then points = points + 1 end
+		end
+		TZ_Check("there are points to take", points >= 5, points .. " points")
+		TZ_Capture("start")
+	end},
+	{name = "every computer sends a squad out", wait = 5, timeout = 60, poll = function()
+		for i = 1, World_GetPlayerCount() do
+			local player = World_GetPlayerAt(i)
+			if player ~= me and first[i] ~= nil then
+				local away = false
+				local squads = squadsOf(player)
+				for n = 1, SGroup_CountSpawned(squads) do
+					if World_DistancePointToPoint(Squad_GetPosition(SGroup_GetSpawnedSquadAt(squads, n)), first[i]) > 25 then away = true end
+				end
+				if not away then return false end
+			end
+		end
+		return true
+	end},
+})

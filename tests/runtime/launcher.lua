@@ -42,17 +42,22 @@ SCRIPT_Before = function()
 		log("playback|" .. playback .. "|" .. (ok and "started" or tostring(problem)))
 		return ok
 	end
-	local chosen = nil
+	-- The map of that very name, else the first whose name holds it: "4p_autry" is one map and the beginning of two more.
+	local chosen, near = nil, nil
 	local names = {}
 	for i = 0, GetMPScenarioCount() do
 		local ok, name = pcall(GetMPScenarioName, i)
 		if ok and name ~= nil then
 			table.insert(names, tostring(name))
-			if chosen == nil and string.find(string.lower(tostring(name)), wanted_map, 1, true) then
+			local own = string.lower(tostring(name))
+			if own == wanted_map then
 				chosen = name
+			elseif near == nil and string.find(own, wanted_map, 1, true) then
+				near = name
 			end
 		end
 	end
+	chosen = chosen or near
 	if chosen == nil then
 		log("map-not-found|" .. wanted_map .. "|" .. table.concat(names, ","))
 		return false
@@ -91,12 +96,18 @@ SCRIPT_Connect = function()
 		log("teams|" .. table.concat(teams, ","))
 		return
 	end
+	-- The game takes four teams at most ("Too many teams requested by the front-end"): on a larger map each side has half of the places, as in the lobby.
+	local half = GetPlayerCount() > 4 and GetPlayerCount() / 2 or nil
 	for i = 0, GetPlayerCount() - 1 do
 		local team = i
 		if i == me then
 			SetPlayerName(i, "Tester")
 			SetPlayerRace(i, local_race)
 			if ally_race ~= "" then team = 0 end
+		elseif half ~= nil then
+			SetPlayerToAI(i)
+			SetPlayerName(i, i < half and "Ally" or "Target")
+			SetPlayerRace(i, i < half and (ally_race ~= "" and ally_race or local_race) or enemy_race)
 		elseif ally_race ~= "" and not allyGiven then
 			allyGiven = true
 			SetPlayerToAI(i)
@@ -109,6 +120,7 @@ SCRIPT_Connect = function()
 			SetPlayerRace(i, enemy_race)
 			if ally_race ~= "" then team = 1 end
 		end
+		if half ~= nil then team = i < half and 0 or 1 end
 		SetPlayerTeam(i, team)
 		SetPlayerReady(i)
 		table.insert(teams, tostring(i) .. ":" .. tostring(team))

@@ -11,6 +11,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from kit import SCRIPTS
+from branding import GAME_EXECUTABLES
 import window_capture
 import window_input
 
@@ -280,13 +281,39 @@ class ReleaseGameTests(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory(prefix='runner-game-test-')
         self.addCleanup(temporary.cleanup)
         self.folder = Path(temporary.name).resolve()
-        for name in ('GAME', 'BOOTSTRAP', 'LAUNCHER', 'EXECUTABLE', 'STOCK_EXECUTABLE'):  # what use_game sets, put back afterwards
+        for name in ('GAME', 'BOOTSTRAP', 'LAUNCHER', 'EXECUTABLE', 'STOCK_EXECUTABLE', 'DOCUMENTS', 'GAME_ARGS', 'FRONTEND_ARGS'):  # what use_game and apart set, put back afterwards
             patcher = patch.object(runner, name, getattr(runner, name))
             patcher.start()
             self.addCleanup(patcher.stop)
         for patcher in (patch.object(runner.lan_match, 'GAME', runner.lan_match.GAME), patch.dict(os.environ)):
             patcher.start()
             self.addCleanup(patcher.stop)
+
+    def test_a_run_apart_has_documents_ports_and_an_executable_of_its_own(self):
+        game, mine, temporary = self.folder / 'game', self.folder / 'mine', self.folder / 'temp'
+        for path in (mine / 'My Games' / 'Company of Heroes' / 'configuration.lua', game / 'RelicCOH.exe'):
+            path.parent.mkdir(parents=True)
+            path.write_text('text', encoding='utf-8')
+        runner.use_game(game)
+        with patch.object(runner, 'documents', side_effect=lambda: runner.DOCUMENTS or mine), patch.object(runner.tempfile, 'gettempdir', return_value=str(temporary)), \
+             patch.object(runner.lan_match, 'make_test_copy', side_effect=lambda source, target: target.write_bytes(source.read_bytes())):
+            with runner.apart(2):
+                self.assertEqual(runner.profile(), temporary / 'hf-apart' / '2' / 'My Games' / 'Company of Heroes')
+                self.assertTrue((runner.profile() / 'configuration.lua').is_file())
+                self.assertEqual(runner.EXECUTABLE, game / runner.APART_EXECUTABLE)
+                self.assertTrue(runner.EXECUTABLE.is_file())
+                self.assertIn('-multiple_instances', runner.case_command('T1', 8, runner.EXECUTABLE))
+                self.assertEqual((os.environ['HF_LAN_UDP'], os.environ['HF_LAN_PC']), ('22201', '2'))
+            self.assertFalse((temporary / 'hf-apart' / '2').exists())
+            with patch.object(runner.shutil, 'rmtree'):  # a killed game holds its files for a while
+                (temporary / 'hf-apart' / '2').mkdir(parents=True)
+                self.assertEqual(runner.own_documents(2).name, '2-2')
+        self.assertNotIn(runner.APART_EXECUTABLE, GAME_EXECUTABLES, 'neither a deployment nor another run waits for these')
+
+    def test_apart_goes_with_a_game_folder_and_a_case(self):
+        for arguments in (['smoke', '--apart', '1'], ['--lan', 'plain', '--apart', '1', '--game', str(self.folder)]):
+            with self.subTest(arguments), contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                runner.parse_args(arguments)
 
     def test_a_folder_that_is_none_is_refused(self):
         with patch('sys.argv', ['run-runtime-test.py', 'smoke', '--game', str(self.folder)]), patch('sys.stderr'), self.assertRaises(SystemExit):

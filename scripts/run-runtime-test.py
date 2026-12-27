@@ -19,12 +19,14 @@ without ending the game, closes the game at once and fails the run.
     python scripts/run-runtime-test.py --lan plain --stonewall leave   and the guest's game is closed in the middle of it
     python scripts/run-runtime-test.py --lan plain --stonewall lobby   only the lobby: the sides changed and changed back, pictures of both machines
     python scripts/run-runtime-test.py smoke --game local/releases/1.1.0/game   any of these in a release's own game folder (release_game.py)
+    python scripts/run-runtime-test.py smoke --game DIR --apart 2   and beside other runs, each with a number and a game folder of its own (release_tests.py)
 
 Documentation: docs/runtime-testing.md. Artifacts: local/runs/<run id>/ (not tracked).
 """
 from __future__ import annotations
 
 import argparse
+import contextlib
 import ctypes
 import hashlib
 import json
@@ -33,12 +35,13 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import lan_match
-from branding import ended_games, game_running
+from branding import GAME_EXECUTABLES, ended_games, game_running
 from lobby_layout import choose_point, read_layout
 from play_window import PlayWindow, centre, restore_size
 import release_game
@@ -89,6 +92,11 @@ DEFAULT_MAP = '2p_argentan_crossroads'
 # on one team, two AI opponents on the other.
 TEAM_MAP = '4p_bedum'
 CSIDL_PERSONAL = 5
+# With --apart: the run's own documents folder instead of the user's, and the name of the executable that sees it. The name is none of the game's
+# (branding.GAME_EXECUTABLES), so that neither a deployment nor another run waits for these.
+DOCUMENTS: Path | None = None
+APART_EXECUTABLE = 'HedgefireTest.exe'
+APART_PORTS = 22000  # and a hundred for every number, for the game opens its ports at every start
 # A crash in the first seconds (exit code 0xFFFFFFFD) is a defect of the deployed data: the one
 # seen so far came from can_repair on panel-health houses (docs/runtime-testing.md). The start is
 # retried so that the case still reports its checks, the crash reporter it opened is closed, and
@@ -140,7 +148,9 @@ STOCK_MISSING_ART = {
 
 
 def documents() -> Path:
-    """The user's Documents folder as Windows resolves it (it may be redirected, e.g. to OneDrive)."""
+    """The user's Documents folder as Windows resolves it (it may be redirected, e.g. to OneDrive), or the run's own."""
+    if DOCUMENTS is not None:
+        return DOCUMENTS
     buffer = ctypes.create_unicode_buffer(260)
     if ctypes.windll.shell32.SHGetFolderPathW(None, CSIDL_PERSONAL, None, 0, buffer) != 0:
         raise RuntimeError('Cannot resolve the Documents folder.')
@@ -289,7 +299,7 @@ def close_crash_reporters(since: datetime) -> int:
 def free_ended_games() -> int:
     """A game killed from outside, as by `timeout` around this script, ends behind a box of its crash handler, "Unable to create the error report", and stays
     there: it keeps its files and its ports, and the next start says that the game already runs and waits for a click (2026-12-27). The boxes' button is pressed."""
-    stuck = [process for process in ended_games() if main_window(process)]
+    stuck = [process for process in ended_games((*GAME_EXECUTABLES, APART_EXECUTABLE)) if main_window(process)]
     for process in stuck:
         post_key(process, VK_RETURN)
     if stuck:
@@ -479,27 +489,11 @@ def launch(command: list[str], timeout: int, watcher: SessionWatcher | None = No
     for _ in range(ATTEMPTS):
         started = datetime.now(timezone.utc)
         process = subprocess.Popen(command, cwd=GAME)
-        if watcher:
-            watcher.start(started)
-        deadline = time.monotonic() + timeout
-        status = 'exited'
-        while process.poll() is None:
-            if time.monotonic() > deadline:
+        try:
+            status = follow(process, started, timeout, watcher)
+        finally:
+            if process.poll() is None:  # its time is over, it asked for it, or this script fails: no game stays behind
                 stop(process)
-                status = 'timeout'
-                break
-            if watcher:
-                watcher.poll(process.pid)
-                if watcher.fatal:
-                    time.sleep(FATAL_GRACE)
-                    stop(process)
-                    status = 'fatal_error'
-                    break
-                if watcher.close_at is not None and time.monotonic() >= watcher.close_at:
-                    watcher.take_picture('at the close', process.pid)
-                    stop(process)
-                    break
-            time.sleep(0.5)
         seconds = (datetime.now(timezone.utc) - started).total_seconds()
         crashed = status == 'exited' and process.returncode == STARTUP_CRASH_CODE and seconds < STARTUP_SECONDS
         attempts.append({'seconds': round(seconds, 1), 'exit_code': process.returncode,
@@ -508,6 +502,26 @@ def launch(command: list[str], timeout: int, watcher: SessionWatcher | None = No
             return status, process.returncode, attempts
         time.sleep(2)
     return 'startup_crash', STARTUP_CRASH_CODE, attempts
+
+
+def follow(process: subprocess.Popen, started: datetime, timeout: int, watcher: SessionWatcher | None) -> str:
+    """Watch the game until it ends or is to be closed; returns the status."""
+    if watcher:
+        watcher.start(started)
+    deadline = time.monotonic() + timeout
+    while process.poll() is None:
+        if time.monotonic() > deadline:
+            return 'timeout'
+        if watcher:
+            watcher.poll(process.pid)
+            if watcher.fatal:
+                time.sleep(FATAL_GRACE)
+                return 'fatal_error'
+            if watcher.close_at is not None and time.monotonic() >= watcher.close_at:
+                watcher.take_picture('at the close', process.pid)
+                return 'exited'
+        time.sleep(0.5)
+    return 'exited'
 
 
 def case_command(token: str, speed: int, executable: Path = EXECUTABLE, game_options: list[tuple[str, int]] | None = None,
@@ -566,6 +580,19 @@ def playback_report(logs: list[Path]) -> tuple[bool, list[str]]:
     return began, problems
 
 
+def new_run(case: str) -> tuple[str, str, Path]:
+    """The run's id, the short token its log lines carry in the game (the command line stays short), and its folder. Two runs of one case that start in the same second
+    (--apart) get different ones."""
+    while True:
+        now = datetime.now(timezone.utc)
+        run_dir = RUNS / f'{now:%Y%m%dT%H%M%SZ}-{case}'
+        try:
+            (run_dir / 'logs').mkdir(parents=True)
+            return run_dir.name, f'T{now:%H%M%S}', run_dir
+        except FileExistsError:
+            time.sleep(1)
+
+
 def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, check_deployment: bool = True,
         speed: int = DEFAULT_SPEED, ally_race: str | None = None, game_options: list[tuple[str, int]] | None = None,
         win_condition: str | None = None, executable: Path = EXECUTABLE, record: str | None = None,
@@ -578,12 +605,7 @@ def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, chec
     if check_deployment:
         deployment_ok()
 
-    now = datetime.now(timezone.utc)
-    run_id = now.strftime('%Y%m%dT%H%M%SZ') + '-' + case
-    # A short token on the command line: the run id and its log lines use it in game.
-    token = 'T' + now.strftime('%H%M%S')
-    run_dir = RUNS / run_id
-    (run_dir / 'logs').mkdir(parents=True)
+    run_id, token, run_dir = new_run(case)
     if playback is not None and not (profile() / 'playback' / f'{playback}.rec').is_file():
         raise RuntimeError(f'No recording playback/{playback}.rec in the profile; record one with --record {playback}')
     fields = launcher_fields(map_name, race, enemy_race, token, ally_race, game_options, win_condition, playback, allies)
@@ -917,6 +939,37 @@ def use_game(folder: Path) -> None:
     os.environ['__COMPAT_LAYER'] = 'HIGHDPIAWARE'
 
 
+def own_documents(number: int) -> Path:
+    """The folder for a run apart: the one of its number, or the next free one while a killed game still holds files in that."""
+    for tail in ('', *(f'-{again}' for again in range(2, 10))):
+        folder = Path(tempfile.gettempdir()) / 'hf-apart' / f'{number}{tail}'
+        shutil.rmtree(folder, ignore_errors=True)
+        if not folder.exists():
+            return folder
+    raise RuntimeError(f'{folder.parent} is full of what earlier runs left and cannot be cleaned')
+
+
+@contextlib.contextmanager
+def apart(number: int):
+    """This run beside others and beside whatever the player does: documents, ports and an executable of its own, in the game folder of --game. What it writes into those
+    documents is copied into the run's folder as ever, and they go with it."""
+    global DOCUMENTS, EXECUTABLE, GAME_ARGS, FRONTEND_ARGS
+    mine = profile()
+    copy = GAME / APART_EXECUTABLE
+    if not copy.is_file() or copy.stat().st_mtime < EXECUTABLE.stat().st_mtime:
+        lan_match.make_test_copy(EXECUTABLE, copy)
+    folder = own_documents(number)
+    (lan_match.copy_profile(mine, folder) / 'LogFiles').mkdir()
+    first = APART_PORTS + number * 100
+    os.environ.update(HF_LAN_DOCS=str(folder), HF_LAN_PC=str(number), HF_LAN_UDP=str(first + 1), HF_LAN_LISTEN=str(first + 2), HF_LAN_DIAL=str(first + 10))
+    DOCUMENTS, EXECUTABLE = folder, copy
+    GAME_ARGS, FRONTEND_ARGS = [*GAME_ARGS, '-multiple_instances'], [*FRONTEND_ARGS, '-multiple_instances']
+    try:
+        yield
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+
+
 def recording_name(text: str) -> str:
     """A recording's name in the profile's playback folder: letters, digits, '_' and '-', no extension."""
     if not re.fullmatch(r'[A-Za-z0-9_-]+', text):
@@ -999,6 +1052,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
                         help='only for bisection experiments that change the deployed mod on purpose; never for a verdict')
     parser.add_argument('--game', type=game_folder, metavar='DIR',
                         help='run in this game folder, a release\'s own (release_game.py makes local/releases/<version>/game), instead of the one with the deployed mod')
+    parser.add_argument('--apart', type=int, choices=range(1, 10), metavar='1-9',
+                        help='with --game: beside other runs, each with a number and a game folder of its own: this one gets documents, ports and an executable of its own')
     parser.add_argument('--stock-executable', action='store_true',
                         help=f'start {STOCK_EXECUTABLE.name} instead of {EXECUTABLE.name}, to compare the two')
     parser.add_argument('--record', type=recording_name, metavar='NAME',
@@ -1025,6 +1080,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         parser.error('--boots needs at least one start')
     if (args.movies or args.mod) and args.frontend_screens is None:
         parser.error('--movies and --mod only go with --frontend-screens')
+    if args.apart and (args.game is None or args.lan or args.play or args.stock_executable):
+        parser.error('--apart goes with --game, and not with --lan, whose copies are apart already, --play or --stock-executable')
     if args.game is not None and args.mod:
         parser.error('--game holds Hedgefire and the stock game alone; it does not go with --mod')
     args.mod = args.mod or 'Hedgefire'
@@ -1064,10 +1121,11 @@ def main() -> int:
     if args.game:
         use_game(args.game)
     try:
-        if not game_running():
+        if not game_running() and not args.apart:
             restore_size(configuration(), DISPLAY_RECORD)  # left by a scene whose runner was killed
-            free_ended_games()
-        result = start(args)
+        free_ended_games()
+        with apart(args.apart) if args.apart else contextlib.nullcontext():
+            result = start(args)
         if args.game and 'run_id' in result:
             result['game'] = str(args.game)
             (RUNS / result['run_id'] / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
