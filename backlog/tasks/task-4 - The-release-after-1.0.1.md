@@ -1,10 +1,10 @@
 ---
 id: TASK-4
 title: The release after 1.0.1
-status: Blocked
+status: In Progress
 assignee: []
 created_date: '2026-12-26T10:19:50Z'
-updated_date: '2026-12-26T10:20:56Z'
+updated_date: '2026-12-27T10:27:36Z'
 labels:
   - release
 dependencies: []
@@ -30,3 +30,9 @@ Everything built since 2026-11-21 is unreleased. Friends can only play the new v
 - [ ] #2 Every child of this card is done
 - [ ] #3 The release's notes are short lines, and the public address gives a package that installs and starts
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+The owner lifted the hold on 2026-12-27: 1.1.0 goes out after the release tests, without another question (TASK-12).
+<!-- SECTION:NOTES:END -->

@@ -1,9 +1,10 @@
 ---
 id: TASK-12
 title: One folder, one public repository and one setup file for friends
-status: Clarifying
+status: In Progress
 assignee: []
 created_date: '2026-12-27T08:55:51Z'
+updated_date: '2026-12-27T10:27:35Z'
 labels:
   - release
   - launcher
@@ -41,3 +42,9 @@ The owner, 2026-12-27: friends download one setup file; it finds the installed g
 - [ ] #3 The matching page under _Modding/docs and the line in docs/changes.md are part of the same commit
 - [ ] #4 Computer players use it too, where it is something a player can use (docs/ai-usage.md)
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+The owner approved the design on 2026-12-27, everything up to the release of 1.1.0. Plan: _Modding/docs/plans/2026-12-27-one-repository-and-setup.md
+<!-- SECTION:NOTES:END -->

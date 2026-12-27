@@ -5,7 +5,7 @@ status: Blocked
 assignee:
   - '@claude'
 created_date: '2026-12-26T10:19:51Z'
-updated_date: '2026-12-27T02:53:30Z'
+updated_date: '2026-12-27T10:27:37Z'
 labels:
   - release
   - maps
@@ -40,4 +40,6 @@ The owner, 2026-12-27: this comes next. The facts first, then their decisions; t
 **The owner, 2026-12-27:** "no need to worry, I do not mean to publish now; let it stay as it is." The question comes back when a public release is wanted, and with it Blitzkrieg's own work (docs/release.md).
 
 **Since 2026-12-27** the makers are named in the mod and in the launcher (TASK-4.8); their leave stays the open question of a public release.
+
+The owner, 2026-12-27: the package is public with the makers named; all of Blitzkrieg's maps go in too. A text to ask the Blitzkrieg team for their leave is given to the owner with the release.
 <!-- SECTION:NOTES:END -->
