@@ -1,5 +1,4 @@
 using System.Security.Cryptography;
-using Hedgefire.Launcher.Core.Game;
 
 namespace Hedgefire.Launcher.Core.Payload;
 
@@ -11,8 +10,8 @@ public sealed record SyncProgress(long Done, long Total, string Path);
 /// Carries out a sync plan. Each file is copied to a temporary file beside its target, checked
 /// against the manifest's hash and then moved over the target in one step, so an interrupted or
 /// failed sync never leaves a half-written file under its real name. Folders that held nothing but
-/// deleted files go with them. Before Hedgefire's build first replaces the game's executable, the
-/// player's own file is kept beside it.
+/// deleted files go with them. The programs made of the player's own come last; before Hedgefire's
+/// first takes the place of the game's executable, the player's file is kept beside it.
 /// </summary>
 public static class SyncExecutor
 {
@@ -32,7 +31,7 @@ public static class SyncExecutor
             throw new InvalidDataException($"{Path.Combine(gameRoot, guarded)} holds a source repository; the launcher deletes nothing there.");
         }
 
-        var total = plan.Copy.Sum(file => file.Size) + ((long)plan.Delete.Count * DeletionWeight);
+        var total = plan.Copy.Sum(file => file.Size) + plan.Make.Sum(made => (long)made.Content.Length) + ((long)plan.Delete.Count * DeletionWeight);
         var done = 0L;
         foreach (var relative in plan.Delete)
         {
@@ -53,17 +52,25 @@ public static class SyncExecutor
         foreach (var file in plan.Copy)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            if (string.Equals(file.Path, GameProcess.Executable, StringComparison.OrdinalIgnoreCase))
-            {
-                Write(GameProcess.OriginalExecutable, () => KeepOriginalExecutable(gameRoot));
-            }
-
             Write(file.Path, () => CopyAtomically(
                 SyncPlanner.Resolve(payloadRoot, file.Path),
                 SyncPlanner.Resolve(gameRoot, file.Path),
                 file.Sha256,
                 written => Advance(written, file.Path),
                 cancellationToken));
+        }
+
+        foreach (var (file, content) in plan.Make)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (file.Kept is not null)
+            {
+                Write(file.Kept, () => Keep(Path.Combine(gameRoot, file.Base), Path.Combine(gameRoot, file.Kept)));
+            }
+
+            var target = SyncPlanner.Resolve(gameRoot, file.Path);
+            Write(file.Path, () => ReplaceAtomically(target, temporary => File.WriteAllBytes(temporary, content)));
+            Advance(content.Length, file.Path);
         }
 
         void Advance(int weight, string path) => progress?.Report(new SyncProgress(done += weight, total, path));
@@ -120,53 +127,32 @@ public static class SyncExecutor
         }
     }
 
-    /// <summary>
-    /// Keeps the player's executable as <see cref="GameProcess.OriginalExecutable"/>, once: a kept file is
-    /// never written again, and an executable that is not the game's accepted build is neither kept nor
-    /// replaced.
-    /// </summary>
-    private static void KeepOriginalExecutable(string gameRoot)
+    /// <summary>Keeps the player's own file, once: a kept file is never written again. That it is the game's was proved when the plan made ours of it.</summary>
+    private static void Keep(string own, string kept)
     {
-        var original = Path.Combine(gameRoot, GameProcess.OriginalExecutable);
-        if (File.Exists(original))
+        if (!File.Exists(kept))
         {
-            return;
-        }
-
-        var current = Path.Combine(gameRoot, GameProcess.Executable);
-        var version = GameValidator.ReadVersion(current);
-        if (!GameValidator.AcceptedVersions.Contains(version))
-        {
-            throw new InvalidDataException(
-                $"{GameProcess.Executable} is version {version}, not the game's {GameValidator.RequiredVersion}; the launcher keeps the game's own file before it writes Hedgefire's, so it leaves this one alone.");
-        }
-
-        var temporary = original + TemporarySuffix;
-        try
-        {
-            File.Copy(current, temporary, overwrite: true);
-            File.Move(temporary, original);
-        }
-        finally
-        {
-            if (File.Exists(temporary))
-            {
-                File.Delete(temporary);
-            }
+            ReplaceAtomically(kept, temporary => File.Copy(own, temporary, overwrite: true));
         }
     }
 
-    private static void CopyAtomically(string source, string target, string sha256, Action<int> written, CancellationToken cancellationToken)
-    {
-        Directory.CreateDirectory(Path.GetDirectoryName(target)!);
-        var temporary = target + TemporarySuffix;
-        try
+    private static void CopyAtomically(string source, string target, string sha256, Action<int> written, CancellationToken cancellationToken) =>
+        ReplaceAtomically(target, temporary =>
         {
             if (!string.Equals(Copy(source, temporary, written, cancellationToken), sha256, StringComparison.OrdinalIgnoreCase))
             {
                 throw new InvalidDataException($"The launcher's copy of {Path.GetFileName(source)} is damaged; reinstall or update the launcher.");
             }
+        });
 
+    /// <summary>Lets a file be written under another name beside its place, and puts it there in one step.</summary>
+    private static void ReplaceAtomically(string target, Action<string> write)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+        var temporary = target + TemporarySuffix;
+        try
+        {
+            write(temporary);
             if (File.Exists(target) && File.GetAttributes(target).HasFlag(FileAttributes.ReadOnly))
             {
                 File.SetAttributes(target, FileAttributes.Normal);

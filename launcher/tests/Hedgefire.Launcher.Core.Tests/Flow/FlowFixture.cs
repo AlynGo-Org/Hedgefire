@@ -17,7 +17,7 @@ internal sealed class FlowFixture : IDisposable
 
     public FlowFixture()
     {
-        Payload.Add("Hedgefire.module", "[global]").Add("RelicCOH.exe", "Hedgefire's executable").Add("Hedgefire/Data/a.rgd", "new a").Add("Hedgefire/Data/b.rgd", "b");
+        Payload.Add("Hedgefire.module", "[global]").Add("Hedgefire/Data/a.rgd", "new a").Add("Hedgefire/Data/b.rgd", "b").AddExecutablePatch(Own);
         Payload.WriteManifest();
         Game = FakeGame.Create(_temp.Path);
         SettingsDirectory = Path.Combine(_temp.Path, "settings");
@@ -25,6 +25,9 @@ internal sealed class FlowFixture : IDisposable
         Processes = new FakeProcesses(Events);
         Artwork = new FakeArtwork(Events);
     }
+
+    /// <summary>The player's own executable.</summary>
+    public static byte[] Own { get; } = File.ReadAllBytes(TestGame.Executable);
 
     public PayloadFixture Payload { get; } = new();
 

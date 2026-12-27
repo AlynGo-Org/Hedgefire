@@ -5,10 +5,13 @@ public enum HeadlessCommand
     Sync,
     Check,
     Update,
+
+    /// <summary>What every source of the game's folder says on this PC (<see cref="Game.GameLocator.Sources"/>).</summary>
+    Find,
 }
 
 /// <summary>
-/// Hedgefire.exe --headless (sync|check|update) --game-root DIR --result FILE [--take-over]: the
+/// Hedgefire.exe --headless (sync|check|update) --game-root DIR --result FILE [--take-over], or --headless find --result FILE: the
 /// launcher's work without a window, for the release end-to-end test and the elevated sync retry.
 /// Writes a JSON report to FILE; exit code 0 on success, 2 when something needs a person, 1 on an
 /// error. --take-over: the player already agreed to replace a mod folder the launcher did not install.
@@ -20,6 +23,7 @@ public sealed record HeadlessArgs(HeadlessCommand Command, string GameRoot, stri
         ["sync"] = HeadlessCommand.Sync,
         ["check"] = HeadlessCommand.Check,
         ["update"] = HeadlessCommand.Update,
+        ["find"] = HeadlessCommand.Find,
     };
 
     /// <summary>Null when the arguments do not ask for headless mode (a normal start or a Velopack hook).</summary>
@@ -35,10 +39,11 @@ public sealed record HeadlessArgs(HeadlessCommand Command, string GameRoot, stri
         var name = index + 1 < args.Count ? args[index + 1] : string.Empty;
         if (!Commands.TryGetValue(name, out var command))
         {
-            throw new ArgumentException($"Unknown headless command '{name}'; use sync, check or update.", nameof(args));
+            throw new ArgumentException($"Unknown headless command '{name}'; use sync, check, update or find.", nameof(args));
         }
 
-        return new HeadlessArgs(command, Value(args, "--game-root"), Value(args, "--result"), IndexOf(args, "--take-over") >= 0);
+        var root = command == HeadlessCommand.Find ? string.Empty : Value(args, "--game-root");
+        return new HeadlessArgs(command, root, Value(args, "--result"), IndexOf(args, "--take-over") >= 0);
     }
 
     private static int IndexOf(IReadOnlyList<string> args, string name)

@@ -45,15 +45,16 @@ public sealed class GameValidatorTests : IDisposable
         Assert.Equal(new Version(2, 603, 0, 199), result.FoundVersion);
     }
 
+    /// <summary>A copy made by hand can have left it so. It is the game's folder; whether that build can stay is for the sync to say (SyncTests).</summary>
     [Fact]
-    public void Validate_HedgefiresBuildWithoutTheKeptOriginal_IsWrongVersion()
+    public void Validate_HedgefiresBuildWithoutTheKeptOriginal_IsTheGamesFolder()
     {
         var other = TestGame.WithFileVersion(_temp.Path, new Version(2, 604, 0, 199));
         var root = FakeGame.Create(_temp.Path, executableSource: other);
 
         var result = GameValidator.Validate(root);
 
-        Assert.Equal(GameValidationStatus.WrongVersion, result.Status);
+        Assert.Equal(GameValidationStatus.Valid, result.Status);
         Assert.Equal(new Version(2, 604, 0, 199), result.FoundVersion);
     }
 

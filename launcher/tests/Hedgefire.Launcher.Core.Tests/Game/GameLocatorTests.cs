@@ -32,4 +32,42 @@ public sealed class GameLocatorTests
 
         Assert.Equal(game, found);
     }
+
+    [Fact]
+    public void FindFirstValid_LooksNoFurtherThanTheFirstGame()
+    {
+        using var temp = new TempDir();
+        var game = FakeGame.Create(temp.Path);
+        var asked = 0;
+
+        IEnumerable<string> Discovered()
+        {
+            asked++;
+            yield return game;
+            asked++;
+            yield return Path.Combine(temp.Path, "a walk through every drive");
+        }
+
+        Assert.Equal(game, GameLocator.FindFirstValid(GameLocator.Candidates(null, Discovered())));
+        Assert.Equal(1, asked);
+    }
+
+    [Fact]
+    public void Sources_NameTheRecordsBeforeTheWalk()
+    {
+        var names = GameLocator.Sources(TestContext.Current.CancellationToken).Select(source => source.Name).ToList();
+
+        Assert.Equal(["game bar", "firewall", "compatibility", "shell names", "uninstall list", "shortcuts", "known folders", "drives"], names);
+    }
+
+    [Fact]
+    public void FindFirstValid_AFolderOfTheReleaseTestsIsNoGame()
+    {
+        using var temp = new TempDir();
+        var game = FakeGame.Create(temp.Path);
+        File.WriteAllText(Path.Combine(game, "release-game.json"), "{}");
+
+        Assert.Null(GameLocator.FindFirstValid(GameLocator.Candidates(null, [game])));
+        Assert.Equal(game, GameLocator.FindFirstValid(GameLocator.Candidates(game, [])));  // unless somebody chose it
+    }
 }

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using Hedgefire.Launcher.Core.Game;
@@ -35,6 +36,7 @@ public sealed class HeadlessRunner(string payloadRoot, string hashCacheFile, Fun
             {
                 HeadlessCommand.Sync => Sync(args.GameRoot, args.TakeOver, report),
                 HeadlessCommand.Check => await CheckAsync(createUpdates(), report, cancellationToken).ConfigureAwait(false),
+                HeadlessCommand.Find => Find(report, cancellationToken),
                 HeadlessCommand.Update => await UpdateAsync(createUpdates(), args.ResultFile, report, cancellationToken).ConfigureAwait(false),
                 _ => throw new ArgumentOutOfRangeException(nameof(args)),
             };
@@ -72,15 +74,35 @@ public sealed class HeadlessRunner(string payloadRoot, string hashCacheFile, Fun
         }
 
         var cache = new HashCache(hashCacheFile);
-        var plan = SyncPlanner.Plan(manifest, gameRoot, cache);
+        var plan = SyncPlanner.Plan(manifest, payloadRoot, gameRoot, cache);
         SyncExecutor.Apply(plan, payloadRoot, gameRoot, progress: null, CancellationToken.None);
         OwnershipMarker.Claim(modRoot, manifest.Version);
         cache.Save();
         report["status"] = "ok";
         report["version"] = manifest.Version;
         report["copied"] = plan.Copy.Count;
+        report["made"] = plan.Make.Count;
         report["deleted"] = plan.Delete.Count;
         report["up_to_date"] = plan.UpToDate;
+        return 0;
+    }
+
+    /// <summary>What each source names, with its seconds; the walk through the drives runs also when an earlier one has found the game.</summary>
+    private static int Find(Dictionary<string, object?> report, CancellationToken cancellationToken)
+    {
+        var sources = new Dictionary<string, object?>();
+        string? found = null;
+        foreach (var source in GameLocator.Sources(cancellationToken))
+        {
+            var watch = Stopwatch.StartNew();
+            var folders = GameLocator.Candidates(null, source.Folders).Select(folder => new { folder, status = GameValidator.Validate(folder).Status.ToString() }).ToList();
+            found ??= folders.FirstOrDefault(candidate => candidate.status == nameof(GameValidationStatus.Valid))?.folder;
+            sources[source.Name] = new { seconds = Math.Round(watch.Elapsed.TotalSeconds, 1), folders };
+        }
+
+        report["status"] = "ok";
+        report["game_root"] = found;
+        report["sources"] = sources;
         return 0;
     }
 

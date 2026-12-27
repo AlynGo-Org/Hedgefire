@@ -54,6 +54,8 @@ public sealed class HashCache
         return Convert.ToHexStringLower(SHA256.HashData(stream));
     }
 
+    public static string Sha256(byte[] data) => Convert.ToHexStringLower(SHA256.HashData(data));
+
     private static Dictionary<string, Entry> Load(string file)
     {
         var empty = new Dictionary<string, Entry>(StringComparer.OrdinalIgnoreCase);

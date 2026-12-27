@@ -26,9 +26,6 @@ public sealed record RestoreResult(RestoreOutcome Outcome, string Detail);
 /// </summary>
 public static class ExecutableRestorer
 {
-    /// <summary>What every build of Hedgefire's executable calls itself (config/executable-patch.json).</summary>
-    public static readonly Version HedgefireVersion = new(2, 604, 0, 199);
-
     /// <summary>Never throws for what a game folder can hold or refuse: nothing may stop the removal of the launcher.</summary>
     public static RestoreResult Restore(string? gameRoot)
     {
@@ -57,7 +54,7 @@ public static class ExecutableRestorer
                 return new RestoreResult(RestoreOutcome.LeftAlone, $"{GameProcess.OriginalExecutable} is version {kept}, not the game's");
             }
 
-            if (File.Exists(executable) && GameValidator.ReadVersion(executable) is var current && current != HedgefireVersion)
+            if (File.Exists(executable) && GameValidator.ReadVersion(executable) is var current && current != GameValidator.HedgefireVersion)
             {
                 return new RestoreResult(RestoreOutcome.LeftAlone, $"{GameProcess.Executable} is version {current}, no longer Hedgefire's");
             }

@@ -53,6 +53,24 @@ public sealed class HeadlessTests : IDisposable
     }
 
     [Fact]
+    public async Task Headless_Find_TellsWhatEverySourceSays()
+    {
+        var parsed = HeadlessArgs.Parse(["--headless", "find", "--result", Path.Combine(_temp.Path, "result.json")]);
+
+        Assert.NotNull(parsed);
+        using var stop = new CancellationTokenSource();
+        await stop.CancelAsync(); // the walk through this PC's drives is not for a test
+        var outcome = await new HeadlessRunner(_temp.Path, Path.Combine(_temp.Path, "cache.json"), NoUpdatesExpected).RunAsync(parsed, stop.Token);
+
+        Assert.Equal(0, outcome.ExitCode);
+        using var report = JsonDocument.Parse(File.ReadAllText(parsed.ResultFile));
+        var sources = report.RootElement.GetProperty("sources").EnumerateObject().ToList();
+        Assert.Equal("game bar", sources[0].Name);
+        Assert.Equal("drives", sources[^1].Name);
+        Assert.Equal(JsonValueKind.Array, sources[0].Value.GetProperty("folders").ValueKind);
+    }
+
+    [Fact]
     public async Task Headless_Sync_InstallsPayloadIntoTheGameFolder()
     {
         using var fixture = new PayloadFixture();

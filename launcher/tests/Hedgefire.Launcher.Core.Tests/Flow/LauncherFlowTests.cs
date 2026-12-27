@@ -2,6 +2,7 @@ using Hedgefire.Launcher.Core.Flow;
 using Hedgefire.Launcher.Core.Friends;
 using Hedgefire.Launcher.Core.Game;
 using Hedgefire.Launcher.Core.Payload;
+using Hedgefire.Launcher.Core.Tests.Payload;
 using Hedgefire.Launcher.Core.Updates;
 
 namespace Hedgefire.Launcher.Core.Tests.Flow;
@@ -56,7 +57,7 @@ public sealed class LauncherFlowTests : IDisposable
         _fixture.MakeDevInstall();
         File.Copy(TestGame.Executable, Path.Combine(_fixture.Game, GameProcess.OriginalExecutable));
         _fixture.Install("Hedgefire.module", "[global]");
-        _fixture.Install(GameProcess.Executable, "Hedgefire's executable");
+        File.WriteAllBytes(Path.Combine(_fixture.Game, GameProcess.Executable), TestPatch.Result(FlowFixture.Own));
         _fixture.Install("Hedgefire/Data/a.rgd", "old a");
         _fixture.Install("Hedgefire/Data/b.rgd", "b");
         _fixture.Install("Hedgefire/Data/river.sgb", "excluded from the release");
@@ -161,8 +162,8 @@ public sealed class LauncherFlowTests : IDisposable
         Assert.Equal(["rotate", "start", "close"], _fixture.Events);
         Assert.Equal([_fixture.ModRoot], _fixture.Artwork.ModRoots);
         Assert.NotNull(_fixture.Settings.Load().LastArtwork);
-        Assert.Equal("Hedgefire's executable", _fixture.Read(GameProcess.Executable));
-        Assert.Equal(File.ReadAllBytes(TestGame.Executable), File.ReadAllBytes(Path.Combine(_fixture.Game, GameProcess.OriginalExecutable)));
+        Assert.Equal(TestPatch.Result(FlowFixture.Own), File.ReadAllBytes(Path.Combine(_fixture.Game, GameProcess.Executable)));
+        Assert.Equal(FlowFixture.Own, File.ReadAllBytes(Path.Combine(_fixture.Game, GameProcess.OriginalExecutable)));
         var started = Assert.Single(_fixture.Processes.Started);
         Assert.Equal(Path.Combine(_fixture.Game, GameProcess.Executable), started.FileName);
         Assert.Equal(["-mod", "Hedgefire", "-dev"], started.ArgumentList);

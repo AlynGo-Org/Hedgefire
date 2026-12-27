@@ -360,9 +360,9 @@ public sealed class LauncherFlow : ILauncherActions
         {
             var manifest = ReadManifest();
             var cache = new HashCache(_options.HashCacheFile);
-            var plan = SyncPlanner.Plan(manifest, root, cache);
+            var plan = SyncPlanner.Plan(manifest, _options.PayloadRoot, root, cache);
             cache.Save();
-            return (manifest.Version, plan.Copy.Count);
+            return (manifest.Version, plan.Copy.Count + plan.Make.Count);
         }
         catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
         {
@@ -410,12 +410,12 @@ public sealed class LauncherFlow : ILauncherActions
         }
 
         var cache = new HashCache(_options.HashCacheFile);
-        var plan = await Task.Run(() => SyncPlanner.Plan(manifest, root, cache)).ConfigureAwait(false);
+        var plan = await Task.Run(() => SyncPlanner.Plan(manifest, _options.PayloadRoot, root, cache)).ConfigureAwait(false);
         var progress = new ProgressReporter<SyncProgress>(step => Publish(state => state with { Progress = (double)step.Done / step.Total }));
         try
         {
             await Task.Run(() => SyncExecutor.Apply(plan, _options.PayloadRoot, root, progress, CancellationToken.None)).ConfigureAwait(false);
-            if (takeOver || plan.Copy.Count + plan.Delete.Count > 0 || !OwnershipMarker.IsOwned(modRoot))
+            if (takeOver || plan.Changes > 0 || !OwnershipMarker.IsOwned(modRoot))
             {
                 OwnershipMarker.Claim(modRoot, manifest.Version);
             }
@@ -437,7 +437,7 @@ public sealed class LauncherFlow : ILauncherActions
         }
 
         cache.Save();
-        _log.Information("Synced {Version}: {Copied} copied, {Deleted} deleted, {UpToDate} up to date", manifest.Version, plan.Copy.Count, plan.Delete.Count, plan.UpToDate);
+        _log.Information("Synced {Version}: {Copied} copied, {Made} made, {Deleted} deleted, {UpToDate} up to date", manifest.Version, plan.Copy.Count, plan.Make.Count, plan.Delete.Count, plan.UpToDate);
         return modRoot;
     }
 
