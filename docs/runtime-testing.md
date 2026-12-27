@@ -4,6 +4,19 @@ For the release procedure and evidence see [release.md](release.md#the-tests). F
 before the first frame. A launch reaching `Starting mission` is insufficient. The case must complete its simulation checks. On an inactive Windows desktop even a stock map
 could load and then stay at its first tick until timeout. Keep that result separate from a missing map or a script error.
 
+## Campaign check
+
+Use the real front end on a raw copy prepared by `release_game.from_launcher` with its own profile, as for the lobby. Keep the campaign's
+screenshots and logs in the test run folder. Choose **Tiger Ace → Select Mission → Villers-Bocage → Play Mission**. Continue after loading.
+When the first objective appears, select the tank and order it to move. Confirm the change in position in two captures and the changing convoy count in
+`scarlog`. The process must still be running when the check ends and the logs must pass the same fatal-error scan as a skirmish.
+
+Run `20261227T160222Z-campaign` on 1.1.0 reached **Stop Vehicle Convoy**. Captures 23 and 30 show the move. The convoy count fell from 13 to 10.
+This tests the opening engagement. It does not cover mission completion, saved games or later missions. The campaign evidence in the version's
+`campaign.json` includes the run ID, the payload digest, the scope and the individual checks. Keep front-end screenshots private because they can show the account name.
+
+## How the tests work
+
 How this project tests gameplay changes inside the running game, without user input. Built and
 first used on 2026-11-09 (garrison repair, revision 7). The rules below are binding for every
 gameplay change; the game root's `AGENTS.md` points here.
@@ -786,7 +799,7 @@ git-ignored Python environment in the script's header).
   The Panzer Elite "choose a path" indicator is lit for about 0.3 s in every 2.5 s
   (`squad_upgrade_flash<n>` in `art/ui/animations/decorators.lua`).
 - **Skirmish only**, on one map, but for the [LAN match](#the-lan-match), which tests the way into a match and its
-  pace, not the features in it. Campaign missions are not covered; they keep their manual tests (`README.md`).
+  pace, not the features in it. The campaign has a [separate check through the game's menu](#campaign-check).
 - **The squads a case spawns.** `garrison_repair` uses US Engineers; `garrison_repair_armies` runs
   the Wehrmacht's Pioneers, the Panzer Elite's Panzer Grenadiers and the British Royal Engineers
   (`--race axis`, `axis_panzer_elite`, `allies_commonwealth`). Other variants (veteran and campaign

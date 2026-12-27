@@ -32,7 +32,7 @@ Never start a second copy alongside a player's game.
 
 Each completed case is saved atomically to `tests.json`. A regular failure gets one retry. The twenty-start check records the whole first batch, including any crash.
 Resume with the same command or request `--retry-failed` to repeat failed cases. A different digest invalidates the results. Only a documented comparison of the changed files
-and original logs can justify retaining an unaffected pass. An entry for a completed campaign mission in `campaign.json` in the same folder needs its real `run_id`,
+and original logs can justify retaining an unaffected pass. An entry for the [campaign check](runtime-testing.md#campaign-check) in `campaign.json` in the same folder needs its real `run_id`,
 `payload_digest` and `passed` result. A menu screenshot is insufficient.
 
 An identified map warning stays a failed check in the results. After reviewing the log and picture, record the exact test line in `reviewed.json` under `issues`,

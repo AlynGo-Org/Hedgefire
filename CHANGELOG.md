@@ -22,6 +22,8 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Added
 
+- The raw-game campaign check now covers the opening of Villers-Bocage, the first objective and a moving Tiger (2026-12-27, [runtime testing](docs/runtime-testing.md#campaign-check)).
+
 - The release checks now keep crash reports separate from reviewed map warnings, carry known issues into the release notes and require proof of update and removal (2026-12-27, [release](docs/release.md)).
 
 - The Windows installer finds a raw game, prepares it on first launch, offers RustDesk from Friends and restores the original executable on removal. An update can be postponed (2026-12-27, [release](docs/release.md)).
