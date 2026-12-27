@@ -5,7 +5,8 @@ with scripts/release.py into a local feed. A local HTTP server serves only the n
 files, as GitHub's releases/latest/download/ does, and the packed launchers read it. The test
 installs 0.0.1 silently and drives the installed launcher headless:
 
-1. sync into a fake game folder: the folder matches 0.0.1's manifest;
+1. sync into a fake game folder that holds the published 1.0.1, a release of loose files, as its
+   launcher left it: the folder matches 0.0.1's manifest, and nothing of the old one is left;
 2. with 0.0.2 served, update applies the delta; sync then matches 0.0.2;
 3. after uninstalling and reinstalling 0.0.1, with 0.0.3 served (two versions ahead), update
    falls back to the full package; sync then matches 0.0.3;
@@ -14,8 +15,8 @@ installs 0.0.1 silently and drives the installed launcher headless:
 The test's package has data folders of its own (Hedgefire.E2E, Core/LauncherPaths.cs); the player's launcher and its settings are
 never touched.
 
-Needs a clean, committed tree (release.py's preconditions) and about ten minutes. Not part of the
-fast suite. The result goes to releases/e2e-<stamp>/result.json.
+Needs a clean, committed tree (release.py's preconditions), the package of 1.0.1 in releases/feed, and
+about ten minutes. Not part of the fast suite. The result goes to releases/e2e-<stamp>/result.json.
 
     python scripts/test-release-e2e.py
 """
@@ -36,6 +37,8 @@ import subprocess
 import sys
 import threading
 import time
+from urllib.parse import unquote
+import zipfile
 
 KIT = Path(__file__).resolve().parents[1]
 GAME = KIT.parent
@@ -43,12 +46,16 @@ PACKAGE = 'AlynGame.Hedgefire.E2E'
 VERSIONS = ('0.0.1-e2e', '0.0.2-e2e', '0.0.3-e2e')
 INSTALL = Path(os.environ['LOCALAPPDATA']) / PACKAGE
 MARKER = Path('Hedgefire') / 'Data' / 'e2e-release.txt'
+OWNED = Path('Hedgefire') / 'launcher-owned.json'
 DATA = [Path(os.environ[folder]) / 'AlynGame' / 'Hedgefire.E2E' for folder in ('APPDATA', 'LOCALAPPDATA')]  # the test launcher's settings; its logs and hashes
 
 _SPEC = importlib.util.spec_from_file_location('release', Path(__file__).with_name('release.py'))
 release = importlib.util.module_from_spec(_SPEC)
 sys.modules.setdefault('release', release)
 _SPEC.loader.exec_module(release)
+
+
+LOOSE = release.RELEASES / 'feed' / 'AlynGame.Hedgefire-1.0.1-full.nupkg'  # the last release of loose files, as it was published
 
 
 class Feed:
@@ -111,6 +118,19 @@ def fake_game(root: Path) -> Path:
     return root
 
 
+def loose_release(game: Path) -> int:
+    """The mod in the game folder as the launcher of 1.0.1 left it. How many files that are."""
+    prefix = 'lib/app/payload/'
+    with zipfile.ZipFile(LOOSE) as package:
+        names = [name for name in package.namelist() if name.startswith(prefix) and not name.endswith(('/', release.MANIFEST))]
+        for name in names:
+            target = game / unquote(name.removeprefix(prefix))
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(package.read(name))
+    (game / OWNED).write_text(json.dumps({'owner': 'Hedgefire launcher', 'version': '1.0.1', 'claimed_utc': '2026-11-21T22:00:00.0000000Z'}), encoding='utf-8')
+    return len(names)
+
+
 def headless(command: str, game: Path, result: Path) -> tuple[int, dict]:
     exe = INSTALL / 'current' / 'Hedgefire.exe'
     process = subprocess.run([str(exe), '--headless', command, '--game-root', str(game), '--result', str(result)],
@@ -143,9 +163,16 @@ def matches_manifest(game: Path) -> list[str]:
             problems.append(f"missing {entry['path']}")
         elif target.stat().st_size != entry['size'] or hashlib.sha256(target.read_bytes()).hexdigest() != entry['sha256']:
             problems.append(f"different {entry['path']}")
-    owned = game / 'Hedgefire' / 'launcher-owned.json'
+    owned = game / OWNED
     if not owned.is_file() or json.loads(owned.read_text(encoding='utf-8'))['version'] != manifest['version']:
         problems.append('ownership marker missing or stale')
+    known = {entry['path'].lower() for entry in manifest['files']} | {path.lower() for path in manifest['generated']} | {OWNED.as_posix().lower()}
+    for path in sorted((game / 'Hedgefire').rglob('*')):
+        relative = path.relative_to(game).as_posix()
+        if path.is_file() and relative.lower() not in known:
+            problems.append(f'left over {relative}')
+        elif path.is_dir() and not any(path.iterdir()):
+            problems.append(f'empty folder {relative}')
     return problems
 
 
@@ -209,6 +236,7 @@ def main() -> int:
                 install(setups[version])
                 check('installed 0.0.1 silently', installed_version() == version, installed_version())
                 game = fake_game(work / 'game-1')
+                check('the game folder holds the loose 1.0.1', loose_release(game) == 463)
                 code, report = headless('sync', game, work / 'sync-1.json')
                 check('sync 0.0.1', code == 0 and report.get('status') == 'ok', report)
                 check('game folder matches 0.0.1', not matches_manifest(game), matches_manifest(game))

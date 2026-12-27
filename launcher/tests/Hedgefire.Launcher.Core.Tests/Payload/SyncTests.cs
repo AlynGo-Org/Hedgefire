@@ -150,6 +150,27 @@ public sealed class SyncTests : IDisposable
     }
 
     [Fact]
+    public void Apply_FromLooseFilesToArchives_LeavesNoEmptyFolders()
+    {
+        _fixture.Add("Hedgefire.module", "[global]").Add("Hedgefire/Archives/HFData.sga", "archive").Add("Hedgefire/Locale/English/Hedgefire.ucs", "texts");
+        _fixture.Generated.Add("Hedgefire/Data/art/ui/menu.rgt");
+        _fixture.Install("Hedgefire/Data/art/ui/menu.rgt", "rotated art");
+        _fixture.Install("Hedgefire/Data/scar/deep/er/one.scar", "loose");
+        _fixture.Install("Hedgefire/Data/scar/two.scar", "loose");
+        _fixture.Install("Hedgefire/DataAttrib/attrib/abilities/one.rgd", "loose");
+        _fixture.Install("Hedgefire/Locale/English/Hedgefire.ucs", "old texts");
+        Directory.CreateDirectory(Path.Combine(_fixture.GameRoot, "Blitzkrieg", "Empty"));
+
+        SyncExecutor.Apply(Plan(), _fixture.PayloadRoot, _fixture.GameRoot, progress: null, CancellationToken.None);
+
+        var folders = Directory.EnumerateDirectories(_fixture.ModRoot, "*", SearchOption.AllDirectories)
+            .Select(path => Path.GetRelativePath(_fixture.ModRoot, path).Replace(Path.DirectorySeparatorChar, '/')).Order();
+        Assert.Equal(["Archives", "Data", "Data/art", "Data/art/ui", "Locale", "Locale/English"], folders);
+        Assert.True(Directory.Exists(Path.Combine(_fixture.GameRoot, "Blitzkrieg", "Empty")));
+        Assert.Equal("texts", _fixture.Read("Hedgefire/Locale/English/Hedgefire.ucs"));
+    }
+
+    [Fact]
     public void Apply_LockedTarget_FailsWithoutPartialFile()
     {
         _fixture.Add("Hedgefire/Data/a.rgd", "new a");
@@ -167,15 +188,33 @@ public sealed class SyncTests : IDisposable
     }
 
     [Fact]
-    public void Apply_ReportsProgressPerFile()
+    public void Apply_ReportsProgressByWhatIsWritten_AlsoInsideALargeFile()
     {
-        _fixture.Add("Hedgefire/Data/a.rgd", "a").Add("Hedgefire/Data/b.rgd", "b");
+        var archive = new string('x', SyncExecutor.BlockSize + 5);
+        _fixture.Add("Hedgefire/Archives/HFArt.sga", archive).Add("Hedgefire/Data/b.rgd", "bbb");
+        _fixture.Install("Hedgefire/Data/retired.rgd", "old");
         var reports = new List<SyncProgress>();
 
         SyncExecutor.Apply(Plan(), _fixture.PayloadRoot, _fixture.GameRoot, new SynchronousProgress<SyncProgress>(reports.Add), CancellationToken.None);
 
-        Assert.Equal([1, 2], reports.Select(report => report.Done));
-        Assert.All(reports, report => Assert.Equal(2, report.Total));
+        const int Deleted = SyncExecutor.DeletionWeight;
+        const int Block = SyncExecutor.BlockSize;
+        Assert.Equal([Deleted, Deleted + Block, Deleted + Block + 5, Deleted + Block + 8], reports.Select(report => report.Done));
+        Assert.All(reports, report => Assert.Equal(Deleted + Block + 8, report.Total));
+        Assert.Equal(archive, _fixture.Read("Hedgefire/Archives/HFArt.sga"));
+    }
+
+    [Fact]
+    public void Apply_ADamagedCopyInThePackage_IsRefusedAndLeavesNothing()
+    {
+        _fixture.Add("Hedgefire/Archives/HFArt.sga", "archive");
+        var plan = Plan();
+        File.WriteAllText(PayloadFixture.Combine(_fixture.PayloadRoot, "Hedgefire/Archives/HFArt.sga"), "damaged");
+
+        var error = Assert.Throws<InvalidDataException>(() => SyncExecutor.Apply(plan, _fixture.PayloadRoot, _fixture.GameRoot, progress: null, CancellationToken.None));
+
+        Assert.Contains("HFArt.sga is damaged", error.Message, StringComparison.Ordinal);
+        Assert.Empty(Directory.EnumerateFiles(_fixture.GameRoot, "*", SearchOption.AllDirectories));
     }
 
     [Fact]

@@ -16,6 +16,9 @@ public static class LauncherPaths
     /// <summary>The mod files of this release, laid out as in the game folder, with payload-manifest.json.</summary>
     public static string PayloadDirectory => Path.Combine(AppDirectory, "payload");
 
+    /// <summary>The licences of the fonts and packages the launcher is built with.</summary>
+    public static string LicencesDirectory => Path.Combine(AppDirectory, "licenses");
+
     /// <summary>%LocalAppData%\AlynGame\Hedgefire: per-machine data that updates must not replace.</summary>
     public static string LocalDataDirectory =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), Publisher, DataName);

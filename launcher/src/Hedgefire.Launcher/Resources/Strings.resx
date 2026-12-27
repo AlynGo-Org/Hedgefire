@@ -54,6 +54,9 @@
   <data name="AboutProductFormat" xml:space="preserve"><value>Company of Heroes: Hedgefire {0}</value></data>
   <data name="AboutDeveloper" xml:space="preserve"><value>by AlynGame</value></data>
   <data name="Copyright" xml:space="preserve"><value>© 2026 AlynGo Ltd. · alyngo.com</value></data>
+  <data name="Credits" xml:space="preserve"><value>Credits</value></data>
+  <data name="CreditsTitle" xml:space="preserve"><value>CREDITS</value></data>
+  <data name="OpenLicences" xml:space="preserve"><value>Open the licences</value></data>
   <data name="ChooseFolderTitle" xml:space="preserve"><value>Choose the Company of Heroes: Tales of Valor folder</value></data>
   <data name="GameDevInstall" xml:space="preserve"><value>Developer install</value></data>
   <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>

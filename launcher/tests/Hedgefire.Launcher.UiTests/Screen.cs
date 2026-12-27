@@ -66,6 +66,8 @@ internal sealed class RecordingActions : ILauncherActions
 
     public int OpenLogsCalls { get; private set; }
 
+    public int OpenLicencesCalls { get; private set; }
+
     public Task PlayAsync()
     {
         PlayCalls++;
@@ -93,6 +95,8 @@ internal sealed class RecordingActions : ILauncherActions
     public void OpenGameFolder() => OpenGameFolderCalls++;
 
     public void OpenLogs() => OpenLogsCalls++;
+
+    public void OpenLicences() => OpenLicencesCalls++;
 }
 
 /// <summary>RustDesk and its tunnels as a test wants them, with a settings file of the test's own.</summary>

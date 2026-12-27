@@ -18,6 +18,7 @@ without ending the game, closes the game at once and fails the run.
     python scripts/run-runtime-test.py --lan plain --stonewall   the same in Stonewall, with a computer teammate
     python scripts/run-runtime-test.py --lan plain --stonewall leave   and the guest's game is closed in the middle of it
     python scripts/run-runtime-test.py --lan plain --stonewall lobby   only the lobby: the sides changed and changed back, pictures of both machines
+    python scripts/run-runtime-test.py smoke --game releases/1.1.0/game   any of these in a release's own game folder (release_game.py)
 
 Documentation: docs/runtime-testing.md. Artifacts: reports/runtime/<run id>/ (not tracked).
 """
@@ -37,10 +38,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import lan_match
-from branding import GAME, KIT, game_running
+from branding import GAME, KIT, ended_games, game_running
 from lobby_layout import choose_point, read_layout
 from play_window import PlayWindow, centre, restore_size
-from window_capture import capture, changed_pixels
+import release_game
+from window_capture import capture, changed_pixels, main_window
 from window_input import post_click, post_key
 
 RUNTIME = KIT / 'tests' / 'runtime'
@@ -280,6 +282,17 @@ def close_crash_reporters(since: datetime) -> int:
               "Where-Object { $_.StartTime -ge $since }; $p | Stop-Process -Force; ($p | Measure-Object).Count")
     result = subprocess.run(['powershell.exe', '-NoProfile', '-Command', script], capture_output=True, text=True, check=False)
     return int(result.stdout.strip() or 0)
+
+
+def free_ended_games() -> int:
+    """A game killed from outside, as by `timeout` around this script, ends behind a box of its crash handler, "Unable to create the error report", and stays
+    there: it keeps its files and its ports, and the next start says that the game already runs and waits for a click (2026-12-27). The boxes' button is pressed."""
+    stuck = [process for process in ended_games() if main_window(process)]
+    for process in stuck:
+        post_key(process, VK_RETURN)
+    if stuck:
+        time.sleep(3)
+    return len(stuck)
 
 
 def parse(run_id: str, logs: list[Path]) -> list[tuple[str, str, str]]:
@@ -884,6 +897,24 @@ def installed_mod(text: str) -> str:
     return text
 
 
+def game_folder(text: str) -> Path:
+    folder = Path(text).resolve()
+    if not (folder / release_game.MARKER).is_file():
+        raise argparse.ArgumentTypeError(f'{text} is no game folder of a release; make one with scripts/release_game.py')
+    return folder
+
+
+def use_game(folder: Path) -> None:
+    """Every later start is one in this game folder."""
+    global GAME, BOOTSTRAP, LAUNCHER, EXECUTABLE, STOCK_EXECUTABLE
+    GAME = lan_match.GAME = folder
+    BOOTSTRAP, LAUNCHER = folder / BOOTSTRAP.name, folder / LAUNCHER.name
+    EXECUTABLE, STOCK_EXECUTABLE = folder / EXECUTABLE.name, folder / STOCK_EXECUTABLE.name
+    # Windows scales the game's window by the screen's setting unless the program's path is marked otherwise, as that of the player's game is; the pictures
+    # would then hold the window in a corner (the lobby check of 2026-12-27). This mark goes with every program started from here.
+    os.environ['__COMPAT_LAYER'] = 'HIGHDPIAWARE'
+
+
 def recording_name(text: str) -> str:
     """A recording's name in the profile's playback folder: letters, digits, '_' and '-', no extension."""
     if not re.fullmatch(r'[A-Za-z0-9_-]+', text):
@@ -964,6 +995,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
                         help='with a case: game seconds per real second, 1 for real time; screenshots are taken at real time (default: %(default)s)')
     parser.add_argument('--no-deployment-check', action='store_true',
                         help='only for bisection experiments that change the deployed mod on purpose; never for a verdict')
+    parser.add_argument('--game', type=game_folder, metavar='DIR',
+                        help='run in this game folder, a release\'s own (release_game.py makes releases/<version>/game), instead of the one with the deployed mod')
     parser.add_argument('--stock-executable', action='store_true',
                         help=f'start {STOCK_EXECUTABLE.name} instead of {EXECUTABLE.name}, to compare the two')
     parser.add_argument('--record', type=recording_name, metavar='NAME',
@@ -990,6 +1023,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         parser.error('--boots needs at least one start')
     if (args.movies or args.mod) and args.frontend_screens is None:
         parser.error('--movies and --mod only go with --frontend-screens')
+    if args.game is not None and args.mod:
+        parser.error('--game holds Hedgefire and the stock game alone; it does not go with --mod')
     args.mod = args.mod or 'Hedgefire'
     return args
 
@@ -1001,29 +1036,39 @@ def map_for(args: argparse.Namespace) -> str:
     return TEAM_MAP if args.ally_race else DEFAULT_MAP
 
 
-def main() -> int:
-    args = parse_args(sys.argv[1:])
+def start(args: argparse.Namespace) -> dict:
+    """What the command line asks for."""
     map_name = map_for(args)
     executable = STOCK_EXECUTABLE if args.stock_executable else EXECUTABLE
+    check_deployment = not args.no_deployment_check and args.game is None
+    if args.frontend_screens is not None:
+        return frontend(args.frontend_screens, args.movies, check_deployment, executable=executable, mod=args.mod)
+    if args.lobby:
+        return lobby(check_deployment, executable=executable)
+    if args.lan is not None:
+        scene = 'options' if args.options else 'other-release' if args.other_release else args.stonewall
+        return lan(args.lan, check_deployment, executable=executable, scene=scene, sound=args.sound)
+    if args.play is not None:
+        return play(args.play, map_name, args.race, args.enemy_race, check_deployment, args.ally_race, args.game_option, args.win_condition, executable=executable)
+    if args.boots is not None:
+        return boot_check(args.boots, args.timeout, check_deployment, executable=executable)
+    return run(args.case, map_name, args.race, args.enemy_race, args.timeout, check_deployment, speed=args.speed, ally_race=args.ally_race,
+               game_options=args.game_option, win_condition=args.win_condition, executable=executable, record=args.record, playback=args.playback,
+               sound=args.sound, part=args.part, allies=args.allies)
+
+
+def main() -> int:
+    args = parse_args(sys.argv[1:])
+    if args.game:
+        use_game(args.game)
     try:
         if not game_running():
             restore_size(configuration(), DISPLAY_RECORD)  # left by a scene whose runner was killed
-        if args.frontend_screens is not None:
-            result = frontend(args.frontend_screens, args.movies, not args.no_deployment_check, executable=executable, mod=args.mod)
-        elif args.lobby:
-            result = lobby(not args.no_deployment_check, executable=executable)
-        elif args.lan is not None:
-            result = lan(args.lan, not args.no_deployment_check, executable=executable, scene='options' if args.options else 'other-release' if args.other_release else args.stonewall, sound=args.sound)
-        elif args.play is not None:
-            result = play(args.play, map_name, args.race, args.enemy_race, not args.no_deployment_check, args.ally_race,
-                          args.game_option, args.win_condition, executable=executable)
-        elif args.boots is not None:
-            result = boot_check(args.boots, args.timeout, not args.no_deployment_check, executable=executable)
-        else:
-            result = run(args.case, map_name, args.race, args.enemy_race, args.timeout, not args.no_deployment_check,
-                         speed=args.speed, ally_race=args.ally_race, game_options=args.game_option,
-                         win_condition=args.win_condition, executable=executable, record=args.record, playback=args.playback,
-                         sound=args.sound, part=args.part, allies=args.allies)
+            free_ended_games()
+        result = start(args)
+        if args.game and 'run_id' in result:
+            result['game'] = str(args.game)
+            (RUNS / result['run_id'] / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     except (OSError, RuntimeError, ValueError) as error:
         print(f'Runtime test not run: {error}', file=sys.stderr)
         return 2

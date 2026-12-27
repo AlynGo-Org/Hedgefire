@@ -114,6 +114,7 @@
 
     <views:SettingsView x:Name="SettingsPanel" IsVisible="{Binding IsSettingsOpen}" />
     <views:FriendsView x:Name="FriendsPanel" IsVisible="{Binding IsFriendsOpen}" />
+    <views:CreditsView x:Name="CreditsPanel" IsVisible="{Binding IsCreditsOpen}" />
 
     <!-- Title bar last, so the window can be moved, minimised and closed even with settings open. -->
     <Grid x:Name="TitleBar" Height="34" VerticalAlignment="Top" Background="Transparent" ColumnDefinitions="*,Auto,Auto">

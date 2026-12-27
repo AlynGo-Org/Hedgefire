@@ -27,8 +27,8 @@ Read-only. Nothing in the installed `Blitzkrieg/` folder was changed.
 | Item | Blitzkrieg | This project |
 | --- | --- | --- |
 | Engine code | Stock `WW2Mod` DLL (`DllName = WW2Mod`) | Hedgefire's own patched copy, `Hedgefire\HedgefireMod.dll` (`docs/base-reinforcement.md`) |
-| Attributes | Loose `Blitzkrieg\DataAttrib` (30 hot-fix files, no houses) over archive layers `BKAttribMOD1`, `BKAttribPatch`, `BKAttribDLC2`, `BKAttribDLC1`, `BKAttrib` (with its 261 house overrides), then the stock archive. Missing layer names are tolerated and reserved for later patches | Loose `Hedgefire\DataAttrib` over the stock archives, including 234 house overrides (garrison repair) |
-| Data and art | Loose `Blitzkrieg\Data` over `BKDataPatch`, `BKData`, `BKArt*` and the stock archives; one archive per map | Loose `Hedgefire\Data` |
+| Attributes | Loose `Blitzkrieg\DataAttrib` (30 hot-fix files, no houses) over archive layers `BKAttribMOD1`, `BKAttribPatch`, `BKAttribDLC2`, `BKAttribDLC1`, `BKAttrib` (with its 261 house overrides), then the stock archive. Missing layer names are tolerated and reserved for later patches | The same in a release since 2026-12-27, `HFAttrib` ([release.md](release.md#the-archives)); loose `Hedgefire\DataAttrib` in the development copy, including 234 house overrides (garrison repair) |
+| Data and art | Loose `Blitzkrieg\Data` over `BKDataPatch`, `BKData`, `BKArt*` and the stock archives; one archive per map | The same in a release: `HFArt`, `HFSound`, `HFData`, one archive per map; loose `Hedgefire\Data` in the development copy |
 | Launch | .NET launcher: `RelicCOH.exe -mod Blitzkrieg -dev -nomovies` (or through Steam) | The Hedgefire launcher (on the development PC it has the kit prepare the mod without a window first), or `Start-Mod.cmd`: `RelicCOH.exe -mod Hedgefire -dev`, the game's own executable carrying Hedgefire's patch, the untouched original kept beside it as `RelicCOH.exe.original` (`docs/game-options.md`) |
 | AI scripts | Changed `ai/*.ai` in `BKData.sga` | Three stock files with listed edits (`config/ai-scripts.json`) and two modules of its own, loose in `Hedgefire\Data\ai`: the weapon purchases, and Blitzkrieg's AI functions its copies name ([rule 12](#copying-from-blitzkrieg)) |
 
@@ -38,8 +38,7 @@ current work. The first step is built (2026-12-07): Hedgefire starts from the ga
 `RelicCOH.exe` with its patch, as Blitzkrieg starts from `RelicCOH.exe`
 ([game-options.md](game-options.md#decisions-owner-2026-12-07-after-testing-from-the-desktop-shortcut)).
 
-Loose override folders and `-dev` are the same deployment model. Archive layers suit a
-large mod that ships patches; this mod is small enough for loose files. Loose house overrides
+Loose override folders and `-dev` are the same deployment model. Loose house overrides
 once made the game crash at start-up far more often; the cause was this project's RGD writer, which
 wrote the panel vertex lists of building files with the wrong table type
 ([crashes](runtime-testing.md#crashes), fixed by `patches/rgd-suite-preserve-table-int.patch`).

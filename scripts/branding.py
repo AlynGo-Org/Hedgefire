@@ -142,8 +142,8 @@ class ProcessEntry(ctypes.Structure):
 
 
 def has_ended(process: int) -> bool:
-    """Whether a program Windows still lists has already ended: a driver can hold its last thread, and a game that was
-    closed while it loaded stood in the list so for good (2026-12-26). One that cannot be asked counts as running."""
+    """Whether a program Windows still lists has already ended: a game that was killed from outside while it ran stood in the list
+    for good, behind a box of its crash handler (2026-12-26, 2026-12-27). One that cannot be asked counts as running."""
     kernel = ctypes.WinDLL('kernel32', use_last_error=True)
     kernel.OpenProcess.restype = wintypes.HANDLE
     kernel.GetExitCodeProcess.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD)]
@@ -158,10 +158,9 @@ def has_ended(process: int) -> bool:
         kernel.CloseHandle(handle)
 
 
-def running_programs() -> set[str]:
-    """The file names, in lower case, of every running program, from Windows' own snapshot; a copy of the game that has
-    ended is left out. tasklist.exe, asked until 2026-12-25, hung for minutes with a thousand processes on a busy computer."""
-    games = {name.lower() for name in GAME_EXECUTABLES}
+def listed_programs() -> list[tuple[int, str]]:
+    """The number and the file name, in lower case, of every program in Windows' own snapshot. tasklist.exe, asked until 2026-12-25, hung for
+    minutes with a thousand processes on a busy computer."""
     kernel = ctypes.WinDLL('kernel32', use_last_error=True)
     kernel.CreateToolhelp32Snapshot.restype = wintypes.HANDLE
     kernel.Process32FirstW.argtypes = kernel.Process32NextW.argtypes = [wintypes.HANDLE, ctypes.POINTER(ProcessEntry)]
@@ -170,16 +169,28 @@ def running_programs() -> set[str]:
     if snapshot == wintypes.HANDLE(-1).value:
         raise ctypes.WinError(ctypes.get_last_error())
     try:
-        names, entry = set(), ProcessEntry(dwSize=ctypes.sizeof(ProcessEntry))
+        found, entry = [], ProcessEntry(dwSize=ctypes.sizeof(ProcessEntry))
         more = kernel.Process32FirstW(snapshot, ctypes.byref(entry))
         while more:
-            name = entry.szExeFile.lower()
-            if name not in games or not has_ended(entry.th32ProcessID):
-                names.add(name)
+            found.append((entry.th32ProcessID, entry.szExeFile.lower()))
             more = kernel.Process32NextW(snapshot, ctypes.byref(entry))
-        return names
+        return found
     finally:
         kernel.CloseHandle(snapshot)
+
+
+def is_game(name: str) -> bool:
+    return name.lower() in {executable.lower() for executable in GAME_EXECUTABLES}
+
+
+def running_programs() -> set[str]:
+    """The file names, in lower case, of every running program; a copy of the game that has ended is left out."""
+    return {name for process, name in listed_programs() if not is_game(name) or not has_ended(process)}
+
+
+def ended_games() -> list[int]:
+    """The copies of the game that have ended and are still listed."""
+    return [process for process, name in listed_programs() if is_game(name) and has_ended(process)]
 
 
 def game_running():

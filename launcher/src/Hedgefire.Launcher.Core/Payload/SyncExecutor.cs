@@ -1,24 +1,34 @@
+using System.Security.Cryptography;
 using Hedgefire.Launcher.Core.Game;
 
 namespace Hedgefire.Launcher.Core.Payload;
 
-public sealed record SyncProgress(int Done, int Total, string Path);
+/// <param name="Done">Bytes written so far, each deleted file counted as a small one.</param>
+/// <param name="Total">The same for the whole plan.</param>
+public sealed record SyncProgress(long Done, long Total, string Path);
 
 /// <summary>
 /// Carries out a sync plan. Each file is copied to a temporary file beside its target, checked
 /// against the manifest's hash and then moved over the target in one step, so an interrupted or
-/// failed sync never leaves a half-written file under its real name. Before Hedgefire's build first
-/// replaces the game's executable, the player's own file is kept beside it.
+/// failed sync never leaves a half-written file under its real name. Folders that held nothing but
+/// deleted files go with them. Before Hedgefire's build first replaces the game's executable, the
+/// player's own file is kept beside it.
 /// </summary>
 public static class SyncExecutor
 {
     public const string TemporarySuffix = ".hedgefire-tmp";
 
+    /// <summary>A file is copied in blocks of this size, each of which moves the progress on: one archive is most of a release.</summary>
+    internal const int BlockSize = 4 * 1024 * 1024;
+
+    /// <summary>What a deletion counts for in the progress.</summary>
+    internal const int DeletionWeight = 64 * 1024;
+
     public static void Apply(SyncPlan plan, string payloadRoot, string gameRoot, IProgress<SyncProgress>? progress, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(plan);
-        var total = plan.Copy.Count + plan.Delete.Count;
-        var done = 0;
+        var total = plan.Copy.Sum(file => file.Size) + ((long)plan.Delete.Count * DeletionWeight);
+        var done = 0L;
         foreach (var relative in plan.Delete)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -31,9 +41,10 @@ public static class SyncExecutor
                     File.Delete(path);
                 }
             });
-            progress?.Report(new SyncProgress(++done, total, relative));
+            Advance(DeletionWeight, relative);
         }
 
+        RemoveEmptied(plan.Delete, gameRoot);
         foreach (var file in plan.Copy)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -42,9 +53,50 @@ public static class SyncExecutor
                 Write(GameProcess.OriginalExecutable, () => KeepOriginalExecutable(gameRoot));
             }
 
-            Write(file.Path, () => CopyAtomically(SyncPlanner.Resolve(payloadRoot, file.Path), SyncPlanner.Resolve(gameRoot, file.Path), file.Sha256));
-            progress?.Report(new SyncProgress(++done, total, file.Path));
+            Write(file.Path, () => CopyAtomically(
+                SyncPlanner.Resolve(payloadRoot, file.Path),
+                SyncPlanner.Resolve(gameRoot, file.Path),
+                file.Sha256,
+                written => Advance(written, file.Path),
+                cancellationToken));
         }
+
+        void Advance(int weight, string path) => progress?.Report(new SyncProgress(done += weight, total, path));
+    }
+
+    /// <summary>
+    /// Removes the folders the deletions left empty, up to the mod folder: a release in archives leaves
+    /// none of the hundreds that a release of loose files made.
+    /// </summary>
+    private static void RemoveEmptied(IReadOnlyList<string> deleted, string gameRoot)
+    {
+        foreach (var relative in deleted)
+        {
+            for (var folder = Parent(relative); folder.Contains('/', StringComparison.Ordinal); folder = Parent(folder))
+            {
+                var path = SyncPlanner.Resolve(gameRoot, folder);
+                if (!Directory.Exists(path))
+                {
+                    continue; // removed with an earlier file; the folder above it may be empty now
+                }
+
+                if (Directory.EnumerateFileSystemEntries(path).Any())
+                {
+                    break;
+                }
+
+                try
+                {
+                    Directory.Delete(path);
+                }
+                catch (IOException)
+                {
+                    break; // open in another program: an empty folder does no harm, a failed update would
+                }
+            }
+        }
+
+        static string Parent(string relative) => relative[..Math.Max(0, relative.LastIndexOf('/'))];
     }
 
     private static void Write(string relativePath, Action action)
@@ -99,14 +151,13 @@ public static class SyncExecutor
         }
     }
 
-    private static void CopyAtomically(string source, string target, string sha256)
+    private static void CopyAtomically(string source, string target, string sha256, Action<int> written, CancellationToken cancellationToken)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(target)!);
         var temporary = target + TemporarySuffix;
         try
         {
-            File.Copy(source, temporary, overwrite: true);
-            if (!string.Equals(HashCache.Sha256(temporary), sha256, StringComparison.OrdinalIgnoreCase))
+            if (!string.Equals(Copy(source, temporary, written, cancellationToken), sha256, StringComparison.OrdinalIgnoreCase))
             {
                 throw new InvalidDataException($"The launcher's copy of {Path.GetFileName(source)} is damaged; reinstall or update the launcher.");
             }
@@ -125,5 +176,23 @@ public static class SyncExecutor
                 File.Delete(temporary);
             }
         }
+    }
+
+    /// <summary>Copies a file block by block. Returns the SHA-256 of what was written.</summary>
+    private static string Copy(string source, string target, Action<int> written, CancellationToken cancellationToken)
+    {
+        using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+        using var from = new FileStream(source, FileMode.Open, FileAccess.Read, FileShare.Read, bufferSize: 0, FileOptions.SequentialScan);
+        using var to = new FileStream(target, FileMode.Create, FileAccess.Write, FileShare.None, bufferSize: 0);
+        var block = new byte[(int)Math.Clamp(from.Length, 1, BlockSize)];
+        for (var read = from.Read(block); read > 0; read = from.Read(block))
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            to.Write(block, 0, read);
+            hash.AppendData(block, 0, read);
+            written(read);
+        }
+
+        return Convert.ToHexStringLower(hash.GetHashAndReset());
     }
 }

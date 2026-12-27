@@ -4,7 +4,10 @@ using System.Text.RegularExpressions;
 
 namespace Hedgefire.Launcher.Core.Artwork;
 
-/// <summary>Builds an English UCS file from the player's installation and the payload's title replacements.</summary>
+/// <summary>
+/// Builds an English UCS file from the player's installation and the payload's title replacements. A game
+/// installed in another language has no English file; its titles stay as they are.
+/// </summary>
 internal static class TitleLocalization
 {
     private const string LocaleFile = "RelicCoH.English.ucs";
@@ -13,7 +16,9 @@ internal static class TitleLocalization
     public static void Install(string modRoot)
     {
         var spec = Path.Combine(modRoot, "Branding", "title-strings.json");
-        if (!File.Exists(spec))
+        var gameRoot = Path.GetDirectoryName(Path.GetFullPath(modRoot))!;
+        var stock = Path.Combine(gameRoot, "CoH", "Engine", "Locale", "English", LocaleFile);
+        if (!File.Exists(spec) || !File.Exists(stock))
         {
             return;
         }
@@ -26,8 +31,7 @@ internal static class TitleLocalization
             throw new InvalidDataException("Invalid English title replacements.");
         }
 
-        var gameRoot = Path.GetDirectoryName(Path.GetFullPath(modRoot))!;
-        var original = File.ReadAllBytes(Path.Combine(gameRoot, "CoH", "Engine", "Locale", "English", LocaleFile));
+        var original = File.ReadAllBytes(stock);
         var bom = Encoding.Unicode.GetPreamble();
         if (!original.AsSpan().StartsWith(bom))
         {

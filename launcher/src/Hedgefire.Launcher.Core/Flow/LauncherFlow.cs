@@ -235,6 +235,8 @@ public sealed class LauncherFlow : ILauncherActions
         _ports.Processes.OpenFolder(logs);
     }
 
+    public void OpenLicences() => _ports.Processes.OpenFolder(LauncherPaths.LicencesDirectory);
+
     /// <summary>Called on a timer: a game that closed makes Play available again, a game that started blocks it.</summary>
     public void RefreshGameRunning()
     {

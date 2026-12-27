@@ -79,7 +79,9 @@ function TZ_KeepRate(now)
 end
 
 function TZ_Log(kind, text)
-	print("Hedgefire-TEST|" .. TZ.run .. "|" .. kind .. "|" .. tostring(text))
+	-- SCAR's print reads its text as a format: "25 % less taken" came out as "25  1.7e+117ss taken", and "% s" would read a pointer.
+	local line = string.gsub("Hedgefire-TEST|" .. TZ.run .. "|" .. kind .. "|" .. tostring(text), "%%", "%%%%")
+	print(line)
 end
 
 -- Forbid a text in the game's own logs of this session (the art, sound and warnings logs; the scarlog

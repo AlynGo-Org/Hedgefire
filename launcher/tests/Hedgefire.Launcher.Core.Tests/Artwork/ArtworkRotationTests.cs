@@ -113,6 +113,20 @@ public sealed class ArtworkRotationTests : IDisposable
     }
 
     [Fact]
+    public void Apply_GameInAnotherLanguage_WritesThePicturesAndLeavesTheTextsAlone()
+    {
+        WriteCatalog(("loading", "Data/scenarios/default_loadscreen.tga", "wide"));
+        File.WriteAllText(Path.Combine(ModRoot, "Branding", "title-strings.json"), """{"562008": "Company of Heroes: Hedgefire"}""");
+        var german = Path.Combine(_temp.Path, "CoH", "Engine", "Locale", "German");
+        Directory.CreateDirectory(german);
+        File.WriteAllText(Path.Combine(german, "RelicCoH.German.ucs"), "562008\tCompany of Heroes\r\n", Encoding.Unicode);
+
+        Assert.Equal(["Data/scenarios/default_loadscreen.tga"], ArtworkRotation.Apply(ModRoot, new ArtworkSelection('a', 'a')));
+
+        Assert.False(Directory.Exists(Path.Combine(ModRoot, "Locale")));
+    }
+
+    [Fact]
     public void Apply_RealCatalog_WritesTwentyFiveAliasesAndLocalizesTheTitle()
     {
         var kit = Path.Combine(TestGame.Root, "_Modding", "workspace", "Hedgefire", "Branding");

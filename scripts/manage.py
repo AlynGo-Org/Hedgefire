@@ -300,6 +300,12 @@ def speech_problems(module: configparser.ConfigParser, stock: configparser.Confi
     return [] if own == right else [f"The module names {own} as the list of voices; the game's is {right}: no soldier would speak."]
 
 
+def language_problems(module: configparser.ConfigParser) -> list[str]:
+    """The mod's texts are English; a game in another language shows them rather than "No Range", as Blitzkrieg does for the languages it lacks."""
+    return [f"The mod's texts are not the first of [{section}]." for section in module.sections()
+            if section.startswith("locale:") and module[section].get("folder.01") != f"{NAME}\\Locale\\English"]
+
+
 def line_end_problems(name: str, data: bytes) -> list[str]:
     """The engine reads a module file with Windows line ends only: with others it ends at once with exit code 2 (2026-12-26)."""
     return [f"{name} has lines without CRLF; the game would not start."] if data.count(b"\n") != data.count(b"\r\n") else []
@@ -329,8 +335,7 @@ def check() -> None:
         problems.append("Attribute override folder is missing.")
     if main["data:common:01"].get("folder") != f"{NAME}\\Data":
         problems.append("Data override folder is missing.")
-    if main["locale:english"].get("folder.01") != f"{NAME}\\Locale\\English":
-        problems.append("English localization override folder is missing.")
+    problems += language_problems(main)
     if (SOURCE / NAME / "Movies").is_dir() and main["movies:common"].get("folder") != f"{NAME}\\Movies":
         problems.append("The intro movie folder must be the first movie folder.")
     for folder in FOLDERS:

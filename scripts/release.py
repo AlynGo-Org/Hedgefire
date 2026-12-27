@@ -2,13 +2,16 @@
 
     python scripts/release.py VERSION --notes FILE [--feed-dir DIR] [--feed-url URL]
                               [--package-id ID] [--publish]
+    python scripts/release.py VERSION --payload-only     the payload alone, of the source as it stands,
+                                                         to run it in the game (release_game.py)
 
 Refused unless: the tree is clean and on main, the identity check is clean (tracked files and Git
 history), manage.py check is ok, the notes file has content, and VERSION is greater than the
-newest release in the feed. Then: the launcher's tests, a self-contained win-x64 publish, the
-payload (exactly what manage.py deploy installs, minus config/release.json's exclusions) with its
-manifest, launcher-config.json and the notes, an identity check over the published folder, and
-vpk pack into the feed folder. Without --feed-dir the feed folder is releases/feed, first filled by
+newest release in the feed. Then: the launcher's tests, a self-contained win-x64 publish with the
+licences of its packages (licences.py), the payload (exactly what manage.py deploy installs, minus
+config/release.json's exclusions, looked through by the identity check and packed into archives by
+archives.py) with its manifest, launcher-config.json and the notes, an identity check over the
+published folder, and vpk pack into the feed folder. Without --feed-dir the feed folder is releases/feed, first filled by
 vpk download github (the previous release, from which vpk makes the delta). Only --publish uploads
 (vpk upload github); the token comes from gh auth token and is handed to vpk in VPK_TOKEN, never on
 a command line, in a file or in a log. Steps and checks: docs/release.md.
@@ -27,6 +30,9 @@ import shutil
 import subprocess
 import sys
 from typing import Callable
+
+import archives
+import licences
 
 KIT = Path(__file__).resolve().parents[1]
 CONFIG = KIT / 'config' / 'release.json'
@@ -74,22 +80,25 @@ def build_payload(out: Path, workspace: Path = WORKSPACE, exclude: list[str] | N
     return copied
 
 
+def generated_paths(payload: Path) -> list[str]:
+    """The artwork alias paths the launcher rewrites on every Play, which the package does not hold."""
+    catalog_path = payload / MOD / 'Branding' / 'catalog.json'
+    if not catalog_path.is_file():
+        return []
+    catalog = json.loads(catalog_path.read_text(encoding='utf-8'))
+    return sorted(f"{MOD}/{target['path']}" for surface in catalog['surfaces'].values() for target in surface['targets'])
+
+
 def build_manifest(payload: Path, version: str, game_version: str) -> dict:
     """The launcher's payload-manifest.json (Core/Payload/PayloadManifest.cs): every file with size
     and SHA-256, the descriptors, Hedgefire's executable (the one other file the launcher writes in
-    the game root, Core/Payload/ManifestReader.cs), and the artwork alias paths the launcher
-    rewrites on every Play."""
+    the game root, Core/Payload/ManifestReader.cs), and the artwork alias paths."""
     files = []
     for path in sorted(payload.rglob('*')):
         relative = path.relative_to(payload).as_posix()
         if path.is_file() and relative != MANIFEST:
             data = path.read_bytes()
             files.append({'path': relative, 'size': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
-    catalog_path = payload / MOD / 'Branding' / 'catalog.json'
-    generated = []
-    if catalog_path.is_file():
-        catalog = json.loads(catalog_path.read_text(encoding='utf-8'))
-        generated = sorted(f"{MOD}/{target['path']}" for surface in catalog['surfaces'].values() for target in surface['targets'])
     return {
         'version': version,
         'game_version': game_version,
@@ -97,8 +106,22 @@ def build_manifest(payload: Path, version: str, game_version: str) -> dict:
         'descriptors': sorted(path.name for path in payload.glob('*.module')),
         'executable': EXECUTABLE,
         'files': files,
-        'generated': generated,
+        'generated': generated_paths(payload),
     }
+
+
+def make_payload(payload: Path, version: str, config: dict, workspace: Path, run: Runner) -> dict:
+    """The payload folder of a release: the deploy set, looked through for forbidden terms while it is still text, packed into archives, and its
+    manifest. Returns what is in it, for the summary."""
+    copied = build_payload(payload, workspace, config['exclude'])
+    step(run([sys.executable, KIT / 'scripts' / 'check-identity.py', '--dir', payload], cwd=KIT), 'The identity check over the payload')
+    try:
+        packed = archives.pack(payload, MOD, config['archives'], generated_paths(payload), run)
+    except archives.ArchiveError as error:
+        raise ReleaseError(f'Packing the archives: {error}') from error
+    manifest = build_manifest(payload, version, config['game_version'])
+    (payload / MANIFEST).write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+    return {'source_files': len(copied), 'payload_files': len(manifest['files']), 'archives': len(packed['archives'])}
 
 
 def version_key(version: str) -> tuple:
@@ -178,11 +201,12 @@ def release(version: str, notes: Path, *, feed_dir: Path | None = None, feed_url
     step(run(['dotnet', 'publish', LAUNCHER / 'src' / 'Hedgefire.Launcher', '-c', 'Release', '-r', 'win-x64', '--self-contained',
               f'-p:Version={version}', '-o', publish_dir], cwd=LAUNCHER), 'Publishing the launcher')
 
-    payload = publish_dir / 'payload'
-    copied = build_payload(payload, workspace, config['exclude'])
-    manifest = build_manifest(payload, version, config['game_version'])
-    (payload / MANIFEST).write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
-    publish_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        licences.write(publish_dir)
+    except licences.LicenceError as error:
+        raise ReleaseError(f'The licences: {error}') from error
+
+    payload = make_payload(publish_dir / 'payload', version, config, workspace, run)
     launcher_config = {'feed': feed_url or config['feed'], 'skip_movies': False}
     (publish_dir / 'launcher-config.json').write_text(json.dumps(launcher_config, indent=2) + '\n', encoding='utf-8')
     shutil.copyfile(notes, publish_dir / 'release-notes.md')
@@ -200,21 +224,30 @@ def release(version: str, notes: Path, *, feed_dir: Path | None = None, feed_url
         step(run(['dotnet', 'vpk', 'upload', 'github', '--repoUrl', config['releases_repo'], '--outputDir', feed,
                   '--channel', channel, '--publish', '--releaseName', f"{config['title']} {version}", '--tag', f'v{version}'],
                  cwd=LAUNCHER, env=environment), 'Uploading the release')
-    return {'version': version, 'feed': str(feed), 'payload_files': len(copied), 'published': publish}
+    return {'version': version, 'feed': str(feed), **payload, 'published': publish}
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('version')
-    parser.add_argument('--notes', type=Path, required=True)
+    parser.add_argument('--notes', type=Path)
+    parser.add_argument('--payload-only', action='store_true',
+                        help='make releases/VERSION/publish/payload of the source as it stands and nothing else, to run it in the game (scripts/release_game.py)')
     parser.add_argument('--feed-dir', type=Path, help='a local feed folder instead of releases/feed and the download (end-to-end test)')
     parser.add_argument('--feed-url', help="the feed the packed launcher reads instead of config/release.json's feed")
     parser.add_argument('--package-id', help="instead of config/release.json's package id (end-to-end test)")
     parser.add_argument('--publish', action='store_true', help='upload to the releases repository (needs the owner\'s go-ahead)')
     args = parser.parse_args(argv)
+    if args.notes is None and not args.payload_only:
+        parser.error('a release needs --notes')
     try:
-        summary = release(args.version, args.notes, feed_dir=args.feed_dir, feed_url=args.feed_url,
-                          package_id=args.package_id, publish=args.publish)
+        if args.payload_only:
+            version_key(args.version)
+            payload = RELEASES / args.version / 'publish' / 'payload'
+            summary = {'payload': str(payload), **make_payload(payload, args.version, load_config(), WORKSPACE, run)}
+        else:
+            summary = release(args.version, args.notes, feed_dir=args.feed_dir, feed_url=args.feed_url,
+                              package_id=args.package_id, publish=args.publish)
     except ReleaseError as error:
         print(json.dumps({'ok': False, 'error': str(error)}))
         return 1

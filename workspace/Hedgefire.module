@@ -171,9 +171,10 @@ folder = Engine\Locale\English\Data
 archive.01 = Engine\Archives\EngineEnglish
 
 [locale:german]
-folder.01 = CoH\Locale\German
-folder.02 = CoH\Engine\Locale\German
-folder.03 = RelicOnline\Locale\German
+folder.01 = Hedgefire\Locale\English
+folder.02 = CoH\Locale\German
+folder.03 = CoH\Engine\Locale\German
+folder.04 = RelicOnline\Locale\German
 
 [data:german:01]
 folder = CoH\Locale\German\Data
@@ -193,9 +194,10 @@ folder = CoH\Engine\Locale\German\Data
 archive.01 = Engine\Archives\EngineGerman
 
 [locale:french]
-folder.01 = CoH\Locale\French
-folder.02 = CoH\Engine\Locale\French
-folder.03 = RelicOnline\Locale\French
+folder.01 = Hedgefire\Locale\English
+folder.02 = CoH\Locale\French
+folder.03 = CoH\Engine\Locale\French
+folder.04 = RelicOnline\Locale\French
 
 [data:french:01]
 folder = CoH\Locale\French\Data
@@ -215,9 +217,10 @@ folder = CoH\Engine\Locale\French\Data
 archive.01 = Engine\Archives\EngineFrench
 
 [locale:spanish]
-folder.01 = CoH\Locale\Spanish
-folder.02 = CoH\Engine\Locale\Spanish
-folder.03 = RelicOnline\Locale\Spanish
+folder.01 = Hedgefire\Locale\English
+folder.02 = CoH\Locale\Spanish
+folder.03 = CoH\Engine\Locale\Spanish
+folder.04 = RelicOnline\Locale\Spanish
 
 [data:spanish:01]
 folder = CoH\Locale\Spanish\Data
@@ -237,9 +240,10 @@ folder = CoH\Engine\Locale\Spanish\Data
 archive.01 = Engine\Archives\EngineSpanish
 
 [locale:russian]
-folder.01 = CoH\Locale\Russian
-folder.02 = CoH\Engine\Locale\Russian
-folder.03 = RelicOnline\Locale\Russian
+folder.01 = Hedgefire\Locale\English
+folder.02 = CoH\Locale\Russian
+folder.03 = CoH\Engine\Locale\Russian
+folder.04 = RelicOnline\Locale\Russian
 
 [data:russian:01]
 folder = CoH\Locale\Russian\Data
@@ -263,9 +267,10 @@ folder = CoH\Locale\Italian\Data
 archive.01 = WW2\Archives\WW2Locale-Italian
 
 [locale:italian]
-folder.01 = CoH\Locale\Italian
-folder.02 = CoH\Engine\Locale\Italian
-folder.03 = RelicOnline\Locale\Italian
+folder.01 = Hedgefire\Locale\English
+folder.02 = CoH\Locale\Italian
+folder.03 = CoH\Engine\Locale\Italian
+folder.04 = RelicOnline\Locale\Italian
 
 [data:italian:02]
 folder = CoH\DataSoundEnglish
@@ -281,9 +286,10 @@ folder = CoH\Engine\Locale\Italian\Data
 archive.01 = Engine\Archives\EngineItalian
 
 [locale:czech]
-folder.01 = CoH\Locale\Czech
-folder.02 = CoH\Engine\Locale\Czech
-folder.03 = RelicOnline\Locale\Czech
+folder.01 = Hedgefire\Locale\English
+folder.02 = CoH\Locale\Czech
+folder.03 = CoH\Engine\Locale\Czech
+folder.04 = RelicOnline\Locale\Czech
 
 [data:czech:01]
 folder = CoH\Locale\Czech\Data
@@ -303,9 +309,10 @@ folder = CoH\Engine\Locale\Czech\Data
 archive.01 = Engine\Archives\EngineCzech
 
 [locale:polish]
-folder.01 = CoH\Locale\Polish
-folder.02 = CoH\Engine\Locale\Polish
-folder.03 = RelicOnline\Locale\Polish
+folder.01 = Hedgefire\Locale\English
+folder.02 = CoH\Locale\Polish
+folder.03 = CoH\Engine\Locale\Polish
+folder.04 = RelicOnline\Locale\Polish
 
 [data:polish:01]
 folder = CoH\Locale\Polish\Data
@@ -325,9 +332,10 @@ folder = CoH\Engine\Locale\Polish\Data
 archive.01 = Engine\Archives\EnginePolish
 
 [locale:chinesetrad]
-folder.01 = CoH\Locale\ChineseTrad
-folder.02 = CoH\Engine\Locale\ChineseTrad
-folder.03 = RelicOnline\Locale\ChineseTrad
+folder.01 = Hedgefire\Locale\English
+folder.02 = CoH\Locale\ChineseTrad
+folder.03 = CoH\Engine\Locale\ChineseTrad
+folder.04 = RelicOnline\Locale\ChineseTrad
 
 [data:chinesetrad:01]
 folder = CoH\Locale\ChineseTrad\Data
@@ -347,9 +355,10 @@ folder = CoH\Engine\Locale\ChineseTrad\Data
 archive.01 = Engine\Archives\EngineChineseTrad
 
 [locale:japanese]
-folder.01 = CoH\Locale\Japanese
-folder.02 = CoH\Engine\Locale\Japanese
-folder.03 = RelicOnline\Locale\Japanese
+folder.01 = Hedgefire\Locale\English
+folder.02 = CoH\Locale\Japanese
+folder.03 = CoH\Engine\Locale\Japanese
+folder.04 = RelicOnline\Locale\Japanese
 
 [data:japanese:01]
 folder = CoH\Locale\Japanese\Data
@@ -369,9 +378,10 @@ folder = CoH\Engine\Locale\Japanese\Data
 archive.01 = Engine\Archives\EngineJapanese
 
 [locale:korean]
-folder.01 = CoH\Locale\Korean
-folder.02 = CoH\Engine\Locale\Korean
-folder.03 = RelicOnline\Locale\Korean
+folder.01 = Hedgefire\Locale\English
+folder.02 = CoH\Locale\Korean
+folder.03 = CoH\Engine\Locale\Korean
+folder.04 = RelicOnline\Locale\Korean
 
 [data:korean:01]
 folder = CoH\Locale\Korean\Data
@@ -391,9 +401,10 @@ folder = CoH\Engine\Locale\Korean\Data
 archive.01 = Engine\Archives\EngineKorean
 
 [locale:chineseenglish]
-folder.01 = CoH\Locale\ChineseEnglish
-folder.02 = CoH\Engine\Locale\ChineseEnglish
-folder.03 = RelicOnline\Locale\ChineseEnglish
+folder.01 = Hedgefire\Locale\English
+folder.02 = CoH\Locale\ChineseEnglish
+folder.03 = CoH\Engine\Locale\ChineseEnglish
+folder.04 = RelicOnline\Locale\ChineseEnglish
 
 [data:chineseenglish:01]
 folder = CoH\Locale\ChineseEnglish\Data

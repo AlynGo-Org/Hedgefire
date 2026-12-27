@@ -338,6 +338,16 @@ public sealed class LauncherFlowTests : IDisposable
         Assert.Equal(["Two new skirmish maps"], withOffer.State.NotesLines);
     }
 
+    /// <summary>The build puts the licences beside the launcher, so the link in the credits always has a folder to open.</summary>
+    [Fact]
+    public void OpenLicences_OpensTheFolderTheLauncherCarries()
+    {
+        _fixture.Create().OpenLicences();
+
+        var folder = Assert.Single(_fixture.Processes.Opened);
+        Assert.Equal(Path.Combine(AppContext.BaseDirectory, "licenses"), folder);
+    }
+
     [Fact]
     public async Task Play_KeepsTheFriendsAddedMeanwhile()
     {

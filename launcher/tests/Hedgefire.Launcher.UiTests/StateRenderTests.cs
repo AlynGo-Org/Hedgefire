@@ -301,6 +301,32 @@ public sealed class StateRenderTests
     }
 
     [AvaloniaFact]
+    public void Credits_OpenFromTheSettings_AndNameTheMakers()
+    {
+        var screen = Screen.Render("settings-for-credits", Ready, viewModel => viewModel.IsSettingsOpen = true);
+        screen.Find<Button>("CreditsButton").Command!.Execute(null);
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.False(screen.ViewModel.IsSettingsOpen);
+        Assert.True(screen.Find<Control>("CreditsPanel").IsVisible);
+        var texts = screen.Window.GetVisualDescendants().OfType<TextBlock>().Where(text => text.IsEffectivelyVisible).Select(text => text.Text).ToList();
+        Assert.Contains("Blitzkrieg: models", texts);
+        Assert.Contains("Urban Battle: dogger321", texts);
+
+        screen.Window.CaptureRenderedFrame()!.Save(Path.Combine(Path.GetDirectoryName(screen.Png)!, "credits.png"), PngBitmapEncoderOptions.Default);
+        screen.Find<ScrollViewer>("CreditsScroll").ScrollToEnd();
+        Dispatcher.UIThread.RunJobs();
+        screen.Window.CaptureRenderedFrame()!.Save(Path.Combine(Path.GetDirectoryName(screen.Png)!, "credits-end.png"), PngBitmapEncoderOptions.Default);
+
+        screen.Find<Button>("OpenLicencesButton").Command!.Execute(null);
+        Assert.Equal(1, screen.Actions.OpenLicencesCalls);
+
+        screen.Window.KeyPress(Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null);
+        Dispatcher.UIThread.RunJobs();
+        Assert.False(screen.Find<Control>("CreditsPanel").IsVisible);
+    }
+
+    [AvaloniaFact]
     public void Enter_TriggersPlayWhenReady()
     {
         var screen = Screen.Render("ready-enter", Ready);

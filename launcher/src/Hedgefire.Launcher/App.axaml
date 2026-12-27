@@ -84,6 +84,14 @@
       <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
     </Style>
 
+    <!-- The Credits panel -->
+    <Style Selector="TextBlock.credits-heading">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="LetterSpacing" Value="0.4" />
+      <Setter Property="Foreground" Value="{StaticResource AccentTextBrush}" />
+    </Style>
+
     <!-- The Friends panel -->
     <Style Selector="TextBlock.secondary.help">
       <Setter Property="FontSize" Value="12" />

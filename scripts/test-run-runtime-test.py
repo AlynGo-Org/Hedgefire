@@ -272,6 +272,45 @@ class ArgumentTests(unittest.TestCase):
             self.assertEqual(raised.exception.code, 2)
 
 
+class ReleaseGameTests(unittest.TestCase):
+    """--game: every start is one in a release's own game folder, and the deployed mod is not asked about."""
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix='runner-game-test-')
+        self.addCleanup(temporary.cleanup)
+        self.folder = Path(temporary.name).resolve()
+        for name in ('GAME', 'BOOTSTRAP', 'LAUNCHER', 'EXECUTABLE', 'STOCK_EXECUTABLE'):  # what use_game sets, put back afterwards
+            patcher = patch.object(runner, name, getattr(runner, name))
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        for patcher in (patch.object(runner.lan_match, 'GAME', runner.lan_match.GAME), patch.dict(os.environ)):
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def test_a_folder_that_is_none_is_refused(self):
+        with patch('sys.argv', ['run-runtime-test.py', 'smoke', '--game', str(self.folder)]), patch('sys.stderr'), self.assertRaises(SystemExit):
+            runner.main()
+
+    def test_the_run_is_in_that_folder(self):
+        (self.folder / runner.release_game.MARKER).write_text('{}', encoding='utf-8')
+        with patch('sys.argv', ['run-runtime-test.py', 'smoke', '--game', str(self.folder)]), patch('builtins.print'), \
+                patch.object(runner, 'game_running', return_value=True), patch.object(runner, 'run', return_value={'passed': True}) as run:
+            self.assertEqual(runner.main(), 0)
+        self.assertEqual(run.call_args.kwargs['executable'], self.folder / 'RelicCOH.exe')
+        self.assertFalse(run.call_args.args[5])  # check_deployment
+        self.assertEqual({runner.GAME, runner.lan_match.GAME, runner.BOOTSTRAP.parent, runner.LAUNCHER.parent}, {self.folder})
+
+
+class EndedGameTests(unittest.TestCase):
+    """A game that was killed and stands behind a box of its crash handler holds its files and the next start."""
+
+    def test_its_box_is_answered_and_a_game_without_one_is_left_alone(self):
+        with patch.object(runner, 'ended_games', return_value=[7, 8]), patch.object(runner, 'main_window', side_effect=lambda process: 99 if process == 7 else None), \
+                patch.object(runner, 'post_key') as pressed, patch.object(runner.time, 'sleep'):
+            self.assertEqual(runner.free_ended_games(), 1)
+        pressed.assert_called_once_with(7, runner.VK_RETURN)
+
+
 class WindowTests(unittest.TestCase):
     """The game never takes the whole screen, and with it the mouse (owner, 2026-12-16)."""
 

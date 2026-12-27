@@ -1,4 +1,4 @@
-"""Build the installed game's English title overlay from a small replacement list."""
+"""Build the installed game's English title overlay from a small replacement list. A game in another language has no English texts of its own and keeps its titles."""
 import json
 from pathlib import Path
 import re
@@ -12,9 +12,9 @@ UCS_ROW = re.compile(r"^([0-9]+)\t[^\r\n]*", re.MULTILINE)
 
 
 def prepare(game: Path, source_mod: Path):
-    """Return the generated destination and bytes, or None for an older payload."""
+    """Return the generated destination and bytes, or None for an older payload or a game in another language."""
     spec = source_mod / SPEC
-    if not spec.is_file():
+    if not spec.is_file() or not (game / STOCK).is_file():
         return None
     replacements = json.loads(spec.read_text(encoding="utf-8"))
     if not isinstance(replacements, dict) or not replacements or any(

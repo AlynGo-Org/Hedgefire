@@ -32,6 +32,8 @@
   <ItemGroup>
     <AvaloniaResource Include="Assets\*.jpg;Assets\*.png;Assets\Fonts\*.ttf" />
     <AvaloniaResource Include="..\..\..\design\hedgefire\icon\hedgefire.ico" Link="Assets\hedgefire.ico" />
+    <!-- The names of everyone whose work is in the mod: the mod's own file, shown by the Credits panel. -->
+    <AvaloniaResource Include="..\..\..\workspace\Hedgefire\Credits.txt" Link="Assets\credits.txt" />
     <None Update="Assets\Fonts\*.txt" Link="licenses\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <!-- Strings.resx compiles to the public class Hedgefire.Launcher.Resources.Strings (used by XAML x:Static). -->

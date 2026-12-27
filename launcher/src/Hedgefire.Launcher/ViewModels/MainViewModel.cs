@@ -45,8 +45,12 @@ public sealed partial class MainViewModel(ILauncherActions actions, IFolderPicke
     [NotifyPropertyChangedFor(nameof(IsPanelOpen))]
     public partial bool IsFriendsOpen { get; set; }
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsPanelOpen))]
+    public partial bool IsCreditsOpen { get; set; }
+
     /// <summary>A panel lies over the window, whose own buttons rest meanwhile.</summary>
-    public bool IsPanelOpen => IsSettingsOpen || IsFriendsOpen;
+    public bool IsPanelOpen => IsSettingsOpen || IsFriendsOpen || IsCreditsOpen;
 
     public FriendsViewModel Friends => friends;
 
@@ -197,7 +201,18 @@ public sealed partial class MainViewModel(ILauncherActions actions, IFolderPicke
     private void OpenLogs() => actions.OpenLogs();
 
     [RelayCommand]
+    private void OpenLicences() => actions.OpenLicences();
+
+    [RelayCommand]
     private void OpenSettings() => IsSettingsOpen = true;
+
+    /// <summary>The names of the makers, in the place of the settings they are opened from.</summary>
+    [RelayCommand]
+    private void OpenCredits()
+    {
+        ClosePanel();
+        IsCreditsOpen = true;
+    }
 
     [RelayCommand]
     private void OpenFriends()
@@ -207,7 +222,7 @@ public sealed partial class MainViewModel(ILauncherActions actions, IFolderPicke
     }
 
     [RelayCommand]
-    private void ClosePanel() => IsSettingsOpen = IsFriendsOpen = false;
+    private void ClosePanel() => IsSettingsOpen = IsFriendsOpen = IsCreditsOpen = false;
 
     private string WithPercent(string text) =>
         State.Progress is null ? text : Format(Strings.PercentFormat, text, ProgressPercent);

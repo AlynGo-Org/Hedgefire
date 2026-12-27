@@ -1,0 +1,47 @@
+Company of Heroes: Hedgefire
+A mod by AlynGame, the games branch of AlynGo Ltd. (alyngo.com). Much of what is in it was made by others. This page names them, with our thanks.
+
+The game
+Company of Heroes: Tales of Valor is by Relic Entertainment, and everything here stands on their work. Hedgefire is not made, supported or endorsed by the makers or the publishers of the game.
+
+Blitzkrieg
+More than half of what Hedgefire adds to the game comes from Blitzkrieg (bkmod.net): vehicles, soldiers, weapons, icons and sounds. The names below are those of its own page, Blitzkrieg_license.rtf, which comes with that mod and names its translators and map makers too.
+
+Blitzkrieg: the man who started it all
+Xalibur
+
+Blitzkrieg: the mod
+Wolf, MarKr, Panzerblitz1, kwok, gawain77, isiar
+
+Blitzkrieg: the computer's play
+Mettiu
+
+Blitzkrieg: models
+Aidas2, Pojarsma, Reichsbahn, Slayerknecht, Georider, Loran Korn (RIP), MrScruff (RIP), Sweeten, HalfTrack, Tankdestroyer, Eliw00d, DMz, Beefy^, burtondrummerNY, Zeugma, Chopin, Darkblade, Ellipirelli
+
+Blitzkrieg: icons, skins and textures
+Ninja117, Doombringer, GnigruG, DMz, VanAdrian, Rain, panzerblitz1
+
+Blitzkrieg: sounds
+Gamerisin, Lorankorn, Mettiu
+
+Blitzkrieg: English texts
+SHADOW, Wolverine2108
+
+Blitzkrieg: testers
+SHADOW, Ruhrpottpatriot, Kr0noZ, Ivelios, Lordhelmlein, Muad'Dib, Mystic-Car, Chrome, Gambit, Keeper, d0nCarlos, Mr.Mind, Chako, RaCheEnGeL!.de, Smallz, Shogi, Spielführer, GrüneTeufel, Frehelias, Nobbio, Tinamu, Vega1707, WARTHOG, Rhel, BoogeyMan, olhausen, HaryPL, Twitchy, panzerblitz1, Thrawn, readyFORafk, Wh1teTiger
+
+The maps of Stonewall
+Urban Battle: dogger321
+Dawnville: chief (Robin "Chi3f" Dahl)
+The Castle War: Wolves-69, who gave it to the community
+Central Island: its maker is not known to us; it came with Britain Ops by salvadorc17
+Boucamps: Relic Entertainment
+
+The launcher
+Avalonia (the AvaloniaUI project), Velopack (Velopack Ltd), .NET, SkiaSharp and HarfBuzzSharp (Microsoft and contributors), ANGLE (the ANGLE project), CommunityToolkit.Mvvm (.NET Foundation), Serilog (its contributors), Tomlyn (Alexandre Mutel), MicroCom (Nikita Tsukanov), Tmds.DBus (Tom Deseyn)
+The letters: Bebas Neue by Dharma Type, Inter by the Inter project
+Their licences are in the launcher's folder "licenses".
+
+Someone is missing?
+If your work is in Hedgefire and your name is not here, or should not be, we want to put it right: alyngo.com.

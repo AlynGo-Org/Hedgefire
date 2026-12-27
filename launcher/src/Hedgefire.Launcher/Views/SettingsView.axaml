@@ -41,8 +41,10 @@
           <TextBlock x:Name="AboutVersionText" Classes="value" Text="{Binding AboutVersionText}" />
           <TextBlock Classes="secondary" Text="{x:Static res:Strings.AboutDeveloper}" />
           <TextBlock x:Name="CopyrightText" Classes="secondary" Text="{x:Static res:Strings.Copyright}" />
-          <Button Classes="link" HorizontalAlignment="Left" Margin="-4,6,0,0"
-                  Command="{Binding OpenLogsCommand}" Content="{x:Static res:Strings.OpenLogs}" />
+          <StackPanel Orientation="Horizontal" Spacing="14" Margin="-4,6,0,0">
+            <Button x:Name="CreditsButton" Classes="link" Command="{Binding OpenCreditsCommand}" Content="{x:Static res:Strings.Credits}" />
+            <Button Classes="link" Command="{Binding OpenLogsCommand}" Content="{x:Static res:Strings.OpenLogs}" />
+          </StackPanel>
         </StackPanel>
       </StackPanel>
     </Border>

@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 SPEC = importlib.util.spec_from_file_location('release', Path(__file__).with_name('release.py'))
 release = importlib.util.module_from_spec(SPEC)
@@ -63,6 +64,12 @@ class ReleaseTests(unittest.TestCase):
         self.notes = self.write(self.root / 'notes.md', '- First release\n')
         self.feed = self.root / 'feed'
         self.feed.mkdir()
+        # The archives and the licences have their own tests (test-archives.py, with the game's packer, and test-licences.py).
+        packing = patch.object(release.archives, 'pack', return_value={'archives': ['HFData'], 'packed_files': 1})
+        licensing = patch.object(release.licences, 'write', return_value=24)
+        self.pack, self.licences = packing.start(), licensing.start()
+        self.addCleanup(packing.stop)
+        self.addCleanup(licensing.stop)
 
     def tearDown(self):
         self.temporary.cleanup()
@@ -201,6 +208,43 @@ class ReleaseTests(unittest.TestCase):
         pack = runner.ran('pack')[0]
         self.assertEqual(pack[pack.index('--packVersion') + 1], '1.2.0')
         self.assertTrue(runner.ran('check-identity.py', '--dir', str(publish)))
+
+    def test_the_payload_is_looked_through_before_it_is_packed(self):
+        # An archive is compressed: a forbidden term inside it would not be found any more.
+        runner = FakeRunner()
+        seen = []
+        self.pack.side_effect = lambda payload, *_rest: seen.append((payload, bool(runner.ran('check-identity.py', '--dir', str(payload))))) or {'archives': [], 'packed_files': 0}
+
+        self.release(runner, version='1.2.0')
+
+        self.assertEqual(seen, [(self.root / 'releases' / '1.2.0' / 'publish' / 'payload', True)])
+        self.assertEqual(self.pack.call_args.args[3], ['Hedgefire/Data/art/ui/textures/textures_fe/loading.rgt', 'Hedgefire/Data/art/ui/textures/textures_fe/menu.rgt'])
+
+    def test_a_package_without_a_licence_stops_the_release(self):
+        self.licences.side_effect = release.licences.LicenceError('Strange 1.0')
+        runner = FakeRunner()
+        with self.assertRaisesRegex(release.ReleaseError, 'The licences: Strange 1.0'):
+            self.release(runner)
+        self.assertFalse(runner.ran('pack'))
+
+    def test_an_archive_that_cannot_be_made_stops_the_release(self):
+        self.pack.side_effect = release.archives.ArchiveError('HFData: Archive.exe failed (2)')
+        runner = FakeRunner()
+        with self.assertRaisesRegex(release.ReleaseError, 'Packing the archives: HFData'):
+            self.release(runner)
+        self.assertFalse(runner.ran('pack'))
+
+    def test_the_payload_alone_needs_neither_notes_nor_a_clean_tree(self):
+        with patch.object(release, 'RELEASES', self.root / 'releases'), patch.object(release, 'WORKSPACE', self.workspace), \
+                patch.object(release, 'run', FakeRunner(status=' M x\n')) as runner, patch('builtins.print') as printed:
+            self.assertEqual(release.main(['1.2.0', '--payload-only']), 0)
+        self.assertEqual(json.loads(printed.call_args.args[0])['payload'], str(self.root / 'releases' / '1.2.0' / 'publish' / 'payload'))
+        self.assertTrue((self.root / 'releases' / '1.2.0' / 'publish' / 'payload' / release.MANIFEST).is_file())
+        self.assertFalse(runner.ran('pack') + runner.ran('publish'))
+
+    def test_a_release_without_notes_is_refused(self):
+        with patch('sys.stderr'), self.assertRaises(SystemExit):
+            release.main(['1.2.0'])
 
 
 if __name__ == '__main__':

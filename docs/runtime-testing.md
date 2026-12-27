@@ -66,6 +66,7 @@ python .\scripts\run-runtime-test.py --boots 20
 | `--timeout` | 300 | Wall-clock seconds before the game is closed |
 | `--speed` | 8 | With a case: game seconds per real second, 1 to 16; 1 is real time. Screenshots are taken at real time ([Speed](#speed)) |
 | `--no-deployment-check` | off | Bisection only (rule 3) |
+| `--game DIR` | the game folder | Any run in a release's own game folder ([the packed form](#the-packed-form)); the deployed mod has no part in it and is not compared |
 | `--sound` | off | With a case: the game's sound on. A case runs silent (`-nosound`), and a silent game opens no sound file, so its sound log never names one it could not open: a case that forbids a sound's name (`TZ_ForbidLog`) runs with it (`blitzkrieg_effects`). With `--lan`: both games' sound on, and the match fails when a unit that speaks has no voice |
 | `--stock-executable` | off | Start the untouched original, `RelicCOH.exe.original`, instead of Hedgefire's build in `RelicCOH.exe`, to compare the two (for example `--boots 30` on each) |
 | `--record NAME` | none | With a case: when the run passes, keep the game's recording (the profile's `playback/temp.rec`, which the next game overwrites) as `playback/NAME.rec` |
@@ -81,6 +82,23 @@ saw it) and, for a case, the launcher it used and the session's log files.
 
 The runner's own checks run without the game: `python -m unittest test-run-runtime-test
 test-play-window` from `scripts`.
+
+Never stop the runner from outside (`timeout`, a killed background task): Git Bash ends the game with it, half-way, and its crash handler then stands behind a box, "Unable to create the
+error report". Such a game keeps its files and its ports, and the next start says that the game already runs. The runner answers that box before a run (`free_ended_games`, 2026-12-27).
+
+### The packed form
+
+A release holds the mod in archives ([release.md](release.md#the-archives)), and the development copy lies loose. What a player gets is run in a game folder of its own, in which there is the stock
+game and the release alone: no Blitzkrieg, nothing this PC has besides. It is made in two seconds, of hard links, and the deployed mod is not touched:
+
+```powershell
+python .\scripts\release.py 1.1.0 --payload-only                  # or the payload a release has left in releases/<version>/publish
+python .\scripts\release_game.py releases/1.1.0/publish/payload   # makes releases/1.1.0/game
+python .\scripts\run-runtime-test.py --boots 20 --game releases/1.1.0/game
+```
+
+`release_game.py` puts the files where the launcher's sync puts them, and adds what the launcher makes before every start, the chosen pictures and the English texts with the mod's title. The first try put the packed
+mod in the deployed one's place and changed the two back afterwards; a run that was stopped left it there, and its game held the files (2026-12-27).
 
 ### Operations maps
 
@@ -738,7 +756,8 @@ git-ignored Python environment in the script's header).
 - **What was done.** First an attribute archive: `manage.py deploy` packed the house overrides into
   `Hedgefire/Archives/HedgefireAttrib.sga` (the stock game and Blitzkrieg ship houses in
   archives), written by the project's own SGA v4 writer in the layout of the game's `Archive.exe`,
-  which itself crashes on this many files (commit `d292d93`). It lowered the rate to about 1 in 7.
+  which crashed (commit `d292d93`; taken for the number of files then, but it is a path of more than 259
+  characters that stops it, [release.md](release.md#the-archives)). It lowered the rate to about 1 in 7.
   Then revision 8 of garrison repair dropped every house override (user decision, 2026-11-10, also
   because the regeneration flag made houses invulnerable), and the archive was withdrawn. HQs also
   carry panel data, inside their attribute files; both crashes of the first revision 8 build

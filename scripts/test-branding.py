@@ -185,6 +185,11 @@ class GameRunningTests(unittest.TestCase):
         self.assertTrue(branding.has_ended(ended.pid))
         self.assertFalse(branding.has_ended(os.getpid()))
 
+    def test_a_game_that_has_ended_is_none_that_runs_but_is_found(self):
+        with patch.object(branding, 'listed_programs', return_value=[(7, 'reliccoh.exe'), (8, 'explorer.exe')]), patch.object(branding, 'has_ended', return_value=True):
+            self.assertFalse(branding.game_running())
+            self.assertEqual(branding.ended_games(), [7])
+
     def test_nothing_running(self):
         with patch.object(branding, 'running_programs', return_value={'explorer.exe', 'reliccoh.exe.config'}):
             self.assertFalse(branding.game_running())

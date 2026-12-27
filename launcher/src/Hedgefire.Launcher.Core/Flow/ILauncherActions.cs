@@ -17,4 +17,7 @@ public interface ILauncherActions
     void OpenGameFolder();
 
     void OpenLogs();
+
+    /// <summary>The folder with the licences of what the launcher is built with.</summary>
+    void OpenLicences();
 }

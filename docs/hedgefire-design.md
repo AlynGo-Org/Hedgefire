@@ -215,7 +215,8 @@ covers both.
 ## 9. Release content
 
 A release contains exactly the files `manage.py deploy` installs for the mod (the mod folder and
-its five descriptors), minus the exclusions in `config/release.json`. Initial exclusions: the
+its five descriptors), minus the exclusions in `config/release.json`. Since 2026-12-27 they lie in archives,
+as Blitzkrieg's do ([release.md](release.md#the-archives)). Initial exclusions: the
 river crossing map and its files (unfinished: 15 of 47 build steps open). Test-only files never
 reach the mod folder (the harness writes its files only for a run). Features in `1.0.0`: sniper
 population, elite mortar section, range and sight, garrison repair, camera zoom, the Hedgefire
@@ -260,8 +261,10 @@ Since 2026-12-25 it carries `Hedgefire\HedgefireNet.dll` too, the link layer for
   1. Compare every manifest file with the game folder: size, then hash (a hash cache keyed by size
      and last-write time keeps repeat checks fast).
   2. Copy missing or different files through a temporary file in the same folder, then replace
-     atomically.
-  3. Delete files inside `Hedgefire\` that are neither in the manifest nor generated aliases.
+     atomically. The progress follows the bytes written, also inside a file, for one archive is most
+     of a release.
+  3. Delete files inside `Hedgefire\` that are neither in the manifest nor generated aliases, and the
+     folders that leaves empty.
   4. Never touch any other path. In the game root only the five descriptors and `RelicCOH.exe`,
      which carries Hedgefire's patch, are written. Before Hedgefire's build first replaces
      `RelicCOH.exe`, the player's file is kept as `RelicCOH.exe.original`: only an accepted game
@@ -342,7 +345,9 @@ One fixed-size, borderless window with its own title bar (drag, minimise, close)
   above it, and its list scrolls beyond that; eight one-line notes fit without scrolling. How long
   a note may be: `docs/release.md`, step 2.
 - Settings view: game folder (change, open), check for updates, about (Hedgefire version,
-  AlynGame, `© 2026 AlynGo Ltd. · alyngo.com`).
+  AlynGame, `© 2026 AlynGo Ltd. · alyngo.com`, the credits, the log folder).
+- Credits view, since 2026-12-27, opened from the settings: the mod's own `Credits.txt`
+  ([release.md](release.md#the-names)), and a link that opens the licences.
 - Friends view, since 2026-12-25, opened by the button beside the gear: who plays over the internet
   tonight, whether each one's RustDesk tunnel is open, and the button that opens the closed ones
   ([rustdesk-play.md](rustdesk-play.md#the-launchers-friends-panel)). The friends live in
@@ -366,7 +371,8 @@ formatting enforced, per `~/.claude/docs/tooling/tooling-baseline.md`.
 
 1. Preconditions: clean `main`; identity check clean; `manage.py check` ok; version greater than
    the last published one; notes present.
-2. Build `payload/` and `payload-manifest.json` from the deploy file set minus exclusions.
+2. Build `payload/` from the deploy file set minus exclusions, pack its mod folder into archives, and write
+   `payload-manifest.json`.
 3. Launcher tests, `dotnet publish` (self-contained win-x64), payload and notes copied in.
 4. `vpk download github` (previous release, for the delta), then `vpk pack`.
 5. Local end-to-end check (section 13).

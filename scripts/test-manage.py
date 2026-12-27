@@ -43,6 +43,15 @@ class SpeechTests(unittest.TestCase):
         self.assertIn('no soldier would speak', manage.speech_problems(self.module('SpeechManagerHedgefire.cache'), stock)[0])
 
 
+class LanguageTests(unittest.TestCase):
+    def test_every_language_has_the_mods_texts_first(self):
+        module = manage.parse_module(manage.SOURCE / manage.MODULES[0])
+        self.assertGreaterEqual(sum(1 for section in module.sections() if section.startswith('locale:')), 12)
+        self.assertEqual(manage.language_problems(module), [])
+        module['locale:german']['folder.01'] = 'CoH\\Locale\\German'
+        self.assertEqual(manage.language_problems(module), ["The mod's texts are not the first of [locale:german]."])
+
+
 class LineEndTests(unittest.TestCase):
     def test_a_module_file_with_other_line_ends_is_a_problem(self):
         self.assertEqual(manage.line_end_problems('X.module', b'[global]\r\nName = X\r\n'), [])
