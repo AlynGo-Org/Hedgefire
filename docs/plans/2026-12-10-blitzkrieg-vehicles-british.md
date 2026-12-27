@@ -294,7 +294,7 @@ Rulings and results, in the order made.
    the Achilles and the Royal Artillery's Churchill to the Royal Engineers, Blitzkrieg's own overlap. Ruling:
    config `display_gates` hides that Churchill's button for them (they make the same Churchill from the
    submenu's cell 1). Cost if wrong: one config entry.
-10. Red on the deployment before (commit 6c458b7's build, `--no-deployment-check`): `20261210T074453Z`, all 25
+10. Red on the deployment before (commit 0bb6df4's build, `--no-deployment-check`): `20261210T074453Z`, all 25
     British squad blueprints missing.
 11. The case is one for both armies (a table per army: vehicles, phases, producers, panels); the truck set-up
     steps moved into the harness (`TZ_TruckSetupSteps`), which `blitzkrieg_teams` uses too. First British runs

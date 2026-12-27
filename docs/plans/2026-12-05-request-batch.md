@@ -1145,7 +1145,7 @@ git commit -m "Sell Blitzkrieg's hand-held weapons in the shops, on the stock sc
   run ids are in [blitzkrieg-weapons.md](../blitzkrieg-weapons.md#verified-the-team-weapons-2026-12-06);
   rulings 147 to 154.)
 
-- [x] **Step 4: Commit.** (`40c4b4c`)
+- [x] **Step 4: Commit.** (`280845b`)
 
 ```powershell
 node scripts/build-blitzkrieg-weapons.js --check; node scripts/build-crew-flight.js --check; node scripts/build-game-options.js --check; python scripts/manage.py check
@@ -1190,7 +1190,7 @@ git commit -m "Make Blitzkrieg's team weapons on each shop's heavy weapons page"
   `crew_flight` (7); no run of the set stopped on a SCAR error;
   [roadmap.md](../roadmap.md#verified-together).)
 
-- [x] **Step 5: Commit** the case and the records. (Done: `1b41189`.)
+- [x] **Step 5: Commit** the case and the records. (Done: `77fbfa5`.)
 
 ```powershell
 python scripts/check-identity.py --tracked --git

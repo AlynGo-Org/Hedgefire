@@ -469,7 +469,7 @@ stays the gun's 40 m, so it fires that far at what another unit sees.
 
 **Verified** (`blitzkrieg_ranges`, new, US on the western lanes, the map revealed): before the change the
 armour-piercing round never engaged a truck 75 m away (run `20261208T063320Z`, the deployment of commit
-`894dcf4`); with it the gun hit the truck from 72.9 m and, ordered to attack a line squad (an anti-tank
+`2f11477`); with it the gun hit the truck from 72.9 m and, ordered to attack a line squad (an anti-tank
 gun takes no infantry target of its own: run `070512Z`), hit it with its high-explosive round from
 68.7 m, beyond the stock scale's 60 m; its sight stayed 40 m (run `20261208T091030Z`, 7 checks).
 

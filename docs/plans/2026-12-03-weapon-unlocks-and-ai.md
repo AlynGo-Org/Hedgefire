@@ -10,7 +10,7 @@ anti-tank page with both), and the skirmish AI buys weapons through the shop's o
 ordinary player and hands each to one of its squads, as approved by the owner on 2026-12-03.
 
 **Spec:** [`../weapon-production.md`](../weapon-production.md), section "Unlocks and the AI (designed
-2026-12-03)", commit `873b833`. The spec wins over this plan.
+2026-12-03)", commit `1082dec`. The spec wins over this plan.
 
 **Architecture:** the locks are attribute data: each stand-in squad gets its page's unlock as a
 requirement with reason `usage` (`scripts/lib/weapon-production.js`, written by

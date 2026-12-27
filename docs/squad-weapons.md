@@ -528,7 +528,7 @@ off unless stated; run ids are folders under `reports/runtime/`.
   other once the first is dropped (measurement 2). A full squad's package buttons are gone. After
   the sharpshooter the Tommies' panel shows its companion in the package's place and no Bren or
   rifle grenade button (measurement 1).
-- **Regression** (before the cell fix of commit `7400aad`, which changed only which Drop variant a
+- **Regression** (before the cell fix of commit `7aa0d84`, which changed only which Drop variant a
   squad lists; every build's `--check` passed after it): `garrison_repair` 46 checks
   (`20261201T141012Z`), `garrison_repair_armies` Wehrmacht 52 (`20261201T141251Z`), Panzer Elite 54
   (`20261201T141557Z`), British 18 (`20261201T141912Z`), `base_reinforcement_hold` 35

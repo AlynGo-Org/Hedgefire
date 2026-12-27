@@ -44,7 +44,7 @@ A push and a release stay gated, as always. Everything else is a ruling, recorde
 - **`localhost` on Windows tries `::1` first:** 2,050 ms a connection when only `127.0.0.1` listens, 2.5 ms with both; RustDesk's far end gives up after 3,000 ms.
 - **RustDesk repeats a refusal only after ten quiet seconds** (`REPORT_AGAIN_AFTER`, its source at 1.5.5), and an empty remote host means `localhost`.
 - **The load site** `0x4E1538` (`push 0x202`, five bytes): `eax`, `ecx`, `edx` are free there, `LoadLibraryA` is at slot `0x98D458`.
-- **`tasklist.exe` hung for eight minutes** on the busy computer and with it every harness run and the launcher's Play: fixed first, commit `6c6dc728`.
+- **`tasklist.exe` hung for eight minutes** on the busy computer and with it every harness run and the launcher's Play: fixed first, commit `582a431d`.
 
 ## Files
 
@@ -235,13 +235,13 @@ What the spec implies and no obvious test covers, most likely first; each has it
 2. **Task 2:** the rules came in one go with task 1's code, so each was broken once afterwards in a copy (22 rules): all 22 cases failed as they should, one
    only after its case was made sharper (the pauses after a loss).
 3. **Found by reading the code again:** a new caller could be given the address of a live link, or of a player lost a moment ago. Two cases, both red, then mended
-   (`c9db1e47`): 21 cases, 22 to 53 s, the PC being busy with another project's tests.
+   (`5d4f66ce`): 21 cases, 22 to 53 s, the PC being busy with another project's tests.
 4. **Task 5 and 6:** 133 core and 35 window tests; eleven rules of the friends' list broken once each, all caught. The panel's own review changed: the controls' accent to
    the launcher's orange, the help only on rows that play and are closed, the hint to let RustDesk remember the password, what to do once all tunnels are open.
 5. **Waiting (19:35 to 20:48):** the owner played, so nothing was deployed and no test game started.
 6. **The first start of two real games found what no quick case could:** `RelicCOH.exe` asks Winsock for `sendto`, `recvfrom` and `bind` by number, the library and
    the shim looked for names, and the tests' stand-in asked by name too. The library refused to load in the game, so it would have shipped dead. The
-   stand-in asks by number now (red: every case), then the library was mended (`b2a11969`).
+   stand-in asks by number now (red: every case), then the library was mended (`211016ae`).
 7. **Red** (`20261225T185603Z-lan-tunnel`): the guest never sees the host's game. Its file shows `seek_reply` with nobody asking, and longer ones in parts (`frag`),
    for which a case came first, then the rule. **Green** (`20261225T190259Z-lan-tunnel`): 7.9 frames a second before the cut, 8.0 and 8.1 after it.
 8. **`--lan plain` was impossible as planned** (`20261225T191156Z-lan-plain`): the game's second copy on one address gets no port for broadcasts and sends none.

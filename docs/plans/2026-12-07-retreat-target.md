@@ -19,7 +19,7 @@ retreats and only publishes the points.
 (`scripts/build-smart-retreat.js`), the runtime harness (`scripts/run-runtime-test.py`).
 
 **Spec:** [docs/smart-retreat.md](../smart-retreat.md), "Revision 2: the engine chooses the point"
-(approved by the owner on 2026-12-07, commit `08e745b`), with the engine facts in "The stock
+(approved by the owner on 2026-12-07, commit `27c042f`), with the engine facts in "The stock
 behaviour" ("How the engine chooses").
 
 ## Execution protocol

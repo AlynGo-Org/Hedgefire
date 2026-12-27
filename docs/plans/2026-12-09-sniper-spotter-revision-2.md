@@ -241,7 +241,7 @@ Rulings and runs, in the order made.
    checks, no failure (run `20261209T084735Z`). The British Field Support truck, set up by
    `TZ_SetUpTruck`'s upgrades alone, took the 2-inch mortar's price and made nothing (run
    `20261209T085822Z`); the case now drives it to open ground and sets it up with its own setup
-   ability: British 56, Wehrmacht 55, Panzer Elite 69 checks, no failure (commit `1cfb30e`).
+   ability: British 56, Wehrmacht 55, Panzer Elite 69 checks, no failure (commit `9895d94`).
 9. Task 2 (Spot's walk), `probe_spotter_spot_walk` (runs `20261209T095901Z`, `100217Z`, `100453Z`): no
    walk within the 110 m range, ordered to the squad or the spotter, nor with a spotter joined by the
    first build's button as in the owner's game; beyond it the squad walked 15.1 m and stood 109.7 m
@@ -250,7 +250,7 @@ Rulings and runs, in the order made.
    guards the no-walk within range. Whether a point beyond the range should be refused, or the range
    changed, is the owner's question (asked with the manual scenes).
 10. Found by the build checks before the deployment: `build-engine-dll.py --check` failed. The engine
-    module committed with smart retreat's Revision 2 (`9138dde`) held a 462-byte `retreat_target`, the
+    module committed with smart retreat's Revision 2 (`ffd431a`) held a 462-byte `retreat_target`, the
     committed `retreat-target.asm` assembles to 491 bytes (its inputs unchanged since, the build
     deterministic under three hash seeds): the module had not been rebuilt after the template's last
     edit, so the cases of 2026-12-07 ran the earlier routine. Ruling: rebuild it from the committed

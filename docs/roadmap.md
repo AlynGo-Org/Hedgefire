@@ -71,7 +71,7 @@ and 2026-12-07. Each failure met on the way and each call made is in the plan's 
 - The full regression set: every case in `tests/runtime/cases/` that is not a probe, each army where
   the case takes one, at speed 8 (1 for the cases that click in the window), and 20 starts, all clean
   (`20261207T000257Z-boots`). No run of the set stopped on a SCAR error (every run since Task 14
-  scanned). The set's runs before 2026-12-07 00:43 UTC ran on the deployment of commit `40c4b4c`,
+  scanned). The set's runs before 2026-12-07 00:43 UTC ran on the deployment of commit `280845b`,
   and the runs of Task 14 it counts on the same but for the AI module (ruling 156); the weapon
   production rule's edge fix (ruling 158) was deployed then, and every case that lays a shop's
   weapons or reads where they lie ran again on it. The last run of each case and army, all passing
@@ -140,7 +140,7 @@ demo, then rows 1 to 5 in order.
 
 ### Verified together (2026-12-10)
 
-Once row 5 was built, the full regression set ran on the deployment of commit `db8091d`: every case in
+Once row 5 was built, the full regression set ran on the deployment of commit `17c4485`: every case in
 `tests/runtime/cases/` that is not a probe, each army where the case takes one, at speed 8 (1 for the
 cases that click in the window, pressed by posted clicks), and 20 starts, all clean
 (`20261210T204246Z-boots`). Runs made earlier the same day on this build, or on one that differs only in

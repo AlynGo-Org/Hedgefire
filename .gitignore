@@ -32,3 +32,6 @@ xvidff.*
 # (hashes in reports/stonewall-maps-verification.json; sources in downloads/stonewall-maps/). Their scripts and settings are tracked.
 /workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/*.sgb
 /workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/*.tga
+# The two game programs with Hedgefire's changes: built here from the game's own files, never tracked and never published whole.
+/workspace/RelicCOH.exe
+/workspace/Hedgefire/HedgefireMod.dll

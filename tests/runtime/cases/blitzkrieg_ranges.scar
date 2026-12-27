@@ -13,7 +13,7 @@
 -- a shot tries the lanes in LANES until one gives it a clear line, giving one up after 10 s without
 -- engaging or 25 s without a hit. The map is revealed (FOW_RevealAll): the gun's 40 m sight cannot see
 -- 75 m.
--- Red before the change (2026-12-07): the deployed build of commit 894dcf4, run with --no-deployment-check.
+-- Red before the change (2026-12-07): the deployed build of commit 2f11477, run with --no-deployment-check.
 -- Run: python scripts/run-runtime-test.py blitzkrieg_ranges --race allies --enemy-race axis --game-option SLOC=1 --timeout 900
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
