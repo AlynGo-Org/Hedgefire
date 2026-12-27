@@ -10,6 +10,8 @@
 # The two game programs with Hedgefire's changes: built here from the game's own files, never tracked and never published whole.
 /mod/RelicCOH.exe
 /mod/Hedgefire/HedgefireMod.dll
+# The maps of others, one archive each: from the release config/content.json names (scripts/content.py).
+/mod/Hedgefire/Archives/
 # The state of this PC's artwork rotation.
 /reports/branding-state.json
 /reports/branding.lock

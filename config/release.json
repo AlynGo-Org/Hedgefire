@@ -5,8 +5,8 @@
   "main_exe": "Hedgefire.exe",
   "channel": "win",
   "icon": "design/hedgefire/icon/hedgefire.ico",
-  "releases_repo": "https://github.com/AlynGo-Org/Hedgefire-Releases",
-  "feed": "https://github.com/AlynGo-Org/Hedgefire-Releases/releases/latest/download/",
+  "repository": "https://github.com/AlynGo-Org/Hedgefire",
+  "feed": "https://github.com/AlynGo-Org/Hedgefire/releases/latest/download/",
   "game_version": "2.602.0.199",
   "exclude": [
     "Hedgefire/Data/scenarios/*8p_hedgefire_river_crossing*"
@@ -15,11 +15,49 @@
     "note": "What scripts/archives.py packs, after Blitzkrieg's own archives (docs/release.md, The archives). A file goes into the first kind that takes it, a map's files into the map's own. What the launcher rewrites at every start stays loose, as does every folder not named here.",
     "folder": "Archives",
     "kinds": [
-      {"name": "HFAttrib", "section": "attrib:common", "root": "DataAttrib", "alias": "attrib", "files": ["*"]},
-      {"name": "HFArt", "section": "data:common:01", "root": "Data", "alias": "data", "files": ["art/*"]},
-      {"name": "HFSound", "section": "data:common:01", "root": "Data", "alias": "data", "files": ["sound/*"]},
-      {"name": "HFData", "section": "data:common:01", "root": "Data", "alias": "data", "files": ["*"]}
+      {
+        "name": "HFAttrib",
+        "section": "attrib:common",
+        "root": "DataAttrib",
+        "alias": "attrib",
+        "files": [
+          "*"
+        ]
+      },
+      {
+        "name": "HFArt",
+        "section": "data:common:01",
+        "root": "Data",
+        "alias": "data",
+        "files": [
+          "art/*"
+        ]
+      },
+      {
+        "name": "HFSound",
+        "section": "data:common:01",
+        "root": "Data",
+        "alias": "data",
+        "files": [
+          "sound/*"
+        ]
+      },
+      {
+        "name": "HFData",
+        "section": "data:common:01",
+        "root": "Data",
+        "alias": "data",
+        "files": [
+          "*"
+        ]
+      }
     ],
-    "maps": {"section": "data:common:01", "root": "Data", "alias": "data", "folder": "scenarios/mp/ops/stonewall", "archives": "Maps"}
+    "maps": {
+      "section": "data:common:01",
+      "root": "Data",
+      "alias": "data",
+      "folder": "scenarios/mp/ops/stonewall",
+      "archives": "Maps"
+    }
   }
 }

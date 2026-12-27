@@ -16,7 +16,7 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 - New commander trees for all four armies
 - Five veterancy stars, and levels up to 99
 - Buildings make weapons any squad can take
-- 43 more maps
+- 86 more maps
 - Play with friends through RustDesk
 - Finds your game and keeps itself up to date
 

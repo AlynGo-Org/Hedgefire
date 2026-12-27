@@ -5,7 +5,7 @@ The game
 Company of Heroes: Tales of Valor is by Relic Entertainment, and everything here stands on their work. Hedgefire is not made, supported or endorsed by the makers or the publishers of the game.
 
 Blitzkrieg
-More than half of what Hedgefire adds to the game comes from Blitzkrieg (bkmod.net): vehicles, soldiers, weapons, icons and sounds. The names below are those of its own page, Blitzkrieg_license.rtf, which comes with that mod and names its translators and map makers too.
+More than half of what Hedgefire adds to the game comes from Blitzkrieg (bkmod.net): vehicles, soldiers, weapons, icons, sounds and maps. The names below are those of its own page, Blitzkrieg_license.rtf, which comes with that mod and names its translators too.
 
 Blitzkrieg: the man who started it all
 Xalibur
@@ -25,6 +25,15 @@ Ninja117, Doombringer, GnigruG, DMz, VanAdrian, Rain, panzerblitz1
 Blitzkrieg: sounds
 Gamerisin, Lorankorn, Mettiu
 
+Blitzkrieg: the collection of maps
+Endromede, Playmobill, Tiger1996
+
+Blitzkrieg: new and revised maps
+WhiteFlash, Neroleone, Playmobill, TheSphinx, Sizzlorr, Sylver, DCW, Finalizer, Uruk, Nobody, UKVaultman, Cam51, Porta, Sarcasm, Diekroete, Mystic-Car, RegelDAs, Tiger Tank, and everybody whose map went from player to player without a name
+
+The maps of the east
+Anapa, Dom Pavlova, Dubna, Karachev, Kiev, Magnuszew Bridgehead, Battle of Mahiljou, Prokhorovka, Railroad Station, Seelow, Tali Ihantala, Vienna, Voronezh and Zhytomyr were made for the mod Company of Heroes: Eastern Front by its team
+
 Blitzkrieg: English texts
 SHADOW, Wolverine2108
 
@@ -40,6 +49,7 @@ Boucamps: Relic Entertainment
 
 The launcher
 Avalonia (the AvaloniaUI project), Velopack (Velopack Ltd), .NET, SkiaSharp and HarfBuzzSharp (Microsoft and contributors), ANGLE (the ANGLE project), CommunityToolkit.Mvvm (.NET Foundation), Serilog (its contributors), Tomlyn (Alexandre Mutel), MicroCom (Nikita Tsukanov), Tmds.DBus (Tom Deseyn)
+RustDesk (rustdesk.com), which carries a game between friends over the internet; its own installer comes with the launcher
 The letters: Bebas Neue by Dharma Type, Inter by the Inter project
 Their licences are in the launcher's folder "licenses".
 

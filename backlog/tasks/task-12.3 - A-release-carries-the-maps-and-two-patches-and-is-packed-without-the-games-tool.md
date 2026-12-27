@@ -22,14 +22,14 @@ ordinal: 36000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Tasks 6 to 8: our own archive writer, patches in place of the two whole binaries, the 43 maps.
+Tasks 6 to 8: our own archive writer, patches in place of the two whole binaries, the 86 maps.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 The packed mod holds every file byte for byte and runs in the game
 - [ ] #2 Both binaries come out bit for bit from the stock file and from 2.603, and foreign files are refused
-- [ ] #3 All 43 maps are listed and load
+- [ ] #3 All 86 maps are listed and load
 <!-- AC:END -->
 
 ## Definition of Done

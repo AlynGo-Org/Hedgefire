@@ -22,7 +22,7 @@ spec's section 9 names them) stops the publication and is reported. Everything e
 - Only `Hedgefire*.module`, `RelicCOH.exe`, `RelicCOH.exe.original`, `AGENTS.md` and `backlog.config.yml` of ours lie in the game's root. `WW2Mod.dll` and every other stock file stay untouched.
 - No whole `RelicCOH.exe`, `HedgefireCOH.exe` or `HedgefireMod.dll` in Git or in any release asset. No friend's name, RustDesk ID, server or private address in a tracked file.
 - The launcher deletes nothing in a mod folder with a `.git` within two levels. Development install: `Hedgefire\Source\.git`.
-- Numbers from the spec: 43 maps; walk four levels deep, at most 20 seconds; pictures older than seven days; the last five deploy copies; at most eight highlights of about 40 characters; assets under 2 GB.
+- Numbers from the spec, as corrected on the way: 86 maps; walk four levels deep, at most 20 seconds; pictures older than seven days; the last five deploy copies; at most eight highlights of about 40 characters; assets under 2 GB.
 - Texts of the launcher are English, in `Strings.resx`. Project files are English. `mod/**` is stored with `-text`.
 - C: has 9 GB free: temporary files of packing and installing go to E: (`TEMP`, `TMP`, `--installto`).
 - The game is never started or closed while the owner plays. No mouse, keyboard or clipboard.
@@ -31,7 +31,7 @@ spec's section 9 names them) stops the publication and is reported. Everything e
 
 1. A friend whose game folder already holds a hand-made `Hedgefire` with its own 2.604 executable and no `.original`: told in words what to do, nothing half written. (Task 10)
 2. The game lies under Program Files: one question by Windows, then updates and removal without another. (Task 11)
-3. The internet breaks in the middle of the 1.2 GB update, or the update cannot be applied: Play works, and the next start does not go in circles. (Task 12)
+3. The internet breaks in the middle of an update of 1.8 GB, or the update cannot be applied: Play works, and the next start does not go in circles. (Task 12)
 4. Two game folders on one PC, or a folder that was moved: the right one is chosen or can be changed, and the old one is cleaned. (Tasks 9, 13)
 5. A checkout with other line ends, or another Python, gives another payload than the one tested: the digest stops it. (Tasks 4, 16)
 
@@ -91,9 +91,9 @@ spec's section 9 names them) stops the publication and is reported. Everything e
 
 ### Task 8: The maps
 
-- [ ] `scripts/import-maps.py --write|--check` with `config/maps.json` (43 entries: archive, source, title, whether it is packed anew): the eight with another mod's `modname` get `RelicCOH` in their `.info`, the two titles lose their prefix, everything else is copied as it is. Test: titles, `modname`, 43 maps, none twice.
+- [ ] `scripts/import-maps.py --write|--check` with `config/maps.json` (86 entries: archive, source, title, whether it is packed anew): the eight with another mod's `modname` get `RelicCOH` in their `.info`, the two titles lose their prefix, everything else is copied as it is. Test: titles, `modname`, 43 maps, none twice.
 - [ ] `Hedgefire.module` names them first among the archives of `[data:common:03]`, before `WW2\Maps`; `Credits.txt` names their makers.
-- [ ] `scripts/content.py pack|fetch|check`: one zip of the 43 archives and the 25 Stonewall files, its hash in `config/release.json` (`content`), fetched from the release `maps-1` where files are missing.
+- [ ] `scripts/content.py pack|fetch|check`: one zip of the 86 archives and the 25 Stonewall files, its hash in `config/content.json`, fetched from the release `maps-1` where files are missing.
 - [ ] In the game: the lobby lists them, and one of the eight, `6p_lyon` and `6p_trun_conversion` load.
 
 ### Task 9: The launcher finds the game
@@ -160,6 +160,6 @@ spec's section 9 names them) stops the publication and is reported. Everything e
 
 ### Task 20: 1.1.0
 
-- [ ] The raw game: 20 starts, a skirmish with each army on a stock map, Stonewall, a match between two copies, a campaign mission, the 43 maps. The release set is read; failures are mended if they are ours here, cards otherwise.
+- [ ] The raw game: 20 starts, a skirmish with each army on a stock map, Stonewall, a match between two copies, a campaign mission, the 86 maps. The release set is read; failures are mended if they are ours here, cards otherwise.
 - [ ] `release.py publish`; the draft's setup on the raw folder; publish; the public download compared; the old address offers 1.1.0 to the kept 1.0.0.
 - [ ] `local\play` is made; `Hedgefire-old` is deleted after its bundle is verified; cards, `docs/release.md`, the memory; this plan and the spec leave the tree once their content has its place.

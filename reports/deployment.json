@@ -1,9 +1,9 @@
 {
-  "deployed_at_utc": "20261227T111507898618Z",
+  "deployed_at_utc": "20261227T113857849198Z",
   "files": [
     {
       "path": "Hedgefire.module",
-      "sha256": "0179483b4b7dcfa51eb8533c228bb8d42b63f9f850754313d849f1f2cbf553ba"
+      "sha256": "4234ae49d844bfaaaf3479e1bd4798c4405457e2ae411940e4cd59f1df5458fe"
     },
     {
       "path": "HedgefireDLC1.module",
@@ -27,7 +27,7 @@
     },
     {
       "path": "Hedgefire/Credits.txt",
-      "sha256": "d2c0b4ab700ae501ddd7b50ddf13d6b1e9e0924aa492d2b30b3d1ed41b93ce59"
+      "sha256": "2ecb86437c1cf834eaecf811297a7a0c8c92d456e815b92381188d500d6daa35"
     },
     {
       "path": "Hedgefire/HedgefireMod.dll",
@@ -36228,6 +36228,350 @@
     {
       "path": "Hedgefire/Data/art/actions/weapons/splash_damage/wreck_smoke_light.action",
       "sha256": "aec931a46c774c9017afc43025a3549c958751a22a24538791d46ac4cb71a90e"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/2p_argentan_crossroads.sga",
+      "sha256": "99f3c7f2c8c216d1e77fcdb2d801f2ab1dca451df16199aedb62b94325e1d8a5"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/2p_bk_tournament_map_1.sga",
+      "sha256": "a5152a271c1876504d5f078b55dc77196d6d23a14ab88f66d398a1e77b3ff742"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/2p_d913_v098.sga",
+      "sha256": "7bb5241b9e3790f2d25e99793a0ee67b555758f1f8078f63649fb1fe026f6af2"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/2p_kurland_pocket.sga",
+      "sha256": "9906e494eb1b1e850415511a9b68cf9264a8b12255314f2aacb46eb3f0516b25"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/2p_vienna.sga",
+      "sha256": "5ce66ccdfcad791d1212ee7f9ab5698996763ae5004679f4246f4a0357ea1e1c"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/4p_autry.sga",
+      "sha256": "024839cfc75418bd92e1f1672290091aee855e9ad948320e74bf2f3c69a1cbad"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/4p_autry12.sga",
+      "sha256": "4635c9bf3ec82272ca06504fabaafaee77fb56f4d646298228836e3c5b761236"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/4p_autryrr.sga",
+      "sha256": "9869ff20fb278f9efa8059b4b5d4827322f6e04b7ed5c798d3951a2a2e0294a4"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/4p_battle_of_mahiljou.sga",
+      "sha256": "e93330570a79831f277ceb14719824c087dc6ef815f8ce7237dc25a940990cac"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/4p_beaumont.sga",
+      "sha256": "e38ab65ebed70e330330d518abfd655924e5a8709316ef2c89170b51c5e2fefb"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/4p_bizoryrr.sga",
+      "sha256": "0689487f624ca8cc6ff0a080199df1c45c5c11c0a56129d7dea72e5b89bef353"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/4p_bloody_gulch_v08.sga",
+      "sha256": "964eb4630952edfdb27abc0e9ef2495e27b40b450bfe0d6cb3b3f2d6f94dd6e5"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/4p_bocagetest.sga",
+      "sha256": "584a6957c9983b63de3528aa09ff19df522205d2a6d2db2027e5af921979e58d"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/4p_bretonneux.sga",
+      "sha256": "ce9921761bddf8c14f4bd9530e999e814d85452d74588ddbe976c03b920b3953"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/4p_crossfire.sga",
+      "sha256": "ca3c56d1ee18d5fce9384bf8e08b267571e014258241ab6a33cca8e6e2eb6a4d"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/4p_d913_v098.sga",
+      "sha256": "c34b56b85270ec4da3679cb7f60f91fb28efe600b63ef12aa24427fd2c5adde2"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/4p_dom_pavlova.sga",
+      "sha256": "898879bcf7dc2568ed252326954408a2d9c004840224fc1be46e1917c7bc95e9"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/4p_drekplaats.sga",
+      "sha256": "a73bc69702b9b02bd59b53af83281ce632f8e96f1e515dd2b27d450323079899"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/4p_d_day_plus_seven.sga",
+      "sha256": "f27ff70f69cb80b2e49b8a86e14aaa8c19df4fe32e0fe17168caf3c3d562f96e"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/4p_highvalley.sga",
+      "sha256": "f84b250cd8b22392299327c9778f9f210a80606abfb5936664b20a0aec649d5d"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/4p_hinderdam.sga",
+      "sha256": "6540470f8e6930d990783bfa7b9c57e8dcf694f5481fcf27f98523aeddac246f"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/4p_karachev.sga",
+      "sha256": "97fc2c8a334faa96b7013a00e9828326321b002945c8d3a0a24b04eaaacfac30"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/4p_le_paradis.sga",
+      "sha256": "0813bb675e9bc20b0396eade43fca836011194922959ffe563e98ac362e84539"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/4p_magnuszew_bridgehead.sga",
+      "sha256": "838fd4553c3af5cc18a7404678c511f01c06f946fa7a1a61bf38d236e060976f"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/4p_manor_hill.sga",
+      "sha256": "4caac99bf0b106ccc22f5f42ba86850c220e9f357aa00026645976e1b039fabb"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/4p_martainville.sga",
+      "sha256": "5e8d7f97ecb969b2757ae63165895687ca71d045deb7b98bb7d673347863aad5"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/4p_normandy.sga",
+      "sha256": "9e60001e5984e18f160948ec9d39a6f1766a2d9d28195964cb73314d3b051031"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/4p_roadtocaen.sga",
+      "sha256": "0abfc06c17fd202bb274aa61dff1f9f16c75f814451dfe183d9e6858a2509055"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/4p_saint_lo.sga",
+      "sha256": "5a2251dd4af37ce9c0187b35f6459ac48663461dd961c3e9d8d0689b1f532ccd"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/4p_stalingrad_railroad_station.sga",
+      "sha256": "2f58674b3f65676195aa18587c545a56f1036fcb738961f9510b56b6cb2ab3cd"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/4p_wolfheze_conversion.sga",
+      "sha256": "1b33ca43a21301223b6e5e1388fadd2ba00dd359728121b1a18afd3f83c83a0d"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_anapa.sga",
+      "sha256": "7da481b7e7f3a3aa378e769d475ed23ca9f6585caf18ab285497c889060b1cac"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_blazing_lowland.sga",
+      "sha256": "2f8971ab4e9ef8cfd27f1ff4b8a089cdf58ae813f06045b16939d3f620b4dada"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_blija.sga",
+      "sha256": "6ad49997a302db2aa9ec703c1370fb34c2166f4c4c72a66a315f163c5e48a39a"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_bloody_gulch_v08.sga",
+      "sha256": "6e16237c1368fd601fac70e2466300da1736a714388b6835dc49f30bd41a46eb"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_caen.sga",
+      "sha256": "688f36580fda8d0da49c8834057793d3603d11eb12683c2ce6e9e0dd189836f7"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_dubna.sga",
+      "sha256": "ab0d173db8da6f8aa41ce501a678291455827344d39c06acd87968501603ec14"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_gazala_beta1_45.sga",
+      "sha256": "a8df3ef520d689b457a9b21f393e8dfc77a9636619143104c6be807498c07e9b"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_gazala_rr.sga",
+      "sha256": "f1c21f178b0f613e5770baeebe94d84a5da2fbece38e5e82a3c8199daee4c905"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_gazala_v1_63.sga",
+      "sha256": "f20dd33b8f8f019e95a58c49f415d83a1042b04bc87a8b132947de9169626396"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_hedgerow_war.sga",
+      "sha256": "92a54478d6e36b213e60f760440d8317a6d888839532a224e10fab0b54933e7b"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_hill112.sga",
+      "sha256": "754d6e84878b363ae75609ecd5e39fdc9d5817fb1c25e85540d2fcdb86b8bad9"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_hurtgenwald.sga",
+      "sha256": "2955bdd3e3c286dbdc2d85815ddc4ae4a57594d14a977322b0d4948b19a398ba"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_kiev.sga",
+      "sha256": "b74245551389d0b5cb99d229743eb69fa8d2daded88608fad9b554ece5a37ee9"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_lafiere.sga",
+      "sha256": "b3ac3d6104bd71dca16702ae91c5bed877ef869b3b3cf84f8506e9a4de2d8d4d"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_la_chaudiere.sga",
+      "sha256": "62c07139d52cc4ddbc5fb9001b71f8fd7d9202163e5d933f3f9d60c95ebc6640"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_la_chaudiere_v1_31.sga",
+      "sha256": "d0c74497f13566e3ffa6f22f546fe30a83689ac164ff7902d9decbdea938db85"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_lyon.sga",
+      "sha256": "938618e3a1b69b540e4924581e389fa45a64b8ce089e9c2aa9b2847808178b26"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_mortain_conversion.sga",
+      "sha256": "f62a32f52ba447e79b960fee00e39b0ca7fee6b4b5a4b90ee9d3dac56f67b03b"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_operation_goodwood_6.sga",
+      "sha256": "145750dcf2a20e4f13aa44c0d3b1373c3e4d0b1d2588bb07db26b504e7628d1f"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_prokhorovka.sga",
+      "sha256": "cc543da6314317dbdbfab1ced6f1557b126330c48f946fdd34c26ac44ee6974c"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_refinery_conversion.sga",
+      "sha256": "e381aad53a76b1732f1d7ac7accd4615cb4b9570827b9aa0a910a422cb270df1"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_reversed_defence.sga",
+      "sha256": "b434f87c50ed4195831df1c7623154d4c35f14739cce229ae8340ee07bb72cf8"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_road_to_cherbourg_v2.sga",
+      "sha256": "8d09ea0b1ea2343a5932075e8935517afafca6b66fc35ea1e1448064adb3b651"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_seelow.sga",
+      "sha256": "9defdc984dd3efc31d1d1a95d05c34f68138bc7634132101ec8e4172cec0657f"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_st_hilaire2.sga",
+      "sha256": "43fce789fa50ba973aa4c3b96d78a7b15913f36e143e050e880461bd1ec825f8"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_tali_ihantala.sga",
+      "sha256": "e06b210434e3b163bde80f307f5060ae17d730c745bf8132b655866bc5a948b1"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_trainz_of.sga",
+      "sha256": "d6d59be32f6583d3cc789e15da4b650d46b6ed0b555e0132520c82c02fd82e3a"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_trun_conversion.sga",
+      "sha256": "51169f677d8d579417259256cfa83364c4fd5313c5c3461a2c380e6cd77da01d"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_trun_revised_mp.sga",
+      "sha256": "0b84b5661e297a226b15fc05c6e9c024088ee63d5567f4d1076e8937b473372e"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_valkenswaard_conversion.sga",
+      "sha256": "f228ded7d6e40886163d6eaf6cac634279fdf067d743b2036e5f524962e5c96b"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_valley_conflict.sga",
+      "sha256": "3553ae84e8d60032a72222d4e2c1c1f083e150d633bcf3882af61e4a7196a69a"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_veuleslesroses.sga",
+      "sha256": "d0dbe46d23125d7cafc0a02e16d657aeba715bde04d147f21f26f048e223c722"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_vierville_mp.sga",
+      "sha256": "8aba2f90fdadc210d80bb68611074498d846fc987d6a4397c86cdd4aaeec3c3c"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_villersbocage_conversion.sga",
+      "sha256": "8cd287b19f671ee53ee2f7b9cc3ef7e9d9d2acd6b0f5a28d86825a5785f5eb41"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_voronezh.sga",
+      "sha256": "8dab563567cdfb154153680242b75f3e8b4e6b34235d3c33b2e12b65942499c8"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_wolfheze_conversion.sga",
+      "sha256": "eea9519bc377056041fbcfb80193c5dfdf9ffa434874d772736d816ecce523d8"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/6p_zhytomyr.sga",
+      "sha256": "33bdd43dedb12d7b56f6c5bd0e6bbb70fc28948feb0afc5ffa70eaeafad03f0e"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/8p_berlin_1945.sga",
+      "sha256": "163fa4a3352ed7860db8d8f942c96430510ee290221923426dfd93b9d33bec89"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/8p_chambois_8.sga",
+      "sha256": "d7d44585a9c3fc68e98c581e087a99379981c18c54bfd6144cbc2d062efc2683"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/8p_drachenwald.sga",
+      "sha256": "2b26ea6e0b84f6a58e253a44d560d1a3e1fbfa8540b34eebf6013a22ff0e5756"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/8p_dust_and_stones.sga",
+      "sha256": "37d2d1391c69f2c18df9e693863bdea9eac8a54bf223897c4f620023644b44e1"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/8p_fields_of_engagement.sga",
+      "sha256": "8ba280f04e362953e4f6edba08d32ba748de53e48493c33c61704c4f666749d8"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/8p_gravesbridge2.sga",
+      "sha256": "25750c16c44112600c558f5dd5f017a64aa8bef848a32e9ba523a656977668ff"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/8p_halfaya_pass_b0_42.sga",
+      "sha256": "aba2a4d4a9b5941f39fd2e0fdffca9d527a7846c6bdee72ee998e1b651ee3135"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/8p_henschel_airfield.sga",
+      "sha256": "0744aec17e4c77860d85a679c2d6f3efb1b6ea3b85b4d93861ccec58a8baf59c"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/8p_hill_192_8.sga",
+      "sha256": "25b5bf69028f4993969d514b2a3758eb9a3db14a7875406834ad2337c4967337"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/8p_operation_goodwood_8.sga",
+      "sha256": "041fc16f3e670b90e617a75b37d2d76336a33b8198d467c042fd1ca36dd92794"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/8p_the_black_forest.sga",
+      "sha256": "cc773c71d3ed9a8c35014f7fba9a1b2bfcd17b40705ec3d95ae168c98f5d77e1"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/8p_the_hochwald_gap_2.sga",
+      "sha256": "f78edb5e0d8b364fca7d49fe3e87fde161bfb477dc2289c6baa3db398ae4ed3d"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/8p_the_rhine.sga",
+      "sha256": "e21bb7444e8b57313bfdd5a91cefbd3ef58c24dcf2c4c70e5819933f7360fa1b"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/8p_veuleslesroses.sga",
+      "sha256": "671f9045025842a6421260df1ac550692df91bf8ede9a8fbdd26732478e3837d"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/8p_veules_les_roses.sga",
+      "sha256": "a0d8f1e4c828182d0b3f8ad0a604174e1d9395bddee33fbd68f5ad39a99fa118"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/battle_of_halbe.sga",
+      "sha256": "ad4174fe9dc06eec49a1f5618a8fb3a012454b77990ef87d4ae265fcf9d33611"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/gambits_down.sga",
+      "sha256": "bff6549d80e8ce8a1e92a4e93eb8d76edfbb6240f96a11e5e7fbd1e971c538c3"
+    },
+    {
+      "path": "Hedgefire/Archives/Maps/vire_river_extended_8_player.sga",
+      "sha256": "6c26ef1a183e142d15134016c09ee33e7878a01443739582f4f198a0eab5ba29"
     }
   ],
   "retired": [],
