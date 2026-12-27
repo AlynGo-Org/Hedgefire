@@ -841,11 +841,11 @@ def lan(mode: str, check_deployment: bool = True, executable: Path = EXECUTABLE,
     if check_deployment:
         deployment_ok()
     now = datetime.now(timezone.utc)
-    run_id = now.strftime('%Y%m%dT%H%M%SZ') + f'-lan-{mode}' + (f'-{Path(lan_match.SCENES[scene]).name.replace("_", "-")}' if scene else '')
+    run_id = now.strftime('%Y%m%dT%H%M%SZ') + f'-lan-{mode}' + ('-other-release' if scene == 'other-release' else f'-{Path(lan_match.SCENES[scene]).name.replace("_", "-")}' if scene else '')
     run_dir = RUNS / run_id
     for folder in ('logs', 'screens'):
         (run_dir / folder).mkdir(parents=True)
-    with lan_match.MatchFiles(profile(), executable, lan_match.SCENES[scene]) as files:
+    with lan_match.MatchFiles(profile(), executable, scene) as files:
         result = lan_match.play(mode, files, run_dir, 'L' + now.strftime('%H%M%S'), SYNC_ERRORS, scene, sound)
     if scene == 'options' and result['passed']:
         result['checks'] += play_back(result, run_dir, executable)
@@ -943,6 +943,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument('--options', action='store_true',
                         help='with --lan: the host sets every option of Hedgefire\'s in the ordinary lobby, the two play the case lobby_options_match, and the '
                              'match is played back from the host\'s recording')
+    parser.add_argument('--other-release', action='store_true',
+                        help='with --lan: the guest has one script more than the host, as another release would have, and must be turned away')
     parser.add_argument('--map', default=None,
                         help=f'multiplayer scenario name (default: {DEFAULT_MAP}, or {TEAM_MAP} with --ally-race)')
     parser.add_argument('--race', choices=RACES, default='allies', help='race of the tester (default: %(default)s)')
@@ -979,10 +981,11 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         parser.error('--record goes with a case')
     if sum(choice is not None for choice in (args.case, args.boots, args.play, args.frontend_screens, args.lobby or None, args.lan)) != 1:
         parser.error('give exactly one of: a case, --boots N, --play SCENE, --frontend-screens SECONDS, --lobby, --lan MODE')
-    if (args.stonewall or args.options) and args.lan is None:
-        parser.error('--stonewall and --options go with --lan')
-    if args.stonewall and args.options:
-        parser.error('--stonewall and --options are two matches')
+    matches = [name for name, given in (('--stonewall', args.stonewall), ('--options', args.options), ('--other-release', args.other_release)) if given]
+    if matches and args.lan is None:
+        parser.error(f'{matches[0]} goes with --lan')
+    if len(matches) > 1:
+        parser.error(f"{' and '.join(matches)} are two matches")
     if args.boots is not None and args.boots < 1:
         parser.error('--boots needs at least one start')
     if (args.movies or args.mod) and args.frontend_screens is None:
@@ -1010,7 +1013,7 @@ def main() -> int:
         elif args.lobby:
             result = lobby(not args.no_deployment_check, executable=executable)
         elif args.lan is not None:
-            result = lan(args.lan, not args.no_deployment_check, executable=executable, scene='options' if args.options else args.stonewall, sound=args.sound)
+            result = lan(args.lan, not args.no_deployment_check, executable=executable, scene='options' if args.options else 'other-release' if args.other_release else args.stonewall, sound=args.sound)
         elif args.play is not None:
             result = play(args.play, map_name, args.race, args.enemy_race, not args.no_deployment_check, args.ally_race,
                           args.game_option, args.win_condition, executable=executable)

@@ -39,8 +39,8 @@ class MatchFilesTests(unittest.TestCase):
     def make_executable(command, check):
         Path(command[3]).write_bytes(b'copy of ' + Path(command[2]).read_bytes())
 
-    def files(self):
-        return lan_match.MatchFiles(self.profile, self.game / 'RelicCOH.exe')
+    def files(self, scene=None):
+        return lan_match.MatchFiles(self.profile, self.game / 'RelicCOH.exe', scene)
 
     def test_files_exist_only_during_the_run(self):
         with self.files() as files:
@@ -77,6 +77,11 @@ class MatchFilesTests(unittest.TestCase):
                 self.assertIn(b'"width", value = 1280', (own / 'configuration.lua').read_bytes())
         self.assertEqual((self.profile / 'configuration.lua').read_bytes(), CONFIGURATION)
 
+    def test_a_guest_of_another_release_alone_has_one_script_more(self):
+        with self.files('other-release') as files:
+            has = [(files.documents(name) / 'My Games/Company of Heroes/Hedgefire/Data/scar' / lan_match.OTHER_SCRIPT).is_file() for name in ('host', 'guest')]
+        self.assertEqual(has, [False, True])
+
     def test_the_documents_path_leaves_room_for_the_engine(self):
         # A data path longer than 260 characters overflows a buffer of the stock engine; the longest path below the
         # documents folder met so far has about 180.
@@ -90,6 +95,19 @@ class PortTests(unittest.TestCase):
         used |= {int(ports['HF_LAN_DIAL']) + number for ports in (lan_match.HOST, lan_match.GUEST) for number in range(7)}
         self.assertEqual(used & {6112, *range(6121, 6128)}, set())
         self.assertEqual(len(used), 2 * 2 + 2 * 7, 'no port has two uses')
+
+    def test_held_ports_are_left_for_the_next_hundred(self):
+        held = {20901, 20904, 21002}
+        with patch.object(lan_match, 'is_free', side_effect=lambda _kind, _address, port: port not in held):
+            moved = lan_match.on_free_ports([lan_match.HOST, lan_match.GUEST])
+        self.assertEqual([(own['HF_LAN_PC'], own['HF_LAN_UDP'], own['HF_LAN_LISTEN'], own['HF_LAN_DIAL']) for own in moved],
+                         [('1', '21101', '21102', '21110'), ('2', '21103', '21104', '21120')])
+        with patch.object(lan_match, 'is_free', return_value=False), self.assertRaisesRegex(RuntimeError, 'held by another program'):
+            lan_match.on_free_ports([lan_match.HOST])
+
+    def test_no_later_hundred_reaches_a_players_port(self):
+        self.assertLess(int(lan_match.GUEST['HF_LAN_DIAL']) + 100 * lan_match.PORT_BLOCKS + 7, 65536)
+        self.assertGreater(int(lan_match.HOST['HF_LAN_UDP']), 6127)
 
     def test_the_plain_match_has_two_pcs_on_one_network_and_no_tunnel(self):
         copies = [Mock(name='host'), Mock(name='guest')]
@@ -287,6 +305,35 @@ class OptionsTests(unittest.TestCase):
     def test_a_host_that_does_not_close_has_no_whole_recording(self):
         with self.assertRaisesRegex(lan_match.Failed, 'did not close'):
             self.played(['done|1'], ['done|1'], ends=False)
+
+
+class OtherReleaseTests(unittest.TestCase):
+    """--other-release passes only when the two games have different fingerprints and the guest is not in."""
+
+    @staticmethod
+    def line(fingerprint):
+        return f'03:06:25.14   CRC & Version Info : 0000025c:{fingerprint}:ec3c9e0d hedgefire:604:hedgefire\\hedgefiremod.dll 1'
+
+    def judged(self, host, guest):
+        copies = [SceneTests.copy('host', []), SceneTests.copy('guest', [])]
+        for copy, text in zip(copies, (host, guest), strict=True):
+            copy.log = lambda _kind='warnings', text=text: text
+        match = lan_match.Match(copies, 'other-release')
+        with patch.object(lan_match.time, 'sleep'), patch.object(lan_match, 'print', create=True), patch.object(match, 'host_a_game'), \
+             patch.object(match, 'pause'), patch.object(lan_match, 'JOIN_SECONDS', 0.05):
+            match.turn_away()
+        return [check['ok'] for check in match.checks]
+
+    def test_another_fingerprint_and_nobody_in_passes(self):
+        self.assertEqual(self.judged(self.line('8c4a5224'), self.line('75a2d121')), [True, True])
+
+    def test_a_guest_who_gets_in_fails(self):
+        joined = 'Client accepted Peer 1 name=Trader routes = WINaddr:127.0.0.2:20901;'
+        self.assertEqual(self.judged(self.line('b3f49f94'), self.line('b3f49f94') + '\n' + joined), [False, False])
+
+    def test_a_guest_who_is_out_for_another_reason_fails(self):
+        self.assertEqual(self.judged(self.line('b3f49f94'), self.line('b3f49f94')), [False, True])
+        self.assertEqual(self.judged(self.line('b3f49f94'), 'the game never came so far'), [False, True])
 
 
 if __name__ == '__main__':

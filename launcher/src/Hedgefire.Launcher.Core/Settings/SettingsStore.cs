@@ -33,8 +33,7 @@ public sealed class SettingsStore
         FilePath = Path.Combine(directory, "settings.json");
     }
 
-    public static string DefaultDirectory =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "AlynGame", "Hedgefire");
+    public static string DefaultDirectory => LauncherPaths.SettingsDirectory;
 
     public string FilePath { get; }
 

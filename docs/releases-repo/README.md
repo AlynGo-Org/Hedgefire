@@ -25,10 +25,13 @@ This repository holds the releases only: the installer and the update packages.
 
 The launcher checks for updates each time it starts. When one is available, the bottom bar shows
 it with an **Update** button; Play keeps working with the version you have until you update.
+Friends need the same version: a LAN game of another one does not show in the list.
 
 ## Uninstall
 
-Remove **Hedgefire** in Windows Settings, Apps. The mod files stay in the game folder (the
+Remove **Hedgefire** in Windows Settings, Apps. The launcher puts the game's own `RelicCOH.exe`
+back. If the game was running, or its folder is protected, do that by hand: delete `RelicCOH.exe`
+and rename `RelicCOH.exe.original` to `RelicCOH.exe`. The mod files stay in the game folder (the
 `Hedgefire` folder and the five `Hedgefire*.module` files); delete them to remove the mod
 completely.
 

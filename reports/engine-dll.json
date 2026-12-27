@@ -1,9 +1,10 @@
 {
   "stock_sha256": "ccd48859a1d8167d6a0e0f7f4d27b3218e36ae7629808f36d04f829651854436",
   "output": "Hedgefire/HedgefireMod.dll",
-  "output_sha256": "241ba9642dfbd043444449e81130e1264d7258130b1a70694888d8dd032c4c2a",
+  "output_sha256": "3017de83c4ab88ee5eae57c4825b7f49419519e51273350c688743a331d76d1f",
   "output_bytes": 7123968,
-  "version": 15,
+  "version": 16,
+  "stamp": "faedd334",
   "section_va": "0x10665000",
   "data_section_va": "0x10667000",
   "relocations": 227084,
@@ -31,6 +32,7 @@
     "name_swwv": "0x10667410",
     "name_swxi": "0x106674EC",
     "options": "0x10667000",
+    "own_scripts": "0x10667A0C",
     "retreat_chosen": "0x1066797C",
     "retreat_count": "0x10667574",
     "retreat_owner": "0x10667578",
@@ -521,6 +523,13 @@
       "bytes": 169,
       "anchor": 6,
       "register": "ebx"
+    },
+    {
+      "name": "module_fingerprint",
+      "va": "0x10666860",
+      "bytes": 13,
+      "anchor": null,
+      "register": null
     }
   ],
   "sites": [
@@ -691,6 +700,12 @@
       "branch": "call",
       "to": "level_sign",
       "purpose": "the number beside a squad's or a vehicle's sign (0x10156F30), where it reads the level: for one of Stonewall's, the picture of that level is shown in a widget of Hedgefire's screens and the function goes on as without a number; for every other, that widget is hidden and the function goes on as ever"
+    },
+    {
+      "va": "0x1035746E",
+      "branch": "call",
+      "to": "module_fingerprint",
+      "purpose": "the module's fingerprint (0x10357430), right after its checksum: the stamp of this very build goes into it"
     }
   ],
   "pointer_sites": [
@@ -698,6 +713,11 @@
       "va": "0x104ADD84",
       "to": "retreat_command",
       "purpose": "SquadStateRetreat's command filter, vtable 0x104ADD74 slot +0x10: the stock one (mov al, 1; ret 8) swallows every command while a squad retreats; retreat_command lets a new retreat order through (docs/smart-retreat.md). The slot carries a relocation, so the new pointer is rebased with the image"
+    },
+    {
+      "va": "0x10353EC0",
+      "to": "own_scripts",
+      "purpose": "the search for scenarios' scripts in the module's fingerprint (push L\"data:Scenarios\\\\*.scar\"): the mod's own maps alone"
     }
   ],
   "disp_sites": [
@@ -824,6 +844,11 @@
       "va": "0x101D5DDE",
       "bytes": "83F803740240C333C0C3",
       "purpose": "the same of the third kind"
+    },
+    {
+      "va": "0x10353DA8",
+      "bytes": "909090909090",
+      "purpose": "the module's fingerprint (0x10353CD0): the scripts are part of it always, not only with -archiveOnly on the command line"
     }
   ]
 }

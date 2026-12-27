@@ -243,6 +243,10 @@ Since 2026-12-25 it carries `Hedgefire\HedgefireNet.dll` too, the link layer for
   bottom bar shows `Update 1.1.0 available` and an Update button; Play keeps working with the
   installed version. Update downloads with progress, applies, restarts the launcher, and syncs.
 - Offline: everything except the update check works; the bar says the check failed.
+- Removal: while Windows removes the launcher it puts the player's own `RelicCOH.exe` back, from the copy kept beside it (owner, 2026-12-27; `Core/Payload/ExecutableRestorer.cs`,
+  from Velopack's uninstall hook, without a window). Only where Hedgefire's build (2.604.0.199) still stands in its place and the kept file is an accepted game build; a running game,
+  a protected folder or a missing one stops nothing, and the log says what was found. The mod's own files stay.
+- The settings and data folders go with the package's name (`Core/LauncherPaths.cs`), so that a test package never touches the player's.
 - What's new: the release builder puts `release-notes.md` into the package; the launcher shows the
   installed version's notes, and the update's notes (from the feed) when one is offered.
 

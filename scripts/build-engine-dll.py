@@ -11,7 +11,8 @@ scripts/templates/press-ability.asm); whose crews' picked-up weapons go to their
 (docs/squad-weapons.md; scripts/templates/crew-weapons.asm); and whose map shows the experience a kill
 earns also once the commander tree is complete (docs/company-commanders.md); and whose units speak with the voice of their
 own army, whoever's they are (docs/unit-voices.md; scripts/templates/unit-voices.asm); and whose units' levels have a picture each in Stonewall
-(docs/stonewall.md; scripts/templates/level-sign.asm). Sites and templates: config/engine-patch.json.
+(docs/stonewall.md; scripts/templates/level-sign.asm); and whose fingerprint, by which a host knows a guest's release, holds the scripts and the
+module's own build (docs/release.md; scripts/templates/own-release.asm). Sites and templates: config/engine-patch.json.
 
 The templates' routines are assembled into a new code section (.hfcave), each at its own offset;
 each code site branches to its routine, and each pointer site (a vtable slot) points at its
@@ -41,6 +42,10 @@ GAME = KIT.parent
 CONFIG = KIT / 'config/engine-patch.json'
 SOURCE = KIT / 'workspace'
 REPORT = KIT / 'reports/engine-dll.json'
+
+
+# Stands in the code for the stamp of the build until the file is whole.
+STAMP = struct.pack('<I', 0xC0DEC0DE)
 
 
 def fourcc(text: str) -> int:
@@ -157,6 +162,16 @@ def sign_data(at: int, spec: dict) -> tuple[bytes, dict]:
     return data, symbols
 
 
+def stamp(data: bytearray) -> str:
+    """Write four bytes of the file's own SHA-256 into it in place of STAMP, so that no two builds have the same; returns them in hex."""
+    if data.count(STAMP) != 1:
+        raise ValueError(f'the place for the stamp of the build is there {data.count(STAMP)} times')
+    own = bytes.fromhex(sha256(bytes(data)))[:4]
+    at = data.index(STAMP)
+    data[at:at + 4] = own
+    return own.hex()
+
+
 def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
     """The patched module and its report. Raises ValueError on any unexpected input."""
     if sha256(stock) != config['stock']['sha256']:
@@ -189,12 +204,15 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
     sign, sign_symbols = sign_data(data_va + len(content), config['level_sign'])
     content += sign
     symbols.update(sign_symbols)
+    content += bytes(align(len(content), 2) - len(content))
+    symbols['own_scripts'] = data_va + len(content)
+    content += (config['own_scripts'] + '\0').encode('utf-16-le')
     if len(content) > data_size:
         raise ValueError(f'the data ({len(content)} bytes) does not fit its section ({data_size:#x})')
     template = '\n'.join((KIT / path).read_text(encoding='ascii') for path in config['templates'])
     imports = {name: int(slot, 16) for name, slot in config['imports'].items()}
     code, placed = assemble(routines(template), cave, cave_size, {**imports, **symbols},
-                            {'retreat_capacity': config['retreat']['capacity'], 'level_added': config['level_sign']['added'], **{f"default_{option['id'].lower()}": option['default'] for option in options['stonewall']}})
+                            {'retreat_capacity': config['retreat']['capacity'], 'level_added': config['level_sign']['added'], 'module_stamp': int.from_bytes(STAMP, 'little'), **{f"default_{option['id'].lower()}": option['default'] for option in options['stonewall']}})
     addresses = {routine['name']: int(routine['va'], 16) for routine in placed}
     relocations, relocation_count = relocation_table(pe, [data_rva + offset for offset in pointers])
 
@@ -214,10 +232,10 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
             raise ValueError(f'0x{va:08X}: the branch is longer than the replaced bytes')
         image.put(va, old, jump + NOP * (len(old) - len(jump)))
 
-    # Each pointer site (a vtable slot) points at its routine. Unlike the code sites it must carry a
-    # relocation, so that the loader rebases the new pointer with the image as it did the stock one.
+    # Each pointer site (a vtable slot, or an address in an instruction) points at its routine or data. Unlike the code
+    # sites it must carry a relocation, so that the loader rebases the new pointer with the image as it did the stock one.
     for site in config.get('pointer_sites', []):
-        image.put_address(int(site['va'], 16), int(site['stock'], 16), addresses[site['to']])
+        image.put_address(int(site['va'], 16), int(site['stock'], 16), {**symbols, **addresses}[site['to']])
 
     # Each displacement site reads the moved option table: its relocated address field points at the
     # same field of the table in the data section.
@@ -241,10 +259,11 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
             raise ValueError(f"{site['va']}: {len(new)} bytes in place of {len(old)}")
         image.put(int(site['va'], 16), old, new)
 
+    own = stamp(image.data)
     output = image.finish()
     report = {
         'stock_sha256': config['stock']['sha256'], 'output': config['output'], 'output_sha256': sha256(output),
-        'output_bytes': len(output), 'version': config['version'], 'section_va': f'0x{cave:08X}',
+        'output_bytes': len(output), 'version': config['version'], 'stamp': own, 'section_va': f'0x{cave:08X}',
         'data_section_va': f'0x{data_va:08X}', 'relocations': relocation_count,
         'symbols': {name: f'0x{va:08X}' for name, va in sorted(symbols.items())},
         'options': summary['options'], 'routines': placed,

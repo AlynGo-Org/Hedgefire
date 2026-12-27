@@ -152,7 +152,8 @@ class EngineBuildTests(unittest.TestCase):
             va = int(site['va'], 16)
             self.assertIn(va, relocated, f"{site['va']}: the loader must rebase the pointer with the image")
             at = self.offset(va)
-            self.assertEqual(struct.unpack('<I', self.output[at:at + 4])[0], int(self.routines[site['to']]['va'], 16), site['va'])
+            target = int(self.routines[site['to']]['va'], 16) if site['to'] in self.routines else self.symbols[site['to']]
+            self.assertEqual(struct.unpack('<I', self.output[at:at + 4])[0], target, site['va'])
 
     def test_refuses_an_unexpected_pointer(self):
         config = json.loads(json.dumps(CONFIG))
@@ -501,6 +502,45 @@ class EngineBuildTests(unittest.TestCase):
     def test_a_picture_without_room_for_the_level_is_refused(self):
         with self.assertRaises(ValueError):
             build_engine_dll.sign_data(0x10700000, {'picture': 'ingame\\stonewall\\level', 'art': 'stonewall_level', 'squad': 's', 'vehicle': 'v'})
+
+    # Who may join whom (docs/release.md) -------------------------------------------------------------
+
+    def text(self, data, va):
+        """The wide string at a virtual address."""
+        at = self.offset(va)
+        end = at + next(i for i in range(0, 400, 2) if data[at + i:at + i + 2] == b'\0\0')
+        return data[at:end].decode('utf-16-le')
+
+    def test_the_fingerprint_holds_the_scripts_always(self):
+        # The stock module asks for -archiveOnly before it adds the scripts to the checksum; the jump over them is gone.
+        self.assertEqual(self.stock[self.offset(0x1049ADFC):self.offset(0x1049ADFC) + 12], b'archiveOnly\0')
+        self.assertEqual(self.output[self.offset(0x10353DA6):self.offset(0x10353DA6) + 8], b'\x84\xC0' + b'\x90' * 6, 'test al, al, and on into the scripts')
+        # What it then searches for, folders below included (push 1): every script of data:Scar, and of the scenarios the mod's own.
+        self.assertEqual(self.output[self.offset(0x103539C3):self.offset(0x103539C3) + 2], b'\x6A\x01')
+        self.assertEqual([self.output[self.offset(va)] for va in (0x10353E1C, 0x10353EBF)], [0x68, 0x68], 'push a string')
+        searches = [struct.unpack_from('<I', self.output, self.offset(va + 1))[0] for va in (0x10353E1C, 0x10353EBF)]
+        self.assertEqual([self.text(self.output, va) for va in searches], ['data:Scar\\*.scar', CONFIG['own_scripts']])
+        self.assertEqual(self.text(self.stock, 0x1049AE58), 'data:Scenarios\\*.scar')
+        self.assertIn(0x10353EC0, self.relocated)
+        maps = sorted(path.relative_to(KIT / 'workspace/Hedgefire/Data').parent.as_posix() for path in (KIT / 'workspace/Hedgefire/Data/scenarios').rglob('*.scar'))
+        folder = CONFIG['own_scripts'].removeprefix('data:').rpartition('\\')[0].replace('\\', '/').lower()
+        self.assertTrue(maps and all(one.lower().startswith(folder) for one in maps), maps)
+
+    def test_the_fingerprint_holds_the_module_itself(self):
+        code = self.routine_bytes('module_fingerprint')
+        self.assertEqual(code, b'\x89\xC6\x81\xF6' + bytes.fromhex(self.report['stamp']) + bytes.fromhex('8D4C2408C3'), 'mov esi, eax | xor esi, the stamp | lea ecx, [esp + 8] | ret')
+        self.assertEqual(self.output.count(build_engine_dll.STAMP), 0)
+        self.assertEqual(self.stock[self.offset(0x10357486):self.offset(0x10357486) + 2], bytes.fromhex('8BC6'), 'the function gives back esi')
+
+    def test_another_build_has_another_stamp(self):
+        config = json.loads(json.dumps(CONFIG))
+        config['retreat']['capacity'] += 1
+        _, other = build_engine_dll.build(self.stock, config)
+        self.assertNotEqual(other['stamp'], self.report['stamp'])
+
+    def test_a_file_without_a_place_for_the_stamp_is_refused(self):
+        with self.assertRaisesRegex(ValueError, '0 times'):
+            build_engine_dll.stamp(bytearray(b'no place'))
 
     def test_deterministic(self):
         again, _ = build_engine_dll.build(self.stock, CONFIG)

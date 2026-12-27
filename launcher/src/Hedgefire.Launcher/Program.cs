@@ -2,6 +2,8 @@ using System.Globalization;
 using Avalonia;
 using Hedgefire.Launcher.Core;
 using Hedgefire.Launcher.Core.Headless;
+using Hedgefire.Launcher.Core.Payload;
+using Hedgefire.Launcher.Core.Settings;
 using Hedgefire.Launcher.Core.Updates;
 using Serilog;
 using Serilog.Events;
@@ -17,15 +19,14 @@ internal static class Program
     public static int Main(string[] args)
     {
         // First, as Velopack requires: its install, update and uninstall hooks run here and exit.
-        VelopackApp.Build().Run();
-        Log.Logger = new LoggerConfiguration()
-            .MinimumLevel.Information()
-            .WriteTo.File(
-                Path.Combine(LauncherPaths.LogDirectory, "launcher-.log"),
-                rollingInterval: RollingInterval.Day,
-                retainedFileCountLimit: RetainedLogFiles,
-                formatProvider: CultureInfo.InvariantCulture)
-            .CreateLogger();
+        var velopack = VelopackApp.Build();
+        if (OperatingSystem.IsWindows())
+        {
+            velopack.OnBeforeUninstallFastCallback(_ => PutTheGamesExecutableBack());
+        }
+
+        velopack.Run();
+        StartLog();
         try
         {
             Log.Information("Hedgefire launcher {Version} started", typeof(Program).Assembly.GetName().Version);
@@ -53,6 +54,24 @@ internal static class Program
             Log.CloseAndFlush();
         }
     }
+
+    /// <summary>Runs while Windows removes the launcher: 30 seconds at most, without a window (Velopack ends the process afterwards).</summary>
+    private static void PutTheGamesExecutableBack()
+    {
+        StartLog();
+        var result = ExecutableRestorer.Restore(new SettingsStore(SettingsStore.DefaultDirectory).Load().GameRoot);
+        Log.Information("The launcher is being removed; the game's executable: {Outcome}, {Detail}", result.Outcome, result.Detail);
+        Log.CloseAndFlush();
+    }
+
+    private static void StartLog() => Log.Logger = new LoggerConfiguration()
+        .MinimumLevel.Information()
+        .WriteTo.File(
+            Path.Combine(LauncherPaths.LogDirectory, "launcher-.log"),
+            rollingInterval: RollingInterval.Day,
+            retainedFileCountLimit: RetainedLogFiles,
+            formatProvider: CultureInfo.InvariantCulture)
+        .CreateLogger();
 
     public static AppBuilder BuildAvaloniaApp() =>
         AppBuilder.Configure<App>().UsePlatformDetect().WithInterFont().LogToTrace();

@@ -9,7 +9,10 @@ installs 0.0.1 silently and drives the installed launcher headless:
 2. with 0.0.2 served, update applies the delta; sync then matches 0.0.2;
 3. after uninstalling and reinstalling 0.0.1, with 0.0.3 served (two versions ahead), update
    falls back to the full package; sync then matches 0.0.3;
-4. uninstall leaves no install folder and no new shortcut.
+4. uninstall puts the game's own executable back and leaves no install folder and no new shortcut.
+
+The test's package has data folders of its own (Hedgefire.E2E, Core/LauncherPaths.cs); the player's launcher and its settings are
+never touched.
 
 Needs a clean, committed tree (release.py's preconditions) and about ten minutes. Not part of the
 fast suite. The result goes to releases/e2e-<stamp>/result.json.
@@ -40,6 +43,7 @@ PACKAGE = 'AlynGame.Hedgefire.E2E'
 VERSIONS = ('0.0.1-e2e', '0.0.2-e2e', '0.0.3-e2e')
 INSTALL = Path(os.environ['LOCALAPPDATA']) / PACKAGE
 MARKER = Path('Hedgefire') / 'Data' / 'e2e-release.txt'
+DATA = [Path(os.environ[folder]) / 'AlynGame' / 'Hedgefire.E2E' for folder in ('APPDATA', 'LOCALAPPDATA')]  # the test launcher's settings; its logs and hashes
 
 _SPEC = importlib.util.spec_from_file_location('release', Path(__file__).with_name('release.py'))
 release = importlib.util.module_from_spec(_SPEC)
@@ -89,9 +93,18 @@ def shortcuts() -> set[str]:
     return {str(path) for folder in (Path(buffer.value), start) for path in folder.glob('Hedgefire*.lnk')}
 
 
+def stock_executable() -> Path:
+    """The game's own file: on the development PC Hedgefire's build stands in its place, and it is kept beside it."""
+    kept = GAME / 'RelicCOH.exe.original'
+    return kept if kept.is_file() else GAME / 'RelicCOH.exe'
+
+
 def fake_game(root: Path) -> Path:
+    """A game folder as the launcher needs it, which the test launcher's settings name."""
     root.mkdir(parents=True)
-    shutil.copyfile(GAME / 'RelicCOH.exe', root / 'RelicCOH.exe')
+    shutil.copyfile(stock_executable(), root / 'RelicCOH.exe')
+    DATA[0].mkdir(parents=True, exist_ok=True)
+    (DATA[0] / 'settings.json').write_text(json.dumps({'game_root': str(root)}), encoding='utf-8')
     (root / 'RelicCoH.module').write_text('[global]\n', encoding='ascii')
     (root / 'WW2' / 'Archives').mkdir(parents=True)
     (root / 'WW2' / 'Archives' / 'WW2Data.sga').write_bytes(b'')
@@ -140,6 +153,11 @@ def install(setup: Path) -> None:
     subprocess.run([str(setup), '--silent'], capture_output=True, timeout=600, check=True)
     if not wait_for(lambda: (INSTALL / 'current' / 'Hedgefire.exe').is_file(), 60):
         raise RuntimeError('The silent install left no launcher.')
+
+
+def own_executable(game: Path) -> bool:
+    """Whether the folder has the game's own executable again and no copy of it."""
+    return (game / 'RelicCOH.exe').read_bytes() == stock_executable().read_bytes() and not (game / 'RelicCOH.exe.original').exists()
 
 
 def uninstall() -> None:
@@ -207,7 +225,9 @@ def main() -> int:
                 check('sync 0.0.2', code == 0 and report.get('status') == 'ok', report)
                 check('game folder matches 0.0.2', not matches_manifest(game), matches_manifest(game))
             else:
+                check("Hedgefire's executable is in place, the game's own kept", not own_executable(game) and (game / 'RelicCOH.exe.original').is_file())
                 uninstall()
+                check("uninstalled: the game's own executable is back", own_executable(game))
                 install(setups[VERSIONS[0]])
                 check('reinstalled 0.0.1', installed_version() == VERSIONS[0], installed_version())
                 feed.requests.clear()
@@ -227,6 +247,8 @@ def main() -> int:
         uninstall()
         feed.server.shutdown()
         check('uninstalled: no install folder', not INSTALL.exists())
+        for folder in DATA:
+            shutil.rmtree(folder, ignore_errors=True)
         check('uninstalled: no new shortcut', shortcuts() == shortcuts_before, sorted(shortcuts() - shortcuts_before))
     result = {'run': f'e2e-{stamp}', 'passed': check.passed, 'checks': check.lines}
     (work / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')

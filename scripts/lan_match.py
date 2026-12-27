@@ -11,6 +11,8 @@ with --stonewall lobby they only change sides in the lobby, for pictures of both
 With --options the host sets every option of Hedgefire's in the ordinary lobby, and the two play the case lobby_options_match; the host's recording of it is
 kept, and run-runtime-test.py plays it back.
 
+With --other-release the guest has one script more than the host, as a release of another day would, and must be turned away.
+
 Each copy has ports and a documents folder of its own from a test-only library (tests/net/shim.c), which stands first in
 the imports of a copy of the deployed executable; Hedgefire's own files are the deployed ones. The lobby is driven by
 clicks and characters posted into the two windows, never by the mouse or the keyboard, and each step waits for the game's
@@ -52,6 +54,7 @@ RUNTIME = KIT / 'tests' / 'runtime'
 HOST = {'HF_LAN_PC': '1', 'HF_LAN_UDP': '20901', 'HF_LAN_LISTEN': '20902', 'HF_LAN_DIAL': '20910'}
 GUEST = {'HF_LAN_PC': '2', 'HF_LAN_UDP': '20903', 'HF_LAN_LISTEN': '20904', 'HF_LAN_DIAL': '20920'}
 ON_A_NETWORK = [HOST, GUEST | {'HF_LAN_UDP': HOST['HF_LAN_UDP']}]
+PORT_BLOCKS = 6  # how many hundreds of ports are tried, from these on
 ONE_WAY, JITTER = 0.071, 0.01  # RustDesk's tunnel through the owner's server, measured on 2026-12-25: 142 ms there and back
 
 ARGUMENTS = ['-mod', 'Hedgefire', '-dev', '-window', '-nomovies', '-forceactive', '-nosound', '-multiple_instances', '-hedgefire_speed', '1']
@@ -91,7 +94,11 @@ PLAY_SECONDS, CUT_SECONDS, AFTER_SECONDS = 60, 20, 30
 PLAIN_SECONDS = 30
 STONEWALL = ('whole', 'leave', 'lobby')  # the runner's --stonewall
 # What the two play, under tests/runtime: nothing but the clock, one of Stonewall's, or that of --options.
-SCENES = {None: 'lan/pace', 'whole': 'lan/stonewall', 'leave': 'lan/stonewall_leave', 'lobby': 'lan/stonewall', 'options': 'cases/lobby_options_match'}
+SCENES = {None: 'lan/pace', 'whole': 'lan/stonewall', 'leave': 'lan/stonewall_leave', 'lobby': 'lan/stonewall', 'options': 'cases/lobby_options_match', 'other-release': 'lan/pace'}
+OTHER_SCRIPT = 'hedgefire_of_another_release.scar'  # --other-release: what the guest alone has in his own Data\scar, which the game reads with the mod's
+JOIN_SECONDS = 45  # how long that guest keeps trying
+# What a game tells the others of its release (docs/release.md, "Who may join whom"), as it writes it at its start.
+FINGERPRINT = r'CRC & Version Info : \w+:(\w+):'
 SCENE_SECONDS = 1500                # the longest the Stonewall scene may take
 LEAVE_SECONDS = 420                 # and what follows the end of the guest's game: the engine waits 180 s for him (game-options.md)
 OPTIONS_SECONDS, CLOSE_SECONDS = 600, 60  # the longest the case of --options may take, and its host's game to close by itself after it
@@ -104,21 +111,23 @@ class Failed(RuntimeError):
     """A step of the match that did not come about."""
 
 
-def wait_for_ports(settings: list[dict[str, str]], seconds: float = 60) -> None:
-    """Until the copies' own ports are free: a copy of the run before can hold them for a while after its end, and the next
-    guest then hears nothing (2026-12-26)."""
-    end = time.monotonic() + seconds
-    for own in settings:
-        for kind, name in ((socket.SOCK_DGRAM, 'HF_LAN_UDP'), (socket.SOCK_STREAM, 'HF_LAN_LISTEN')):
-            place = (f'127.0.0.{1 + int(own["HF_LAN_PC"])}' if name == 'HF_LAN_UDP' else '', int(own[name]))
-            while True:
-                with socket.socket(socket.AF_INET, kind) as trial, contextlib.suppress(OSError):
-                    trial.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
-                    trial.bind(place)
-                    break
-                if time.monotonic() > end:
-                    raise RuntimeError(f'port {place[1]} of the LAN test is still held by another program')
-                time.sleep(1)
+def is_free(kind: socket.SocketKind, address: str, port: int) -> bool:
+    with socket.socket(socket.AF_INET, kind) as trial, contextlib.suppress(OSError):
+        trial.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        trial.bind((address, port))
+        return True
+    return False
+
+
+def on_free_ports(settings: list[dict[str, str]]) -> list[dict[str, str]]:
+    """The copies' settings on ports that nobody holds. A game that was closed can keep its own for a while, and the next guest then hears nothing
+    (2026-12-26); once Windows never let go of a dead one (2026-12-27). So the next hundred is taken when one of these is held."""
+    for step in range(0, 100 * PORT_BLOCKS, 100):
+        moved = [own | {name: str(int(own[name]) + step) for name in ('HF_LAN_UDP', 'HF_LAN_LISTEN', 'HF_LAN_DIAL')} for own in settings]
+        if all(is_free(socket.SOCK_DGRAM, f'127.0.0.{1 + int(own["HF_LAN_PC"])}', int(own['HF_LAN_UDP'])) and is_free(socket.SOCK_STREAM, '', int(own['HF_LAN_LISTEN']))
+               for own in moved):
+            return moved
+    raise RuntimeError(f'every port of the LAN test from {settings[0]["HF_LAN_UDP"]} on is held by another program')
 
 
 def refuse_foreign(path: Path, first_line: str | None = None) -> None:
@@ -132,7 +141,7 @@ class MatchFiles:
     executable, the shim and the harness's bootstrap; in the user's temporary folder a documents folder per copy. The paths
     there are short: a data path longer than 260 characters overflows a buffer of the stock engine."""
 
-    def __init__(self, profile: Path, executable: Path, scene: str = SCENES[None]):
+    def __init__(self, profile: Path, executable: Path, scene: str | None = None):
         self.profile, self.executable, self.scene = profile, executable, scene
         self.bootstrap = GAME / 'localexec.lua'
         self.own = [GAME / LAN_TEST_EXECUTABLE, GAME / SHIM]
@@ -152,6 +161,9 @@ class MatchFiles:
             subprocess.run([ENGINE_PYTHON, KIT / 'scripts' / 'lan_test_executable.py', self.executable, self.own[0], SHIM, SHIM_SYMBOL, *card], check=True)
             for name in ('host', 'guest'):
                 self.prepare_documents(self.documents(name) / 'My Games' / 'Company of Heroes')
+            if self.scene == 'other-release':
+                other = self.documents('guest') / 'My Games' / 'Company of Heroes' / 'Hedgefire' / 'Data' / 'scar' / OTHER_SCRIPT
+                other.write_text('-- A script that the host does not have (scripts/lan_match.py, --other-release).\n', encoding='utf-8')
         except BaseException:
             self.remove()
             raise
@@ -177,7 +189,7 @@ class MatchFiles:
         scar = target / 'Hedgefire' / 'Data' / 'scar' / 'hedgefire_runtime'
         scar.mkdir(parents=True)
         shutil.copy2(RUNTIME / 'harness.scar', scar / 'harness.scar')
-        shutil.copy2(RUNTIME / f'{self.scene}.scar', scar / 'case.scar')
+        shutil.copy2(RUNTIME / f'{SCENES[self.scene]}.scar', scar / 'case.scar')
 
 
 def scene_line(token: str) -> re.Pattern[str]:
@@ -320,8 +332,8 @@ class Match:
 
     # The way into the match ------------------------------------------------------------------
 
-    def meet(self) -> str:
-        """Both to the LAN list, the host makes a game, the guest joins it. Returns the address the guest joined at."""
+    def host_a_game(self) -> None:
+        """Both to the LAN list, and the host makes a game."""
         for copy in self.copies:
             self.until(copy, MENU_READY, 300)
         self.pause(10)
@@ -346,11 +358,15 @@ class Match:
         self.step('the host made a game')
         self.pause(6)
 
-        def join() -> None:
-            self.guest.click(FIRST_GAME)
-            self.pause(1.5)
-            self.guest.click(FORWARD)
-        address = self.until(self.guest, JOINED, 60, join)[1]
+    def ask_to_join(self) -> None:
+        self.guest.click(FIRST_GAME)
+        self.pause(1.5)
+        self.guest.click(FORWARD)
+
+    def meet(self) -> str:
+        """The host makes a game and the guest joins it. Returns the address the guest joined at."""
+        self.host_a_game()
+        address = self.until(self.guest, JOINED, 60, self.ask_to_join)[1]
         self.step(f'the guest joined at {address}')
         self.pause(6)
         if self.stonewall:
@@ -362,6 +378,19 @@ class Match:
         if self.scene == 'options':
             self.choose_options()
         return address
+
+    def turn_away(self) -> None:
+        """The guest tries to join, and must not get in: his list leaves out a game of another release ("0 games listed, 1 filtered", as the picture shows)."""
+        self.host_a_game()
+        try:
+            self.until(self.guest, JOINED, JOIN_SECONDS, self.ask_to_join)
+            joined = True
+        except Failed:
+            joined = False
+        self.pictures('join')
+        prints = [found[1] if (found := re.search(FINGERPRINT, copy.log())) else 'none' for copy in self.copies]
+        self.check('the two releases have different fingerprints', len(set(prints)) == 2 and 'none' not in prints, ' and '.join(prints))
+        self.check('a guest of another release does not get in', not joined, 'he joined' if joined else f'he tried for {JOIN_SECONDS} s')
 
     def choose_options(self) -> None:
         """The host sets every option of Hedgefire's; the pictures show what each of the two sees of them."""
@@ -498,10 +527,10 @@ class Match:
 def play(mode: str, files: MatchFiles, run_dir: Path, token: str, sync_errors: re.Pattern[str], scene: str | None = None, sound: bool = False) -> dict:
     """One match in the given mode; what happened, and whether it passed. With `sound` both games play theirs, and no unit that speaks may lack its voice."""
     if mode == 'plain':
-        settings, line = ON_A_NETWORK, contextlib.nullcontext()
+        settings, line = on_free_ports(ON_A_NETWORK), contextlib.nullcontext()
     else:
-        settings, line = [HOST, GUEST], Tunnel(int(HOST['HF_LAN_DIAL']), int(GUEST['HF_LAN_LISTEN']), ONE_WAY, JITTER)
-    wait_for_ports(settings)
+        settings = on_free_ports([HOST, GUEST])
+        line = Tunnel(int(settings[0]['HF_LAN_DIAL']), int(settings[1]['HF_LAN_LISTEN']), ONE_WAY, JITTER)
     failure = None
     copies: list[Copy] = []
     with line as tunnel:
@@ -510,24 +539,26 @@ def play(mode: str, files: MatchFiles, run_dir: Path, token: str, sync_errors: r
                 copies.append(Copy(name, files, run_dir, own, token, sound))
                 time.sleep(4)
             match = Match(copies, scene)
-            address = match.meet()
-            through_link = address.startswith('127.77.')
-            match.check('the way the guest came', through_link == (mode == 'tunnel'), address)
-            if scene != 'lobby':
-                match.begin()
+            if scene == 'other-release':
+                match.turn_away()
+            else:
+                address = match.meet()
+                match.check('the way the guest came', address.startswith('127.77.') == (mode == 'tunnel'), address)
+                if scene != 'lobby':
+                    match.begin()
             if scene == 'lobby':
                 match.play_lobby()
             elif scene == 'leave':
                 match.play_leave()
             elif scene == 'options':
                 match.play_options()
-            elif scene:
+            elif scene == 'whole':
                 match.play_scene()
-            elif mode == 'tunnel':
+            elif scene is None and mode == 'tunnel':
                 match.play(PLAY_SECONDS, 'before the cut')
                 match.cut(tunnel)
                 match.play(AFTER_SECONDS, 'after the cut')
-            else:
+            elif scene is None:
                 match.play(PLAIN_SECONDS, 'on the network')
         except (Failed, OSError) as error:
             failure = str(error)

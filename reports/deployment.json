@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261226T214843371190Z",
+  "deployed_at_utc": "20261227T010509295371Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -27,7 +27,7 @@
     },
     {
       "path": "Hedgefire/HedgefireMod.dll",
-      "sha256": "241ba9642dfbd043444449e81130e1264d7258130b1a70694888d8dd032c4c2a"
+      "sha256": "3017de83c4ab88ee5eae57c4825b7f49419519e51273350c688743a331d76d1f"
     },
     {
       "path": "Hedgefire/HedgefireNet.dll",
