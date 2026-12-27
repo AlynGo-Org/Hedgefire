@@ -26,13 +26,12 @@ import json
 import posixpath
 from pathlib import Path
 import re
-import runpy
 import struct
 import subprocess
 import sys
-import zlib
 
 import relic_chunky
+from sga import Sga
 
 KIT = Path(__file__).resolve().parents[1]
 GAME = KIT.parent
@@ -47,7 +46,6 @@ RACES = 'art/models/races'
 OWN = 'Hedgefire: weapons the shops sell that this soldier could not show (docs/held-weapon-models.md)'
 OWN_WEAPON = 'Hedgefire: the weapon of his own that this soldier could not show (docs/held-weapon-models.md)'
 OWN_PROP = 'Hedgefire: the prop of his own that this soldier could not show (docs/held-weapon-models.md)'
-Sga = runpy.run_path(str(KIT / 'scripts/inspect-ui-assets.py'))['Sga']
 
 
 def sha(data: bytes) -> str:
@@ -59,16 +57,11 @@ class Archive:
 
     def __init__(self, relative: str):
         self.sga = Sga(GAME / relative)
-        self.entries = {entry['path'].replace('\\', '/').lower(): entry for entry in self.sga.entries}
+        self.entries = self.sga.index
 
     def read(self, path: str) -> bytes | None:
         entry = self.entries.get(path.lower())
-        if entry is None:
-            return None
-        with self.sga.path.open('rb') as stream:
-            stream.seek(self.sga.offset + entry['offset'])
-            data = stream.read(entry['compressed'])
-        return zlib.decompress(data) if entry['compressed'] != entry['size'] else data
+        return self.sga.read(entry) if entry else None
 
 
 # --- Animator blueprints (.abp) --------------------------------------------------------------------------

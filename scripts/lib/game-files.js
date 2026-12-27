@@ -14,8 +14,7 @@ const MODULE = path.join(GAME, 'Hedgefire.module');
 const norm = name => name.replace(/^data:/i, '').replace(/[\\/]+/g, '/').replace(/^\//, '').toLowerCase();
 const stem = file => file.replace(/\.[^./]+$/, '');
 
-// The files of an SGA version 4 archive, from its table of contents only (as scripts/inspect-ui-assets.py
-// reads it), so a 1 GB archive costs a few megabytes.
+// The files of an SGA version 4 archive, from its table of contents only (as scripts/sga.py reads it), so a 1 GB archive costs a few megabytes.
 function archiveFiles(file) {
   const fd = fs.openSync(file, 'r');
   try {

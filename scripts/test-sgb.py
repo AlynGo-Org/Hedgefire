@@ -1,11 +1,10 @@
 """Tests for scripts/sgb.py against the stock 2p_angoville farms scenario from WW2Data.sga."""
 from pathlib import Path
-import importlib.util
 import tempfile
 import unittest
-import zlib
 
 import sgb
+from sga import Sga
 
 KIT = Path(__file__).resolve().parents[1]
 ARCHIVE = KIT.parent / 'WW2' / 'Archives' / 'WW2Data.sga'
@@ -13,17 +12,8 @@ STOCK = 'scenarios/mp/classic/2p_angoville farms/2p_angoville farms.sgb'
 
 
 def extract_stock(target):
-    spec = importlib.util.spec_from_file_location('inspect_ui_assets', Path(__file__).with_name('inspect-ui-assets.py'))
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    archive = module.Sga(ARCHIVE)
-    entry = next(e for e in archive.entries if e['path'].lower() == STOCK)
-    with ARCHIVE.open('rb') as stream:
-        stream.seek(archive.offset + entry['offset'])
-        data = stream.read(entry['compressed'])
-    if entry['compressed'] != entry['size']:
-        data = zlib.decompress(data)
-    target.write_bytes(data)
+    archive = Sga(ARCHIVE)
+    target.write_bytes(archive.read(archive.index[STOCK]))
 
 
 @unittest.skipUnless(ARCHIVE.exists(), 'stock WW2Data.sga not installed')

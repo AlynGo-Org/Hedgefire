@@ -20,25 +20,19 @@ import zlib
 from PIL import Image
 
 import relic_chunky
+from sga import Sga
 
 KIT = Path(__file__).resolve().parents[1]
 GAME = KIT.parent
 STOCK = KIT / 'reference/ui-originals/WW2Art/art/ui/ingame'
 reader = runpy.run_path(str(KIT / 'scripts/preview-rgt.py'))
-Sga = runpy.run_path(str(KIT / 'scripts/inspect-ui-assets.py'))['Sga']
 
 
 def archive_file(archive: Path, wanted: str) -> bytes | None:
     """The bytes of `wanted` (a path such as art/ui/ingame/x.rgt, any case) in an SGA archive, or None."""
     sga = Sga(archive)
-    wanted = wanted.lower().replace('\\', '/')
-    for entry in sga.entries:
-        if entry['path'].lower().replace('\\', '/') == wanted:
-            with sga.path.open('rb') as stream:
-                stream.seek(sga.offset + entry['offset'])
-                data = stream.read(entry['compressed'])
-            return zlib.decompress(data) if entry['compressed'] != entry['size'] else data
-    return None
+    entry = sga.index.get(wanted.lower().replace('\\', '/'))
+    return sga.read(entry) if entry else None
 
 
 def stock_texture(icon: str) -> Path:

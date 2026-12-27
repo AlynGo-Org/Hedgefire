@@ -36,7 +36,7 @@ Start WorldBuilder from the game root: `WorldBuilder.exe -attrpreview`.
 
 Maps live in `Hedgefire\Data\scenarios\mp\`. Saving there makes WorldBuilder record
 `modname = "Hedgefire"`. Stock maps are in `WW2\Archives\WW2Data.sga` under
-`scenarios/mp/`; `scripts/inspect-ui-assets.py` contains the SGA reader.
+`scenarios/mp/`; `scripts/sga.py` is the SGA reader.
 
 ## Workflow that works
 

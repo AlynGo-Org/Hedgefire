@@ -30,13 +30,13 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import runpy
 import sys
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageStat
 
 import relic_chunky
 from rgt_icons import STOCK, archive_file, badge_layer, encode, fitted, reader, stock_texture
+from sga import Sga
 
 KIT = Path(__file__).resolve().parents[1]
 GAME = KIT.parent
@@ -49,7 +49,6 @@ def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-Sga = runpy.run_path(str(KIT / 'scripts/inspect-ui-assets.py'))['Sga']
 ITEM_REPORT = KIT / 'reports/weapon-production-verification.json'
 MOD_DATA = KIT / 'workspace/Hedgefire/Data'
 HELD = KIT / 'config/held-weapon-models.json'

@@ -3,11 +3,10 @@
     cd scripts; python -m unittest test-relic-chunky
 """
 from pathlib import Path
-import runpy
 import unittest
-import zlib
 
 import relic_chunky as rc
+from sga import Sga
 
 KIT = Path(__file__).resolve().parents[1]
 ARCHIVE = KIT.parent / 'WW2' / 'Archives' / 'WW2ArtHigh.sga'
@@ -15,16 +14,8 @@ WEAPONS = 'art/models/races/{}/soldiers/weapons/{}'
 
 
 def stock_files(pattern):
-    sga = runpy.run_path(str(KIT / 'scripts/inspect-ui-assets.py'))['Sga'](ARCHIVE)
-    out = {}
-    with ARCHIVE.open('rb') as stream:
-        for entry in sga.entries:
-            path = entry['path'].replace('\\', '/').lower()
-            if pattern(path):
-                stream.seek(sga.offset + entry['offset'])
-                data = stream.read(entry['compressed'])
-                out[path] = zlib.decompress(data) if entry['compressed'] != entry['size'] else data
-    return out
+    sga = Sga(ARCHIVE)
+    return {path: sga.read(entry) for path, entry in sga.index.items() if pattern(path)}
 
 
 @unittest.skipUnless(ARCHIVE.exists(), 'stock WW2ArtHigh.sga not installed')
@@ -239,16 +230,9 @@ class FrameTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        sga = runpy.run_path(str(KIT / 'scripts/inspect-ui-assets.py'))['Sga'](BK_ART)
+        sga = Sga(BK_ART)
         wanted = {BK_GUN.format(g, s) for g in ('m1919a4', 'm2hb') for s in ('', '_sync')}
-        cls.files = {}
-        with BK_ART.open('rb') as stream:
-            for entry in sga.entries:
-                path = entry['path'].replace('\\', '/').lower()
-                if path in wanted:
-                    stream.seek(sga.offset + entry['offset'])
-                    data = stream.read(entry['compressed'])
-                    cls.files[path] = rc.read(zlib.decompress(data) if entry['compressed'] != entry['size'] else data)
+        cls.files = {path: rc.read(sga.read(entry)) for path, entry in sga.index.items() if path in wanted}
 
     def trim(self, chunky, name):
         folder = next(c for c, _ in rc.walk(chunky.chunks) if c.cid == b'TRIM' and c.label.lower() == name.lower())

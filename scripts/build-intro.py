@@ -17,7 +17,6 @@ metadata), blank.avi and the five *Intro.lua overrides.
 from __future__ import annotations
 
 import argparse
-import importlib.util
 import json
 from pathlib import Path
 import shutil
@@ -29,6 +28,7 @@ import tempfile
 from PIL import Image
 
 import film_intro
+from sga import Sga
 
 KIT = Path(__file__).resolve().parents[1]
 FFMPEG = KIT / 'tools' / 'ffmpeg' / 'ffmpeg.exe'
@@ -80,14 +80,9 @@ def write_lua_overrides(folder: Path) -> list[Path]:
 def stock_sound_template() -> bytes:
     """relic.bsc from the installed game (cached in reference/, which is re-extracted, never tracked)."""
     if not SOUND_TEMPLATE.is_file():
-        spec = importlib.util.spec_from_file_location('inspect_ui_assets', Path(__file__).with_name('inspect-ui-assets.py'))
-        archives = importlib.util.module_from_spec(spec)
-        sys.modules[spec.name] = archives
-        spec.loader.exec_module(archives)
-        archives.OUT = KIT / 'reference'
-        sga = archives.Sga(ENGINE_ARCHIVE)
-        entry = next(item for item in sga.entries if item['path'].lower() == SOUND_TEMPLATE_ENTRY)
-        sga.extract(entry)
+        archive = Sga(ENGINE_ARCHIVE)
+        SOUND_TEMPLATE.parent.mkdir(parents=True, exist_ok=True)
+        SOUND_TEMPLATE.write_bytes(archive.read(archive.index[SOUND_TEMPLATE_ENTRY]))
     return SOUND_TEMPLATE.read_bytes()
 
 

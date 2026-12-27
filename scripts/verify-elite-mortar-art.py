@@ -3,12 +3,11 @@ from pathlib import Path
 import json
 import posixpath
 import re
-import runpy
-import zlib
+
+from sga import Sga
 
 KIT = Path(__file__).resolve().parents[1]
 GAME = KIT.parent
-Sga = runpy.run_path(str(KIT / 'scripts/inspect-ui-assets.py'))['Sga']
 archives = ['WW2/Archives/WW2Art.sga', 'WW2/Archives/WW2ArtHigh.sga']
 index = {}
 for relative in archives:
@@ -19,13 +18,7 @@ for relative in archives:
 
 def read_archive(name):
     source, entry = index[name]
-    with source.path.open('rb') as stream:
-        stream.seek(source.offset + entry['offset'])
-        data = stream.read(entry['compressed'])
-    if entry['compressed'] != entry['size']:
-        data = zlib.decompress(data)
-    assert len(data) == entry['size']
-    return data
+    return source.read(entry)
 
 
 visited = set()

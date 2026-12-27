@@ -38,7 +38,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
 import relic_chunky as rc
-from rgt_icons import Sga, archive_file as stored
+from rgt_icons import archive_file as stored
+from sga import Sga
 
 KIT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((KIT / 'config/stonewall-maps.json').read_text(encoding='utf-8'))
