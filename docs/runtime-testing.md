@@ -401,8 +401,10 @@ TZ_Run({
   vehicle (the British HQ truck is a vehicle squad's entity, which `World_GetEntitiesNearPoint` does
   not return); `GE_SquadKilled` is a squad event (`Rule_AddSquadEvent`), not a player event;
   `Entity_GetHeading(entity)` returns a vector with `x` and `z`; `BP_GetID(blueprint)` returns a number.
-  The British HQ truck queues what it makes on its squad: `Entity_GetProductionQueueSize` on its
-  entity reads 0 while `Squad_GetProductionQueueSize` reads the queue; `TZ_ProductionQueue(entity)`
+  A British truck has two production queues, its squad's (`Squad_GetProductionQueueSize`) and its entity's
+  (`Entity_GetProductionQueueSize`), and works on both at once: the HQ truck made weapons in the one (run
+  `20261202T141008Z`) and, an AI's first two, in the other (`20261226T233031Z`), which a case that read the
+  squad's alone never saw and then counted as never bought. `TZ_ProductionQueue(entity)`
   returns the queued blueprints of a building or of a vehicle squad's entity (`weapon_production_ui`,
   runs `20261202T141008Z` and `142245Z`). A soldier who dies may drop the item he holds (`drop_rate`), so a case that
   needs a squad with more weapons than men takes the men first and lets the squad pick the weapons
@@ -651,7 +653,8 @@ and the shops' new pages) and go only to the test game's window.
   drives it to open ground and orders its own setup ability (`commonwealth_truck_setup_instant`,
   `Cmd_Ability(group, ability, its position, nil, true)`): set up in 6.5 s, a team made in its time
   (run `20261209T095041Z`). The harness's `TZ_TruckSetupSteps(name, group, spot, patience)` returns these
-  steps (`blitzkrieg_teams`, `blitzkrieg_vehicles`); a truck that stands unset is ordered again every 15 s for
+  steps (`blitzkrieg_teams`, `blitzkrieg_vehicles`), and `TZ_TruckSetupBeside(name, group, spot)` a function to call once a second
+  beside the steps of a case that goes by the minute (`ai_weapon_production`); a truck that stands unset is ordered again every 15 s for
   `patience` game seconds (30 unless given): an AI's truck is driven by its AI too, which set its Field
   Support truck up 55 m from the spot a case gave it, after the case's first 45 s (`blitzkrieg_vehicles`, runs
   `20261210T074650Z` to `075843Z`; the AI's trucks take 240).
@@ -663,6 +666,10 @@ the BugSplat reporter (`BsSndRpt.exe`, window "Error Report"); the dump lands in
 `%TEMP%\CoH*.dmp`. The runner retries such a start (up to three attempts) so the case still
 reports its checks, closes the reporters its crashes opened, records each attempt in `result.json`
 and fails the run. The start-up check (`--boots N`) does not retry: it measures the crash rate.
+
+The same exit code minutes into a run, with `DXGI_ERROR_DEVICE_REMOVED` and "Display device has been removed" in the warnings
+log, is the graphics driver's reset and no fault of the case: Windows' System log then holds an error of `nvlddmkm` (153), and the
+game closes when it next needs a texture, five minutes later in the one seen (`20261226T235734Z`). Run it again.
 
 `scripts/read-crash-dumps.py` names, for each dump, the faulting module and offset and the data
 files on the crashing thread's stack, which usually include the file being loaded (setup of its

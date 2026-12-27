@@ -68,4 +68,5 @@ button that closes the page is pressed: Back for the weapon pages, the submenu's
   weapon shop by a click. The one who leaves his sees it closed, on both machines, and the other's stays open until he leaves it; the first
   person selecting and leaving the other's shop closes nothing. No sync error.
 - The recording of that match played back (`20261226T231323Z`): the pages open and close as they did, also when the viewer selects and leaves a shop
-  whose page is open. A playback has a local player too, the one who recorded.
+  whose page is open. A playback has a local player too, the one who recorded, so the rule presses there as well; the game takes no order
+  from a viewer: pressed twice within four seconds, the page stayed open until its owner left it in the recording (`20261226T233954Z`).

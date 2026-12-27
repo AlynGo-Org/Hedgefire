@@ -8,7 +8,7 @@
 -- to answer (the AI's army analysis counts every enemy squad, seen or not). The crewed teams are made by
 -- the army's production buildings (config/weapon-production.json teams, since 2026-12-07): with the
 -- second step the AI gets each of them it lacks beside its start, and the British Field Support truck,
--- its first step, is set up a minute after it is given (TZ_SetUpTruck). From the tank until the AI asks
+-- its first step, is driven to open ground and set up as a player does it (TZ_TruckSetupBeside). From the tank until the AI asks
 -- for its next team, the case removes the teams it has, so that its next team is asked for while the
 -- tank stands (one team at a time: a mortar bought before the tank and alive to the end left no team to
 -- check, run 20261206T160823Z). With the tank the AI also gets a squad of its first receiving kind, with
@@ -254,6 +254,16 @@ local function grant(step)
 		end
 	end
 end
+-- The British Field Support truck, once given, set up beside the minutes' steps (a rule of its own, once a second).
+local truckRule
+function truckRule()
+	if side == nil or side.truck == nil then return end
+	side.set_up = side.set_up or TZ_TruckSetupBeside("the AI's Field Support truck", function() return side.truck end, function() return nearStart(side.player, 35, -25) end)
+	if side.set_up() then
+		TZ_Log("info", "the AI's Field Support truck makes squads at game second " .. f(World_GetGameTime()))
+		Rule_Remove(truckRule)
+	end
+end
 local function record(minute)
 	local counts, total, count, teams = queued()
 	local t = tally()
@@ -285,22 +295,12 @@ local steps = {
 			end
 		end
 		Rule_AddInterval(sampleRule, 0.5)
+		Rule_AddInterval(truckRule, 1)
 	end},
 }
 for minute = 1, MINUTES do
 	table.insert(steps, {name = "minute " .. minute, wait = 60, run = function()
 		record(minute)
-		-- The British Field Support truck given a minute ago, set up now that it has arrived packed.
-		-- TODO(quality): set up by TZ_SetUpTruck's upgrades alone, the AI's truck once left its queued team unmade
-		-- for thirteen minutes (run 20261210T080809Z; the same case passed again in 083958Z), as the tester's
-		-- did in blitzkrieg_teams (run 20261209T085822Z), and the AI drives its own trucks too — set it up the
-		-- way TZ_TruckSetupSteps does (open ground, the setup ability, again while unset) without shifting the
-		-- minute steps.
-		if side.truck ~= nil and not side.truck_set then
-			TZ_SetUpTruck(side.truck)
-			side.truck_set = true
-			TZ_Log("info", "the AI's Field Support truck was set up")
-		end
 		if minute == FIRST_STEP then grant("first") end
 		if minute == SECOND_STEP then
 			grant("second")

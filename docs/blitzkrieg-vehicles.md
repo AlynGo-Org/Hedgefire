@@ -395,8 +395,8 @@ missing, run `20261210T074453Z`), green with them (`20261210T075843Z`, 239 check
   pages opened, two weapons made and one cancelled, Back), `weapon_production_pages` British and US (`080324Z`,
   16; `080459Z`, 14: the page button the US Supply Yard shares), `base_reinforcement_hq` British (`080625Z`,
   33), `ai_weapon_production` with the British AI (`083958Z`, 11; in `080809Z` the AI's Field Support truck,
-  set up by `TZ_SetUpTruck`'s upgrades alone, left its first team queued for thirteen minutes, the method's
-  known flake: a `TODO(quality)` in the case), `game_options` British control and infantry only (`081222Z`, 9;
+  set up by `TZ_SetUpTruck`'s upgrades alone, left its first team queued for thirteen minutes; since 2026-12-27 the case
+  sets it up as a player does, [runtime-testing.md](runtime-testing.md)), `game_options` British control and infantry only (`081222Z`, 9;
   `081442Z`, 24), `smart_retreat` British (`081656Z`, 60), `blitzkrieg_vehicles` US on the case's new form
   (`081853Z`, 224), 20 starts without a crash (`082341Z`).
 
