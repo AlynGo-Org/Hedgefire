@@ -1,14 +1,12 @@
-"""Tests for archives.py: where a file goes, what the module file says, and small archives made by the game's own packer.
-
-    cd scripts; python -m unittest test-archives
-"""
+"""Tests for archives.py: where a file goes, what the module file says, and small archives read back."""
 from pathlib import Path
-import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import kit  # noqa: F401  (puts scripts/ on the path)
 import archives
+import sga
 from sga import Sga
 
 SETTINGS = {
@@ -90,7 +88,6 @@ class ModuleTests(unittest.TestCase):
             archives.name_in_module(MODULE, 'data:common:09', ['x'])
 
 
-@unittest.skipUnless(archives.PACKER.is_file(), "the game's Archive.exe is not installed")
 class PackTests(Tree):
     GENERATED = ['Mod/Data/art/ui/loading.rgt']
 
@@ -116,7 +113,7 @@ class PackTests(Tree):
             self.assertEqual(path.read_bytes(), (second / path.relative_to(self.payload)).read_bytes(), path.name)
 
     def test_a_payload_deep_in_the_folders_is_packed_too(self):
-        # Archive.exe ends with -3 at a path of more than 259 characters; the mod's own names have up to 147.
+        # Windows' old limit is 259 characters, and the mod's own names have up to 147.
         deep = self.root / ('d' * 60) / ('e' * 60) / ('f' * 60)
         deep.mkdir(parents=True)
         payload = self.make_payload(deep.relative_to(self.root) / 'payload')
@@ -124,25 +121,19 @@ class PackTests(Tree):
         self.assertEqual(archives.pack(payload, 'Mod', SETTINGS, self.GENERATED)['packed_files'], 8)
 
     def test_an_archive_that_holds_something_else_stops_the_release(self):
-        def tampering(command):
-            (self.payload / 'Mod/Data/scar/one.scar').write_bytes(b'before')
-            done = archives.run_packer(command)
-            (self.payload / 'Mod/Data/scar/one.scar').write_bytes(b'after')
-            return done
         archive = archives.Archive('HFData', 'data:common:01', 'Data', 'data', ['scar/one.scar'])
-        with self.assertRaisesRegex(archives.ArchiveError, 'HFData does not hold what it should: scar/one.scar differs'):
-            archives.make(archive, self.payload / 'Mod', self.root / 'x.sga', tampering)
+        write = sga.write
 
-    def test_a_packer_that_fails_stops_the_release_and_leaves_no_way_into_the_payload(self):
-        shown = []
+        def tampering(target, name, alias, root, files, modified):
+            write(target, name, alias, root, files, modified)
+            (self.payload / 'Mod/Data/scar/one.scar').write_bytes(b'after')
+        with patch.object(sga, 'write', tampering), self.assertRaisesRegex(archives.ArchiveError, 'HFData does not hold what it should: scar/one.scar differs'):
+            archives.make(archive, self.payload / 'Mod', self.root / 'x.sga')
 
-        def failing(command):
-            shown.append(Path(command[-1]))
-            return subprocess.CompletedProcess(command, 0xFFFFFFFD, '', '')
-        with self.assertRaisesRegex(archives.ArchiveError, 'Archive.exe failed'):
-            archives.pack(self.payload, 'Mod', SETTINGS, self.GENERATED, failing)
-        self.assertFalse(any(path.exists() for path in shown))
-        self.assertEqual(self.loose(self.payload), sorted(FILES))  # the files are still there
+    def test_what_cannot_be_packed_stops_the_release_and_stays_where_it_is(self):
+        with patch.object(sga, 'write', side_effect=ValueError('a file is named twice')), self.assertRaisesRegex(archives.ArchiveError, 'HFAttrib: a file is named twice'):
+            archives.pack(self.payload, 'Mod', SETTINGS, self.GENERATED)
+        self.assertEqual(self.loose(self.payload), sorted(FILES))
 
 
 if __name__ == '__main__':

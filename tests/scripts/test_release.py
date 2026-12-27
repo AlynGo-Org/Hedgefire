@@ -56,7 +56,11 @@ class ReleaseTests(unittest.TestCase):
         self.workspace = self.root / 'workspace'
         for name in release.MODULES:
             self.write(self.workspace / name, '[global]\n')
-        self.write(self.workspace / release.EXECUTABLE, 'Hedgefire executable')
+        self.write(self.workspace / 'RelicCOH.exe', 'the whole program with our changes')
+        patch_file = self.workspace / 'patches' / 'RelicCOH.json'
+        self.write(patch_file, json.dumps({'format': 1, 'target': 'RelicCOH.exe', 'base': 'RelicCOH.exe'}))
+        self.write(self.workspace / 'patches' / 'HedgefireMod.json', json.dumps({'format': 1, 'target': 'Hedgefire/HedgefireMod.dll', 'base': 'WW2Mod.dll'}))
+        self.write(self.workspace / 'Hedgefire' / 'HedgefireMod.dll', 'the whole module with our changes')
         self.write(self.workspace / 'Hedgefire' / 'Data' / 'a.rgd', 'a')
         self.write(self.workspace / 'Hedgefire' / 'Data' / 'scenarios' / 'mp' / '8p_hedgefire_river_crossing.sgb', 'unfinished map')
         catalog = {'version': 1, 'brand': 'Hedgefire', 'surfaces': {
@@ -66,7 +70,7 @@ class ReleaseTests(unittest.TestCase):
         self.notes = self.write(self.root / 'notes.md', '- First release\n')
         self.feed = self.root / 'feed'
         self.feed.mkdir()
-        # The archives and the licences have their own tests (test-archives.py, with the game's packer, and test-licences.py).
+        # The archives and the licences have their own tests (test_archives.py and test_licences.py).
         packing = patch.object(release.archives, 'pack', return_value={'archives': ['HFData'], 'packed_files': 1})
         licensing = patch.object(release.licences, 'write', return_value=24)
         self.pack, self.licences = packing.start(), licensing.start()
@@ -96,7 +100,7 @@ class ReleaseTests(unittest.TestCase):
         copied = release.build_payload(payload, self.workspace, ['Hedgefire/Data/scenarios/*8p_hedgefire_river_crossing*'])
 
         relative = sorted(path.relative_to(payload).as_posix() for path in copied)
-        self.assertEqual(relative, sorted([*release.MODULES, release.EXECUTABLE, 'Hedgefire/Branding/catalog.json', 'Hedgefire/Data/a.rgd']))
+        self.assertEqual(relative, sorted([*release.MODULES, 'Hedgefire/Branding/catalog.json', 'Hedgefire/Data/a.rgd', 'patches/HedgefireMod.json', 'patches/RelicCOH.json']))
         self.assertEqual((payload / 'Hedgefire' / 'Data' / 'a.rgd').read_text(encoding='utf-8'), 'a')
 
     def test_manifest_hashes_and_sizes_match_files(self):
@@ -107,9 +111,12 @@ class ReleaseTests(unittest.TestCase):
 
         self.assertEqual((manifest['version'], manifest['game_version'], manifest['mod_folder']), ('1.0.0', '2.602.0.199', 'Hedgefire'))
         self.assertEqual(manifest['descriptors'], sorted(release.MODULES))
-        # The launcher installs Hedgefire's executable in the game root (Core/Payload/ManifestReader.cs).
-        self.assertEqual(manifest['executable'], 'RelicCOH.exe')
-        self.assertIn('RelicCOH.exe', [item['path'] for item in manifest['files']])
+        # The game's two programs go out as patches; the launcher makes them from the player's own files (Core/Payload/GamePatch.cs).
+        self.assertEqual(manifest['patched'], [
+            {'path': 'Hedgefire/HedgefireMod.dll', 'base': 'WW2Mod.dll', 'kept': None, 'patch': 'patches/HedgefireMod.json'},
+            {'path': 'RelicCOH.exe', 'base': 'RelicCOH.exe', 'kept': 'RelicCOH.exe.original', 'patch': 'patches/RelicCOH.json'}])
+        self.assertEqual([item['path'] for item in manifest['extras']], ['patches/HedgefireMod.json', 'patches/RelicCOH.json'])
+        self.assertFalse([item for item in manifest['files'] if item['path'].endswith(('.exe', '.dll')) or item['path'].startswith('patches/')])
         entry = next(item for item in manifest['files'] if item['path'] == 'Hedgefire/Data/a.rgd')
         self.assertEqual((entry['size'], entry['sha256']), (1, hashlib.sha256(b'a').hexdigest()))
         self.assertNotIn(release.MANIFEST, [item['path'] for item in manifest['files']])

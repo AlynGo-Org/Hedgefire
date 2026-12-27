@@ -62,8 +62,8 @@ class LineEndTests(unittest.TestCase):
 
 
 class OriginalFileTests(unittest.TestCase):
-    """manage.py check guards the original game files; RelicCOH.exe may carry the owner's disconnect-timeout
-    patch as long as the untouched file is kept beside it as RelicCOH.exe.original (AGENTS.md)."""
+    """manage.py check guards the original game files; RelicCOH.exe may be Hedgefire's build
+    as long as the untouched file is kept beside it as RelicCOH.exe.original (AGENTS.md)."""
 
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix='manage-originals-test-')
@@ -137,7 +137,7 @@ class DeployRetirementTests(unittest.TestCase):
         self.write(self.kit / 'reports/original-baseline.json',
                    json.dumps([{'path': 'RelicCOH.exe', 'sha256': manage.sha256(self.game / 'RelicCOH.exe.original')}]))
         self.patches = [patch.object(manage, 'KIT', self.kit), patch.object(manage, 'GAME', self.game),
-                        patch.object(manage, 'SOURCE', self.source), patch.object(manage, 'BACKUPS', self.kit / 'backups'), patch.object(branding, 'game_running', return_value=False)]
+                        patch.object(manage, 'SOURCE', self.source), patch.object(manage, 'BACKUPS', self.kit / 'backups'), patch.object(manage, 'PATCHES', ()), patch.object(branding, 'game_running', return_value=False)]
         for item in self.patches:
             item.start()
 
@@ -209,34 +209,36 @@ class DeployRetirementTests(unittest.TestCase):
         self.assertFalse((self.game / manage.EXECUTABLE).exists())
 
 
-class ExecutableTests(unittest.TestCase):
-    """Hedgefire runs from the game's own RelicCOH.exe with Hedgefire's patch, built by
-    scripts/build-executable.py from the stock file (docs/game-options.md, 'The executable')."""
+class ProgramTests(unittest.TestCase):
+    """The game's two programs are made from the game's own files by the patches, and only where they are not there or not right."""
 
     def setUp(self):
-        self.temporary = tempfile.TemporaryDirectory(prefix='manage-executable-test-')
-        self.folder = Path(self.temporary.name)
-        self.copy = self.folder / manage.EXECUTABLE
-        self.copy.write_bytes(b'built')
-        self.report = self.folder / 'executable.json'
+        temporary = tempfile.TemporaryDirectory(prefix='manage-program-test-')
+        self.addCleanup(temporary.cleanup)
+        self.game, self.source = Path(temporary.name) / 'game', Path(temporary.name) / 'mod'
+        data = manage.KIT / 'tests' / 'data' / 'patches'
+        self.result = (data / 'result.bin').read_bytes()
+        for path, name in ((self.source / 'patches/Game.json', 'patch.json'), (self.game / 'Game.exe.original', 'stock.bin'), (self.game / 'Game.exe', 'result.bin')):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes((data / name).read_bytes())
+        for item in (patch.object(manage, 'GAME', self.game), patch.object(manage, 'SOURCE', self.source), patch.object(manage, 'PATCHES', ('patches/Game.json',))):
+            item.start()
+            self.addCleanup(item.stop)
 
-    def tearDown(self):
-        self.temporary.cleanup()
+    def test_a_missing_program_is_reported_made_from_the_kept_file_and_then_left(self):
+        self.assertEqual(manage.program_problems(), ['mod/Game.exe is not what mod/patches/Game.json gives (scripts/manage.py deploy makes it)'])
+        self.assertEqual(manage.make_programs(), ['Game.exe'])
+        self.assertEqual((self.source / 'Game.exe').read_bytes(), self.result)
+        self.assertEqual((manage.program_problems(), manage.make_programs()), ([], []))
 
-    def test_the_built_copy_passes(self):
-        self.report.write_text(json.dumps({'output_sha256': manage.sha256(self.copy)}), encoding='utf-8')
-        self.assertEqual(manage.executable_problems(self.copy, self.report), [])
+    def test_one_that_is_not_right_is_made_anew(self):
+        (self.source / 'Game.exe').write_bytes(b'an older build')
+        self.assertEqual(manage.make_programs(), ['Game.exe'])
+        self.assertEqual((self.source / 'Game.exe').read_bytes(), self.result)
 
-    def test_a_copy_that_is_not_the_build_is_reported(self):
-        self.report.write_text(json.dumps({'output_sha256': '0' * 64}), encoding='utf-8')
-        self.assertEqual(manage.executable_problems(self.copy, self.report),
-                         [f'{manage.EXECUTABLE} is not the build of scripts/build-executable.py (run --write)'])
-
-    def test_a_missing_copy_or_report_is_reported(self):
-        self.assertEqual(manage.executable_problems(self.copy, self.report), [f'No build report for {manage.EXECUTABLE}'])
-        self.copy.unlink()
-        self.report.write_text(json.dumps({'output_sha256': '0' * 64}), encoding='utf-8')
-        self.assertEqual(manage.executable_problems(self.copy, self.report), [f'Missing {manage.EXECUTABLE} in the workspace'])
+    def test_without_a_kept_file_the_games_own_is_taken(self):
+        (self.game / 'Game.exe.original').replace(self.game / 'Game.exe')
+        self.assertEqual(manage.make_programs(), ['Game.exe'])
 
     def test_baseline_guards_the_stock_executable(self):
         baseline = json.loads((manage.KIT / 'reports' / 'original-baseline.json').read_text(encoding='utf-8'))

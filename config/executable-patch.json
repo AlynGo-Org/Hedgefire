@@ -9,6 +9,17 @@
     "note": "The first of the files that is the stock 2.602.0.199: RelicCOH.exe.original where _DisconnectTimeout patched RelicCOH.exe, else RelicCOH.exe itself."
   },
   "output": "RelicCOH.exe",
+  "patch": "patches/RelicCOH.json",
+  "earlier_builds": [
+    {
+      "version": "2.603.0.199",
+      "note": "The stock file with the disconnect grace alone, by a tool of its own until 2026-12-07; the owner's friends may have it. The same patch takes both files to the same result.",
+      "changes": [
+        ["0x846DD", "5b"], ["0xBDA21", "e96e990200"], ["0xE7394", "3db40000000f82b766fdffe98266fdff"], ["0x463F20", "5b"], ["0x48462F", "5b"], ["0x4B3B33", "a8"], ["0x4B3B45", "a8"],
+        ["0x4C96EC", "5b"], ["0x4D265C", "5b"], ["0x4D2E41", "5b"], ["0x4D39AA", "5b"], ["0x4D39EE", "5b"], ["0x6146A1", "33"], ["0x85890C", "5b"], ["0x858914", "5b"], ["0x858A1A", "33"], ["0x858BBA", "33"]
+      ]
+    }
+  ],
   "section": {"name": ".hfcave", "characteristics": "0x60000020", "virtual_size": "0x1000"},
   "templates": ["scripts/templates/lobby-rows.asm", "scripts/templates/net-loader.asm",
     "scripts/templates/stonewall-rows.asm", "scripts/templates/lobby-places.asm"],

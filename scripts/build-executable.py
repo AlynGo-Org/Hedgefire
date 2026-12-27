@@ -1,6 +1,6 @@
 """Hedgefire's executable, the game's own RelicCOH.exe (the untouched original kept as RelicCOH.exe.original):
-the stock RelicCOH.exe 2.602 with the disconnect
-grace of _DisconnectTimeout, the version 2.604, the lobby's option panel with sixteen rows, eight shown at a time, instead
+the stock RelicCOH.exe 2.602 with a longer
+grace for a silent connection, the version 2.604, the lobby's option panel with sixteen rows, eight shown at a time, instead
 of three (docs/game-options.md, "The executable"), the lobby's places on a Stonewall map (computers beside people, both
 armies of a side; "The lobby's places" there), and the loader of the link layer that carries the
 game's datagrams to RustDesk's tunnels (docs/rustdesk-play.md, "Loading it"). Sites:
@@ -16,14 +16,17 @@ relocations), and the routines in that section make and destroy the rows and sta
 instructions too short for the new offsets. Where the game's network transport starts, one more
 routine calls LoadLibraryA with the path of Hedgefire's link layer, which follows the id list there.
 
-    local\\tools\\engine-venv\\Scripts\\python scripts\\build-executable.py --write   build, write the copy and its report
+    local\\tools\\engine-venv\\Scripts\\python scripts\\build-executable.py --write   build, write the patch, the program (not tracked) and the report
     local\\tools\\engine-venv\\Scripts\\python scripts\\build-executable.py --check   rebuild and compare with the mod source
+
+What leaves this PC is the patch alone, mod/patches/RelicCOH.json (scripts/game_patch.py).
 """
 import json
 import struct
 import sys
 from pathlib import Path
 
+import game_patch
 from pe_patch import NOP, Image, assemble, branch, routines, sha256
 from places import GAME, KIT, SOURCE
 
@@ -49,7 +52,7 @@ def stock_file(game: Path, config: dict) -> Path | None:
 
 def patch_disconnect(image: Image, spec: dict) -> None:
     """The connection timeout jumps to a compare against the grace in the padding; the lag-grace
-    countdown starts at the grace minus what the game adds (as _DisconnectTimeout writes them)."""
+    countdown starts at the grace minus what the game adds."""
     seconds = spec['seconds']
     timeout, cave = int(spec['timeout']['va'], 16), int(spec['cave']['va'], 16)
     keep, drop = int(spec['keep'], 16), int(spec['drop'], 16)
@@ -220,6 +223,14 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
     return output, report
 
 
+def earlier_build(stock: bytes, changes: list[list[str]]) -> bytes:
+    """A build that players may have instead of the stock file, from its few changes."""
+    data = bytearray(stock)
+    for offset, new in changes:
+        data[int(offset, 16):int(offset, 16) + len(new) // 2] = bytes.fromhex(new)
+    return bytes(data)
+
+
 def main(argv: list[str]) -> int:
     if argv not in (['--write'], ['--check']):
         print(__doc__)
@@ -229,16 +240,22 @@ def main(argv: list[str]) -> int:
     if stock is None:
         print(f"No stock RelicCOH.exe {config['stock']['version']} among {config['stock']['files']} in {GAME}")
         return 1
-    output, report = build(stock.read_bytes(), config)
-    target = SOURCE / config['output']
+    data = stock.read_bytes()
+    output, report = build(data, config)
+    patch = game_patch.make(config['output'], 'RelicCOH.exe', data, output, [earlier_build(data, build['changes']) for build in config['earlier_builds']])
+    target, patch_file = SOURCE / config['output'], SOURCE / config['patch']
     if argv == ['--write']:
         target.write_bytes(output)
+        game_patch.write(patch_file, patch)
         REPORT.parent.mkdir(parents=True, exist_ok=True)
         REPORT.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
         sizes = ', '.join(f"{r['name']} {r['bytes']}" for r in report['routines'])
         print(f"Wrote {config['output']} from {stock.name}: {report['output_sha256']}; routines (bytes): {sizes}")
         return 0
-    if not target.exists() or target.read_bytes() != output:
+    if not patch_file.is_file() or game_patch.read(patch_file) != patch:
+        print(f"{patch_file.relative_to(KIT).as_posix()} is not the patch of this build: run --write")
+        return 1
+    if target.exists() and target.read_bytes() != output:
         print(f"{config['output']} in {SOURCE.name} differs from the build: run --write")
         return 1
     print(f"{config['output']} matches the build ({report['output_sha256']})")

@@ -12,17 +12,20 @@ from pathlib import Path
 import re
 import shutil
 
-import title_localization
+import game_patch
 from zig_build import source_hashes
 from places import BACKUPS, GAME, KIT, SOURCE
+import title_localization
 
 NAME = "Hedgefire"
 MODULES = [f"{NAME}{suffix}.module" for suffix in ("", "DLC1", "DLC2", "DLC3", "Ops")]
-# The game's own executable carries Hedgefire's patch (owner, 2026-12-07), built by
-# scripts/build-executable.py from the untouched original (docs/game-options.md, "The executable");
-# deploy replaces it only while that original is kept beside it as RelicCOH.exe.original.
+# The game's own executable carries Hedgefire's patch (owner, 2026-12-07; docs/game-options.md, "The executable");
+# deploy replaces it only while the untouched original is kept beside it as RelicCOH.exe.original.
 EXECUTABLE = "RelicCOH.exe"
 ROOT_FILES = [*MODULES, EXECUTABLE]
+# The game's two programs with Hedgefire's changes, RelicCOH.exe and Hedgefire/HedgefireMod.dll. Git and a release hold the patches alone (owner,
+# 2026-12-27); here the programs are made from the game's own files (scripts/game_patch.py), beside the mod's source and never tracked.
+PATCHES = ("patches/RelicCOH.json", "patches/HedgefireMod.json")
 # Files of the game root that an earlier deployment installed and the source no longer has; only these,
 # besides the mod folder, may be retired: Hedgefire's separate executable, whose patch moved into
 # RelicCOH.exe (2026-12-07).
@@ -112,6 +115,7 @@ def deploy() -> None:
     from branding import game_running
     if game_running():
         raise RuntimeError('Close Company of Heroes before deploying mod files.')
+    make_programs()
     pairs = list(deployment_files())
     allowed = (GAME / NAME).resolve()
     if allowed != GAME / NAME:
@@ -224,9 +228,7 @@ def identity_problems(terms: Path | None = None, digests: dict[Path, str] | None
     return [f"Forbidden identifier ({finding.where}) in {finding.path}: term#{finding.term}" for finding in findings]
 
 
-# RelicCOH.exe may carry the owner's disconnect-timeout patch, made by the standalone
-# _DisconnectTimeout tool outside this kit (AGENTS.md). The tool keeps the untouched file beside it as
-# RelicCOH.exe.original, and that copy is then what the baseline guards.
+# Our build stands in this file's place, and the untouched one beside it as RelicCOH.exe.original: that copy is then what the baseline guards.
 PATCHABLE_ORIGINALS = {"RelicCOH.exe"}
 
 
@@ -261,16 +263,34 @@ def original_file_problems(game: Path, baseline: list[dict]) -> list[str]:
     return problems
 
 
-def executable_problems(copy: Path, report: Path) -> list[str]:
-    """The workspace's executable must be the one scripts/build-executable.py last wrote (its report
-    holds the hash); the build itself needs the engine environment, which this check does not."""
-    if not copy.is_file():
-        return [f"Missing {EXECUTABLE} in the workspace"]
-    if not report.is_file():
-        return [f"No build report for {EXECUTABLE}"]
-    if sha256(copy) != json.loads(report.read_text(encoding="utf-8"))["output_sha256"]:
-        return [f"{EXECUTABLE} is not the build of scripts/build-executable.py (run --write)"]
-    return []
+def base_file(game: Path, name: str) -> Path:
+    """The game's own file a patch is for: the one kept beside it where ours stands in its place."""
+    kept = game / f"{name}.original"
+    return kept if kept.is_file() else game / name
+
+
+def make_programs() -> list[str]:
+    """The two patched programs in the source, made from the game's own files where they are missing or not what their patch gives. Returns those it made."""
+    made = []
+    for name in PATCHES:
+        patch = game_patch.read(SOURCE / name)
+        target = SOURCE / patch["target"]
+        if not target.is_file() or sha256(target) != patch["result_sha256"]:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(game_patch.apply(patch, base_file(GAME, patch["base"]).read_bytes()))
+            made.append(patch["target"])
+    return made
+
+
+def program_problems() -> list[str]:
+    """The programs in the source must be what the patches give; whether these are today's builds, the builds' own --check says."""
+    problems = []
+    for name in PATCHES:
+        patch = game_patch.read(SOURCE / name)
+        target = SOURCE / patch["target"]
+        if not target.is_file() or sha256(target) != patch["result_sha256"]:
+            problems.append(f"mod/{patch['target']} is not what mod/{name} gives (scripts/manage.py deploy makes it)")
+    return problems
 
 
 def net_library_problems(library: Path, report: Path, sources: Path) -> list[str]:
@@ -312,7 +332,7 @@ def check() -> None:
     pairs = list(deployment_files())
     found = hashes(path for pair in pairs for path in pair)
     problems = identity_problems(digests=found)
-    problems += executable_problems(SOURCE / EXECUTABLE, KIT / "reports" / "executable.json")
+    problems += program_problems()
     problems += net_library_problems(SOURCE / NAME / "HedgefireNet.dll", KIT / "reports" / "net-dll.json", KIT / "net")
     pending_update = (KIT / 'reports' / 'branding-update-pending.json').exists()
     baseline = json.loads((KIT / "reports" / "original-baseline.json").read_text(encoding="utf-8"))

@@ -25,8 +25,10 @@ carry one (the loader rebases the new address), the data section's own pointers 
 their own (the relocation table is rewritten into a third new section, .hfreloc), and the routines
 reach import slots and data relative to their own address.
 
-    local\\tools\\engine-venv\\Scripts\\python scripts\\build-engine-dll.py --write   build, write the module and its report
+    local\\tools\\engine-venv\\Scripts\\python scripts\\build-engine-dll.py --write   build, write the patch, the module (not tracked) and the report
     local\\tools\\engine-venv\\Scripts\\python scripts\\build-engine-dll.py --check   rebuild and compare with the mod source
+
+What leaves this PC is the patch alone, mod/patches/HedgefireMod.json (scripts/game_patch.py).
 """
 import json
 import struct
@@ -35,6 +37,7 @@ from pathlib import Path
 
 import pefile
 
+import game_patch
 from pe_patch import NOP, Image, align, assemble, branch, relocation_table, routines, sha256
 from places import GAME, KIT, SOURCE
 
@@ -279,15 +282,21 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 2
     config = json.loads(CONFIG.read_text(encoding='utf-8'))
-    output, report = build((GAME / config['stock']['file']).read_bytes(), config)
-    target = SOURCE / config['output']
+    stock = (GAME / config['stock']['file']).read_bytes()
+    output, report = build(stock, config)
+    patch = game_patch.make(config['output'], config['stock']['file'], stock, output, [])
+    target, patch_file = SOURCE / config['output'], SOURCE / config['patch']
     if argv == ['--write']:
         target.write_bytes(output)
+        game_patch.write(patch_file, patch)
         REPORT.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
         sizes = ', '.join(f"{r['name']} {r['bytes']}" for r in report['routines'])
         print(f"Wrote {target.relative_to(KIT)}: {report['output_sha256']}; routines (bytes): {sizes}")
         return 0
-    if not target.exists() or target.read_bytes() != output:
+    if not patch_file.is_file() or game_patch.read(patch_file) != patch:
+        print(f'{patch_file.relative_to(KIT).as_posix()} is not the patch of this build: run --write')
+        return 1
+    if target.exists() and target.read_bytes() != output:
         print(f'{target.relative_to(KIT)} differs from the build: run --write')
         return 1
     print(f"{target.relative_to(KIT)} matches the build ({report['output_sha256']})")

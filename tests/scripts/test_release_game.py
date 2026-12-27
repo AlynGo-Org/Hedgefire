@@ -1,7 +1,8 @@
 """Tests for release_game.py: a game folder of its own for a release, made from a small stand-in for the game.
 
-    cd scripts; python -m unittest test-release-game
+    python tests/scripts/run.py release_game
 """
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -22,7 +23,9 @@ class ReleaseGameTests(unittest.TestCase):
             self.game / 'RelicCoH.module': 'stock', self.game / 'Hedgefire.module': 'deployed', self.game / 'Blitzkrieg.module': 'another mod',
             self.game / 'AGENTS.md': 'ours', self.game / 'WW2/Archives/WW2Data.sga': 'stock archive', self.game / 'CoH/Engine/Locale/English/a.ucs': 'texts',
             self.game / 'CoH/DataPreview/Attrib/a.rgd': "this PC's own", self.game / 'Blitzkrieg/Archives/BKArt.sga': 'another mod', self.game / 'Hedgefire/Data/a.scar': 'deployed',
-            self.payload / 'Hedgefire.module': 'packed', self.payload / 'RelicCOH.exe': "Hedgefire's", self.payload / 'payload-manifest.json': '{}',
+            self.game / 'WW2/Maps/6p_town.sga': 'a community map', self.game / 'WW2/Data/scenarios/mp/6p_town.sga': 'and once more',
+            self.payload / 'Hedgefire.module': 'packed', self.payload / 'payload-manifest.json': '{}', self.payload / 'prerequisites/tool.exe': "the launcher's",
+            self.payload / 'patches/Game.json': json.dumps({'target': 'RelicCOH.exe', 'base': 'RelicCOH.exe'}), self.payload / 'patches/Module.json': json.dumps({'target': 'Hedgefire/HedgefireMod.dll', 'base': 'WW2Mod.dll'}),
             self.payload / 'Hedgefire/Archives/HFData.sga': 'archive',
         }.items():
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -31,6 +34,7 @@ class ReleaseGameTests(unittest.TestCase):
             patcher = patch.multiple(target, **value)
             patcher.start()
             self.addCleanup(patcher.stop)
+        self.start(patch.object(release_game.game_patch, 'apply', lambda one, data: data + b' with our changes'))
         self.pictures = self.start(patch.object(release_game.branding, 'apply_selection'))
         self.texts = self.start(patch.object(release_game.title_localization, 'prepare', return_value=None))
 
@@ -46,11 +50,16 @@ class ReleaseGameTests(unittest.TestCase):
         files = self.files()
         self.assertIn(str(self.payload).replace('\\', '\\\\'), files.pop(release_game.MARKER))
         self.assertEqual(files, {
-            'RelicCOH.exe': "Hedgefire's", 'RelicCOH.exe.original': "the player's own", 'WW2Mod.dll': 'dll', 'RelicCoH.module': 'stock',
+            'RelicCOH.exe': "the player's own with our changes", 'RelicCOH.exe.original': "the player's own", 'WW2Mod.dll': 'dll', 'RelicCoH.module': 'stock',
+            'Hedgefire/HedgefireMod.dll': 'dll with our changes',
             'WW2/Archives/WW2Data.sga': 'stock archive', 'CoH/Engine/Locale/English/a.ucs': 'texts',
             'Hedgefire.module': 'packed', 'Hedgefire/Archives/HFData.sga': 'archive'})
         self.assertEqual(self.pictures.call_args.args[0], self.folder / 'Hedgefire')
         self.assertEqual(self.texts.call_args.args, (self.folder, self.folder / 'Hedgefire'))
+
+    def test_community_maps_come_along_only_when_asked_for(self):
+        release_game.make(self.folder, self.payload, community_maps=True)
+        self.assertIn('WW2/Maps/6p_town.sga', self.files())
 
     def test_a_game_in_another_language_has_no_english_file(self):
         (self.game / 'WW2/Archives/WW2Locale-English.sga').write_text('names', encoding='utf-8')

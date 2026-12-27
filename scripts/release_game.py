@@ -6,7 +6,8 @@
     python scripts/release_game.py local/releases/1.1.0/publish/payload --language German    the same as a game installed in German (local/releases/1.1.0/game-german)
 
 The player's game folder and the mod deployed in it are not touched. The large files are hard links, which cost no room and whose removal harms nothing. No other mod is in
-there, so what runs is what a player gets who has the game alone. The payload's files come in as the launcher's sync leaves them, and with them what the launcher
+there, so what runs is what a player gets who has the game alone. It holds a raw game: the community maps this PC has in WW2\\Maps and
+WW2\\Data are left out, unless --community-maps asks for them (the runtime cases stand on one of them). The payload's files come in as the launcher's sync leaves them, and with them what the launcher
 puts in before every start: the loading and menu pictures, and the game's own English texts with the mod's title.
 """
 from __future__ import annotations
@@ -19,6 +20,7 @@ import shutil
 import sys
 
 import branding
+import game_patch
 from places import GAME, MOD
 import title_localization
 
@@ -26,6 +28,7 @@ EXECUTABLE, ORIGINAL = 'RelicCOH.exe', 'RelicCOH.exe.original'
 # The stock game in the game folder: whole folders, and in the root what the game reads. CoH/DataPreview is this PC's own, made for WorldBuilder (docs/map-making.md).
 FOLDERS = ('CoH/Engine', 'CoH/OPS', 'DLC1', 'DLC2', 'DLC3', 'Engine', 'MilesRedist', 'RelicOnline', 'validators', 'WW2')
 ROOT_FILES = ('*.dll', 'Locale.ini', 'RelicCOH.ini', 'RelicCOH.mcl', 'sysconfig.lua', 'spDevices.lua', 'Relic*.module')
+COMMUNITY = ('WW2/Maps', 'WW2/Data')  # maps players have installed since; a raw game has neither folder
 MARKER = 'release-game.json'  # only a folder with it is ever replaced
 PICTURES = {'loading': 'a', 'menu': 'a'}
 
@@ -56,7 +59,7 @@ def speak(folder: Path, language: str) -> None:
     (folder / 'Locale.ini').write_text(f'[locale]\nlang={language}\n', encoding='ascii')
 
 
-def make(folder: Path, payload: Path | None = None, language: str = 'English') -> None:
+def make(folder: Path, payload: Path | None = None, language: str = 'English', community_maps: bool = False) -> None:
     """The stock game in `folder`, and the payload over it unless there is none: then it is a player's folder before the launcher's first sync."""
     if folder.exists():
         if not (folder / MARKER).is_file():
@@ -66,7 +69,7 @@ def make(folder: Path, payload: Path | None = None, language: str = 'English') -
     (folder / MARKER).write_text(json.dumps({'payload': str(payload) if payload else None}) + '\n', encoding='utf-8')
     for name in FOLDERS:
         for source in (GAME / name).rglob('*'):
-            if source.is_file():
+            if source.is_file() and (community_maps or not source.relative_to(GAME).as_posix().startswith(tuple(f'{one}/' for one in COMMUNITY))):
                 link(source, folder / source.relative_to(GAME))
     # Copies, for the game may write its settings into some of them.
     for pattern in ROOT_FILES:
@@ -84,11 +87,18 @@ def install(folder: Path, payload: Path) -> None:
     mod = folder / MOD.name
     if not (payload / f'{MOD.name}.module').is_file():
         raise GameError(f'{payload} is no payload of a release: it has no {MOD.name}.module')
-    (folder / EXECUTABLE).rename(folder / ORIGINAL)
+    for file in sorted((payload / 'patches').glob('*.json')):
+        patch = game_patch.read(file)
+        base, target = folder / patch['base'], folder / patch['target']
+        made = game_patch.apply(patch, base.read_bytes())
+        if target == base:
+            base.rename(folder / f"{patch['base']}.original")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(made)
     for source in payload.rglob('*'):
-        if source.is_file() and source.parent != payload:
+        if source.is_file() and source.relative_to(payload).parts[0] == MOD.name:
             link(source, folder / source.relative_to(payload))
-    for source in [*payload.glob('*.module'), payload / EXECUTABLE]:
+    for source in payload.glob('*.module'):
         shutil.copy2(source, folder / source.name)
     branding.apply_selection(mod, folder / 'branding-state.json', PICTURES)
     texts = title_localization.prepare(folder, mod)
@@ -101,11 +111,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('payload', type=Path, help='local/releases/<version>/publish/payload')
     parser.add_argument('folder', type=Path, nargs='?', help='default: local/releases/<version>/game, with another language game-<language>')
     parser.add_argument('--language', default='English', help="the installed game's language, as the module file writes it (default: %(default)s)")
+    parser.add_argument('--community-maps', action='store_true', help='take the maps of WW2\\Maps and WW2\\Data along, which a raw game does not have')
     args = parser.parse_args(argv)
     payload = args.payload.resolve()
-    folder = args.folder.resolve() if args.folder else payload.parents[1] / ('game' if args.language == 'English' else f'game-{args.language.lower()}')
+    default = 'game' if args.language == 'English' else f'game-{args.language.lower()}'
+    folder = args.folder.resolve() if args.folder else payload.parents[1] / (f'{default}-maps' if args.community_maps else default)
     try:
-        make(folder, payload, args.language)
+        make(folder, payload, args.language, args.community_maps)
     except (GameError, OSError, ValueError) as error:
         print(json.dumps({'ok': False, 'error': str(error)}))
         return 1

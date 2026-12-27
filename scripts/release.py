@@ -32,6 +32,7 @@ import sys
 from typing import Callable
 
 import archives
+import game_patch
 import licences
 from places import KIT, RELEASES, SOURCE
 
@@ -45,7 +46,8 @@ manage = importlib.util.module_from_spec(_SPEC)
 sys.modules.setdefault('manage', manage)
 _SPEC.loader.exec_module(manage)
 MODULES = list(manage.MODULES)
-EXECUTABLE = manage.EXECUTABLE
+PATCHES = 'patches'              # in the mod's source and in a payload
+EXTRAS = (PATCHES, 'prerequisites')  # a payload's folders that serve the launcher and are not copied into the game
 MOD = manage.NAME
 
 Runner = Callable[..., subprocess.CompletedProcess]
@@ -64,13 +66,19 @@ def load_config(path: Path = CONFIG) -> dict:
 
 
 def build_payload(out: Path, workspace: Path = WORKSPACE, exclude: list[str] | None = None) -> list[Path]:
-    """Copy the deploy set into `out` as it lies in the game folder, leaving out excluded paths."""
+    """Copy the deploy set into `out` as it lies in the game folder, leaving out excluded paths. The game's two programs are not in it: their patches are, in
+    `patches/`, and the launcher makes the programs from the player's own files."""
     if out.exists():
         shutil.rmtree(out)
     copied = []
+    patches = sorted((workspace / PATCHES).glob('*.json'))
+    programs = {game_patch.read(patch)['target'] for patch in patches}
+    for patch in patches:
+        (out / PATCHES).mkdir(parents=True, exist_ok=True)
+        copied.append(Path(shutil.copy2(patch, out / PATCHES / patch.name)))
     for source, target in manage.deployment_files(workspace, Path('.')):
         relative = target.as_posix()
-        if any(fnmatch.fnmatch(relative, pattern) for pattern in exclude or []):
+        if relative in programs or any(fnmatch.fnmatch(relative, pattern) for pattern in exclude or []):
             continue
         destination = out / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -89,22 +97,24 @@ def generated_paths(payload: Path) -> list[str]:
 
 
 def build_manifest(payload: Path, version: str, game_version: str) -> dict:
-    """The launcher's payload-manifest.json (Core/Payload/PayloadManifest.cs): every file with size
-    and SHA-256, the descriptors, Hedgefire's executable (the one other file the launcher writes in
-    the game root, Core/Payload/ManifestReader.cs), and the artwork alias paths."""
-    files = []
+    """The launcher's payload-manifest.json (Core/Payload/PayloadManifest.cs): every file that goes into the game folder with size and SHA-256; the descriptors; the
+    programs that are made there from the game's own files, and with which patch; the files that serve the launcher only; and the artwork alias paths."""
+    files, extras = [], []
     for path in sorted(payload.rglob('*')):
         relative = path.relative_to(payload).as_posix()
         if path.is_file() and relative != MANIFEST:
             data = path.read_bytes()
-            files.append({'path': relative, 'size': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
+            (extras if relative.split('/')[0] in EXTRAS else files).append({'path': relative, 'size': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
+    patches = {f'{PATCHES}/{file.name}': game_patch.read(file) for file in sorted((payload / PATCHES).glob('*.json'))}
     return {
         'version': version,
         'game_version': game_version,
         'mod_folder': MOD,
         'descriptors': sorted(path.name for path in payload.glob('*.module')),
-        'executable': EXECUTABLE,
+        'patched': [{'path': patch['target'], 'base': patch['base'], 'kept': f"{patch['base']}.original" if patch['target'] == patch['base'] else None, 'patch': name}
+                    for name, patch in patches.items()],
         'files': files,
+        'extras': extras,
         'generated': generated_paths(payload),
     }
 
@@ -115,7 +125,7 @@ def make_payload(payload: Path, version: str, config: dict, workspace: Path, run
     copied = build_payload(payload, workspace, config['exclude'])
     step(run([sys.executable, KIT / 'scripts' / 'check-identity.py', '--dir', payload], cwd=KIT), 'The identity check over the payload')
     try:
-        packed = archives.pack(payload, MOD, config['archives'], generated_paths(payload), run)
+        packed = archives.pack(payload, MOD, config['archives'], generated_paths(payload))
     except archives.ArchiveError as error:
         raise ReleaseError(f'Packing the archives: {error}') from error
     manifest = build_manifest(payload, version, config['game_version'])

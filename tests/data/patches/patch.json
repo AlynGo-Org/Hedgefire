@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "target": "Game.exe",
+  "base": "Game.exe",
+  "keep": 3584,
+  "result_size": 4364,
+  "result_sha256": "84b2cf187cad12cf56319ea5d515ccfc014ad678593e51d87da11daa032ba181",
+  "known_bases": [
+    "15ded9ee08cea83555b4fbbb75f4e09228bb8f9e2ac7f83dd9c5ef349282a0a5",
+    "013c405ef4d4e37df8550de995d81a200f8a1e7fb808bc046ff98dd378d1dce6"
+  ],
+  "places": [
+    [216, "AQIDBA==", []],
+    [280, "AAAAAAAAAAA=", []],
+    [600, "b3Vycw==", [1578995449, 4263573715]],
+    [2000, "Sg==", [1762240654]]
+  ],
+  "append": "eNoryUhVKE5NLsnMz1NISs3IzEtRKAEKpeallIzKjMqMKBkAXxUf4A=="
+}
