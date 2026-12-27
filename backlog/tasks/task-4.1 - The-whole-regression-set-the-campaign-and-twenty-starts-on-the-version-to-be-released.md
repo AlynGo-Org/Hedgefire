@@ -6,6 +6,7 @@ title: >-
 status: Blocked
 assignee: []
 created_date: '2026-12-26T10:19:51Z'
+updated_date: '2026-12-27T15:48:18Z'
 labels:
   - release
   - tooling
@@ -30,3 +31,11 @@ Between releases a change runs only its own case (the owner's decision of 2026-1
 - [ ] #2 Twenty starts without a crash, a mission of the campaign and an ordinary skirmish are played by the tests
 - [ ] #3 The load of all rules together is measured again (batch_load) and stays playable
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+The 1.1.0 release candidate still needs the in-game set, including startup, LAN, campaign and four stock skirmishes. Test progress is tied to the digest reported by release.py status. A mission reaching the loading screen is insufficient.
+
+All 20 launches passed on the launcher-installed raw game, 20261227T153143Z-boots. The first US and Wehrmacht stock skirmishes also passed. Campaign evidence is still required.
+<!-- SECTION:NOTES:END -->

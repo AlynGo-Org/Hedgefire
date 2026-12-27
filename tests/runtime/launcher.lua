@@ -96,8 +96,8 @@ SCRIPT_Connect = function()
 		log("teams|" .. table.concat(teams, ","))
 		return
 	end
-	-- The game takes four teams at most ("Too many teams requested by the front-end"): on a larger map each side has half of the places, as in the lobby.
-	local half = GetPlayerCount() > 4 and GetPlayerCount() / 2 or nil
+	-- A four-seat map can still require two teams. Split all multi-seat sides as the lobby does.
+	local half = GetPlayerCount() >= 4 and GetPlayerCount() / 2 or nil
 	for i = 0, GetPlayerCount() - 1 do
 		local team = i
 		if i == me then

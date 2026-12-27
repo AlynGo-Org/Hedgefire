@@ -18,6 +18,11 @@
   <data name="Close" xml:space="preserve"><value>Close</value></data>
   <data name="Settings" xml:space="preserve"><value>Settings</value></data>
   <data name="Play" xml:space="preserve"><value>PLAY</value></data>
+  <data name="ReleasePlayFormat" xml:space="preserve"><value>PLAY {0}</value></data>
+  <data name="SkipUpdate" xml:space="preserve"><value>Not now</value></data>
+  <data name="DownloadFailedFormat" xml:space="preserve"><value>Couldn’t download {0}</value></data>
+  <data name="NotInstalledFormat" xml:space="preserve"><value>Couldn’t install {0}</value></data>
+  <data name="UpdateRoomFormat" xml:space="preserve"><value>Update {0} needs {1:0.0} GB on {2}</value></data>
   <data name="ChooseFolder" xml:space="preserve"><value>CHOOSE FOLDER</value></data>
   <data name="TryAgain" xml:space="preserve"><value>TRY AGAIN</value></data>
   <data name="Update" xml:space="preserve"><value>Update</value></data>
@@ -62,7 +67,7 @@
   <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="Friends" xml:space="preserve"><value>Friends</value></data>
   <data name="FriendsTitle" xml:space="preserve"><value>FRIENDS</value></data>
-  <data name="FriendsIntro" xml:space="preserve"><value>Play over the internet through RustDesk. Tick who plays, open the tunnels, then host a LAN game: your friends find it in their LAN list. Only the one who hosts needs this page.</value></data>
+  <data name="FriendsIntro" xml:space="preserve"><value>In RustDesk, open Settings → Network → Import Server Config and use the line your host sent you. Only the host needs to tick friends below, open tunnels and host a LAN game.</value></data>
   <data name="NewFriendHint" xml:space="preserve"><value>New friend? Connect once in RustDesk and tick Remember password, so that a lost tunnel comes back by itself.</value></data>
   <data name="TunnelsReady" xml:space="preserve"><value>All tunnels are open. Host a LAN game, and your friends see it in their list.</value></data>
   <data name="FriendsEmpty" xml:space="preserve"><value>No friends yet. Ask a friend for the ID their RustDesk shows, and add it below.</value></data>
@@ -84,7 +89,9 @@
   <data name="FriendsFullFormat" xml:space="preserve"><value>The list is full: {0} friends at most.</value></data>
   <data name="FriendsNotSaved" xml:space="preserve"><value>The list could not be saved. The log folder says why.</value></data>
   <data name="RustDeskFailed" xml:space="preserve"><value>Windows could not open RustDesk. Start RustDesk and try again.</value></data>
-  <data name="RustDeskMissing" xml:space="preserve"><value>RustDesk is not installed on this PC. Install it, then come back here.</value></data>
+  <data name="RustDeskMissing" xml:space="preserve"><value>RustDesk is optional remote desktop software for online play. Windows will ask before installing it.</value></data>
+  <data name="InstallRustDesk" xml:space="preserve"><value>Install RustDesk</value></data>
+  <data name="RustDeskInstallFailed" xml:space="preserve"><value>RustDesk setup failed. Check the launcher installation and try again.</value></data>
   <data name="TakeoverTitle" xml:space="preserve"><value>REPLACE THE MOD FOLDER?</value></data>
   <data name="TakeoverMessageFormat" xml:space="preserve"><value>{0} already exists. It may be a copy made by hand. The launcher will replace its files with this release and remove the files the release does not have.</value></data>
   <data name="TakeoverConfirm" xml:space="preserve"><value>Replace files</value></data>

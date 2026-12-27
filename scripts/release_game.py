@@ -17,6 +17,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 
 import branding
@@ -100,10 +101,33 @@ def install(folder: Path, payload: Path) -> None:
             link(source, folder / source.relative_to(payload))
     for source in payload.glob('*.module'):
         shutil.copy2(source, folder / source.name)
+    before_play(folder)
+
+
+def before_play(folder: Path) -> None:
+    mod = folder / MOD.name
     branding.apply_selection(mod, folder / 'branding-state.json', PICTURES)
     texts = title_localization.prepare(folder, mod)
     if texts:
         title_localization.install(*texts)
+
+
+def from_launcher(folder: Path, payload: Path, digest: str, *, community_maps: bool = False) -> dict:
+    """Make a raw copy, let the actual launcher install, and mark it reusable only after a successful sync."""
+    make(folder, community_maps=community_maps)
+    executable = payload.parent / 'Hedgefire.exe'
+    if not executable.is_file():
+        raise GameError('No published launcher beside the payload. Run release.py prepare.')
+    report = folder / 'launcher-sync.json'
+    command = [str(executable), '--headless', 'sync', '--game-root', str(folder), '--result', str(report)]
+    done = subprocess.run(command, cwd=payload.parent, capture_output=True, timeout=600, check=False)
+    outcome = json.loads(report.read_text(encoding='utf-8-sig')) if report.is_file() else {}
+    if done.returncode or outcome.get('status') != 'ok' or outcome.get('made') != 2:
+        raise GameError(f"Launcher sync failed in {folder}: {outcome.get('message', outcome)}")
+    before_play(folder)
+    marker = {'payload': str(payload), 'payload_digest': digest, 'version': outcome['version'], 'community_maps': community_maps}
+    (folder / MARKER).write_text(json.dumps(marker, indent=2) + '\n', encoding='utf-8')
+    return outcome
 
 
 def main(argv: list[str] | None = None) -> int:

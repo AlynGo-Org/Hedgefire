@@ -34,7 +34,7 @@ public sealed class HeadlessRunner(string payloadRoot, string hashCacheFile, Fun
         {
             code = args.Command switch
             {
-                HeadlessCommand.Sync => Sync(args.GameRoot, args.TakeOver, report),
+                HeadlessCommand.Sync => Sync(args, report),
                 HeadlessCommand.Check => await CheckAsync(createUpdates(), report, cancellationToken).ConfigureAwait(false),
                 HeadlessCommand.Find => Find(report, cancellationToken),
                 HeadlessCommand.Update => await UpdateAsync(createUpdates(), args.ResultFile, report, cancellationToken).ConfigureAwait(false),
@@ -53,8 +53,9 @@ public sealed class HeadlessRunner(string payloadRoot, string hashCacheFile, Fun
         return new HeadlessOutcome(code, (string)report["status"]!, report.GetValueOrDefault("message") as string);
     }
 
-    private int Sync(string gameRoot, bool takeOver, Dictionary<string, object?> report)
+    private int Sync(HeadlessArgs args, Dictionary<string, object?> report)
     {
+        var (gameRoot, takeOver) = (args.GameRoot, args.TakeOver);
         var validation = GameValidator.Validate(gameRoot);
         if (validation.Status != GameValidationStatus.Valid)
         {
@@ -75,8 +76,14 @@ public sealed class HeadlessRunner(string payloadRoot, string hashCacheFile, Fun
 
         var cache = new HashCache(hashCacheFile);
         var plan = SyncPlanner.Plan(manifest, payloadRoot, gameRoot, cache);
+        SyncRoom.Check(plan, gameRoot, SyncRoom.Free);
+        if (args.Grant is { } account && OperatingSystem.IsWindows())
+        {
+            FolderRights.Grant(gameRoot, account);
+        }
+
         SyncExecutor.Apply(plan, payloadRoot, gameRoot, progress: null, CancellationToken.None);
-        OwnershipMarker.Claim(modRoot, manifest.Version);
+        OwnershipMarker.Claim(modRoot, manifest.Version, manifest.Descriptors);
         cache.Save();
         report["status"] = "ok";
         report["version"] = manifest.Version;

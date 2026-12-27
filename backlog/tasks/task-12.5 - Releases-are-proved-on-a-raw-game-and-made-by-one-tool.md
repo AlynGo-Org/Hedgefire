@@ -1,9 +1,10 @@
 ---
 id: TASK-12.5
 title: Releases are proved on a raw game and made by one tool
-status: Ready
+status: In Progress
 assignee: []
 created_date: '2026-12-27T10:27:34Z'
+updated_date: '2026-12-27T15:48:16Z'
 labels:
   - release
   - tooling
@@ -24,8 +25,8 @@ Tasks 16 and 17: the raw game folder, release.py in four steps, the release set,
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The launcher itself installs into a folder that holds nothing but the raw game, and the mod runs there
-- [ ] #2 The release set can be interrupted and goes on
+- [x] #1 The launcher itself installs into a folder that holds nothing but the raw game, and the mod runs there
+- [x] #2 The release set can be interrupted and goes on
 - [ ] #3 What is published equals what was tested, by digest
 <!-- AC:END -->
 
@@ -36,3 +37,17 @@ Tasks 16 and 17: the raw game folder, release.py in four steps, the release set,
 - [ ] #3 The matching page under Hedgefire/Source/docs and the line in CHANGELOG.md are part of the same commit
 - [ ] #4 Computer players use it too, where it is something a player can use (docs/ai-usage.md)
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Check the runner and digest, exercise sync on a raw folder and implement the four release commands. Never publish without the required evidence.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+The local setup embeds the verified full package. The real launcher installed 130 files and rebuilt two binaries in the raw game folder. The 429 runs now include each army on a stock map. A byte comparison found only the Gazala archive and optional RustDesk installer changed. All 53 previous passes were on 2, 6 or 8 seats and are retained with the reason and initial results. No failed run was carried over.
+
+20261227T153143Z-boots started twenty times with twenty clean exits and no crashes. The launcher-installed raw build passed two ordinary skirmishes on Angoville Farms in 20261227T154347Z-smoke and 20261227T154556Z-smoke.
+<!-- SECTION:NOTES:END -->

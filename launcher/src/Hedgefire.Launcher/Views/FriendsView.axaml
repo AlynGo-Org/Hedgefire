@@ -15,7 +15,7 @@
           </Button>
         </Grid>
 
-        <TextBlock Grid.Row="1" Classes="secondary" Margin="0,6,0,14" LineHeight="19" TextWrapping="Wrap" Text="{x:Static res:Strings.FriendsIntro}" />
+        <TextBlock x:Name="FriendsIntroText" Grid.Row="1" Classes="secondary" Margin="0,6,0,14" LineHeight="19" TextWrapping="Wrap" Text="{x:Static res:Strings.FriendsIntro}" />
 
         <Border Grid.Row="2" BorderBrush="{StaticResource HairlineBrush}" BorderThickness="0,1">
           <Panel>
@@ -66,14 +66,17 @@
         </Grid>
 
         <Grid Grid.Row="4" Margin="0,16,0,0" ColumnDefinitions="*,Auto">
-          <Panel Margin="0,0,20,0" VerticalAlignment="Center">
+          <StackPanel Margin="0,0,20,0" VerticalAlignment="Center" Spacing="4">
             <TextBlock x:Name="RustDeskMissingText" Classes="secondary problem" TextWrapping="Wrap" IsVisible="{Binding Friends.IsRustDeskMissing}"
                        Text="{x:Static res:Strings.RustDeskMissing}" />
             <TextBlock x:Name="TunnelsReadyText" Classes="secondary good" TextWrapping="Wrap" IsVisible="{Binding Friends.IsReady}"
                        Text="{x:Static res:Strings.TunnelsReady}" />
             <TextBlock x:Name="FriendProblemText" Classes="secondary problem" TextWrapping="Wrap" IsVisible="{Binding Friends.HasProblem}" Text="{Binding Friends.Problem}" />
-          </Panel>
-          <Button x:Name="OpenTunnelsButton" Grid.Column="1" Classes="primary" MinWidth="200" Height="48" FontSize="24" Command="{Binding Friends.OpenTunnelsCommand}"
+          </StackPanel>
+          <Button x:Name="InstallRustDeskButton" Grid.Column="1" Classes="outline" VerticalAlignment="Center"
+                  IsVisible="{Binding Friends.IsRustDeskMissing}" Command="{Binding Friends.InstallRustDeskCommand}"
+                  Content="{x:Static res:Strings.InstallRustDesk}" />
+          <Button x:Name="OpenTunnelsButton" IsVisible="{Binding !Friends.IsRustDeskMissing}" Grid.Column="1" Classes="primary" MinWidth="200" Height="48" FontSize="24" Command="{Binding Friends.OpenTunnelsCommand}"
                   Content="{x:Static res:Strings.OpenTunnels}" />
         </Grid>
       </Grid>

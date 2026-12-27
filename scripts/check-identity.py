@@ -13,9 +13,12 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 import hashlib
 import json
+import os
 from pathlib import Path
+import re
 import subprocess
 import sys
+import tempfile
 from places import KIT, installed_files
 
 TERMS = KIT / '.secrets' / 'identity-terms.txt'
@@ -115,6 +118,64 @@ def tracked_files(repo: Path) -> list[Path]:
     return [repo / name for name in names if name and (repo / name).is_file()]
 
 
+def friend_terms(path: Path) -> list[str]:
+    if not path.is_file():
+        return []
+    data = json.loads(path.read_text(encoding='utf-8-sig'))
+    terms = set()
+    for entry in data.get('friends', data.get('Friends', [])):
+        friend = {key.lower(): str(value or '').strip() for key, value in entry.items()}
+        identifier = friend.get('rustdeskid', '')
+        terms.update((friend.get('name', ''), identifier, ''.join(identifier.split())))
+    return sorted(terms - {''})
+
+
+OCTET = rb'(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)'
+PRIVATE = re.compile(rb'(?<![\d.])(?:10\.' + OCTET + rb'|172\.(?:1[6-9]|2\d|3[01])|192\.168)\.' + OCTET + rb'\.' + OCTET + rb'(?![\d.])')
+
+
+def private_address(data: bytes) -> bool:
+    # Raw true-colour TGA pixels include long sequences of printable bytes. Keep the image ID and all metadata.
+    if len(data) >= 44 and data[1:3] == b'\0\x02' and data[16] in (24, 32) and data.endswith(b'TRUEVISION-XFILE.\0'):
+        start = 18 + data[0]
+        end = start + int.from_bytes(data[12:14], 'little') * int.from_bytes(data[14:16], 'little') * (data[16] // 8)
+        if end <= len(data) - 26:
+            data = data[:start] + b'\n' + data[end:]
+    if any(prefix in data for prefix in (b'10.', b'172.', b'192.168.')) and PRIVATE.search(data):
+        return True
+    if any(prefix in data for prefix in (b'1\x000\0.\0', b'1\x007\x002\0.\0', b'1\x009\x002\0.\0')):
+        return any(PRIVATE.search(data[offset:].decode('utf-16-le', 'replace').encode()) for offset in (0, 1))
+    return False
+
+
+def scan_push(repo: Path, pats: list[tuple[int, bytes]], refs: list[str]) -> list[Finding]:
+    """Scan all reachable file versions, paths, commits and annotated tags, including deleted material.
+    Report only object IDs. Term zero means a private IPv4 address.
+    """
+    if not refs:
+        return []
+    objects = git(repo, 'rev-list', '--objects', '--no-object-names', *refs, '--')
+    findings = []
+    with tempfile.TemporaryFile() as queue:
+        queue.write(objects)
+        queue.seek(0)
+        with subprocess.Popen(['git', '-C', str(repo), 'cat-file', '--batch'], stdin=queue, stdout=subprocess.PIPE) as batch:
+            for oid in objects.splitlines():
+                name, kind, size = batch.stdout.readline().split()
+                if name != oid or size == b'missing':
+                    raise ValueError('Could not read all objects for the push.')
+                data = batch.stdout.read(int(size))
+                if len(data) != int(size) or batch.stdout.read(1) != b'\n':
+                    raise ValueError('Incomplete object in the push.')
+                found = scan_bytes(data, pats)
+                if private_address(data):
+                    found.add(0)
+                findings += [Finding(kind.decode('ascii'), name.decode('ascii'), term) for term in sorted(found)]
+            if batch.wait() != 0:
+                raise ValueError('Reading the repository failed.')
+    return findings
+
+
 def deployed_files() -> tuple[Path, list[Path]]:
     from manage import GAME, MODULES, NAME
     files = [GAME / name for name in MODULES if (GAME / name).is_file()]
@@ -127,13 +188,32 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--terms', type=Path, default=TERMS, help='terms file (default: .secrets/identity-terms.txt)')
     parser.add_argument('--tracked', action='store_true', help='files tracked by this kit\'s Git repository')
     parser.add_argument('--git', action='store_true', help='commit and tag metadata on main')
+    parser.add_argument('--push', action='store_true', help='every object reachable from HEAD and the tags, including earlier files')
+    parser.add_argument('--stdin-refs', action='store_true', help='read local object IDs from the pre-push hook')
     parser.add_argument('--deployed', action='store_true', help='the deployed mod folder and descriptors')
     parser.add_argument('--dir', type=Path, action='append', default=[], help='every file under this folder')
     args = parser.parse_args(argv)
-    if not (args.tracked or args.git or args.deployed or args.dir):
-        parser.error('choose at least one of --tracked, --git, --deployed, --dir')
+    if not (args.tracked or args.git or args.deployed or args.dir or args.push):
+        parser.error('choose at least one of --tracked, --git, --deployed, --dir, --push')
     pats = patterns(load_terms(args.terms))
     findings = []
+    if args.push:
+        terms = load_terms(args.terms)
+        if os.environ.get('APPDATA'):
+            terms.extend(friend_terms(Path(os.environ['APPDATA']) / 'AlynGame/Hedgefire/settings.json'))
+        if args.stdin_refs:
+            refs = []
+            for line in sys.stdin:
+                local, oid, remote, _ = line.split()
+                if not re.fullmatch(r'[0-9a-f]{40,64}', oid):
+                    raise ValueError('Invalid pre-push object ID.')
+                if oid.strip('0'):
+                    refs.append(oid)
+                if scan_bytes((local + remote).encode(), patterns(terms)) or PRIVATE.search((local + remote).encode()):
+                    raise ValueError('A ref contains a personal identifier.')
+        else:
+            refs = ['HEAD', '--tags']
+        findings += scan_push(KIT, patterns(terms), refs)
     if args.tracked:
         findings += scan_files(KIT, tracked_files(KIT), pats)
     if args.git:

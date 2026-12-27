@@ -7,7 +7,17 @@ public enum UpdateStatus
     Available,
     Downloading,
     Installing,
+
+    /// <summary>Nobody could be asked whether there is a newer release.</summary>
     Failed,
+
+    DownloadFailed,
+
+    /// <summary>The offered release was installed once before and this is still the old one.</summary>
+    NotInstalled,
+
+    /// <summary>The launcher's drive has too little room for the offered release.</summary>
+    NoRoom,
 }
 
 public enum GameStatus
@@ -39,6 +49,11 @@ public sealed record LauncherState
     /// <summary>The release an available update would install.</summary>
     public string? OfferedVersion { get; init; }
 
+    /// <summary>For <see cref="UpdateStatus.NoRoom"/>: the bytes the offered release needs, and the drive they are needed on.</summary>
+    public long UpdateNeeds { get; init; }
+
+    public string? UpdateDrive { get; init; }
+
     /// <summary>Download or sync progress from 0 to 1; null when nothing is in progress.</summary>
     public double? Progress { get; init; }
 
@@ -52,6 +67,9 @@ public sealed record LauncherState
 
     /// <summary>Developer install: how many deployed files differ from the payload (0 = they match).</summary>
     public int? DevDifferences { get; init; }
+
+    /// <summary>Developer install: the release that can be played from a game folder of its own; null when there is none.</summary>
+    public string? ReleaseCopyVersion { get; init; }
 
     /// <summary>What went wrong, in plain words, for <see cref="GameStatus.Error"/>.</summary>
     public string? ErrorMessage { get; init; }

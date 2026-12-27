@@ -1,64 +1,43 @@
 # Releasing Hedgefire
 
-A release is one Velopack package that carries both the launcher and the mod: the launcher in
-`current\`, the mod files in `current\payload\` with `payload-manifest.json`. Players install it
-once with `Setup.exe` and the launcher keeps both up to date from the public releases repository
-(`config/release.json`: `releases_repo`, `feed`). Design: `docs/hedgefire-design.md`, sections 10
-and 11. That repository holds only releases and its README, whose source is
-`docs/releases-repo/README.md`. Notes for each release are in `release-notes/`.
+The one installer is `Hedgefire-Setup.exe`. Velopack installs the launcher under the player's account. The payload and its manifest live in `current/payload`.
+The launcher looks for Tales of Valor 2.602.0.199, asks when it needs a choice or write access, installs the mod and keeps the original game executable.
+RustDesk is optional. Its pinned upstream installer runs only on request from Friends. Declining an update leaves Play available.
+The development checkout is protected from takeover and removal. A folder under `local/play` is reserved for playing the released build.
 
 ## Making a release
 
-1. Deploy and check the kit: `python .\scripts\manage.py deploy`, then every runtime case that the
-   changes touch (`docs/runtime-testing.md`).
-2. Write the notes as Markdown bullets in `release-notes/<version>.md`. The launcher shows each
-   `- ` line under "What's new" (at most eight). Keep each line to about 40 characters, one line in
-   the card: eight such lines show without scrolling, while longer ones wrap and push the last
-   notes out of sight until the player scrolls.
-3. Commit everything on `main`.
-4. Build and pack:
+From `Hedgefire/Source` use the following commands in order.
 
-   ```powershell
-   python .\scripts\release.py 1.1.0 --notes .\release-notes\1.1.0.md
-   ```
+1. `python scripts/release.py status` reads [the changelog](../CHANGELOG.md) and the results for the current payload. Fixes alone increment the patch number. New features
+   and changes increment the minor number. The launcher and the game share one number. The release notes use one to eight highlights.
+2. `python scripts/release.py prepare` needs a clean `main` or the matching `hotfix/<version>`, a successful deployment check and a clean identity scan. It tests and publishes the
+   Windows launcher locally, builds a candidate, verifies the files and has the real launcher install into a fresh copy under `local/releases/<version>/raw`.
+   Keep the previous candidate elsewhere when rebuilding. Existing test results stay available by digest.
+3. `python scripts/release.py test` runs the outstanding tests. See [the tests](#the-tests) below.
+4. `python scripts/release.py publish` checks the payload again and requires the complete test evidence. The GitHub repository must have been migrated and verified before the first tag.
+   A crash, failed start, unplayable map, network desynchronization, or failed upgrade or removal stops the release. Investigate every other failure, link the card and state the
+   limitation in the release notes. Do not mark an unrun test as passed.
 
-   `release.py` refuses to start unless the tree is clean and on `main`, the identity check over
-   tracked files and history is clean, `manage.py check` passes, the notes have content, and the
-   version is greater than the newest release in the feed. It then:
-   1. downloads the newest release into `local/releases/feed/`, so that `vpk` can make a delta;
-   2. runs the launcher's tests;
-   3. publishes the launcher self-contained for win-x64 into `local/releases/<version>/publish/`, with the licences of
-      everything it is built with (`licenses/third-party.txt`, `scripts/licences.py`; a package under a licence nobody has looked at stops the release);
-   4. adds the payload: the files `manage.py deploy` installs, minus `config/release.json`'s
-      `exclude` globs: the mod folder with `Hedgefire\HedgefireMod.dll` and `Hedgefire\HedgefireNet.dll`
-      (the link layer, [rustdesk-play.md](rustdesk-play.md)), the module descriptors and
-      Hedgefire's build of the game's executable, `RelicCOH.exe`, which the launcher writes in the
-      game root after keeping the player's file as `RelicCOH.exe.original`, and starts on Play
-      ([game-options.md](game-options.md#the-executable), [hedgefire-design.md](hedgefire-design.md#102-payload-and-sync)).
-      The unfinished river map is excluded until it is done. The identity check looks through the payload while it is still text;
-      then the mod folder is packed into [archives](#the-archives);
-   5. writes `payload-manifest.json` (its `executable` names `RelicCOH.exe`, the one file the
-      launcher writes in the game root besides the descriptors), `launcher-config.json` (`feed`,
-      `skip_movies: false`) and `release-notes.md`;
-   6. runs the identity check over the published folder;
-   7. packs it with `vpk pack` (package id `AlynGame.Hedgefire`, channel `win`) into
-      `local/releases/feed/`.
+The low-level `VERSION --notes FILE` and `VERSION --payload-only` forms build artifacts for local experiments. They cannot upload anything.
+The setup, full package and any delta must each fit below 2 GiB. Keep game executables and the engine DLL out of Git and out of the setup. The only program changes
+in the payload are the two JSON patches in `patches/`. The launcher verifies the inputs and expected outputs and refuses a foreign build.
 
-   `local/releases/` is git-ignored.
-5. Publish, **only with the owner's go-ahead for this release**:
+## The tests
 
-   ```powershell
-   python .\scripts\release.py 1.1.0 --notes .\release-notes\1.1.0.md --publish
-   ```
+The explicit commands are in [release-set.json](../tests/runtime/release-set.json). The 86 entries in [maps.json](../config/maps.json) add one load test apiece.
+Use `--only "map_loads --map 6p_gazala_rr"` for a single case or repeat the option. The default is one game at a time. `--slots 2` and `--slots 3` give each its own
+game, profile and ports. Network tests run alone. The stock game folders omit WW2/Maps and WW2/Data. Only tests explicitly marked `community_maps` use the additional files.
+Never start a second copy alongside a player's game.
 
-   `--publish` uploads with `vpk upload github --publish` and tags the release `v<version>`. The
-   GitHub token comes from `gh auth token` (check first that `gh auth status` shows the owner's
-   account) and reaches `vpk` only through its `VPK_TOKEN` environment variable. It is never put on
-   a command line, in a file or in a log.
-6. Tag the source commit `v<version>` and push it to the private source repository. This is a push,
-   so it also needs the owner's go-ahead.
-7. Check the published release from the public URL: the feed (`releases.win.json`) and
-   `Setup.exe` download over HTTPS, and the identity check over the downloaded files is clean.
+Each completed case is saved atomically to `tests.json`. A regular failure gets one retry. The twenty-start check records the whole first batch, including any crash.
+Resume with the same command or request `--retry-failed` to repeat failed cases. A different digest invalidates the results. Only a documented comparison of the changed files
+and original logs can justify retaining an unaffected pass. An entry for a completed campaign mission in `campaign.json` in the same folder needs its real `run_id`,
+`payload_digest` and `passed` result. A menu screenshot is insufficient.
+
+The payload digest covers the sorted lower-case path and SHA-256 of every installed file and launcher extra. The local verification reads every file again and rejects
+missing, additional and changed files. `python scripts/content.py check` verifies the 111 separately stored inputs for the imported maps and Stonewall. A fresh checkout
+uses `python scripts/content.py fetch` once the corresponding maps release is available.
 
 ## The archives
 
@@ -70,14 +49,13 @@ over them. The development copy stays loose, for a changed file must be playable
 | `Hedgefire\Archives\HFAttrib.sga` | everything under `DataAttrib` | `BKAttrib` |
 | `HFArt.sga`, `HFSound.sga` | `Data\art`, `Data\sound` | `BKArt`, `BKSound` |
 | `HFData.sga` | the rest of `Data`: scripts, the computer's plans, the task bar, the camera | `BKData` |
-| `Maps\<map>.sga` | the files of one Stonewall map; two maps never share one | `Maps\<map>.sga` |
+| `Maps\<map>.sga` | one Stonewall or imported skirmish map | `Maps\<map>.sga` |
 | loose | the texts, the films, the libraries, `Ops`, the pictures the launcher chooses from and, once it has, those it chose | `Data`, `DataAttrib`, `Locale` |
 
 - **Kept alike.** Both forms come from one source: the payload is what `manage.py deploy` installs. Every archive is read back by the kit's own reader (`scripts/sga.py`) and must hold every file of its kind byte for byte
   and no other, or there is no release. A file that no kind takes stops it too. The module file's archives are named behind their loose folder, which has the first word, as in `Blitzkrieg.module`.
-- **Made by the game's `Archive.exe`**, compressed like Blitzkrieg's: 9,020 files, 887 MB, become 9 archives, 506 MB, in a minute; the whole payload is 47 files, 588 MB. The tool ends with -3 or an access violation, without a word, at a path of more than 259 characters (that, and not
-  the number of files, is what stopped it in 2026-11), so it is shown the folders through junctions in a short place. For a player it is a gain: loose, the longest name is 158 characters under the mod's folder, and a long user name in front of it in the
-  launcher's own folder is enough to pass the same limit.
+- **Built with [sga.py](../scripts/sga.py)**. Packing needs no game installation. Imported maps are kept as individual archives. Gazala RR originally lacked its overview files.
+  Its four previews come from the supplied Gazala variant with identical terrain. The import checks the terrain before adding them. The scenario itself is unchanged.
 - **The same files make the same archive**, bit for bit: every file goes in with one fixed time, 2026-01-01. So an update carries only the archives that changed: on the test releases of 2026-12-27 the whole package is
   608 MB and its installer 616 MB, and the update to a release with one changed script is 242 KB. From 1.0.1 it is the whole package. The time must lie after the stock files' own, the last of which is of 2011-04:
   an older one leaves houses their stock health ([crashes](runtime-testing.md#overrides-of-buildings-with-panel-data-2026-11-09-to-2026-11-12)).
@@ -86,9 +64,24 @@ over them. The development copy stays loose, for a changed file must be playable
 
 ## The names
 
-`mod/Hedgefire/Credits.txt` names everyone whose work is in the mod: Relic, the Blitzkrieg team as its own page lists it (`Blitzkrieg_license.rtf`, without its translators, map makers, installer and forum, whose work is not here),
+`mod/Hedgefire/Credits.txt` names everyone whose work is in the mod: Relic, the Blitzkrieg team as its own page lists it (`Blitzkrieg_license.rtf`, including the credits for maps),
 the makers of the four Stonewall maps, and the fonts and packages of the launcher. It is the only copy: the mod folder carries it, and the launcher holds the same file and shows it (Settings, Credits). Groups stand between
 empty lines, each under its heading. A copy of somebody's work that comes into the mod brings their name into this file with it.
+
+The four community Stonewall descriptions also name their makers or the collection of origin. Central Island came from Britain Ops and its individual maker is unknown.
+Attribution does not establish permission. A [draft request](permission-request.md) is available for the project owner. It has not been sent.
+
+## Hosted build
+
+- The [push checks](../.github/workflows/ci.yml) parse the scripts and configuration, run the game-independent tests and build and test the launcher.
+- The [release workflow](../.github/workflows/release.yml) accepts a local payload digest for a manual rehearsal. A rehearsal cannot make a release. A tag must match the
+  tested version and SHA-256 in `config/release.json`. Both build from a fresh checkout with the map files verified against `config/content.json`.
+- A second disposable Windows runner installs the setup, checks every payload file, captures the launcher, exercises the optional prerequisite and uninstalls. Only the draft
+  job has write access. Local identity terms stay off the runner. The outgoing objects and the downloaded installation are checked on the development PC.
+- Publication needs a public destination at the expected address. The local tool waits for the workflow, checks the draft files against their SHA-256 values, installs the setup,
+  runs a stock-map skirmish and compares the files again. The release stays a draft on failure. After publication the tool downloads and compares the public files and prepares `local/play`.
+
+The migration and release rehearsals require the real GitHub repositories. The Windows test and publication have no successful local substitute.
 
 ## Other languages
 
@@ -104,7 +97,7 @@ stay. Between 2026-11-22 and 2026-12-27 it needed that file and could not have s
 | 1.0.0 | 2026-11-14 20:04 | `v1.0.0` (`07ff62f`) | The feed, `Setup.exe` and the full package were downloaded from `releases/latest/download/` (HTTP 200) and matched the packed files byte for byte; the identity check over them was clean; the public `Setup.exe` was installed silently, `--headless check` against the live feed reported 1.0.0 with no update offered, and it uninstalled cleanly. |
 | 1.0.1 | 2026-11-21 21:46 | `v1.0.1` (`ce6ade9`) | `Setup.exe` and the 4.8 MB delta from `releases/latest/download/` (HTTP 200) matched the packed files byte for byte. The public `releases.win.json` lists the same two 1.0.1 entries as the local feed, which also keeps 1.0.0. The identity check over the downloads was clean. The installed 1.0.0 launcher's `--headless check` against the live feed offered 1.0.1. |
 
-## Against Blitzkrieg, before the next release (2026-12-27)
+## Historical comparison before preparation (2026-12-27)
 
 The owner decided on 2026-12-07 that Hedgefire is laid out exactly like Blitzkrieg, and to talk the release over after the work then in hand. What was left
 between the two on the morning of 2026-12-27, measured on the installed Blitzkrieg 5.3.6, the mod's source at `02306036` and the published 1.0.1. The decisions, and what was built on them, stand below the table.
@@ -146,10 +139,10 @@ fingerprint takes the game a tenth of a second at its start. The development cop
 
 ## Testing the pipeline
 
-`python -m unittest test-release` (from `scripts`) checks the script with every command faked.
+`python tests/scripts/run.py release` checks the release steps in temporary folders without publishing.
 
 `python .\tests\scripts\release_e2e.py` checks the whole update path on this PC, without a window.
-It takes about a quarter of an hour and needs a clean, committed tree. The test packs three test releases
+The small test payload uses the actual patch files and the test launcher has its own identity and settings. The test packs three test releases
 (`0.0.1-e2e` to `0.0.3-e2e`, package id `AlynGame.Hedgefire.E2E`) into a local feed and serves
 only the newest release's files over a local HTTP server, as GitHub's `releases/latest/download/`
 does. It then:
@@ -161,7 +154,7 @@ does. It then:
 - updates from two versions behind, which must fall back to the full package;
 - uninstalls, after which the game's own executable is back.
 
-The result goes to `local/releases/e2e-<stamp>/result.json`, in a folder of about 9 GB; delete it afterwards. The first run,
+The result goes to `local/releases/e2e-<stamp>/result.json`, with the files of the test feed. The small test run on 2026-12-27 passed all 25 checks. The first run,
 `e2e-20261114T191717Z`, passed all 21 checks, the one of the archives, `e2e-20261227T023638Z`, all 24, in 14 minutes. With the intermediate delta missing (404), Velopack fetched the newest full
 package.
 

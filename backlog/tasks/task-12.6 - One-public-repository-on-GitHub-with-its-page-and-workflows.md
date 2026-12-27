@@ -1,9 +1,10 @@
 ---
 id: TASK-12.6
 title: One public repository on GitHub with its page and workflows
-status: Ready
+status: In Progress
 assignee: []
 created_date: '2026-12-27T10:27:35Z'
+updated_date: '2026-12-27T15:48:17Z'
 labels:
   - release
   - documents
@@ -26,7 +27,7 @@ Tasks 18 and 19.
 <!-- AC:BEGIN -->
 - [ ] #1 AlynGo-Org/Hedgefire is public and holds source, page and releases; the old address leads to it
 - [ ] #2 Every push is built and tested, a tag makes a draft that was installed on a fresh Windows
-- [ ] #3 Nothing private is in the public history, and a hook keeps it so
+- [x] #3 Nothing private is in the public history, and a hook keeps it so
 <!-- AC:END -->
 
 ## Definition of Done
@@ -36,3 +37,15 @@ Tasks 18 and 19.
 - [ ] #3 The matching page under Hedgefire/Source/docs and the line in CHANGELOG.md are part of the same commit
 - [ ] #4 Computer players use it too, where it is something a player can use (docs/ai-usage.md)
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Prepare the public page, privacy gate and Windows workflows locally. Hold all changes to public repositories while a serious runtime failure is unresolved.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Full outgoing object scan passed, including historic blobs, commit and tag records. Installed the pre-push check. The IP check excludes only raw TGA pixel bytes and keeps the metadata. Both workflow files passed actionlint. Local simulation of the sparse CI checkout passed all 14 script suites after fixing the missing temporary directory. No repository was renamed, pushed or deleted.
+<!-- SECTION:NOTES:END -->

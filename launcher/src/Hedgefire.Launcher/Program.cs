@@ -1,6 +1,7 @@
 using System.Globalization;
 using Avalonia;
 using Hedgefire.Launcher.Core;
+using Hedgefire.Launcher.Core.Game;
 using Hedgefire.Launcher.Core.Headless;
 using Hedgefire.Launcher.Core.Payload;
 using Hedgefire.Launcher.Core.Settings;
@@ -22,7 +23,7 @@ internal static class Program
         var velopack = VelopackApp.Build();
         if (OperatingSystem.IsWindows())
         {
-            velopack.OnBeforeUninstallFastCallback(_ => PutTheGamesExecutableBack());
+            velopack.OnBeforeUninstallFastCallback(_ => LeaveTheGameFolder());
         }
 
         velopack.Run();
@@ -56,11 +57,11 @@ internal static class Program
     }
 
     /// <summary>Runs while Windows removes the launcher: 30 seconds at most, without a window (Velopack ends the process afterwards).</summary>
-    private static void PutTheGamesExecutableBack()
+    private static void LeaveTheGameFolder()
     {
         StartLog();
-        var result = ExecutableRestorer.Restore(new SettingsStore(SettingsStore.DefaultDirectory).Load().GameRoot);
-        Log.Information("The launcher is being removed; the game's executable: {Outcome}, {Detail}", result.Outcome, result.Detail);
+        var result = ModRemover.Remove(new SettingsStore(SettingsStore.DefaultDirectory).Load().GameRoot, GameProcess.IsRunning());
+        Log.Information("The launcher is being removed; the mod in the game folder: {Outcome}, {Detail}", result.Outcome, result.Detail);
         Log.CloseAndFlush();
     }
 

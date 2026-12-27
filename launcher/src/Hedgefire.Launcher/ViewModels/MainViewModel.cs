@@ -19,7 +19,8 @@ public sealed partial class MainViewModel(ILauncherActions actions, IFolderPicke
         nameof(ProgressPercent), nameof(IsProgressVisible), nameof(InstalledVersion), nameof(OfferedVersion),
         nameof(WhatsNewTitle), nameof(WhatsNewLines), nameof(HasWhatsNew), nameof(IsUpdateButtonVisible),
         nameof(IsUpdateRetryVisible), nameof(IsOpenLogsVisible), nameof(PrimaryLabel), nameof(GameFolderText),
-        nameof(AboutVersionText), nameof(IsErrorStatus),
+        nameof(AboutVersionText), nameof(IsErrorStatus), nameof(CanSkipUpdate), nameof(HasReleaseCopy),
+        nameof(ReleaseLabel), nameof(UpdateLabel),
     ];
 
     private LauncherState _state = new();
@@ -111,6 +112,9 @@ public sealed partial class MainViewModel(ILauncherActions actions, IFolderPicke
                 UpdateStatus.Downloading => WithPercent(Format(Strings.UpdateDownloadingFormat, State.OfferedVersion)),
                 UpdateStatus.Installing => Format(Strings.UpdateInstallingFormat, State.OfferedVersion),
                 UpdateStatus.Failed => Strings.UpdateFailed,
+                UpdateStatus.DownloadFailed => Format(Strings.DownloadFailedFormat, State.OfferedVersion),
+                UpdateStatus.NotInstalled => Format(Strings.NotInstalledFormat, State.OfferedVersion),
+                UpdateStatus.NoRoom => Format(Strings.UpdateRoomFormat, State.OfferedVersion, Math.Ceiling(State.UpdateNeeds / 1e8) / 10, State.UpdateDrive),
                 _ => string.Empty,
             };
             return Format(Strings.VersionFormat, State.InstalledVersion) + Strings.Separator + update;
@@ -123,7 +127,15 @@ public sealed partial class MainViewModel(ILauncherActions actions, IFolderPicke
 
     public bool HasWhatsNew => State.NotesVersion is not null && State.NotesLines.Count > 0;
 
-    public bool IsUpdateButtonVisible => State.Update == UpdateStatus.Available;
+    public bool IsUpdateButtonVisible => State.Update is UpdateStatus.Available or UpdateStatus.DownloadFailed or UpdateStatus.NotInstalled or UpdateStatus.NoRoom;
+
+    public string UpdateLabel => State.Update == UpdateStatus.Available ? Strings.Update : Strings.Retry;
+
+    public bool CanSkipUpdate => State.Update == UpdateStatus.Downloading;
+
+    public bool HasReleaseCopy => State.Game == GameStatus.DeveloperInstall && State.ReleaseCopyVersion is not null;
+
+    public string ReleaseLabel => Format(Strings.ReleasePlayFormat, State.ReleaseCopyVersion);
 
     public bool IsUpdateRetryVisible => State.Update == UpdateStatus.Failed && State.InstalledVersion is not null;
 
@@ -153,6 +165,8 @@ public sealed partial class MainViewModel(ILauncherActions actions, IFolderPicke
 
         PrimaryCommand.NotifyCanExecuteChanged();
         PlayCommand.NotifyCanExecuteChanged();
+        PlayReleaseCommand.NotifyCanExecuteChanged();
+        SkipUpdateCommand.NotifyCanExecuteChanged();
         UpdateCommand.NotifyCanExecuteChanged();
         CheckUpdatesCommand.NotifyCanExecuteChanged();
         ChangeGameFolderCommand.NotifyCanExecuteChanged();
@@ -173,12 +187,21 @@ public sealed partial class MainViewModel(ILauncherActions actions, IFolderPicke
     [RelayCommand(CanExecute = nameof(CanUpdate))]
     private Task UpdateAsync() => actions.UpdateAsync();
 
-    private bool CanUpdate() => State.Update == UpdateStatus.Available && State.Game is not (GameStatus.Running or GameStatus.Syncing);
+    private bool CanUpdate() => IsUpdateButtonVisible && State.Game is not (GameStatus.Running or GameStatus.Syncing or GameStatus.Locating);
+
+    [RelayCommand(CanExecute = nameof(CanSkipUpdate))]
+    private void SkipUpdate() => actions.SkipUpdate();
+
+    [RelayCommand(CanExecute = nameof(CanPlayRelease))]
+    private Task PlayReleaseAsync() => actions.PlayReleaseAsync();
+
+    private bool CanPlayRelease() => HasReleaseCopy && !IsBusyUpdating;
 
     [RelayCommand(CanExecute = nameof(CanCheckUpdates))]
     private Task CheckUpdatesAsync() => actions.CheckUpdatesAsync();
 
-    private bool CanCheckUpdates() => State.InstalledVersion is not null && State.Update is not (UpdateStatus.Checking or UpdateStatus.Downloading or UpdateStatus.Installing);
+    private bool CanCheckUpdates() => State.InstalledVersion is not null && State.Game is not (GameStatus.Syncing or GameStatus.Locating)
+        && State.Update is not (UpdateStatus.Checking or UpdateStatus.Downloading or UpdateStatus.Installing);
 
     [RelayCommand(CanExecute = nameof(CanChangeGameFolder))]
     private async Task ChangeGameFolderAsync()

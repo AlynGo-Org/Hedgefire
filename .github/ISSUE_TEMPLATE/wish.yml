@@ -1,0 +1,16 @@
+name: Suggest a change
+description: Tell us what you would like to do in Hedgefire.
+title: "[Wish] "
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to change?
+      description: Describe a particular match or launcher action where this would help.
+    validations:
+      required: true
+  - type: textarea
+    id: players
+    attributes:
+      label: Who would use it?
+      description: Include the mode and armies if they matter. Keep personal details private.

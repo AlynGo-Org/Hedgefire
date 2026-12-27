@@ -15,9 +15,9 @@ installs 0.0.1 silently and drives the installed launcher headless:
 The test's package has data folders of its own (Hedgefire.E2E, Core/LauncherPaths.cs); the player's launcher and its settings are
 never touched.
 
-Needs a clean, committed tree (release.py's preconditions), the package of 1.0.1 in local/releases/feed, and
-about a quarter of an hour. Not part of the fast suite. The result goes to local/releases/e2e-<stamp>/result.json,
-in a folder of about 9 GB that is best deleted afterwards.
+Uses a small workspace with the real patches, five module files and a test marker. Needs the package of 1.0.1 in local/releases/feed, and
+a few minutes. Not part of the fast suite. The result goes to local/releases/e2e-<stamp>/result.json,
+in a folder of test data that is best deleted afterwards.
 
     python tests/scripts/release_e2e.py
 """
@@ -42,11 +42,11 @@ from urllib.parse import unquote
 import zipfile
 
 from kit import SCRIPTS
-from places import GAME
+from places import GAME, RELEASES
 
 PACKAGE = 'AlynGame.Hedgefire.E2E'
 VERSIONS = ('0.0.1-e2e', '0.0.2-e2e', '0.0.3-e2e')
-INSTALL = Path(os.environ['LOCALAPPDATA']) / PACKAGE
+INSTALL = RELEASES / PACKAGE
 MARKER = Path('Hedgefire') / 'Data' / 'e2e-release.txt'
 OWNED = Path('Hedgefire') / 'launcher-owned.json'
 DATA = [Path(os.environ[folder]) / 'AlynGame' / 'Hedgefire.E2E' for folder in ('APPDATA', 'LOCALAPPDATA')]  # the test launcher's settings; its logs and hashes
@@ -112,6 +112,7 @@ def fake_game(root: Path) -> Path:
     """A game folder as the launcher needs it, which the test launcher's settings name."""
     root.mkdir(parents=True)
     shutil.copyfile(stock_executable(), root / 'RelicCOH.exe')
+    shutil.copyfile(GAME / 'WW2Mod.dll', root / 'WW2Mod.dll')
     DATA[0].mkdir(parents=True, exist_ok=True)
     (DATA[0] / 'settings.json').write_text(json.dumps({'game_root': str(root)}), encoding='utf-8')
     (root / 'RelicCoH.module').write_text('[global]\n', encoding='ascii')
@@ -165,10 +166,14 @@ def matches_manifest(game: Path) -> list[str]:
             problems.append(f"missing {entry['path']}")
         elif target.stat().st_size != entry['size'] or hashlib.sha256(target.read_bytes()).hexdigest() != entry['sha256']:
             problems.append(f"different {entry['path']}")
+    for patch in manifest['patched']:
+        expected = json.loads((INSTALL / 'current' / 'payload' / patch['patch']).read_text(encoding='utf-8'))['result_sha256']
+        if hashlib.sha256((game / patch['path']).read_bytes()).hexdigest() != expected:
+            problems.append(f"different {patch['path']}")
     owned = game / OWNED
     if not owned.is_file() or json.loads(owned.read_text(encoding='utf-8'))['version'] != manifest['version']:
         problems.append('ownership marker missing or stale')
-    known = {entry['path'].lower() for entry in manifest['files']} | {path.lower() for path in manifest['generated']} | {OWNED.as_posix().lower()}
+    known = {entry['path'].lower() for entry in manifest['files'] + manifest['patched']} | {path.lower() for path in manifest['generated']} | {OWNED.as_posix().lower()}
     for path in sorted((game / 'Hedgefire').rglob('*')):
         relative = path.relative_to(game).as_posix()
         if path.is_file() and relative.lower() not in known:
@@ -179,7 +184,7 @@ def matches_manifest(game: Path) -> list[str]:
 
 
 def install(setup: Path) -> None:
-    subprocess.run([str(setup), '--silent'], capture_output=True, timeout=600, check=True)
+    subprocess.run([str(setup), '--silent', '--installto', str(INSTALL)], capture_output=True, timeout=600, check=True)
     if not wait_for(lambda: (INSTALL / 'current' / 'Hedgefire.exe').is_file(), 60):
         raise RuntimeError('The silent install left no launcher.')
 
@@ -217,18 +222,23 @@ def main() -> int:
         folder.mkdir(parents=True)
     check = Checks()
     shortcuts_before = shortcuts()
-    if INSTALL.exists():
-        uninstall()
+    if any(path.exists() for path in [*DATA, INSTALL, Path(os.environ['LOCALAPPDATA']) / PACKAGE]):
+        raise RuntimeError('A prior E2E install or settings folder exists. Inspect it before another test.')
+    os.environ['TEMP'] = os.environ['TMP'] = str(work)
+    config = {**release.load_config(), 'prerequisites': [], 'title': 'Hedgefire E2E'}
     notes = work / 'notes.md'
     notes.write_text('- End-to-end test release\n', encoding='utf-8')
-    shutil.copytree(release.WORKSPACE, workspace)
+    (workspace / MARKER.parent).mkdir(parents=True)
+    for name in release.MODULES:
+        shutil.copyfile(release.WORKSPACE / name, workspace / name)
+    shutil.copytree(release.WORKSPACE / 'patches', workspace / 'patches')
     feed = Feed(served)
     setups = {}
     try:
         for version in VERSIONS:
             (workspace / MARKER).write_text(version + '\n', encoding='utf-8')
-            summary = release.release(version, notes, feed_dir=feed_dir, feed_url=feed.url, package_id=PACKAGE,
-                                      workspace=workspace, work_root=work)
+            print(f'Building {version}', flush=True)
+            summary = release.package(version, notes, feed_dir, feed.url, PACKAGE, config, release.run, workspace, work, test_launcher=False)
             setup = feed_dir / f'{PACKAGE}-win-Setup.exe'
             setups[version] = work / f'setup-{version}.exe'
             shutil.copyfile(setup, setups[version])
@@ -258,6 +268,7 @@ def main() -> int:
                 check("Hedgefire's executable is in place, the game's own kept", not own_executable(game) and (game / 'RelicCOH.exe.original').is_file())
                 uninstall()
                 check("uninstalled: the game's own executable is back", own_executable(game))
+                check('mod and descriptors removed', not (game / 'Hedgefire').exists() and not list(game.glob('Hedgefire*.module')))
                 install(setups[VERSIONS[0]])
                 check('reinstalled 0.0.1', installed_version() == VERSIONS[0], installed_version())
                 feed.requests.clear()
@@ -278,7 +289,8 @@ def main() -> int:
         feed.server.shutdown()
         check('uninstalled: no install folder', not INSTALL.exists())
         for folder in DATA:
-            shutil.rmtree(folder, ignore_errors=True)
+            if folder.exists() and folder.resolve() == folder.absolute() and folder.name == 'Hedgefire.E2E':
+                shutil.rmtree(folder)
         check('uninstalled: no new shortcut', shortcuts() == shortcuts_before, sorted(shortcuts() - shortcuts_before))
     result = {'run': f'e2e-{stamp}', 'passed': check.passed, 'checks': check.lines}
     (work / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')

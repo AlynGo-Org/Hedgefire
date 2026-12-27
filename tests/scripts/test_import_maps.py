@@ -86,6 +86,33 @@ class MapTests(unittest.TestCase):
         self.assertEqual(maps.module_text(text, config), text)
         self.assertNotIn('4p_one', maps.module_text(text, {**config, 'maps': {'8p_chambois (8)': {}}}))
 
+    def test_a_map_without_a_playable_overview_is_refused_before_packaging(self):
+        files = self.town('4p_town')
+        files.pop('scenarios/mp/4p_town_mm.tga')
+        self.archive('Maps/a', files)
+        with self.assertRaisesRegex(ValueError, '4p_town.*overview'):
+            self.make('4p_town')
+
+    def test_an_explicit_overview_source_requires_identical_ground_art(self):
+        town = self.town('4p_town')
+        town['scenarios/mp/4p_town.tga'] = b'ground'
+        other = self.town('4p_other', 'Other')
+        other['scenarios/mp/4p_other.tga'] = b'ground'
+        self.archive('Maps/a', town)
+        self.archive('Maps/b', other)
+        config = {**CONFIG, 'maps': maps.inventory(CONFIG, self.root), 'overviews': {'4p_town': '4p_other'}}
+        entry = config['maps']['4p_town']
+        entry['damaged'] = ['scenarios/mp/4p_town_mm.tga']
+        target = self.root / 'made.sga'
+        maps.make('4p_town', entry, config, self.root, target, {})
+        made = Sga(target)
+        self.assertEqual(made.read(made.index['scenarios/mp/4p_town_mm.tga']), b'the picture of 4p_other')
+        self.assertEqual(made.read(made.index['scenarios/mp/4p_town.sgb']), b'the ground of 4p_town')
+        other['scenarios/mp/4p_other.tga'] = b'other ground'
+        self.archive('Maps/b', other)
+        with self.assertRaisesRegex(ValueError, 'ground'):
+            maps.make('4p_town', entry, config, self.root, target, {})
+
 
 if __name__ == '__main__':
     unittest.main()

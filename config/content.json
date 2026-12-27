@@ -1,8 +1,8 @@
 {
   "release": "maps-1",
   "asset": "hedgefire-maps-1.zip",
-  "size": 1076163568,
-  "sha256": "71a0e027bd5e7816751f46968c34577f094d398eb59b0969c579be1e756ae366",
+  "size": 1079785375,
+  "sha256": "4e885619494cd9a69870c07ca6737304dfaf3217bd2e61eed86725c4c257d643",
   "files": {
     "mod/Hedgefire/Archives/Maps/2p_argentan_crossroads.sga": "99f3c7f2c8c216d1e77fcdb2d801f2ab1dca451df16199aedb62b94325e1d8a5",
     "mod/Hedgefire/Archives/Maps/2p_bk_tournament_map_1.sga": "a5152a271c1876504d5f078b55dc77196d6d23a14ab88f66d398a1e77b3ff742",
@@ -42,7 +42,7 @@
     "mod/Hedgefire/Archives/Maps/6p_caen.sga": "688f36580fda8d0da49c8834057793d3603d11eb12683c2ce6e9e0dd189836f7",
     "mod/Hedgefire/Archives/Maps/6p_dubna.sga": "ab0d173db8da6f8aa41ce501a678291455827344d39c06acd87968501603ec14",
     "mod/Hedgefire/Archives/Maps/6p_gazala_beta1_45.sga": "a8df3ef520d689b457a9b21f393e8dfc77a9636619143104c6be807498c07e9b",
-    "mod/Hedgefire/Archives/Maps/6p_gazala_rr.sga": "f1c21f178b0f613e5770baeebe94d84a5da2fbece38e5e82a3c8199daee4c905",
+    "mod/Hedgefire/Archives/Maps/6p_gazala_rr.sga": "0bb16399ba622b786301e8c246cad8855841c2bebfa649d92837f02fa6495536",
     "mod/Hedgefire/Archives/Maps/6p_gazala_v1_63.sga": "f20dd33b8f8f019e95a58c49f415d83a1042b04bc87a8b132947de9169626396",
     "mod/Hedgefire/Archives/Maps/6p_hedgerow_war.sga": "92a54478d6e36b213e60f760440d8317a6d888839532a224e10fab0b54933e7b",
     "mod/Hedgefire/Archives/Maps/6p_hill112.sga": "754d6e84878b363ae75609ecd5e39fdc9d5817fb1c25e85540d2fcdb86b8bad9",

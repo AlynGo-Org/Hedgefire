@@ -18,7 +18,10 @@ public static class GameProcess
     /// <summary>The process that is the game, whichever build of <see cref="Executable"/> runs.</summary>
     public static readonly IReadOnlyList<string> ProcessNames = ["RelicCOH"];
 
-    private static readonly string[] ModArguments = ["-mod", "Hedgefire", "-dev"];
+    /// <summary>The mod's folder in the game folder, which is also its name on the game's command line.</summary>
+    public const string ModFolder = "Hedgefire";
+
+    private static readonly string[] ModArguments = ["-mod", ModFolder, "-dev"];
 
     public static IReadOnlyList<string> BuildArguments(bool skipMovies) => skipMovies ? [.. ModArguments, "-nomovies"] : ModArguments;
 
@@ -43,6 +46,9 @@ public static class GameProcess
     public static ProcessStartInfo CreateStartInfo(string gameRoot, bool skipMovies)
     {
         var info = new ProcessStartInfo(Path.Combine(gameRoot, Executable)) { WorkingDirectory = gameRoot, UseShellExecute = false };
+
+        // The game draws in the screen's own pixels; without this Windows enlarges its picture on a scaled display, and what lies at the edge of the screen is cut off.
+        info.Environment["__COMPAT_LAYER"] = "HIGHDPIAWARE";
         foreach (var argument in BuildArguments(skipMovies))
         {
             info.ArgumentList.Add(argument);

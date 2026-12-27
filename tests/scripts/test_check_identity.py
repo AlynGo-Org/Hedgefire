@@ -104,6 +104,33 @@ class IdentityCheckTests(unittest.TestCase):
         findings = check_identity.scan_git(repo, self.patterns)
         self.assertEqual(sorted((f.where, f.term) for f in findings), [('git', 1), ('git', 2)])
 
+    def test_push_catches_a_removed_file_and_private_address_without_printing_them(self):
+        repo = self.root
+        git = ['git', '-C', str(repo), '-c', 'user.name=Tester', '-c', 'user.email=x@example.invalid']
+        subprocess.run(git + ['init', '-q', '-b', 'main'], check=True)
+        name = self.write('notes.txt', b'Zorblax host ' + b'192.' + b'168.6.10')
+        subprocess.run(git + ['add', 'notes.txt'], check=True)
+        subprocess.run(git + ['commit', '-qm', 'first'], check=True)
+        name.write_text('clean')
+        subprocess.run(git + ['commit', '-qam', 'next'], check=True)
+        found = check_identity.scan_push(repo, self.patterns, ['HEAD'])
+        self.assertEqual({f.term for f in found}, {0, 1})
+        self.assertNotIn('Zorblax', repr(found))
+
+    def test_friend_names_and_ids_are_read_only_as_terms(self):
+        path = self.write('settings.json', b'{"friends":[{"name":"Zorblax","rustDeskId":"123 456 789","port":2400}]}')
+        self.assertCountEqual(check_identity.friend_terms(path), ['Zorblax', '123456789', '123 456 789'])
+        self.assertFalse(check_identity.friend_terms(self.root / 'absent'))
+
+    def test_ip_check_ignores_truecolor_pixels_but_checks_headers_footers_and_wide_text(self):
+        address = b'192.' + b'168.6.10'
+        header = struct.pack('<BBB9xHHBB', 0, 0, 2, 4, 1, 24, 0)
+        footer = b'\0' * 8 + b'TRUEVISION-XFILE.\0'
+        self.assertFalse(check_identity.private_address(header + address + footer))
+        self.assertTrue(check_identity.private_address(header + address + address + footer))
+        self.assertTrue(check_identity.private_address(address.decode().encode('utf-16-le')))
+        self.assertFalse(check_identity.private_address(b'192.' + b'0.2.10'))
+
     def test_output_never_contains_the_term(self):
         terms_file = self.write('terms.txt', '# comment\nZorblax\nquentin-vole\n'.encode())
         self.write('scan/notes.md', b'zorblax and Quentin-Vole')

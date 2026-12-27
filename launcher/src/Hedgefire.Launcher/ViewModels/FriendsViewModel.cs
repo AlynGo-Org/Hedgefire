@@ -15,9 +15,12 @@ public sealed partial class FriendsViewModel : ObservableObject
 {
     private readonly FriendsDesk _desk;
 
-    public FriendsViewModel(FriendsDesk desk)
+    private readonly RustDeskInstaller _installer;
+
+    public FriendsViewModel(FriendsDesk desk, RustDeskInstaller? installer = null)
     {
         _desk = desk;
+        _installer = installer ?? new RustDeskInstaller();
         Refresh();
     }
 
@@ -38,8 +41,21 @@ public sealed partial class FriendsViewModel : ObservableObject
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(OpenTunnelsCommand))]
+    [NotifyCanExecuteChangedFor(nameof(InstallRustDeskCommand))]
     [NotifyPropertyChangedFor(nameof(IsReady))]
     public partial bool IsRustDeskMissing { get; set; }
+
+    [RelayCommand(CanExecute = nameof(IsRustDeskMissing))]
+    private async Task InstallRustDeskAsync()
+    {
+        Problem = string.Empty;
+        var result = await _installer.InstallAsync().ConfigureAwait(true);
+        Refresh();
+        if (result == SetupResult.Failed)
+        {
+            Problem = Strings.RustDeskInstallFailed;
+        }
+    }
 
     public bool HasProblem => Problem.Length > 0;
 

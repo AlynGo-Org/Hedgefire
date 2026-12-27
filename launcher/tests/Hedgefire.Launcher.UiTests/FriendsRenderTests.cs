@@ -222,5 +222,7 @@ public sealed class FriendsRenderTests
 
         Assert.True(screen.Find<TextBlock>("RustDeskMissingText").IsVisible);
         Assert.False(screen.Find<Button>("OpenTunnelsButton").IsEffectivelyEnabled);
+        Assert.True(screen.Find<Button>("InstallRustDeskButton").IsVisible);
+        Assert.Contains("Import Server Config", screen.Text("FriendsIntroText"), StringComparison.Ordinal);
     }
 }

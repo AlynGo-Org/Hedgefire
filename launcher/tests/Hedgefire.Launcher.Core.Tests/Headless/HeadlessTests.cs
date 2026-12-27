@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Hedgefire.Launcher.Core.Flow;
 using Hedgefire.Launcher.Core.Headless;
 using Hedgefire.Launcher.Core.Payload;
 using Hedgefire.Launcher.Core.Tests.Payload;
@@ -49,6 +50,8 @@ public sealed class HeadlessTests : IDisposable
 
         Assert.NotNull(parsed);
         Assert.True(parsed.TakeOver);
+        Assert.Null(parsed.Grant);
+        Assert.Equal("S-1-5-21-1", HeadlessArgs.Parse(["--headless", "sync", "--game-root", @"D:\g", "--result", @"D:\r.json", "--grant", "S-1-5-21-1"])!.Grant);
         Assert.False(HeadlessArgs.Parse(["--headless", "sync", "--game-root", @"D:\g", "--result", @"D:\r.json"])!.TakeOver);
     }
 
@@ -68,6 +71,15 @@ public sealed class HeadlessTests : IDisposable
         Assert.Equal("game bar", sources[0].Name);
         Assert.Equal("drives", sources[^1].Name);
         Assert.Equal(JsonValueKind.Array, sources[0].Value.GetProperty("folders").ValueKind);
+    }
+
+    [Fact]
+    public void TheElevatedSyncIsToldEverythingAndUnderstandsIt()
+    {
+        var line = ElevatedHeadlessSync.BuildArguments(@"C:\Program Files (x86)\THQ\Company of Heroes\", @"C:\Temp\one two.json", takeOver: true, "S-1-5-21-1");
+
+        Assert.Equal(@"--headless sync --game-root ""C:\Program Files (x86)\THQ\Company of Heroes\\"" --result ""C:\Temp\one two.json"" --take-over --grant S-1-5-21-1", line);
+        Assert.DoesNotContain("--grant", ElevatedHeadlessSync.BuildArguments(@"C:\g", @"C:\r.json", takeOver: false, null), StringComparison.Ordinal);
     }
 
     [Fact]

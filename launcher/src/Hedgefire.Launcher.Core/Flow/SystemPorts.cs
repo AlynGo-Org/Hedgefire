@@ -4,6 +4,7 @@ using System.Text.Json;
 using Hedgefire.Launcher.Core.Artwork;
 using Hedgefire.Launcher.Core.Game;
 using Hedgefire.Launcher.Core.Headless;
+using Hedgefire.Launcher.Core.Payload;
 
 namespace Hedgefire.Launcher.Core.Flow;
 
@@ -43,8 +44,8 @@ public sealed class CatalogArtworkRotator(Random random) : IArtworkRotator
 }
 
 /// <summary>
-/// Runs this launcher again as administrator for one headless sync (design section 10.2), waits for
-/// it and reads its report. Declining the Windows prompt is an outcome, not an error.
+/// Runs this launcher again as administrator for one headless sync (design section 10.2), which also lets this
+/// account write in the game folder from then on, waits for it and reads its report. Declining the Windows prompt is an outcome, not an error.
 /// </summary>
 public sealed class ElevatedHeadlessSync(string executable) : IElevatedSync
 {
@@ -53,7 +54,7 @@ public sealed class ElevatedHeadlessSync(string executable) : IElevatedSync
     public async Task<HeadlessOutcome> RunAsync(string gameRoot, bool takeOver)
     {
         var result = Path.Combine(Path.GetTempPath(), $"hedgefire-sync-{Guid.NewGuid():N}.json");
-        var info = new ProcessStartInfo(executable, BuildArguments(gameRoot, result, takeOver))
+        var info = new ProcessStartInfo(executable, BuildArguments(gameRoot, result, takeOver, OperatingSystem.IsWindows() ? FolderRights.CurrentAccount() : null))
         {
             UseShellExecute = true,
             Verb = "runas",
@@ -79,8 +80,9 @@ public sealed class ElevatedHeadlessSync(string executable) : IElevatedSync
     }
 
     /// <summary>A command line for the shell (which takes one string): every path quoted, a trailing backslash doubled.</summary>
-    internal static string BuildArguments(string gameRoot, string resultFile, bool takeOver) =>
-        $"--headless sync --game-root {Quote(gameRoot)} --result {Quote(resultFile)}" + (takeOver ? " --take-over" : string.Empty);
+    /// <param name="account">Who may write in the game folder from then on.</param>
+    internal static string BuildArguments(string gameRoot, string resultFile, bool takeOver, string? account) =>
+        $"--headless sync --game-root {Quote(gameRoot)} --result {Quote(resultFile)}" + (takeOver ? " --take-over" : string.Empty) + (account is null ? string.Empty : $" --grant {account}");
 
     private static string Quote(string value) => "\"" + (value.EndsWith('\\') ? value + "\\" : value) + "\"";
 

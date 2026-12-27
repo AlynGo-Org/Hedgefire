@@ -56,6 +56,18 @@ internal sealed class RecordingActions : ILauncherActions
 {
     public int PlayCalls { get; private set; }
 
+    public int ReleaseCalls { get; private set; }
+
+    public int SkipCalls { get; private set; }
+
+    public void SkipUpdate() => SkipCalls++;
+
+    public Task PlayReleaseAsync()
+    {
+        ReleaseCalls++;
+        return Task.CompletedTask;
+    }
+
     public int UpdateCalls { get; private set; }
 
     public int CheckUpdatesCalls { get; private set; }

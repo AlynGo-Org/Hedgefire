@@ -90,13 +90,16 @@
             <TextBlock x:Name="UpdateText" Classes="secondary" VerticalAlignment="Center" Text="{Binding UpdateText}" />
             <Button x:Name="UpdateButton" Classes="outline" VerticalAlignment="Center"
                     IsVisible="{Binding IsUpdateButtonVisible}" Command="{Binding UpdateCommand}"
-                    Content="{x:Static res:Strings.Update}" />
+                    Content="{Binding UpdateLabel}" />
             <Button x:Name="RetryUpdateButton" Classes="link" VerticalAlignment="Center"
                     IsVisible="{Binding IsUpdateRetryVisible}" Command="{Binding CheckUpdatesCommand}"
                     Content="{x:Static res:Strings.Retry}" />
-            <ProgressBar x:Name="Progress" Classes="thin" Width="200" VerticalAlignment="Center"
+            <ProgressBar x:Name="Progress" Classes="thin" Width="160" VerticalAlignment="Center"
                          Minimum="0" Maximum="100" Value="{Binding ProgressPercent}"
                          IsVisible="{Binding IsProgressVisible}" />
+            <Button x:Name="SkipUpdateButton" Classes="link" VerticalAlignment="Center"
+                    IsVisible="{Binding CanSkipUpdate}" Command="{Binding SkipUpdateCommand}"
+                    Content="{x:Static res:Strings.SkipUpdate}" />
           </StackPanel>
         </StackPanel>
         <Button x:Name="FriendsButton" Grid.Column="1" Classes="icon" Margin="0,0,4,4" VerticalAlignment="Bottom"
@@ -107,8 +110,12 @@
                 Command="{Binding OpenSettingsCommand}" ToolTip.Tip="{x:Static res:Strings.Settings}">
           <PathIcon Data="{StaticResource GearGeometry}" Width="22" Height="22" />
         </Button>
-        <Button x:Name="PrimaryButton" Grid.Column="3" Classes="primary" VerticalAlignment="Bottom" IsDefault="True"
-                Command="{Binding PrimaryCommand}" Content="{Binding PrimaryLabel}" />
+        <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="12" VerticalAlignment="Bottom">
+          <Button x:Name="ReleaseButton" Classes="outline" VerticalAlignment="Center" Padding="16,10"
+                  IsVisible="{Binding HasReleaseCopy}" Command="{Binding PlayReleaseCommand}" Content="{Binding ReleaseLabel}" />
+          <Button x:Name="PrimaryButton" Classes="primary" VerticalAlignment="Bottom" IsDefault="True"
+                  Command="{Binding PrimaryCommand}" Content="{Binding PrimaryLabel}" />
+        </StackPanel>
       </Grid>
     </Grid>
 

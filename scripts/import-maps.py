@@ -106,14 +106,41 @@ def inventory(config: dict, game: Path) -> dict[str, dict]:
     return {scenario: {key: value for key, value in entry.items() if key != 'rank' and value != []} for scenario, entry in sorted(found.items())}
 
 
+def check_overview(scenario: str, files: list[str]) -> None:
+    """Without one of these two images beside the scenario the game exits at gamemap.c/529."""
+    paths = {name.lower() for name in files}
+    stem = next(name[:-4] for name in paths if name.endswith(f'/{scenario}.sgb'))
+    if not any(stem + suffix in paths for suffix in ('_map.tga', '_mm.tga')):
+        raise ValueError(f'{scenario} has no in-game overview beside its scenario')
+
+
+def overview_files(scenario: str, archive: sga.Sga, entry: dict, config: dict, game: Path) -> dict[str, bytes]:
+    """The two supplied editions of Gazala share the ground image and starts. The experiment's archive ends halfway through its first overview."""
+    other = config.get('overviews', {}).get(scenario)
+    if not other or not entry.get('damaged'):
+        return {}
+    source = sga.Sga(game / config['maps'][other]['from'])
+    own, pair = f'scenarios/mp/{scenario}', f'scenarios/mp/{other}'
+    if archive.read(archive.index[own + '.tga']) != source.read(source.index[pair + '.tga']):
+        raise ValueError(f'{scenario} and {other} no longer have matching ground images')
+    return {own + suffix: source.read(source.index[pair + suffix])
+            for suffix in ('_mm.tga', '_map.tga', '_map_base.tga', '_map_slots.tga', '_tml.tga')
+            if own + suffix in entry['damaged'] and pair + suffix in source.index}
+
+
 def make(scenario: str, entry: dict, config: dict, game: Path, target: Path, texts: dict[int, str]) -> None:
     archive = sga.Sga(game / entry['from'])
+    recovered = overview_files(scenario, archive, entry, config, game)
+    LOCAL.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='map-', dir=LOCAL) as folder:
         root, names = Path(folder), []
         for file in files_of(archive, scenario):
-            if file['path'] in entry.get('damaged', []):
+            if file['path'] in recovered:
+                data = recovered[file['path']]
+            elif file['path'] in entry.get('damaged', []):
                 continue
-            data = archive.read(file)
+            else:
+                data = archive.read(file)
             if file['path'].lower().endswith('.info'):
                 info = data.decode(ENCODING)
                 description = title_of(field(info, 'scenariodescription'), texts, [])
@@ -121,6 +148,7 @@ def make(scenario: str, entry: dict, config: dict, game: Path, target: Path, tex
             (root / file['path']).parent.mkdir(parents=True, exist_ok=True)
             (root / file['path']).write_bytes(data)
             names.append(file['path'])
+        check_overview(scenario, names)
         sga.write(target, archive_name(scenario), 'data', root, sorted(names), FILE_TIME)
 
 
@@ -141,6 +169,11 @@ def problems(config: dict, source: Path) -> list[str]:
             found.append(f'{path.name} is missing (python scripts/content.py fetch)')
         elif hashlib.sha256(path.read_bytes()).hexdigest() != entry['sha256']:
             found.append(f'{path.name} is not the one of config/maps.json')
+        else:
+            try:
+                check_overview(scenario, list(sga.Sga(path).index))
+            except ValueError as error:
+                found.append(str(error))
     wanted = {f'{archive_name(scenario)}.sga' for scenario in config['maps']}
     found += [f'{path.name} is in no list' for path in sorted((source / config['folder']).glob('*.sga')) if path.name not in wanted]
     module = source / 'Hedgefire.module'

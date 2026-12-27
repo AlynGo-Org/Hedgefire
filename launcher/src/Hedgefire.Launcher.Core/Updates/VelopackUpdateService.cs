@@ -27,7 +27,7 @@ public sealed class VelopackUpdateService : IUpdateService
     {
         cancellationToken.ThrowIfCancellationRequested();
         var info = await _manager.CheckForUpdatesAsync().ConfigureAwait(false);
-        return info is null ? null : new UpdateOffer(info.TargetFullRelease.Version.ToString(), info.TargetFullRelease.NotesMarkdown, info);
+        return info is null ? null : new UpdateOffer(info.TargetFullRelease.Version.ToString(), info.TargetFullRelease.NotesMarkdown, info.TargetFullRelease.Size, info);
     }
 
     public Task DownloadAsync(UpdateOffer offer, IProgress<int> progress, CancellationToken cancellationToken)

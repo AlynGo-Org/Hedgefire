@@ -22,7 +22,7 @@ public sealed record RestoreResult(RestoreOutcome Outcome, string Detail);
 
 /// <summary>
 /// Puts the player's own game executable back when the launcher is removed (the owner's decision of 2026-12-27): the sync wrote Hedgefire's build
-/// over it and kept it as <see cref="GameProcess.OriginalExecutable"/> (<see cref="SyncExecutor"/>). The mod's own files stay in the game folder.
+/// over it and kept it as <see cref="GameProcess.OriginalExecutable"/> (<see cref="SyncExecutor"/>). <see cref="ModRemover"/> takes away the rest.
 /// </summary>
 public static class ExecutableRestorer
 {
@@ -54,9 +54,15 @@ public static class ExecutableRestorer
                 return new RestoreResult(RestoreOutcome.LeftAlone, $"{GameProcess.OriginalExecutable} is version {kept}, not the game's");
             }
 
-            if (File.Exists(executable) && GameValidator.ReadVersion(executable) is var current && current != GameValidator.HedgefireVersion)
+            // Version lookup may return 0.0.0.0 for a locked file. Treat an unreadable file as a failed removal.
+            if (File.Exists(executable))
             {
-                return new RestoreResult(RestoreOutcome.LeftAlone, $"{GameProcess.Executable} is version {current}, no longer Hedgefire's");
+                using var readable = File.OpenRead(executable);
+                var current = GameValidator.ReadVersion(executable);
+                if (current != GameValidator.HedgefireVersion)
+                {
+                    return new RestoreResult(RestoreOutcome.LeftAlone, $"{GameProcess.Executable} is version {current}, no longer Hedgefire's");
+                }
             }
 
             if (File.Exists(executable))

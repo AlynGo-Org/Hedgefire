@@ -4,7 +4,7 @@ title: One folder, one public repository and one setup file for friends
 status: In Progress
 assignee: []
 created_date: '2026-12-27T08:55:51Z'
-updated_date: '2026-12-27T10:27:35Z'
+updated_date: '2026-12-27T15:29:44Z'
 labels:
   - release
   - launcher
@@ -29,7 +29,7 @@ The owner, 2026-12-27: friends download one setup file; it finds the installed g
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The game folder holds one folder of ours, and one Git repository in it
+- [x] #1 The game folder holds one folder of ours, and one Git repository in it
 - [ ] #2 A friend with the raw game gets from the download to Play with one file, and the game is found by itself
 - [ ] #3 An installed launcher takes an update by itself
 - [ ] #4 The public page, the workflows and the release rule stand, and 1.1.0 is published after its tests
@@ -47,4 +47,6 @@ The owner, 2026-12-27: friends download one setup file; it finds the installed g
 
 <!-- SECTION:NOTES:BEGIN -->
 The owner approved the design on 2026-12-27, everything up to the release of 1.1.0. Plan: Hedgefire/Source/docs/plans/2026-12-27-one-repository-and-setup.md
+
+The kit is now the sole project repository under Hedgefire/Source. The local 1.1.0 candidate is for testing only. No public repository operation has taken place.
 <!-- SECTION:NOTES:END -->

@@ -53,22 +53,25 @@ internal static class TestGame
     /// <paramref name="version"/>; the build and revision parts stay 0.199.</summary>
     public static string WithFileVersion(string folder, Version version) => WithFileVersion(Executable, folder, version);
 
-    private static string WithFileVersion(string source, string folder, Version version)
+    public static int VersionOffset(byte[] bytes)
     {
-        var bytes = File.ReadAllBytes(source);
         // The signature also occurs in the game's own code, which checks it, so look after the resource's key.
         var key = bytes.AsSpan().IndexOf(System.Text.Encoding.Unicode.GetBytes("VS_VERSION_INFO"));
         var at = key < 0 ? -1 : bytes.AsSpan(key).IndexOf(BitConverter.GetBytes(0xFEEF04BDu));
+        return at < 0 ? -1 : at + key + 8;
+    }
+
+    private static string WithFileVersion(string source, string folder, Version version)
+    {
+        var bytes = File.ReadAllBytes(source);
+        var at = VersionOffset(bytes);
         if (at < 0)
         {
             throw new InvalidOperationException("The executable has no VS_FIXEDFILEINFO.");
         }
 
-        at += key;
-
-        // dwSignature, dwStrucVersion, then dwFileVersionMS = major << 16 | minor and dwFileVersionLS, which stays 0.199.
-        BitConverter.TryWriteBytes(bytes.AsSpan(at + 8, 4), (uint)(version.Major << 16 | version.Minor));
-        BitConverter.TryWriteBytes(bytes.AsSpan(at + 12, 4), 199u);
+        BitConverter.TryWriteBytes(bytes.AsSpan(at, 4), (uint)(version.Major << 16 | version.Minor));
+        BitConverter.TryWriteBytes(bytes.AsSpan(at + 4, 4), 199u);
         var path = Path.Combine(folder, $"RelicCOH-{version}.exe");
         File.WriteAllBytes(path, bytes);
         return path;

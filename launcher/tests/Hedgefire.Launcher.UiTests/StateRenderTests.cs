@@ -65,6 +65,22 @@ public sealed class StateRenderTests
 
     private static Dictionary<string, LauncherState> ReviewStates => new()
     {
+        ["ready-1.1.0"] = Ready with
+        {
+            InstalledVersion = "1.1.0",
+            NotesVersion = "1.1.0",
+            NotesLines =
+            [
+                "Stonewall anew: five maps, 66 units a side",
+                "Tanks, guns and squads of Blitzkrieg",
+                "New commander trees for all four armies",
+                "Five veterancy stars, and levels up to 99",
+                "Buildings make weapons any squad can take",
+                "86 more maps",
+                "Play with friends through RustDesk",
+                "Finds your game and keeps itself up to date",
+            ],
+        },
         ["locating"] = new LauncherState { InstalledVersion = "1.0.0" },
         ["checking"] = Ready with { Update = UpdateStatus.Checking },
         ["installing"] = Ready with { Update = UpdateStatus.Installing, OfferedVersion = "1.1.0" },
@@ -192,6 +208,49 @@ public sealed class StateRenderTests
         Assert.False(screen.Find<Button>("PrimaryButton").IsEffectivelyEnabled);
         Assert.False(screen.Find<Button>("UpdateButton").IsVisible);
         Assert.Equal("Updating game files…", screen.Text("StatusText"));
+        var skip = screen.Find<Button>("SkipUpdateButton");
+        Assert.True(skip.IsVisible);
+        skip.Command!.Execute(null);
+        Assert.Equal(1, screen.Actions.SkipCalls);
+    }
+
+    [AvaloniaTheory]
+    [InlineData(UpdateStatus.NotInstalled)]
+    [InlineData(UpdateStatus.DownloadFailed)]
+    [InlineData(UpdateStatus.NoRoom)]
+    public void AFailedUpdateOffersAnotherTryAndKeepsPlay(UpdateStatus status)
+    {
+        var screen = Screen.Render("retry-" + status, Ready with
+        {
+            Update = status,
+            OfferedVersion = "1.1.0",
+            UpdateNeeds = 3_800_000_000L,
+            UpdateDrive = @"C:\",
+        });
+        Assert.Contains("1.1.0", screen.Text("UpdateText"), StringComparison.Ordinal);
+        Assert.True(screen.Find<Button>("PrimaryButton").IsEffectivelyEnabled);
+        var retry = screen.Find<Button>("UpdateButton");
+        Assert.True(retry.IsVisible && retry.IsEffectivelyEnabled);
+        retry.Command!.Execute(null);
+        Assert.Equal(1, screen.Actions.UpdateCalls);
+    }
+
+    [AvaloniaFact]
+    public void OnlyTheDeveloperCanPlayASeparateRelease()
+    {
+        var screen = Screen.Render("release-copy", Ready with
+        {
+            InstalledVersion = null,
+            Game = GameStatus.DeveloperInstall,
+            ReleaseCopyVersion = "1.1.0",
+        });
+        var release = screen.Find<Button>("ReleaseButton");
+        Assert.True(release.IsVisible && release.IsEffectivelyEnabled);
+        Assert.Equal("PLAY 1.1.0", release.Content as string);
+        release.Command!.Execute(null);
+        Assert.Equal(1, screen.Actions.ReleaseCalls);
+        screen.ViewModel.State = Ready;
+        Assert.False(release.IsVisible);
     }
 
     [AvaloniaFact]

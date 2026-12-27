@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import subprocess
 
 import game_patch
 from zig_build import source_hashes
@@ -396,8 +397,23 @@ def snapshot() -> None:
     print(f"Source snapshot created: {target}")
 
 
+def hooks() -> None:
+    """Install the local privacy check, preserving any hook installed by someone else."""
+    relative = subprocess.check_output(['git', 'rev-parse', '--git-path', 'hooks/pre-push'], cwd=KIT, text=True).strip()
+    path = (KIT / relative).resolve()
+    if not path.is_relative_to((KIT / '.git').resolve()):
+        raise ValueError('The repository has a separate hooks path. Keep its existing hooks.')
+    body = '#!/bin/sh\nexec python scripts/check-identity.py --push --stdin-refs\n'
+    if path.exists() and path.read_text(encoding='utf-8') != body:
+        raise ValueError('There is already a different pre-push hook.')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(body, encoding='utf-8', newline='\n')
+    path.chmod(0o755)
+    print('Installed the pre-push identity check.')
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["init", "deploy", "check", "snapshot"])
+    parser.add_argument("command", choices=["init", "deploy", "check", "snapshot", "hooks"])
     args = parser.parse_args()
-    {"init": initialize, "deploy": deploy, "check": check, "snapshot": snapshot}[args.command]()
+    {"init": initialize, "deploy": deploy, "check": check, "snapshot": snapshot, "hooks": hooks}[args.command]()

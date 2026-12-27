@@ -28,7 +28,7 @@ public interface ILauncherPrompts
     /// <summary>The mod folder exists but the launcher did not install it: may the launcher replace its files?</summary>
     Task<bool> ConfirmTakeoverAsync(string modRoot);
 
-    /// <summary>The game folder is not writable: retry the sync with administrator rights?</summary>
+    /// <summary>The game folder is not writable: sync with administrator rights, and let this account write there from now on?</summary>
     Task<bool> ConfirmElevatedSyncAsync(string gameRoot);
 }
 
@@ -52,10 +52,12 @@ public interface IArtworkRotator
 public sealed record LauncherFlowOptions(string PayloadRoot, string HashCacheFile, string? NotesFile, bool SkipMovies, string? LogDirectory = null);
 
 /// <summary>Everything the flow does outside its own files, so tests can replace it.</summary>
+/// <param name="FreeRoom">The free bytes on the drive of a path; null when Windows does not say.</param>
 public sealed record LauncherPorts(
     ISystemProcesses Processes,
     ILauncherPrompts Prompts,
     IElevatedSync Elevation,
     IArtworkRotator Artwork,
     Func<IEnumerable<string>> DiscoverGames,
+    Func<string, long?> FreeRoom,
     Action CloseLauncher);

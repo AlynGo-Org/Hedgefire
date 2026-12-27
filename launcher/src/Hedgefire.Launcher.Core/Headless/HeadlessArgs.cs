@@ -15,8 +15,9 @@ public enum HeadlessCommand
 /// launcher's work without a window, for the release end-to-end test and the elevated sync retry.
 /// Writes a JSON report to FILE; exit code 0 on success, 2 when something needs a person, 1 on an
 /// error. --take-over: the player already agreed to replace a mod folder the launcher did not install.
+/// --grant ACCOUNT: with administrator rights, let this account write in the game folder from now on.
 /// </summary>
-public sealed record HeadlessArgs(HeadlessCommand Command, string GameRoot, string ResultFile, bool TakeOver = false)
+public sealed record HeadlessArgs(HeadlessCommand Command, string GameRoot, string ResultFile, bool TakeOver = false, string? Grant = null)
 {
     private static readonly Dictionary<string, HeadlessCommand> Commands = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -43,7 +44,7 @@ public sealed record HeadlessArgs(HeadlessCommand Command, string GameRoot, stri
         }
 
         var root = command == HeadlessCommand.Find ? string.Empty : Value(args, "--game-root");
-        return new HeadlessArgs(command, root, Value(args, "--result"), IndexOf(args, "--take-over") >= 0);
+        return new HeadlessArgs(command, root, Value(args, "--result"), IndexOf(args, "--take-over") >= 0, IndexOf(args, "--grant") >= 0 ? Value(args, "--grant") : null);
     }
 
     private static int IndexOf(IReadOnlyList<string> args, string name)

@@ -32,7 +32,7 @@ Columns, priorities and types are those of the owner's other board, so that both
 2. **A request of the owner becomes cards at once**, before the work: one card a point, their own words translated, with the reason and what will be true
    when it is done. A round with several points has a parent card.
 3. **The order:** `Critical` first, then every bug by priority, then the rest by priority. A batch is approved by its numbers (`AskUserQuestion`); inside
-   an approved batch nothing is asked. The owner's hold on releases stands above the global rule's "a release as soon as the bugs are done".
+   an approved batch nothing is asked. The owner lifted the earlier hold on 2026-12-27. The release rule in [AGENTS.md](../AGENTS.md) applies after the tests.
 4. **While a card is in hand** it is in `In Progress` with the plan on it; what was found, decided and measured goes into its notes, with the run ids.
 5. **Done** means every acceptance criterion was checked with what proved it. What could not be done leaves the card open or becomes a card of its own
    with the reason. A finished card stays on the board until a clean-up.

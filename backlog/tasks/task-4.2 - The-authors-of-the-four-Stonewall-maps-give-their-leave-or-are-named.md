@@ -1,11 +1,11 @@
 ---
 id: TASK-4.2
 title: The authors of the four Stonewall maps give their leave, or are named
-status: Blocked
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-26T10:19:51Z'
-updated_date: '2026-12-27T10:27:37Z'
+updated_date: '2026-12-27T15:48:17Z'
 labels:
   - release
   - maps
@@ -26,8 +26,8 @@ Urban Battle (dogger321), Dawnville (chief), The Castle War (Wolves-69) and Cent
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The owner has decided: ask, name, or leave a map out of the public package
-- [ ] #2 The package and the game's own texts do what was decided
+- [x] #1 The owner has decided: ask, name, or leave a map out of the public package
+- [x] #2 The package and the game's own texts do what was decided
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -42,4 +42,6 @@ The owner, 2026-12-27: this comes next. The facts first, then their decisions; t
 **Since 2026-12-27** the makers are named in the mod and in the launcher (TASK-4.8); their leave stays the open question of a public release.
 
 The owner, 2026-12-27: the package is public with the makers named; all of Blitzkrieg's maps go in too. A text to ask the Blitzkrieg team for their leave is given to the owner with the release.
+
+The approved plan chose credits. Verified the shipped Credits.txt against the source and checked map descriptions 19024378, 19024382, 19024386 and 19024390. They identify dogger321, chief, Wolves-69 and Britain Ops. The maker of Central Island is unknown. This records attribution only. No permission request was sent.
 <!-- SECTION:NOTES:END -->

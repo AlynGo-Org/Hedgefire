@@ -22,6 +22,11 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Added
 
+- The Windows installer finds a raw game, prepares it on first launch, offers RustDesk from Friends and restores the original executable on removal. An update can be postponed (2026-12-27, [release](docs/release.md)).
+- Resumable release tests now use the actual launcher in disposable game folders. The launcher checks both game patches and the optional installer before use (2026-12-27, [release](docs/release.md)).
+- The local cleanup preview and pre-push check cover old test data and personal identifiers in earlier file versions (2026-12-27, [development](docs/development.md)).
+- Map imports check for missing overviews. Gazala RR uses the matching Gazala terrain previews and keeps its original scenario. Four-seat test matches now use two teams (2026-12-27, [runtime testing](docs/runtime-testing.md)).
+
 - Stonewall, the Operations mode, anew: five maps (Boucamps, Urban Battle, Dawnville, The Castle War in winter, Central Island), 66 units a side from both armies of the side in one headquarters, waves composed of about 50 kinds of enemy squads, a boss every fourth wave, events, missions, rewards, roles, a reconnaissance flight and a relief column; health and damage exactly as in a normal match, but for what a unit earns by its levels (2026-12-26, [stonewall](docs/stonewall.md))
 - The Stonewall headquarters' first page sells upgrades only, nine of them with steps (capacity, supply line, four that open units, arsenal, drill school, field services); units are bought in two menus of four pages, with pictures that tell a menu, an upgrade, a role and a unit apart (2026-12-26, [stonewall](docs/stonewall.md#the-headquarters))
 - Every unit in Stonewall grows by its own experience to level 99, a person's and a computer's: a point every third level for Weapons, Armor, Speed or Skill, what the five stars give at levels 5 to 40, and three gifts after them. The level stands in a shield under the unit's sign, with a star for each of those five steps and a rim of steel, bronze, silver or gold (2026-12-26, [stonewall](docs/stonewall.md#the-levels))

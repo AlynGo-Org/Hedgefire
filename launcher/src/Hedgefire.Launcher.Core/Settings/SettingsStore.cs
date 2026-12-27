@@ -13,7 +13,15 @@ public sealed record LauncherSettings(string? GameRoot, ArtworkSelection? LastAr
 
     /// <summary>The picture the launcher's window showed last, so the next start shows another.</summary>
     public string? LastWindowArtwork { get; init; }
+
+    /// <summary>The release the launcher last began to install over itself. When it starts and is still the old one, that did not work, and it does not try the same
+    /// release by itself again.</summary>
+    public UpdateAttempt? LastUpdateAttempt { get; init; }
 }
+
+/// <param name="Version">The release.</param>
+/// <param name="TriedUtc">When it was tried.</param>
+public sealed record UpdateAttempt(string Version, DateTime TriedUtc);
 
 /// <summary>
 /// The launcher's settings, in %AppData%\AlynGame\Hedgefire\settings.json (outside the Velopack

@@ -253,7 +253,7 @@ def main(argv: list[str]) -> int:
         print(f"Wrote {config['output']} from {stock.name}: {report['output_sha256']}; routines (bytes): {sizes}")
         return 0
     if not patch_file.is_file() or game_patch.read(patch_file) != patch:
-        print(f"{patch_file.relative_to(KIT).as_posix()} is not the patch of this build: run --write")
+        print(f"{config['patch']} is missing or differs from this build: run --write")
         return 1
     if target.exists() and target.read_bytes() != output:
         print(f"{config['output']} in {SOURCE.name} differs from the build: run --write")

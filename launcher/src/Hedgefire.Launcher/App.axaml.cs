@@ -8,6 +8,7 @@ using Hedgefire.Launcher.Core.Artwork;
 using Hedgefire.Launcher.Core.Flow;
 using Hedgefire.Launcher.Core.Friends;
 using Hedgefire.Launcher.Core.Game;
+using Hedgefire.Launcher.Core.Payload;
 using Hedgefire.Launcher.Core.Settings;
 using Hedgefire.Launcher.Core.Updates;
 using Hedgefire.Launcher.ViewModels;
@@ -65,6 +66,7 @@ public partial class App : Application
             new ElevatedHeadlessSync(Environment.ProcessPath ?? throw new InvalidOperationException("The launcher's own path is unknown.")),
             new CatalogArtworkRotator(new Random()),
             GameLocator.Discover,
+            SyncRoom.Free,
             () => Dispatcher.UIThread.Post(() => desktop.Shutdown()));
         return new LauncherFlow(
             options,

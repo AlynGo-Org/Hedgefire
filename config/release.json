@@ -8,6 +8,18 @@
   "repository": "https://github.com/AlynGo-Org/Hedgefire",
   "feed": "https://github.com/AlynGo-Org/Hedgefire/releases/latest/download/",
   "game_version": "2.602.0.199",
+  "prerequisites": [
+    {
+      "name": "rustdesk-1.5.5-x86_64.exe",
+      "url": "https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.exe",
+      "sha256": "24102101febd3cecd44a31b015c36221bb21bd5369a580435252b43353888cd9"
+    },
+    {
+      "name": "RustDesk-LICENCE",
+      "url": "https://raw.githubusercontent.com/rustdesk/rustdesk/1.5.5/LICENCE",
+      "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
+    }
+  ],
   "exclude": [
     "Hedgefire/Data/scenarios/*8p_hedgefire_river_crossing*"
   ],

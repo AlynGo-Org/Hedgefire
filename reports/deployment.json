@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261227T113857849198Z",
+  "deployed_at_utc": "20261227T151348830869Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -36383,7 +36383,7 @@
     },
     {
       "path": "Hedgefire/Archives/Maps/6p_gazala_rr.sga",
-      "sha256": "f1c21f178b0f613e5770baeebe94d84a5da2fbece38e5e82a3c8199daee4c905"
+      "sha256": "0bb16399ba622b786301e8c246cad8855841c2bebfa649d92837f02fa6495536"
     },
     {
       "path": "Hedgefire/Archives/Maps/6p_gazala_v1_63.sga",

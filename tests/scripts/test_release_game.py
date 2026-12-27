@@ -42,6 +42,28 @@ class ReleaseGameTests(unittest.TestCase):
         self.addCleanup(patcher.stop)
         return patcher.start()
 
+    def test_release_evidence_comes_from_the_launchers_own_sync(self):
+        executable = self.payload.parent / 'Hedgefire.exe'
+        executable.touch()
+        def sync(command, **_):
+            self.assertEqual(command[:3], [str(executable), '--headless', 'sync'])
+            self.assertEqual(command[4], str(self.folder))
+            self.assertFalse((self.folder / 'Hedgefire').exists())
+            self.assertFalse((self.folder / 'WW2/Maps').exists())
+            self.assertFalse((self.folder / 'WW2/Data').exists())
+            Path(command[-1]).write_text('{"status":"ok","version":"1.1.0","made":2}', encoding='utf-8')
+            return type('Completed', (), {'returncode': 0})()
+        with patch.object(release_game.subprocess, 'run', side_effect=sync):
+            release_game.from_launcher(self.folder, self.payload, 'the-hash')
+        marker = json.loads((self.folder / release_game.MARKER).read_text(encoding='utf-8'))
+        self.assertEqual((marker['version'], marker['payload_digest']), ('1.1.0', 'the-hash'))
+        self.pictures.assert_called_once()
+
+    def test_failed_install_keeps_no_digest(self):
+        with self.assertRaises(release_game.GameError):
+            release_game.from_launcher(self.folder, self.payload, 'the-hash')
+        self.assertNotIn('payload_digest', json.loads((self.folder / release_game.MARKER).read_text(encoding='utf-8')))
+
     def files(self):
         return {path.relative_to(self.folder).as_posix(): path.read_text(encoding='utf-8') for path in self.folder.rglob('*') if path.is_file()}
 

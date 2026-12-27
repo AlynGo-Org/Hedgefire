@@ -309,11 +309,30 @@ public sealed class SyncTests : IDisposable
     }
 
     [Fact]
+    public void Room_WhatIsReplacedOrDeletedCountsAndTheLargestFileStandsTwice()
+    {
+        _fixture.Add("Hedgefire/Archives/HFArt.sga", new string('x', 5000)).Add("Hedgefire/Data/b.rgd", new string('y', 300));
+        _fixture.Install("Hedgefire/Archives/HFArt.sga", new string('o', 4000));
+        _fixture.Install("Hedgefire/Data/retired.rgd", new string('r', 100));
+        const long Spare = 100L * 1024 * 1024;
+
+        Assert.Equal(5300 - 4100 + 5000 + Spare, SyncRoom.Needed(Plan(), _fixture.GameRoot));
+        Assert.Throws<IOException>(() => SyncRoom.Check(Plan(), _fixture.GameRoot, _ => Spare));
+        SyncRoom.Check(Plan(), _fixture.GameRoot, _ => null);
+        SyncRoom.Check(Plan(), _fixture.GameRoot, _ => 2 * Spare);
+
+        Apply(Plan());
+        SyncRoom.Check(Plan(), _fixture.GameRoot, _ => 0);
+        Assert.True(SyncRoom.Free(_fixture.GameRoot) > 0);
+        Assert.Null(SyncRoom.Free(@"\\nobody\share"));
+    }
+
+    [Fact]
     public void Ownership_ClaimThenIsOwned()
     {
         Assert.False(OwnershipMarker.IsOwned(_fixture.ModRoot));
 
-        OwnershipMarker.Claim(_fixture.ModRoot, "1.0.0");
+        OwnershipMarker.Claim(_fixture.ModRoot, "1.0.0", ["Hedgefire.module"]);
 
         Assert.True(OwnershipMarker.IsOwned(_fixture.ModRoot));
         _fixture.Add("Hedgefire/Data/a.rgd", "a");

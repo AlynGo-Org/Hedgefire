@@ -1,0 +1,95 @@
+name: Build a release draft
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      digest:
+        description: SHA-256 of the local test payload for a rehearsal
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 60
+    outputs:
+      version: ${{ steps.pack.outputs.version }}
+      digest: ${{ steps.pack.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: launcher/global.json
+      - run: dotnet tool restore
+        working-directory: launcher
+      - id: pack
+        env:
+          REHEARSE_DIGEST: ${{ inputs.digest }}
+        run: python scripts/release_ci.py build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-files
+          path: local/releases/artifacts/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-notes
+          path: local/releases/notes.md
+          retention-days: 1
+  install:
+    runs-on: windows-2025
+    needs: build
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-files
+          path: local/releases/artifacts
+      - env:
+          RELEASE_VERSION: ${{ needs.build.outputs.version }}
+          TESTED_DIGEST: ${{ needs.build.outputs.digest }}
+        run: python scripts/release_ci.py exercise
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: installed-launcher
+          path: local/releases/launcher.png
+          if-no-files-found: error
+  draft:
+    if: github.event_name == 'push'
+    needs: [build, install]
+    runs-on: windows-2025
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-files
+          path: files
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-notes
+          path: notes
+      - name: Attach only the tested files to a draft
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files = (Get-ChildItem files -File).FullName
+          gh release create $env:GITHUB_REF_NAME @files --repo $env:GITHUB_REPOSITORY --verify-tag --draft --title "Hedgefire $env:GITHUB_REF_NAME" --notes-file notes/notes.md

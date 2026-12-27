@@ -25,6 +25,9 @@
     "6p_lyon": "Lyon (6)",
     "6p_voronezh": "Voronezh (6)"
   },
+  "overviews": {
+    "6p_gazala_rr": "6p_gazala_v1_63"
+  },
   "left_out": {
     "test_map": "a developer's test map",
     "6p_veules_les_roses": "the same ground as 6p_veuleslesroses, under an older name"
@@ -230,7 +233,7 @@
         "scenarios/mp/6p_gazala_rr_mm.tga",
         "scenarios/mp/6p_gazala_rr_tml.tga"
       ],
-      "sha256": "f1c21f178b0f613e5770baeebe94d84a5da2fbece38e5e82a3c8199daee4c905"
+      "sha256": "0bb16399ba622b786301e8c246cad8855841c2bebfa649d92837f02fa6495536"
     },
     "6p_gazala_v1_63": {
       "from": "Blitzkrieg/Archives/Maps2/6P_Gazala_rev.sga",

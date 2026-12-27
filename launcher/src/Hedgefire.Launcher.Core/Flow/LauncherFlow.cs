@@ -9,11 +9,9 @@ using Serilog;
 namespace Hedgefire.Launcher.Core.Flow;
 
 /// <summary>
-/// What the launcher does behind its window (design section 10): find the game, check for an
-/// update, and on Play sync the mod files (on the development PC: have the kit prepare them), rotate
-/// the artwork, start the game and close. Every
-/// change is published as a new <see cref="LauncherState"/>; this class shows no text and has no UI
-/// dependency.
+/// What the launcher does behind its window (design section 10). At its start it finds the game, takes a newer release if there is one and starts anew with it, and brings
+/// the game folder up to the release; on Play it looks once more whether anything changed (on the development PC the kit prepares the mod), rotates the artwork, starts the
+/// game and closes. Every change is published as a new <see cref="LauncherState"/>; this class shows no text and has no UI dependency.
 /// </summary>
 public sealed class LauncherFlow : ILauncherActions
 {
@@ -25,8 +23,13 @@ public sealed class LauncherFlow : ILauncherActions
     private readonly Lock _gate = new();
     private LauncherState _state = new();
     private LauncherSettings _settings = new(null, null);
+    /// <summary>A release lies on this PC packed and unpacked; what is already there of the old one goes only afterwards.</summary>
+    private const int CopiesOfAnUpdate = 2;
+
     private IUpdateService? _updates;
     private UpdateOffer? _offer;
+    private CancellationTokenSource? _download;
+    private volatile bool _starting;
     private IReadOnlyList<string> _installedNotes = [];
 
     public LauncherFlow(LauncherFlowOptions options, SettingsStore settings, Func<IUpdateService> createUpdates, LauncherPorts ports, ILogger log)
@@ -66,11 +69,20 @@ public sealed class LauncherFlow : ILauncherActions
         });
         _log.Information("Hedgefire {Version} starting", installed ?? "development build");
 
-        await Task.Run(() => LocateGame(_settings.GameRoot)).ConfigureAwait(false);
-        await CheckUpdatesAsync().ConfigureAwait(false);
+        await Task.WhenAll(Task.Run(() => LocateGame(_settings.GameRoot)), FindUpdateAsync()).ConfigureAwait(false);
+        if (!await TakeOfferAsync().ConfigureAwait(false))
+        {
+            await InstallAsync().ConfigureAwait(false);
+        }
     }
 
     public async Task CheckUpdatesAsync()
+    {
+        await FindUpdateAsync().ConfigureAwait(false);
+        await TakeOfferAsync().ConfigureAwait(false);
+    }
+
+    private async Task FindUpdateAsync()
     {
         if (_updates is null)
         {
@@ -121,57 +133,30 @@ public sealed class LauncherFlow : ILauncherActions
         }
     }
 
-    public async Task PlayAsync()
+    /// <summary>Takes the release that was found, by itself. True when the launcher is about to start anew with it.</summary>
+    private async Task<bool> TakeOfferAsync()
     {
-        var root = State.GameRoot;
-        if (root is null)
+        if (_offer is not { } offer || State.Update != UpdateStatus.Available)
         {
-            return;
+            return false;
         }
 
-        if (_ports.Processes.IsGameRunning())
+        if (_settings.LastUpdateAttempt?.Version == offer.Version)
         {
-            Publish(state => state with { Game = GameStatus.Running });
-            return;
+            // It was installed once and this is still the old launcher (Velopack starts the old one again when the new one does not go in). By itself once more it would
+            // go in circles; the window says so and offers it.
+            _log.Warning("Release {Version} was installed on {Tried} and did not stay; it is offered, not taken", offer.Version, _settings.LastUpdateAttempt.TriedUtc);
+            Publish(state => state with { Update = UpdateStatus.NotInstalled });
+            return false;
         }
 
-        try
-        {
-            if (DevInstall.IsDevInstall(root))
-            {
-                Publish(state => state with { Game = GameStatus.Syncing, Progress = null, ErrorMessage = null });
-                await PrepareDevInstallAsync(root).ConfigureAwait(false);
-            }
-            else
-            {
-                Publish(state => state with { Game = GameStatus.Syncing, Progress = 0, ErrorMessage = null });
-                var modRoot = await SyncAsync(root).ConfigureAwait(false);
-                if (modRoot is null)
-                {
-                    Publish(state => state with { Game = GameStatus.Ready, Progress = null });
-                    return;
-                }
-
-                RotateArtwork(modRoot);
-            }
-
-            _ports.Processes.Start(GameProcess.CreateStartInfo(root, _options.SkipMovies));
-            _log.Information("Started the game in {GameRoot}", root);
-            Publish(state => state with { Game = GameStatus.Running, Progress = null });
-            _ports.CloseLauncher();
-        }
-        catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException or InvalidOperationException or Win32Exception)
-        {
-            _log.Error(error, "Play failed in {GameRoot}", root);
-            Publish(state => state with { Game = GameStatus.Error, ErrorMessage = error.Message, Progress = null });
-        }
+        // The player is quicker, or plays already: it stays an offer.
+        return !_starting && !_ports.Processes.IsGameRunning() && await InstallUpdateAsync(offer).ConfigureAwait(false);
     }
 
     public async Task UpdateAsync()
     {
-        var offer = _offer;
-        var updates = _updates;
-        if (offer is null || updates is null)
+        if (_offer is not { } offer)
         {
             return;
         }
@@ -182,31 +167,184 @@ public sealed class LauncherFlow : ILauncherActions
             return;
         }
 
+        await InstallUpdateAsync(offer).ConfigureAwait(false);
+    }
+
+    public void SkipUpdate() => _download?.Cancel();
+
+    /// <summary>Downloads a release and starts anew with it; true when that is under way. Whatever goes wrong, the installed release stays playable.</summary>
+    private async Task<bool> InstallUpdateAsync(UpdateOffer offer)
+    {
+        if (_updates is not { } updates || !HasRoomFor(offer))
+        {
+            return false;
+        }
+
+        using var download = new CancellationTokenSource();
+        _download = download;
         Publish(state => state with { Update = UpdateStatus.Downloading, Progress = 0 });
         try
         {
             var progress = new ProgressReporter<int>(percent => Publish(state => state with { Progress = Math.Clamp(percent, 0, 100) / 100.0 }));
-            await updates.DownloadAsync(offer, progress, CancellationToken.None).ConfigureAwait(false);
+            await updates.DownloadAsync(offer, progress, download.Token).ConfigureAwait(false);
+            download.Token.ThrowIfCancellationRequested();
+            _download = null;
             Publish(state => state with { Update = UpdateStatus.Installing, Progress = null });
             _log.Information("Installing {Version}; the launcher restarts", offer.Version);
+            // If the attempt cannot be saved, a failed restart would immediately try the same update again.
+            _settings = _settingsStore.Update(settings => settings with { LastUpdateAttempt = new UpdateAttempt(offer.Version, DateTime.UtcNow) });
             updates.ApplyAndRestart(offer);
+            return true;
+        }
+        catch (Exception) when (download.IsCancellationRequested)
+        {
+            _log.Information("The player left release {Version} for this time", offer.Version);
+            Publish(state => state with { Update = UpdateStatus.Available, Progress = null });
+            return false;
         }
         catch (Exception error)
         {
             // As for the check: any failure of the download or install is logged and offered again.
             _log.Error(error, "The update to {Version} failed", offer.Version);
-            Publish(state => state with { Update = UpdateStatus.Failed, Progress = null });
+            Publish(state => state with { Update = State.Update == UpdateStatus.Installing ? UpdateStatus.NotInstalled : UpdateStatus.DownloadFailed, Progress = null });
+            return false;
+        }
+        finally
+        {
+            _download = null;
         }
     }
 
-    public Task ChangeGameFolderAsync(string folder)
+    private bool HasRoomFor(UpdateOffer offer)
+    {
+        var needed = offer.Size * CopiesOfAnUpdate;
+        if (_ports.FreeRoom(LauncherPaths.AppDirectory) is not { } free || free >= needed)
+        {
+            return true;
+        }
+
+        _log.Warning("Release {Version} needs {Needed} bytes, {Free} are free", offer.Version, needed, free);
+        Publish(state => state with { Update = UpdateStatus.NoRoom, UpdateNeeds = needed, UpdateDrive = Path.GetPathRoot(LauncherPaths.AppDirectory) });
+        return false;
+    }
+
+    public Task PlayAsync() => State.GameRoot is not { } root ? Task.CompletedTask : StartGameAsync(root, async () =>
+    {
+        if (DevInstall.IsDevInstall(root))
+        {
+            Publish(state => state with { Game = GameStatus.Syncing, Progress = null, ErrorMessage = null });
+            await PrepareDevInstallAsync(root).ConfigureAwait(false);
+            return true;
+        }
+
+        if (await SyncAsync(root).ConfigureAwait(false) is not { } modRoot)
+        {
+            return false;
+        }
+
+        RotateArtwork(modRoot);
+        return true;
+    });
+
+    public Task PlayReleaseAsync() => State.GameRoot is not { } root || DevInstall.ReleaseIn(root) is not { } release ? Task.CompletedTask : StartGameAsync(release.Folder, () =>
+    {
+        RotateArtwork(Path.Combine(release.Folder, GameProcess.ModFolder));
+        return Task.FromResult(true);
+    });
+
+    /// <summary>Starts the game in a folder once what <paramref name="prepare"/> does is done, and closes the launcher; when that says no, everything stays as it was.</summary>
+    private async Task StartGameAsync(string folder, Func<Task<bool>> prepare)
+    {
+        if (_ports.Processes.IsGameRunning())
+        {
+            Publish(state => state with { Game = GameStatus.Running });
+            return;
+        }
+
+        _starting = true;
+        try
+        {
+            await GuardAsync(folder, async () =>
+            {
+                if (!await prepare().ConfigureAwait(false))
+                {
+                    Publish(state => state with { Game = GameStatus.Ready, Progress = null });
+                    return;
+                }
+
+                _ports.Processes.Start(GameProcess.CreateStartInfo(folder, _options.SkipMovies));
+                _log.Information("Started the game in {GameRoot}", folder);
+                Publish(state => state with { Game = GameStatus.Running, Progress = null });
+                _ports.CloseLauncher();
+            }).ConfigureAwait(false);
+        }
+        finally
+        {
+            _starting = false;
+        }
+    }
+
+    /// <summary>Brings the game folder up to this release as soon as it is known, so that Play only has to look whether anything changed since.</summary>
+    private async Task<bool> InstallAsync()
+    {
+        if (State is not { Game: GameStatus.Ready, GameRoot: { } root } || _starting || _ports.Processes.IsGameRunning())
+        {
+            return false;
+        }
+
+        var installed = false;
+        await GuardAsync(root, async () =>
+        {
+            installed = await SyncAsync(root).ConfigureAwait(false) is not null;
+            Publish(state => state with { Game = GameStatus.Ready, Progress = null });
+        }).ConfigureAwait(false);
+        return installed;
+    }
+
+    /// <summary>What a game folder can hold or refuse ends in the window, in words, and in the log.</summary>
+    private async Task GuardAsync(string folder, Func<Task> work)
+    {
+        try
+        {
+            await work().ConfigureAwait(false);
+        }
+        catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException or InvalidOperationException or Win32Exception)
+        {
+            _log.Error(error, "The game folder {GameRoot} could not be made ready", folder);
+            Publish(state => state with { Game = GameStatus.Error, ErrorMessage = error.Message, Progress = null });
+        }
+    }
+
+    public async Task ChangeGameFolderAsync(string folder)
     {
         var validation = GameValidator.Validate(Path.TrimEndingDirectorySeparator(Path.GetFullPath(folder)));
         var root = validation.Status == GameValidationStatus.Valid ? validation.Root : validation.SuggestedRoot;
         if (root is not null)
         {
-            Remember(root);
+            var left = _settings.GameRoot;
+            var before = State;
             ShowGame(root);
+            var installed = await InstallAsync().ConfigureAwait(false);
+            if (!installed && State.Game != GameStatus.DeveloperInstall)
+            {
+                if (State.Game == GameStatus.Ready)
+                {
+                    Publish(_ => before);
+                }
+
+                return;
+            }
+
+            if (!Remember(root))
+            {
+                return;
+            }
+
+            if (installed && left is not null && !string.Equals(Path.TrimEndingDirectorySeparator(Path.GetFullPath(left)), root, StringComparison.OrdinalIgnoreCase))
+            {
+                var removed = await Task.Run(() => ModRemover.Remove(left, _ports.Processes.IsGameRunning())).ConfigureAwait(false);
+                _log.Information("The game folder used until now: {Outcome}, {Detail}", removed.Outcome, removed.Detail);
+            }
         }
         else if (validation.Status == GameValidationStatus.WrongVersion)
         {
@@ -216,8 +354,6 @@ public sealed class LauncherFlow : ILauncherActions
         {
             Publish(state => state with { Game = GameStatus.NotFound, GameRoot = null });
         }
-
-        return Task.CompletedTask;
     }
 
     public void OpenGameFolder()
@@ -341,13 +477,14 @@ public sealed class LauncherFlow : ILauncherActions
                 GameRoot = root,
                 PayloadVersion = version,
                 DevDifferences = differences,
+                ReleaseCopyVersion = DevInstall.ReleaseIn(root)?.Version,
                 FoundGameVersion = null,
                 ErrorMessage = null,
             });
             return;
         }
 
-        Publish(state => state with { Game = GameStatus.Ready, GameRoot = root, FoundGameVersion = null, ErrorMessage = null, Progress = null });
+        Publish(state => state with { Game = GameStatus.Ready, GameRoot = root, FoundGameVersion = null, ErrorMessage = null });
     }
 
     /// <summary>
@@ -395,6 +532,7 @@ public sealed class LauncherFlow : ILauncherActions
     /// <summary>Brings the game folder to the release; returns the mod folder, or null when the player declined.</summary>
     private async Task<string?> SyncAsync(string root)
     {
+        Publish(state => state with { Game = GameStatus.Syncing, Progress = 0, ErrorMessage = null });
         var manifest = ReadManifest();
         var modRoot = Path.Combine(root, manifest.ModFolder);
         var takeOver = false;
@@ -411,13 +549,14 @@ public sealed class LauncherFlow : ILauncherActions
 
         var cache = new HashCache(_options.HashCacheFile);
         var plan = await Task.Run(() => SyncPlanner.Plan(manifest, _options.PayloadRoot, root, cache)).ConfigureAwait(false);
+        SyncRoom.Check(plan, root, _ports.FreeRoom);
         var progress = new ProgressReporter<SyncProgress>(step => Publish(state => state with { Progress = (double)step.Done / step.Total }));
         try
         {
             await Task.Run(() => SyncExecutor.Apply(plan, _options.PayloadRoot, root, progress, CancellationToken.None)).ConfigureAwait(false);
             if (takeOver || plan.Changes > 0 || !OwnershipMarker.IsOwned(modRoot))
             {
-                OwnershipMarker.Claim(modRoot, manifest.Version);
+                OwnershipMarker.Claim(modRoot, manifest.Version, manifest.Descriptors);
             }
         }
         catch (SyncWriteException error) when (error.AccessDenied)
@@ -455,16 +594,20 @@ public sealed class LauncherFlow : ILauncherActions
         }
     }
 
-    private void Remember(string root)
+    private bool Remember(string root) => Save(settings => settings with { GameRoot = root });
+
+    /// <summary>Settings that cannot be written hold for this run only: a game folder is searched for again next time.</summary>
+    private bool Save(Func<LauncherSettings, LauncherSettings> change)
     {
-        _settings = _settings with { GameRoot = root };
         try
         {
-            _settings = _settingsStore.Update(settings => settings with { GameRoot = root });
+            _settings = _settingsStore.Update(change);
+            return true;
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException)
         {
-            _log.Warning(error, "The game folder could not be saved in the settings; it is searched for again next time");
+            _log.Warning(error, "The settings could not be saved");
+            return false;
         }
     }
 

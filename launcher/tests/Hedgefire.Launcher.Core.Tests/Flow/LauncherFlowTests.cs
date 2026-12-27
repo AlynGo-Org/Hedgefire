@@ -148,7 +148,7 @@ public sealed class LauncherFlowTests : IDisposable
     public async Task Play_SyncsRotatesStartsThenCloses()
     {
         _fixture.Install("Hedgefire/Data/a.rgd", "old a");
-        OwnershipMarker.Claim(_fixture.ModRoot, "0.9.0");
+        OwnershipMarker.Claim(_fixture.ModRoot, "0.9.0", ["Hedgefire.module"]);
         _fixture.Install("Hedgefire/Data/stale.rgd", "removed by this release");
         var flow = _fixture.Create();
         await flow.StartAsync();
@@ -173,8 +173,8 @@ public sealed class LauncherFlowTests : IDisposable
     public async Task Play_GameRunning_IsRefused()
     {
         var flow = _fixture.Create();
-        await flow.StartAsync();
         _fixture.Processes.GameRunning = true;
+        await flow.StartAsync();
 
         await flow.PlayAsync();
 
@@ -199,75 +199,192 @@ public sealed class LauncherFlowTests : IDisposable
     }
 
     [Fact]
-    public async Task Play_WithUpdateOffered_LaunchesInstalled()
+    public async Task Start_PutsTheReleaseIntoTheGameFolderWithoutAPressOfPlay()
     {
-        _fixture.Updates.Offer = new UpdateOffer("1.1.0", "- Two new maps", new object());
         var flow = _fixture.Create();
-        await flow.StartAsync();
-        Assert.Equal(UpdateStatus.Available, flow.State.Update);
+        var shown = new List<LauncherState>();
+        flow.StateChanged += (_, state) => shown.Add(state);
 
+        await flow.StartAsync();
+
+        Assert.Equal(GameStatus.Ready, flow.State.Game);
+        Assert.Null(flow.State.Progress);
+        Assert.Equal("new a", _fixture.Read("Hedgefire/Data/a.rgd"));
+        Assert.Equal(TestPatch.Result(FlowFixture.Own), File.ReadAllBytes(Path.Combine(_fixture.Game, GameProcess.Executable)));
+        Assert.True(OwnershipMarker.IsOwned(_fixture.ModRoot));
+        Assert.Equal(["Hedgefire.module"], OwnershipMarker.Descriptors(_fixture.ModRoot));
+        Assert.Contains(shown, state => state is { Game: GameStatus.Syncing, Progress: > 0 and <= 1 });
+        Assert.Empty(_fixture.Events);
+    }
+
+    [Fact]
+    public async Task Start_WithTooLittleRoom_SaysHowMuchIsNeededAndWritesNothing()
+    {
+        _fixture.GameRoom = 1_000_000;
+        var flow = _fixture.Create();
+
+        await flow.StartAsync();
+
+        Assert.Equal(GameStatus.Error, flow.State.Game);
+        Assert.Contains($"GB on drive {Path.GetPathRoot(_fixture.Game)}", flow.State.ErrorMessage, StringComparison.Ordinal);
+        Assert.False(Directory.Exists(_fixture.ModRoot));
+
+        _fixture.GameRoom = long.MaxValue;
         await flow.PlayAsync();
 
-        Assert.Equal(0, _fixture.Updates.DownloadCalls);
         Assert.Single(_fixture.Processes.Started);
-        Assert.True(_fixture.Closed);
+    }
+
+    [Fact]
+    public async Task Start_ANewerReleaseIsTakenByItselfAndTheOldOneIsNotInstalledFirst()
+    {
+        _fixture.Updates.Offer = new UpdateOffer("1.1.0", "- Two new maps", 1000, new object());
+        var flow = _fixture.Create();
+
+        await flow.StartAsync();
+
+        Assert.Equal((1, 1), (_fixture.Updates.DownloadCalls, _fixture.Updates.RestartCalls));
+        Assert.Equal(UpdateStatus.Installing, flow.State.Update);
+        Assert.False(Directory.Exists(_fixture.ModRoot));
+        Assert.Equal("1.1.0", _fixture.Settings.Load().LastUpdateAttempt?.Version);
+    }
+
+    [Fact]
+    public async Task Start_NotNowLeavesTheNewReleaseAndTheInstalledOnePlays()
+    {
+        _fixture.Updates.Offer = new UpdateOffer("1.1.0", null, 1000, new object());
+        _fixture.Updates.Hold = true;
+        var flow = _fixture.Create();
+        var start = flow.StartAsync();
+        await _fixture.Updates.Downloading.Task.WaitAsync(TimeSpan.FromSeconds(30), TestContext.Current.CancellationToken);
+        Assert.Equal(UpdateStatus.Downloading, flow.State.Update);
+
+        flow.SkipUpdate();
+        await start;
+
+        Assert.Equal((UpdateStatus.Available, GameStatus.Ready, null), (flow.State.Update, flow.State.Game, flow.State.Progress));
+        Assert.Equal(0, _fixture.Updates.RestartCalls);
+        Assert.Null(_fixture.Settings.Load().LastUpdateAttempt);
+        await flow.PlayAsync();
+        Assert.Single(_fixture.Processes.Started);
+    }
+
+    [Fact]
+    public async Task Start_ABrokenDownloadLeavesPlayAndATryAgain()
+    {
+        _fixture.Updates.Offer = new UpdateOffer("1.1.0", null, 1000, new object());
+        _fixture.Updates.DownloadFailure = new HttpRequestException("The connection was closed.");
+        var flow = _fixture.Create();
+
+        await flow.StartAsync();
+
+        Assert.Equal((UpdateStatus.DownloadFailed, GameStatus.Ready), (flow.State.Update, flow.State.Game));
+        Assert.Equal("new a", _fixture.Read("Hedgefire/Data/a.rgd"));
+
+        _fixture.Updates.DownloadFailure = null;
+        await flow.CheckUpdatesAsync();
+
+        Assert.Equal(1, _fixture.Updates.RestartCalls);
+    }
+
+    /// <summary>Velopack starts the old launcher again when the new one cannot be put in its place: it must not go round in circles.</summary>
+    [Fact]
+    public async Task Start_AReleaseThatDidNotGoInIsOfferedAndNotTakenAgain()
+    {
+        _fixture.Updates.Offer = new UpdateOffer("1.1.0", null, 1000, new object());
+        await _fixture.Create().StartAsync();
+        var again = _fixture.Create();
+
+        await again.StartAsync();
+
+        Assert.Equal((UpdateStatus.NotInstalled, GameStatus.Ready), (again.State.Update, again.State.Game));
+        Assert.Equal(1, _fixture.Updates.DownloadCalls);
+
+        await again.UpdateAsync();
+        Assert.Equal((2, 2), (_fixture.Updates.DownloadCalls, _fixture.Updates.RestartCalls));
+
+        _fixture.Updates.Offer = new UpdateOffer("1.1.1", null, 1000, new object());
+        await _fixture.Create().StartAsync();
+        Assert.Equal((3, 3), (_fixture.Updates.DownloadCalls, _fixture.Updates.RestartCalls));
+    }
+
+    [Fact]
+    public async Task Start_WithTooLittleRoomForTheNewRelease_SaysWhatItNeeds()
+    {
+        _fixture.Updates.Offer = new UpdateOffer("1.1.0", null, 1000, new object());
+        _fixture.LauncherRoom = 1999;
+        var flow = _fixture.Create();
+
+        await flow.StartAsync();
+
+        Assert.Equal((UpdateStatus.NoRoom, 2000L, GameStatus.Ready), (flow.State.Update, flow.State.UpdateNeeds, flow.State.Game));
+        Assert.Equal(Path.GetPathRoot(AppContext.BaseDirectory), flow.State.UpdateDrive);
+        Assert.Equal(0, _fixture.Updates.DownloadCalls);
     }
 
     [Fact]
     public async Task Update_WhileGameRunning_IsRefused()
     {
-        _fixture.Updates.Offer = new UpdateOffer("1.1.0", null, new object());
+        _fixture.Updates.Offer = new UpdateOffer("1.1.0", null, 1000, new object());
+        _fixture.Processes.GameRunning = true;
         var flow = _fixture.Create();
         await flow.StartAsync();
-        _fixture.Processes.GameRunning = true;
+        Assert.Equal(UpdateStatus.Available, flow.State.Update);
 
         await flow.UpdateAsync();
 
-        Assert.Equal(0, _fixture.Updates.DownloadCalls);
-        Assert.Equal(0, _fixture.Updates.RestartCalls);
+        Assert.Equal((0, 0), (_fixture.Updates.DownloadCalls, _fixture.Updates.RestartCalls));
         Assert.Equal(GameStatus.Running, flow.State.Game);
     }
 
     [Fact]
-    public async Task Update_DownloadsThenRestarts()
+    public async Task PlayRelease_StartsThePublishedReleaseFromItsOwnFolder()
     {
-        _fixture.Updates.Offer = new UpdateOffer("1.1.0", null, new object());
+        _fixture.MakeDevInstall();
+        var play = Path.Combine(DevInstall.KitOf(_fixture.Game), "local", "play");
+        var without = _fixture.Create();
+        await without.StartAsync();
+        Assert.Null(without.State.ReleaseCopyVersion);
+
+        Directory.CreateDirectory(play);
+        File.WriteAllText(Path.Combine(play, "release-game.json"), """{ "version": "1.1.0" }""");
+        File.WriteAllText(Path.Combine(play, GameProcess.Executable), "the release's");
         var flow = _fixture.Create();
         await flow.StartAsync();
 
-        await flow.UpdateAsync();
+        await flow.PlayReleaseAsync();
 
-        Assert.Equal(1, _fixture.Updates.DownloadCalls);
-        Assert.Equal(1, _fixture.Updates.RestartCalls);
-        Assert.Equal(UpdateStatus.Installing, flow.State.Update);
+        Assert.Equal("1.1.0", flow.State.ReleaseCopyVersion);
+        Assert.Equal(Path.Combine(play, GameProcess.Executable), Assert.Single(_fixture.Processes.Started).FileName);
+        Assert.Equal([Path.Combine(play, "Hedgefire")], _fixture.Artwork.ModRoots);
+        Assert.Empty(_fixture.Processes.RanHidden);
+        Assert.True(_fixture.Closed);
     }
 
     [Fact]
     public async Task Play_FolderNotWritable_OffersElevatedRetry()
     {
         _fixture.Install("Hedgefire/Data/a.rgd", "older a");
-        OwnershipMarker.Claim(_fixture.ModRoot, "0.9.0");
+        OwnershipMarker.Claim(_fixture.ModRoot, "0.9.0", ["Hedgefire.module"]);
         _fixture.Prompts.ElevateAnswer = true;
         var flow = _fixture.Create();
-        await flow.StartAsync();
 
         using (File.Open(Path.Combine(_fixture.ModRoot, "Data", "a.rgd"), FileMode.Open, FileAccess.Read, FileShare.None))
         {
-            await flow.PlayAsync();
+            await flow.StartAsync();
         }
 
         Assert.Equal(1, _fixture.Prompts.ElevateQuestions);
         Assert.Equal([(_fixture.Game, false)], _fixture.Elevation.Calls);
-        Assert.Single(_fixture.Processes.Started);
+        Assert.Equal(GameStatus.Ready, flow.State.Game);
 
         using var declined = new FlowFixture();
         declined.Install("Hedgefire/Data/a.rgd", "older a");
-        OwnershipMarker.Claim(declined.ModRoot, "0.9.0");
+        OwnershipMarker.Claim(declined.ModRoot, "0.9.0", ["Hedgefire.module"]);
         var refused = declined.Create();
-        await refused.StartAsync();
         using (File.Open(Path.Combine(declined.ModRoot, "Data", "a.rgd"), FileMode.Open, FileAccess.Read, FileShare.None))
         {
-            await refused.PlayAsync();
+            await refused.StartAsync();
         }
 
         Assert.Equal(GameStatus.Error, refused.State.Game);
@@ -282,10 +399,11 @@ public sealed class LauncherFlowTests : IDisposable
         _fixture.Install("Hedgefire/Data/hand-copied.rgd", "from an older manual install");
         var flow = _fixture.Create();
         await flow.StartAsync();
+        Assert.Equal(1, _fixture.Prompts.TakeoverQuestions);
 
         await flow.PlayAsync();
 
-        Assert.Equal(1, _fixture.Prompts.TakeoverQuestions);
+        Assert.Equal(2, _fixture.Prompts.TakeoverQuestions);
         Assert.True(File.Exists(Path.Combine(_fixture.ModRoot, "Data", "hand-copied.rgd")));
         Assert.Empty(_fixture.Processes.Started);
         Assert.Equal(GameStatus.Ready, flow.State.Game);
@@ -318,6 +436,54 @@ public sealed class LauncherFlowTests : IDisposable
     }
 
     [Fact]
+    public async Task Start_DoesNotRestartIfTheUpdateAttemptCannotBeRemembered()
+    {
+        _fixture.Updates.Offer = new UpdateOffer("1.1.0", null, 1000, new object());
+        Directory.CreateDirectory(_fixture.SettingsDirectory);
+        using var locked = File.Create(_fixture.Settings.FilePath);
+        var flow = _fixture.Create();
+
+        await flow.StartAsync();
+
+        Assert.Equal(0, _fixture.Updates.RestartCalls);
+        Assert.Equal(UpdateStatus.NotInstalled, flow.State.Update);
+        Assert.Equal(GameStatus.Ready, flow.State.Game);
+    }
+
+    [Fact]
+    public async Task ChangeGameFolder_CancellingTakeoverKeepsThePreviousInstall()
+    {
+        var flow = _fixture.Create();
+        await flow.StartAsync();
+        var other = FakeGame.Create(Path.GetDirectoryName(_fixture.Game)!, name: "another game");
+        var foreign = Directory.CreateDirectory(Path.Combine(other, "Hedgefire"));
+        File.WriteAllText(Path.Combine(foreign.FullName, "personal.txt"), "mine");
+
+        await flow.ChangeGameFolderAsync(other);
+
+        Assert.True(OwnershipMarker.IsOwned(_fixture.ModRoot));
+        Assert.Equal(_fixture.Game, _fixture.Settings.Load().GameRoot);
+        Assert.Equal(_fixture.Game, flow.State.GameRoot);
+        Assert.False(OwnershipMarker.IsOwned(foreign.FullName));
+    }
+
+    [Fact]
+    public async Task ChangeGameFolder_InstallsIntoTheNewOneAndCleansTheOld()
+    {
+        var flow = _fixture.Create();
+        await flow.StartAsync();
+        var other = FakeGame.Create(Path.GetDirectoryName(_fixture.Game)!, name: "another game");
+
+        await flow.ChangeGameFolderAsync(other);
+
+        Assert.Equal((GameStatus.Ready, other), (flow.State.Game, flow.State.GameRoot));
+        Assert.True(File.Exists(Path.Combine(other, "Hedgefire", "Data", "a.rgd")));
+        Assert.False(Directory.Exists(_fixture.ModRoot));
+        Assert.False(File.Exists(Path.Combine(_fixture.Game, "Hedgefire.module")));
+        Assert.Equal(FlowFixture.Own, File.ReadAllBytes(Path.Combine(_fixture.Game, GameProcess.Executable)));
+    }
+
+    [Fact]
     public async Task Start_ShowsInstalledNotesThenTheOffersNotes()
     {
         _fixture.NotesFile = Path.Combine(_fixture.Payload.PayloadRoot, "release-notes.md");
@@ -330,7 +496,7 @@ public sealed class LauncherFlowTests : IDisposable
         Assert.Equal(["Elite mortar section", "Wider camera zoom"], flow.State.NotesLines);
 
         using var offered = new FlowFixture();
-        offered.Updates.Offer = new UpdateOffer("1.1.0", "## 1.1.0\n- Two new **skirmish** maps\n", new object());
+        offered.Updates.Offer = new UpdateOffer("1.1.0", "## 1.1.0\n- Two new **skirmish** maps\n", 1000, new object());
         var withOffer = offered.Create();
 
         await withOffer.StartAsync();

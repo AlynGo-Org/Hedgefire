@@ -4,7 +4,7 @@ title: The release after 1.0.1
 status: In Progress
 assignee: []
 created_date: '2026-12-26T10:19:50Z'
-updated_date: '2026-12-27T10:27:36Z'
+updated_date: '2026-12-27T15:15:34Z'
 labels:
   - release
 dependencies: []
@@ -26,7 +26,7 @@ Everything built since 2026-11-21 is unreleased. Friends can only play the new v
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The owner has lifted the hold and named what goes in
+- [x] #1 The owner has lifted the hold and named what goes in
 - [ ] #2 Every child of this card is done
 - [ ] #3 The release's notes are short lines, and the public address gives a package that installs and starts
 <!-- AC:END -->
@@ -35,4 +35,6 @@ Everything built since 2026-11-21 is unreleased. Friends can only play the new v
 
 <!-- SECTION:NOTES:BEGIN -->
 The owner lifted the hold on 2026-12-27: 1.1.0 goes out after the release tests, without another question (TASK-12).
+
+The owner approved 1.1.0 in the Release session. Public changes wait for proof of the repaired Gazala package, the full release set and the setup.
 <!-- SECTION:NOTES:END -->

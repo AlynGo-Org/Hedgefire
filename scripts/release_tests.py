@@ -103,24 +103,29 @@ def processor_share(seconds: float = 3) -> float:
 def once(run: Run, folder: Path, slot: int | None) -> dict:
     """One run in the game: whether it passed, and where its artifacts lie. It waits while the player's own game runs."""
     apart = [] if slot is None else ['--apart', str(slot)]
-    limit = [] if '--timeout' in run.line or '--lan' in run.line or '--lobby' in run.line else ['--timeout', str(round(max(LEAST, run.seconds * PATIENCE)))]
+    limit = [] if any(arg in run.line for arg in ('--timeout', '--lan', '--lobby', '--boots')) else ['--timeout', str(round(max(LEAST, run.seconds * PATIENCE)))]
     command = [sys.executable, str(RUNNER), *shlex.split(run.line), '--game', str(folder), *apart, *limit]
     while True:
         done = subprocess.run(command, cwd=KIT, capture_output=True, text=True, encoding='utf-8', errors='replace', check=False)
         if done.returncode != NOT_RUN or 'is running' not in done.stderr:
             break
         time.sleep(WAIT)
-    if '{' not in done.stdout:
+    if '{\n' not in done.stdout:
         return {'passed': False, 'run_id': None, 'seconds': 0, 'failures': [(done.stderr.strip().splitlines() or [f'exit code {done.returncode}'])[-1]]}
     result = json.loads(done.stdout[done.stdout.index('{\n'):])
-    failures = result.get('failures') or [check['name'] for check in result.get('checks', []) if isinstance(check, dict) and not check['ok']]
-    return {'passed': result['passed'], 'run_id': result['run_id'], 'seconds': result.get('seconds', 0), 'failures': failures or ([] if result['passed'] else [str(result.get('status'))])}
+    checks = result.get('checks')  # a case counts them, a LAN match lists them
+    failures = result.get('failures') or []
+    if not failures and isinstance(checks, list):
+        failures = [check['name'] for check in checks if not check['ok']]
+    return {'passed': result['passed'], 'run_id': result['run_id'], 'seconds': result.get('seconds') or 0, 'failures': failures or ([] if result['passed'] else [str(result.get('status', 'not passed'))])}
 
 
 def go(runs: list[Run], results: Results, folder_of: Callable[[int, bool], Path], *, slots: int = SLOTS, play: Callable[[Run, Path, int | None], dict] = once,
-       busy: Callable[[], float] = processor_share, say: Callable[[str], None] = print) -> list[Run]:
+       busy: Callable[[], float] = processor_share, say: Callable[[str], None] = print, retry_failed: bool = False) -> list[Run]:
     """Everything of the list that has no result for this payload yet; what fails is tried a second time. Returns what failed."""
-    waiting = sorted((run for run in runs if results.of(run) is None), key=lambda run: -run.seconds)
+    if not 1 <= slots <= SLOTS:
+        raise ValueError(f'Use between 1 and {SLOTS} slots.')
+    waiting = sorted((run for run in runs if results.of(run) is None or retry_failed and not results.of(run)['passed']), key=lambda run: -run.seconds)
     beside, alone = [run for run in waiting if not run.alone], [run for run in waiting if run.alone]
     done, lock = len(runs) - len(waiting), threading.Lock()
     stopped: list[BaseException] = []
@@ -129,7 +134,8 @@ def go(runs: list[Run], results: Results, folder_of: Callable[[int, bool], Path]
         nonlocal done
         folder = folder_of(slot or 1, run.community_maps)
         first = play(run, folder, slot)
-        result = first if first['passed'] else {**play(run, folder, slot), 'first_try': first}
+        # A crash during the counted starts cannot be hidden by repeating the batch.
+        result = first if first['passed'] or run.line.startswith('--boots ') else {**play(run, folder, slot), 'first_try': first}
         results.add(run, result)
         with lock:
             done += 1
@@ -165,14 +171,14 @@ def go(runs: list[Run], results: Results, folder_of: Callable[[int, bool], Path]
 def folders(root: Path, payload: Path) -> Callable[[int, bool], Path]:
     """The raw game folder of a slot, made when it is first asked for; one with the community maps of this computer beside it."""
     lock = threading.Lock()
+    fingerprint = digest(json.loads((payload / 'payload-manifest.json').read_text(encoding='utf-8')))
 
     def folder_of(slot: int, community_maps: bool) -> Path:
         folder = root / f"{slot}{'-maps' if community_maps else ''}"
         with lock:
             marker = folder / release_game.MARKER
-            if not marker.is_file() or json.loads(marker.read_text(encoding='utf-8')).get('payload_digest') != digest(json.loads((payload / 'payload-manifest.json').read_text(encoding='utf-8'))):
-                release_game.make(folder, payload, community_maps=community_maps)
-                marker.write_text(json.dumps({'payload': str(payload), 'payload_digest': digest(json.loads((payload / 'payload-manifest.json').read_text(encoding='utf-8')))}) + '\n', encoding='utf-8')
+            if not marker.is_file() or json.loads(marker.read_text(encoding='utf-8')).get('payload_digest') != fingerprint or not (folder / 'launcher-sync.json').is_file():
+                release_game.from_launcher(folder, payload, fingerprint, community_maps=community_maps)
         return folder
     return folder_of
 

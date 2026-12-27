@@ -7,6 +7,7 @@ from pathlib import Path
 import shlex
 import tempfile
 import threading
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -78,6 +79,19 @@ class GoTests(unittest.TestCase):
         self.assertIn('second try', ' '.join(self.said))
         self.assertIn('FAILED', ' '.join(self.said))
 
+    def test_repeat_only_failed_and_never_automatically_recount_crashed_boots(self):
+        results = Results(self.file, 'one')
+        self.go(results, play=self.play(failing=('smoke',)))
+        self.played.clear()
+        self.assertEqual(self.go(results, play=self.play(), retry_failed=True), [])
+        self.assertEqual([line for line, *_ in self.played], ['smoke'])
+        self.played.clear()
+        boots = Run('--boots 20', 600)
+        failed = release_tests.go([boots], results, lambda slot, maps: self.root, slots=1,
+                                  play=self.play(once_failing=(boots.line,)), say=self.said.append)
+        self.assertEqual(failed, [boots])
+        self.assertEqual(len(self.played), 1)
+
     def test_an_error_of_the_tool_itself_stops_it_and_is_raised(self):
         def broken(run, folder, slot):
             raise OSError('no room')
@@ -98,6 +112,38 @@ class GoTests(unittest.TestCase):
         self.played.clear()
         self.go(results, play=self.play())
         self.assertCountEqual({line for line, *_ in self.played}, {'smoke', 'map_loads --map 2p_one'})
+
+
+class OnceTests(unittest.TestCase):
+    """One run through run-runtime-test.py, which is faked: what it prints and how it ends."""
+
+    def once(self, *ends, line='smoke --race axis', slot=2):
+        answers = iter(ends)
+        with patch.object(release_tests.subprocess, 'run', side_effect=lambda command, **_: (self.commands.append(command), next(answers))[1]), patch.object(release_tests.time, 'sleep') as self.slept:
+            return release_tests.once(Run(line, 200), Path('game'), slot)
+
+    def setUp(self):
+        self.commands = []
+
+    @staticmethod
+    def end(code, result=None, error=''):
+        return SimpleNamespace(returncode=code, stdout='  1.0 s  a step\n' + json.dumps(result, indent=2) if result else '', stderr=error)
+
+    def test_a_case_a_match_and_a_check_of_the_front_end(self):
+        case = {'run_id': 'r1', 'passed': False, 'seconds': 61.2, 'checks': 4, 'failures': ['one'], 'status': 'exited'}
+        self.assertEqual(self.once(self.end(1, case)), {'passed': False, 'run_id': 'r1', 'seconds': 61.2, 'failures': ['one']})
+        self.assertEqual(self.commands[0][2:], ['smoke', '--race', 'axis', '--game', 'game', '--apart', '2', '--timeout', '1000'])
+        match = {'run_id': 'r2', 'passed': False, 'checks': [{'name': 'in step', 'ok': False}, {'name': 'pace', 'ok': True}]}
+        self.assertEqual(self.once(self.end(1, match), line='--lan plain', slot=None)['failures'], ['in step'])
+        self.assertNotIn('--apart', self.commands[1])
+        self.assertEqual(self.once(self.end(0, {'run_id': 'r3', 'passed': True, 'seconds': None}))['seconds'], 0)
+        self.assertEqual(self.once(self.end(1, {'run_id': 'r4', 'passed': False, 'status': 'timeout', 'checks': 0, 'failures': []}))['failures'], ['timeout'])
+
+    def test_it_waits_while_the_player_plays_and_reports_any_other_refusal(self):
+        running = self.end(2, error='Runtime test not run: Company of Heroes is running. Close it first.')
+        self.assertTrue(self.once(running, running, self.end(0, {'run_id': 'r', 'passed': True}))['passed'])
+        self.assertEqual(self.slept.call_count, 2)
+        self.assertEqual(self.once(self.end(2, error='Runtime test not run: no such case'))['failures'], ['Runtime test not run: no such case'])
 
 
 class SetTests(unittest.TestCase):

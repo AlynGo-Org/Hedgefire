@@ -76,6 +76,9 @@ class ReleaseTests(unittest.TestCase):
         self.pack, self.licences = packing.start(), licensing.start()
         self.addCleanup(packing.stop)
         self.addCleanup(licensing.stop)
+        setup = patch.object(release.prerequisites, 'stage')
+        setup.start()
+        self.addCleanup(setup.stop)
 
     def tearDown(self):
         self.temporary.cleanup()
@@ -179,13 +182,15 @@ class ReleaseTests(unittest.TestCase):
         self.assertFalse(summary['published'])
 
         uploaded = FakeRunner()
-        self.release(uploaded, publish=True)
+        with self.assertRaisesRegex(release.ReleaseError, 'Direct uploads'):
+            self.release(uploaded, publish=True)
+        self.assertFalse(uploaded.ran('upload') or uploaded.ran('token'))
 
-        upload = uploaded.ran('upload', 'github')
-        self.assertEqual(len(upload), 1)
-        self.assertNotIn('gho_made_up_token', ' '.join(upload[0]))
-        environment = uploaded.environments[uploaded.commands.index(upload[0])]
-        self.assertEqual(environment['VPK_TOKEN'], 'gho_made_up_token')
+    def test_asset_size_limit_is_exclusive(self):
+        self.write(self.feed / 'setup.exe', '123')
+        release.check_sizes(self.feed, limit=4)
+        with self.assertRaisesRegex(release.ReleaseError, 'size limit'):
+            release.check_sizes(self.feed, limit=3)
 
     def test_relative_paths_reach_vpk_absolute(self):
         # vpk runs in launcher/, so a path given relative to the caller's folder must be resolved

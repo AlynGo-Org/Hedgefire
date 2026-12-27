@@ -20,6 +20,12 @@ internal static class TestPatch
     {
         byte[] made = [.. stock, .. Appended];
         Ours.CopyTo(made, Offset);
+        // The uninstaller only restores a game when the installed program is still our build.
+        if (TestGame.VersionOffset(stock) is var at && at >= 0)
+        {
+            BitConverter.TryWriteBytes(made.AsSpan(at, 4), (2u << 16) | 604u);
+        }
+
         return made;
     }
 
@@ -32,6 +38,14 @@ internal static class TestPatch
         }
 
         var result = Result(stock);
+        object[] Place(int start, int count) =>
+            [start, Convert.ToBase64String(result, start, count), new[] { Crc32.HashToUInt32(stock.AsSpan(start, count)) }];
+        var places = new List<object[]> { Place(Offset, Ours.Length) };
+        if (TestGame.VersionOffset(stock) is var at && at >= 0)
+        {
+            places.Add(Place(at, 4));
+        }
+
         return JsonSerializer.Serialize(new Dictionary<string, object>
         {
             ["format"] = 1,
@@ -41,7 +55,7 @@ internal static class TestPatch
             ["result_size"] = result.Length,
             ["result_sha256"] = PayloadFixture.Sha256(result),
             ["known_bases"] = new[] { PayloadFixture.Sha256(stock) },
-            ["places"] = new object[] { new object[] { Offset, Convert.ToBase64String(Ours), new[] { Crc32.HashToUInt32(stock.AsSpan(Offset, Ours.Length)) } } },
+            ["places"] = places,
             ["append"] = Convert.ToBase64String(packed.ToArray()),
         });
     }

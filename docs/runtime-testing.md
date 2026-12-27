@@ -1,5 +1,9 @@
 # Runtime testing
 
+For the release procedure and evidence see [release.md](release.md#the-tests). Four-seat skirmishes use two teams as in the lobby. Some maps refuse four separate teams
+before the first frame. A launch reaching `Starting mission` is insufficient. The case must complete its simulation checks. On an inactive Windows desktop even a stock map
+could load and then stay at its first tick until timeout. Keep that result separate from a missing map or a script error.
+
 How this project tests gameplay changes inside the running game, without user input. Built and
 first used on 2026-11-09 (garrison repair, revision 7). The rules below are binding for every
 gameplay change; the game root's `AGENTS.md` points here.

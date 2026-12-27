@@ -55,6 +55,11 @@ internal sealed class FlowFixture : IDisposable
 
     public bool Closed { get; private set; }
 
+    /// <summary>The free bytes on the launcher's and on the game's drive; null: Windows does not say.</summary>
+    public long? LauncherRoom { get; set; }
+
+    public long? GameRoom { get; set; }
+
     public string? NotesFile { get; set; }
 
     public LauncherFlow Create()
@@ -63,7 +68,7 @@ internal sealed class FlowFixture : IDisposable
             new LauncherFlowOptions(Payload.PayloadRoot, Path.Combine(_temp.Path, "hash-cache.json"), NotesFile, SkipMovies: false),
             Settings,
             () => Updates,
-            new LauncherPorts(Processes, Prompts, Elevation, Artwork, () => Discovered, () =>
+            new LauncherPorts(Processes, Prompts, Elevation, Artwork, () => Discovered, path => path == LauncherPaths.AppDirectory ? LauncherRoom : GameRoom, () =>
             {
                 Events.Add("close");
                 Closed = true;
@@ -101,6 +106,13 @@ internal sealed class FakeUpdates : IUpdateService
 
     public Exception? CheckFailure { get; set; }
 
+    public Exception? DownloadFailure { get; set; }
+
+    /// <summary>Holds every download until the test lets it go on, or the player leaves it.</summary>
+    public bool Hold { get; set; }
+
+    public TaskCompletionSource Downloading { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
     public int DownloadCalls { get; private set; }
 
     public int RestartCalls { get; private set; }
@@ -108,11 +120,22 @@ internal sealed class FakeUpdates : IUpdateService
     public Task<UpdateOffer?> CheckAsync(CancellationToken cancellationToken) =>
         CheckFailure is null ? Task.FromResult(Offer) : Task.FromException<UpdateOffer?>(CheckFailure);
 
-    public Task DownloadAsync(UpdateOffer offer, IProgress<int> progress, CancellationToken cancellationToken)
+    public async Task DownloadAsync(UpdateOffer offer, IProgress<int> progress, CancellationToken cancellationToken)
     {
         DownloadCalls++;
+        progress.Report(40);
+        Downloading.TrySetResult();
+        if (Hold)
+        {
+            await Task.Delay(Timeout.Infinite, cancellationToken);
+        }
+
+        if (DownloadFailure is not null)
+        {
+            throw DownloadFailure;
+        }
+
         progress.Report(100);
-        return Task.CompletedTask;
     }
 
     public void ApplyAndRestart(UpdateOffer offer) => RestartCalls++;

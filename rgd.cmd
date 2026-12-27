@@ -1,2 +1,2 @@
 @echo off
-node "%~dp0tools\rgd-suite\cli\rgd-cli.js" %*
+node "%~dp0local\tools\rgd-suite\cli\rgd-cli.js" %*
