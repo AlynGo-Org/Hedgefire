@@ -5,10 +5,12 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
+import shlex
 import subprocess
 
 import changelog
-from places import RELEASES
+from places import KIT, RELEASES, RUNS
 import release
 import release_game
 import release_tests as tests
@@ -51,22 +53,71 @@ def verify_payload(payload: Path, version: str) -> str:
     return tests.digest(data)
 
 
-def require_tests(suite: list[tests.Run], results: tests.Results, root: Path) -> None:
+def unsafe(result: dict) -> bool:
+    return bool(result.get('startup_crashes') or result.get('fatal_error') or result.get('status') in ('timeout', 'crashed')
+                or result.get('exit_code') not in (0, None))
+
+
+def nonfatal_map(run: tests.Run, outcome: dict, detail: dict, issue: dict) -> bool:
+    """Only specific warnings after a completed game can be reported with a card and public note."""
+    line = shlex.split(run.line)
+    if len(line) != 3 or line[:2] != ['map_loads', '--map'] or detail.get('case') != 'map_loads' or detail.get('map') != line[2]:
+        return False
+    if unsafe(detail) or detail.get('status') != 'exited' or detail.get('exit_code') != 0:
+        return False
+    if not issue.get('note', '').strip() or issue.get('run_id') != outcome.get('run_id') or detail.get('run_id') != issue['run_id']:
+        return False
+    required = ('every place has a base and a squad', 'there are points to take', 'no fatal SCAR or AI error')
+    passed = {line.split('|')[1] for line in detail.get('lines', []) if line.startswith('pass|')}
+    if not set(required).issubset(passed) or not detail.get('failures') or outcome.get('failures') != detail['failures']:
+        return False
+    for reason in detail['failures']:
+        if reason.startswith('no model or picture missing|') and 'TASK-13' in issue.get('card', '').split(','):
+            continue
+        if (line[2] == '6p_tali_ihantala' and reason == 'every computer sends a squad out|timed out after 60 s'
+                and 'TASK-14' in issue.get('card', '').split(',')):
+            continue
+        return False
+    return True
+
+
+def record_of(result: dict) -> dict:
+    name = result.get('run_id') or ''
+    if not re.fullmatch(r'\d{8}T\d{6}Z-[a-zA-Z0-9._-]+', name):
+        return {}
+    path = RUNS / name / 'result.json'
+    return read(path) if path.is_file() else {}
+
+
+def require_tests(suite: list[tests.Run], results: tests.Results, root: Path) -> list[str]:
     if not suite:
         raise ValueError('The release suite is empty.')
-    missing, failed = [], []
+    missing, failed, notes = [], [], []
+    ledger = root / 'reviewed.json'
+    review = read(ledger) if ledger.is_file() else {}
+    exceptions = review.get('issues', {}) if review.get('payload_digest') == results.payload else {}
     for run in suite:
         evidence = results.of(run)
         if not evidence or not evidence.get('run_id'):
             missing.append(run.line)
-        elif evidence.get('passed') is not True or evidence.get('failures'):
+        elif any(unsafe(item) or unsafe(record_of(item)) for item in (evidence, evidence.get('first_try', {}))):
             failed.append(run.line)
+        elif evidence.get('passed') is not True or evidence.get('failures'):
+            issue = exceptions.get(run.line, {})
+            if not nonfatal_map(run, evidence, record_of(evidence), issue):
+                failed.append(run.line)
+                continue
+            for number in issue['card'].split(','):
+                if not re.fullmatch(r'TASK-\d+', number) or not any((KIT / 'backlog/tasks').glob(number.lower() + ' - *.md')):
+                    raise ValueError(f'No card for {run.line}.')
+            notes.append(f"{issue['note'].strip()} ({issue['card']})")
     if missing or failed:
         raise ValueError(f'{len(missing)} missing, {len(failed)} failed. First cases: ' + ', '.join((failed + missing)[:5]))
     campaign = root / 'campaign.json'
     evidence = read(campaign) if campaign.is_file() else {}
     if evidence.get('passed') is not True or not evidence.get('run_id') or evidence.get('payload_digest') != results.payload:
         raise ValueError('No passing campaign evidence for this payload.')
+    return list(dict.fromkeys(notes))
 
 
 def status(version: str) -> dict:
@@ -134,13 +185,35 @@ def test(version: str, slots: int, only: list[str], retry_failed: bool) -> dict:
     return {**status(version), 'failed_in_selection': [run.line for run in failed]}
 
 
+INSTALLER_CHECKS = {'installed 0.0.1 silently', 'game folder matches 0.0.1', 'applied as a delta',
+                    'fell back to the full package', 'game folder matches 0.0.3',
+                    "uninstalled: the game's own executable is back", 'mod and descriptors removed',
+                    'uninstalled: no install folder', 'uninstalled: no new shortcut'}
+
+
+def require_installer() -> None:
+    folders = sorted(path for path in RELEASES.glob('e2e-*') if re.fullmatch(r'e2e-\d{8}T\d{6}Z', path.name))
+    path = folders[-1] / 'result.json' if folders else None
+    data = read(path) if path and path.is_file() else {}
+    checks = data.get('checks', [])
+    if (not path or data.get('run') != path.parent.name or data.get('passed') is not True
+            or any(check.get('passed') is not True for check in checks)
+            or not INSTALLER_CHECKS.issubset({check['check'] for check in checks})):
+        raise ValueError('The latest installer, update and removal run needs a complete passing report.')
+    source = KIT / 'launcher' / 'src'
+    if any(file.stat().st_mtime > path.stat().st_mtime for file in source.rglob('*') if file.is_file()
+           and not {'bin', 'obj'}.intersection(file.relative_to(source).parts)):
+        raise ValueError('The launcher changed since its installer test. Run tests/scripts/release_e2e.py again.')
+
+
 def publish(version: str) -> dict:
     root = RELEASES / version
     fingerprint = verify_payload(root / 'publish' / 'payload', version)
-    require_tests(tests.load_set(), tests.Results(root / 'tests.json', fingerprint), root)
+    notes = require_tests(tests.load_set(), tests.Results(root / 'tests.json', fingerprint), root)
+    require_installer()
     release.check_preconditions(version, root / 'highlights.md', release.run)
     from release_publish import publish_verified
-    return publish_verified(version, fingerprint)
+    return publish_verified(version, fingerprint, notes)
 
 
 def main(argv: list[str]) -> int:
@@ -155,6 +228,11 @@ def main(argv: list[str]) -> int:
     args = parser.parse_args(argv)
     try:
         version = changelog.next_version()
+        if not version and args.command in ('status', 'publish'):
+            pending = RELEASES / 'publishing.json'
+            if pending.is_file():
+                version = read(pending)['version']
+                release.version_key(version)
         if not version:
             if args.command != 'status':
                 raise ValueError('No pending changes.')

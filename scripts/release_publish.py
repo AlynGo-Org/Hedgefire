@@ -104,7 +104,7 @@ def prove_setup(root: Path, version: str, fingerprint: str) -> Path:
     return payload
 
 
-def publish_verified(version: str, fingerprint: str) -> dict:
+def publish_verified(version: str, fingerprint: str, notes: list[str] | None = None) -> dict:
     repository(gh_json('repo', 'view', REPO, '--json', 'nameWithOwner,visibility'))
     origin = command('git', 'remote', 'get-url', '--push', 'origin').removesuffix('.git')
     if origin not in (URL, 'git@github.com:' + REPO):
@@ -117,11 +117,16 @@ def publish_verified(version: str, fingerprint: str) -> dict:
     if command('git', 'status', '--porcelain'):
         raise ValueError('The release needs a clean working tree.')
     command(sys.executable, 'scripts/check-identity.py', '--push')
+    pending = RELEASES / 'publishing.json'
+    record = {'version': version, 'payload_digest': fingerprint}
+    if pending.exists() and read(pending) != record:
+        raise ValueError('A different publication is pending.')
     if changelog.next_version() == version:
         if command('git', 'tag', '--list', tag):
             raise ValueError('This tag already exists.')
-        config['tested'] = {'version': version, 'payload_digest': fingerprint}
+        config['tested'] = {'version': version, 'payload_digest': fingerprint, 'known_issues': notes or []}
         tested(config, tag)
+        write(pending, record)
         changelog.close(version, date.today())
         write(release.CONFIG, config)
         command('git', 'commit', '-m', 'Release ' + version, '--', 'CHANGELOG.md', 'config/release.json')
@@ -142,4 +147,5 @@ def publish_verified(version: str, fingerprint: str) -> dict:
     command('gh', 'release', 'download', tag, '-R', REPO, '--dir', str(public), '--clobber')
     compare(public, expected)
     release_game.from_launcher(PLAY, payload, fingerprint)
+    pending.unlink(missing_ok=True)
     return {'version': version, 'published': True, 'url': URL + '/releases/tag/' + tag, 'digest': fingerprint}

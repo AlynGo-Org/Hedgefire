@@ -4,6 +4,7 @@ title: Imported maps report missing models on a stock installation
 status: Ready
 assignee: []
 created_date: '2026-12-27T15:28:56Z'
+updated_date: '2026-12-27T16:01:04Z'
 labels:
   - maps
 dependencies: []
@@ -30,3 +31,9 @@ The first release test on a raw copy loaded the maps but reported missing assets
 - [ ] #3 The matching page under _Modding/docs and the line in docs/changes.md are part of the same commit
 - [ ] #4 Computer players use it too, where it is something a player can use (docs/ai-usage.md)
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Confirmed in 20261227T154825Z-map_loads on Drekplaats. All four starting bases, 26 points and AI movement passed. The log names brick_2x2_windmill_01. Clean exit with one missing-art failure.
+<!-- SECTION:NOTES:END -->

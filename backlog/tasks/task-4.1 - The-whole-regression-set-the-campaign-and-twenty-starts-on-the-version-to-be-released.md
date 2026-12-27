@@ -6,7 +6,7 @@ title: >-
 status: Blocked
 assignee: []
 created_date: '2026-12-26T10:19:51Z'
-updated_date: '2026-12-27T15:48:18Z'
+updated_date: '2026-12-27T16:01:04Z'
 labels:
   - release
   - tooling
@@ -38,4 +38,6 @@ Between releases a change runs only its own case (the owner's decision of 2026-1
 The 1.1.0 release candidate still needs the in-game set, including startup, LAN, campaign and four stock skirmishes. Test progress is tied to the digest reported by release.py status. A mission reaching the loading screen is insufficient.
 
 All 20 launches passed on the launcher-installed raw game, 20261227T153143Z-boots. The first US and Wehrmacht stock skirmishes also passed. Campaign evidence is still required.
+
+All four skirmishes on stock Angoville Farms passed, including Commonwealth 20261227T154740Z-smoke and Panzer Elite 20261227T154924Z-smoke. AI and map tests continue separately. The twenty boots were on the same payload.
 <!-- SECTION:NOTES:END -->

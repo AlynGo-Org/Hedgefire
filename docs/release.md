@@ -35,6 +35,12 @@ Resume with the same command or request `--retry-failed` to repeat failed cases.
 and original logs can justify retaining an unaffected pass. An entry for a completed campaign mission in `campaign.json` in the same folder needs its real `run_id`,
 `payload_digest` and `passed` result. A menu screenshot is insufficient.
 
+An identified map warning stays a failed check in the results. After reviewing the log and picture, record the exact test line in `reviewed.json` under `issues`,
+with the current `payload_digest` at the top level. Each entry needs the matching `run_id`, a tracked `card` and a short player-facing `note`. The two known cases
+are missing scenery or models (TASK-13) and a slow AI opening on Tali-Ihantala (TASK-14). The tool verifies a clean exit, the map name and the successful base,
+point and script checks before adding those notes to the draft. A crash or failure to load cannot use this route. The latest end-to-end report must also include
+the update, fallback and removal checks and must be newer than the launcher sources.
+
 The payload digest covers the sorted lower-case path and SHA-256 of every installed file and launcher extra. The local verification reads every file again and rejects
 missing, additional and changed files. `python scripts/content.py check` verifies the 111 separately stored inputs for the imported maps and Stonewall. A fresh checkout
 uses `python scripts/content.py fetch` once the corresponding maps release is available.

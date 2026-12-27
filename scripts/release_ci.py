@@ -47,7 +47,8 @@ def build() -> None:
     feed = RELEASES / 'feed'
     feed.mkdir(parents=True, exist_ok=False)
     notes = RELEASES / 'notes.md'
-    notes.write_text(''.join(f'- {line}\n' for line in changelog.highlights(heading)), encoding='utf-8')
+    highlights = ''.join(f'- {line}\n' for line in changelog.highlights(heading))
+    notes.write_text(highlights, encoding='utf-8')
     subprocess.run([sys.executable, 'scripts/content.py', 'fetch'], cwd=KIT, check=True)
     subprocess.run(['dotnet', 'vpk', 'download', 'github', '--repoUrl', config['repository'], '--outputDir', str(feed),
                     '--channel', config['channel']], cwd=release.LAUNCHER, check=True)
@@ -57,6 +58,9 @@ def build() -> None:
     release.package(version, notes, feed, config['feed'], config['package_id'], config, release.run, release.WORKSPACE, RELEASES,
                     expected=expected, ci=True)
     select_assets(feed, version, RELEASES / 'artifacts')
+    issues = config.get('tested', {}).get('known_issues', []) if heading == version else []
+    if issues:
+        notes.write_text(highlights + '\n## Known issues\n\n' + ''.join(f'- {line}\n' for line in issues), encoding='utf-8')
     with Path(os.environ['GITHUB_OUTPUT']).open('a', encoding='utf-8') as output:
         print(f'version={version}\ndigest={expected}', file=output)
 

@@ -73,8 +73,46 @@ class ReleaseFlowTests(unittest.TestCase):
         self.assertFalse(flow.allowed_branch('hotfix/1.0.3', '1.0.2'))
         self.assertFalse(flow.allowed_branch('feature/1.0.2', '1.0.2'))
 
+    def test_only_documented_nonfatal_map_findings_can_be_listed_for_release(self):
+        run = Run('map_loads --map test', 3)
+        outcome = {'run_id': '20261227T123456Z-map_loads', 'passed': False, 'failures': ['no model or picture missing|windmill']}
+        detail = {**outcome, 'case': 'map_loads', 'map': 'test', 'status': 'exited', 'exit_code': 0, 'fatal_error': None,
+                  'startup_crashes': 0, 'lines': ['pass|every place has a base and a squad|ok', 'pass|there are points to take|ok',
+                                                 'pass|no fatal SCAR or AI error|none', 'pass|every computer sends a squad out|ok']}
+        issue = {'run_id': outcome['run_id'], 'card': 'TASK-13', 'note': 'A windmill can be missing on test.'}
+        self.assertTrue(flow.nonfatal_map(run, outcome, detail, issue))
+        for edit in ({'exit_code': 1}, {'status': 'timeout'}, {'fatal_error': 'error'}, {'map': 'different'},
+                     {'startup_crashes': 1}, {'lines': []}, {'failures': ['exited']}):
+            self.assertFalse(flow.nonfatal_map(run, outcome, {**detail, **edit}, issue))
+        self.assertFalse(flow.nonfatal_map(run, outcome, detail, {**issue, 'run_id': 'previous'}))
+        self.assertFalse(flow.nonfatal_map(run, outcome, detail, {}))
+        self.assertFalse(flow.nonfatal_map(Run('--lan plain', 3), outcome, detail, issue))
+
+    def test_a_retried_crash_is_not_a_clean_pass(self):
+        results = Results(self.root / 'tests.json', 'one')
+        run = Run('smoke', 2)
+        results.add(run, {'passed': True, 'run_id': 'clean', 'failures': [], 'first_try': {'startup_crashes': 1}})
+        with self.assertRaisesRegex(ValueError, 'smoke'):
+            flow.require_tests([run], results, self.root)
+
     def test_publish_refuses_an_incomplete_release_without_starting_external_commands(self):
         with patch.object(flow, 'RELEASES', self.root), patch('subprocess.run') as command:
             with self.assertRaisesRegex(ValueError, 'prepare'):
                 flow.publish('1.1.0')
             command.assert_not_called()
+
+    def test_requires_an_end_to_end_update_and_uninstall_report(self):
+        with patch.object(flow, 'RELEASES', self.root):
+            folder = self.root / 'e2e-20261227T151045Z'
+            folder.mkdir()
+            report = {'run': folder.name, 'passed': True, 'checks': []}
+            flow.write(folder / 'result.json', report)
+            with self.assertRaises(ValueError):
+                flow.require_installer()
+            report['checks'] = [{'check': name, 'passed': True} for name in flow.INSTALLER_CHECKS]
+            flow.write(folder / 'result.json', report)
+            flow.require_installer()
+            report['checks'][0]['passed'] = False
+            flow.write(folder / 'result.json', report)
+            with self.assertRaises(ValueError):
+                flow.require_installer()

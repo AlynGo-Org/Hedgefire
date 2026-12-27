@@ -22,6 +22,8 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Added
 
+- The release checks now keep crash reports separate from reviewed map warnings, carry known issues into the release notes and require proof of update and removal (2026-12-27, [release](docs/release.md)).
+
 - The Windows installer finds a raw game, prepares it on first launch, offers RustDesk from Friends and restores the original executable on removal. An update can be postponed (2026-12-27, [release](docs/release.md)).
 - Resumable release tests now use the actual launcher in disposable game folders. The launcher checks both game patches and the optional installer before use (2026-12-27, [release](docs/release.md)).
 - The local cleanup preview and pre-push check cover old test data and personal identifiers in earlier file versions (2026-12-27, [development](docs/development.md)).
