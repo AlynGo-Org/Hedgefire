@@ -1,7 +1,7 @@
 {
-  "note": "The copies of Blitzkrieg's weapons in Hedgefire (docs/blitzkrieg-weapons.md, 'Copies'): what scripts/build-blitzkrieg-weapons.js copies from reference/blitzkrieg (attribute files) and scripts/copy-blitzkrieg-art.py from Blitzkrieg's archives (art), and how. The inventory is config/blitzkrieg-weapons.json; each copied weapon is sold by the shop entry of config/weapon-production.json that names it (`blitzkrieg`). Nothing at run time reads Blitzkrieg: scripts/check-blitzkrieg-references.js fails when a reference resolves only to it.",
+  "note": "The copies of Blitzkrieg's weapons in Hedgefire (docs/blitzkrieg-weapons.md, 'Copies'): what scripts/build-blitzkrieg-weapons.js copies from local/reference/blitzkrieg (attribute files) and scripts/copy-blitzkrieg-art.py from Blitzkrieg's archives (art), and how. The inventory is config/blitzkrieg-weapons.json; each copied weapon is sold by the shop entry of config/weapon-production.json that names it (`blitzkrieg`). Nothing at run time reads Blitzkrieg: scripts/check-blitzkrieg-references.js fails when a reference resolves only to it.",
   "design": "docs/blitzkrieg-weapons.md",
-  "layers": ["reference/blitzkrieg/patch/Data/attrib", "reference/blitzkrieg/base/Data/attrib"],
+  "layers": ["local/reference/blitzkrieg/patch/Data/attrib", "local/reference/blitzkrieg/base/Data/attrib"],
   "layers_note": "Blitzkrieg's attribute archives extracted for study, patch layer first (docs/blitzkrieg-architecture.md, 'Sources and method').",
   "stock_prefix": "hedgefire_bk_",
   "stock_prefix_note": "A copied file whose path a stock file has (Blitzkrieg's own versions of the stock M3 and Sten weapons) goes to the same folder under this prefix, so the stock file keeps its stock behaviour (docs/blitzkrieg-architecture.md, 'Copying from Blitzkrieg', rule 3).",

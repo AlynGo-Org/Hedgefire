@@ -11,7 +11,7 @@ labels:
   - tooling
 dependencies: []
 documentation:
-  - _Modding/docs/release.md
+  - Hedgefire/Source/docs/release.md
 parent_task_id: TASK-4
 priority: medium
 type: feature

@@ -37,7 +37,7 @@ public sealed class GameProcessTests
     public void CreateDevKitPrepareInfo_RunsTheKitsPreparationWithoutAWindow()
     {
         var root = @"E:\Games\Company Of Heroes - Tales Of Valor";
-        var kit = Path.Combine(root, "_Modding");
+        var kit = Path.Combine(root, "Hedgefire", "Source");
 
         var info = GameProcess.CreateDevKitPrepareInfo(root);
 

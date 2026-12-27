@@ -1,7 +1,7 @@
 -- A stand-in for the game's engine, enough for the Stonewall scripts (docs/stonewall.md): players with resources and a population cap,
 -- squads that walk and fight in a coarse way, buildings that fall, rules, events, objectives. One step is one second.
 -- Every function checks the kinds of its arguments as the engine does, where a wrong one ends the match: a wrong call is a failure of
--- the test even inside a pcall (Engine.fatal). Run by run.lua with a Lua 5.0 interpreter (scripts/test-stonewall.py).
+-- the test even inside a pcall (Engine.fatal). Run by run.lua with a Lua 5.0 interpreter (tests/scripts/stonewall_headless.py).
 
 Engine = {time = 0, fatals = {}, squads = {}, entities = {}, next_id = 100, rules = {}, events = {}, log = {}, blips = 0, cues = 0, casts = {}, seed = 1}
 

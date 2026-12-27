@@ -1,6 +1,6 @@
 # Playing over RustDesk
 
-Status: **built on 2026-12-25** ([plan](plans/2026-12-25-rustdesk-play.md)), on the design the owner approved that day
+Status: **built on 2026-12-25**, on the design the owner approved that day
 after a throwaway trial ([what the trial showed](#what-the-trial-showed)). Two PCs played 20 minutes over real RustDesk with it on
 2026-12-26 ([verification](#verification)). The friends' evening is still to come, and no release carries it yet.
 
@@ -224,9 +224,9 @@ the library puts its two functions into the executable's import table.
 
 ## Building it
 
-- The compiler is Zig 0.17.1 (portable, one ZIP, MIT licence), pinned by checksum in `tools/zig/`, which Git
+- The compiler is Zig 0.17.1 (portable, one ZIP, MIT licence), pinned by checksum in `local/tools/zig/`, which Git
   ignores, with a provenance report like the other tools.
-- `scripts/build-net-dll.py --write` builds `workspace/Hedgefire/HedgefireNet.dll` from `net/`, and `--check`
+- `scripts/build-net-dll.py --write` builds `mod/Hedgefire/HedgefireNet.dll` from `net/`, and `--check`
   builds it again and compares. Two builds from separate folders were identical byte for byte.
 - It ships inside `Hedgefire\`, so `manage.py deploy`, the release payload and the launcher's sync carry it
   without a new rule for the game's root folder. `manage.py check` compares it, and the sources it came from,
@@ -238,14 +238,14 @@ the library puts its two functions into the executable's import table.
   the game's folder for the run only, and deploy and release never see them. The second copy on one PC uses
   the game's own `-multiple_instances` (`0x8CF93A`: with it the check for another copy is skipped).
 - The programs that stand in for the game in the quick tests ask Winsock by number as the game does
-  (`tests/net/game-winsock.def`, which `scripts/test-build-executable.py` compares with the executable). The first ones asked
+  (`tests/net/game-winsock.def`, which `tests/scripts/test_build_executable.py` compares with the executable). The first ones asked
   by name, and so did the library: every case passed, and the library refused to load in the real game.
 
 ## Verification
 
 | | What | Result |
 | --- | --- | --- |
-| 1 | **Without the game, half a minute** (`scripts/test-net-dll.py`): two small stand-ins that use a socket as the game does, joined by a stand-in tunnel. Calm line; 280 ms with jitter and stalls; a line cut for 12 s; two friends at once; a friend starting later; hosting begins and ends; port 6112 taken; a wrong greeting, a wrong length, half a frame, random bytes; a ninth caller; two tunnels to one friend; a network without a tunnel and beside one | 28 cases pass; 31 rules broken once each in a copy, each caught by its case |
+| 1 | **Without the game, half a minute** (`tests/scripts/test_net_dll.py`): two small stand-ins that use a socket as the game does, joined by a stand-in tunnel. Calm line; 280 ms with jitter and stalls; a line cut for 12 s; two friends at once; a friend starting later; hosting begins and ends; port 6112 taken; a wrong greeting, a wrong length, half a frame, random bytes; a ninth caller; two tunnels to one friend; a network without a tunnel and beside one | 28 cases pass; 31 rules broken once each in a copy, each caught by its case |
 | 2 | **Two copies on this PC** ([`--lan`](runtime-testing.md#the-lan-match)): the guest joins over the link, 60 seconds of play, a 20 second cut, 30 more | Without the library the guest never sees the game. With it, in four runs on 2026-12-25, the guest joined `127.77.2.1` 8 to 9 s after the host made the game, both ran 7.9 to 8.0 of 8 frames a second, the match went on 7 to 8 s after the line was back at 8.0 to 8.1, and there was no sync error |
 | 3 | **Two PCs over real RustDesk, before any friend is asked:** a 20 minute match; the second PC's internet switched off for 45 seconds, so that RustDesk's own connection breaks; the friend's game started late, counting RustDesk's messages; the relay script of today running at the same time. The owner opens the tunnels; nothing drives RustDesk's windows | [Passed on 2026-12-26](#the-check-with-real-rustdesk) |
 | 4 | **What must stay the same:** a match without a tunnel (`--lan plain`); starts of Hedgefire, the stock game and Blitzkrieg with and without the file; the start-up check (`--boots 20`) before the release | The guest joined `127.0.0.2`, no link came up, 8.0 of 8 frames a second on both, no sync error. All three games reach their menus with the library and without it, Hedgefire also with half of it (2026-12-25). `--boots 20` waits for the release |
@@ -294,7 +294,7 @@ The real matches over Tailscale, for comparison: 7.3 to 7.9 frames a second, med
 
 Not shown yet: distant friends, more than two PCs, matches longer than about four minutes.
 
-The trial's code is kept outside Git in `backups/2026-12-25-rustdesk-transport-spike/`. It is not a starting
+The trial's code is kept outside Git in `local/backups/2026-12-25-rustdesk-transport-spike/`. It is not a starting
 point to be polished: it reads its settings from the environment and carries its test switches inside.
 
 ## Other ways considered

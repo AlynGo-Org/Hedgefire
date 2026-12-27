@@ -37,7 +37,7 @@ function planTeams(context) {
   const team = copies.team;
   // The shared copier with the team weapons' gates: every requirement on Blitzkrieg-only state goes.
   const {copy, files, resolve, strings, ownString, nowhere} = createCopier({bkFile, readBk, stockHas, modHas, copyPath, toRef,
-    toRelative, defaultResolve, firstStringId, ucs: readUcs(path.join(kit, '..', team.ucs)),
+    toRelative, defaultResolve, firstStringId, ucs: readUcs(path.join(lib.places.game, team.ucs)),
     // Blitzkrieg's names that no file answers, and the file each means (config team.references).
     references: new Map(Object.entries(team.references).map(([wrong, meant]) => [wrong.toLowerCase(), meant])),
     drop: team.drop.map(pattern => new RegExp(pattern))});

@@ -5,156 +5,156 @@
  "icons": [
   {
    "name": "page allied anti_tank",
-   "source": "reference/ui-originals/WW2Art/art/ui/ingame/upgrades/icon_package_anti_tank.rgt",
+   "source": "local/reference/ui-originals/WW2Art/art/ui/ingame/upgrades/icon_package_anti_tank.rgt",
    "source_sha256": "0c93638bd21ec8d075d254162fd5f11254b44066ec7a52d7a7c5d28de548079e",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_allied_anti_tank.rgt",
+   "texture": "mod/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_allied_anti_tank.rgt",
    "texture_sha256": "3681e4388bc742b385b670f1adba26b90dceefcf866f20a74f4f9c797577ed85"
   },
   {
    "name": "page allied rifles",
-   "source": "reference/ui-originals/WW2Art/art/ui/ingame/upgrades/icon_package_anti_infantry.rgt",
+   "source": "local/reference/ui-originals/WW2Art/art/ui/ingame/upgrades/icon_package_anti_infantry.rgt",
    "source_sha256": "8932b5d4bbacce92e723a18700d02ee384fbfb7a6f91f57cf3c7aa57622faa1c",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_allied_rifles.rgt",
+   "texture": "mod/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_allied_rifles.rgt",
    "texture_sha256": "49d7be4a853a841852012fb8bf8eb35665c133b6f42df04a14f65b112327ccfe"
   },
   {
    "name": "page allied machine_guns",
-   "source": "reference/ui-originals/WW2Art/art/ui/ingame/upgrades/icon_upgrade_cmnw_bren.rgt",
+   "source": "local/reference/ui-originals/WW2Art/art/ui/ingame/upgrades/icon_upgrade_cmnw_bren.rgt",
    "source_sha256": "b9186724db65ccef55e1e42e114501f3d380c98cff07f6fe81d6f3d2d153c00f",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_allied_machine_guns.rgt",
+   "texture": "mod/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_allied_machine_guns.rgt",
    "texture_sha256": "c05ea5e56e80d37eb539881246c3c9077b712718428870218d56c44ee7347b3d"
   },
   {
    "name": "page axis anti_tank",
-   "source": "reference/ui-originals/WW2Art/art/ui/ingame/upgrades/package_panzerschrek.rgt",
+   "source": "local/reference/ui-originals/WW2Art/art/ui/ingame/upgrades/package_panzerschrek.rgt",
    "source_sha256": "76ba23d61fb19df99923d6712d5e05517e211411c4c31821498c8b2c16df5339",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_axis_anti_tank.rgt",
+   "texture": "mod/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_axis_anti_tank.rgt",
    "texture_sha256": "d78e2724f73dd056350e3c37d55178cfe78fdb6ed92e5f9cffb9d00cee0262cd"
   },
   {
    "name": "page axis rifles",
-   "source": "reference/ui-originals/WW2Art/art/ui/ingame/upgrades/package_mp44_smg.rgt",
+   "source": "local/reference/ui-originals/WW2Art/art/ui/ingame/upgrades/package_mp44_smg.rgt",
    "source_sha256": "2fc331f0a56453531a8239d7edfe40b4046dd3330a8bcc5fcc6b539865850d18",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_axis_rifles.rgt",
+   "texture": "mod/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_axis_rifles.rgt",
    "texture_sha256": "4218e738ebf417a7f939b665740b66456c9b51e29fc1122db6be1d7d2d97a16b"
   },
   {
    "name": "page axis machine_guns",
-   "source": "reference/ui-originals/WW2Art/art/ui/ingame/upgrades/package_mg42.rgt",
+   "source": "local/reference/ui-originals/WW2Art/art/ui/ingame/upgrades/package_mg42.rgt",
    "source_sha256": "60eab0ee3fa43324f8509c5e347d6f81b6ecb1d66975f943f87e9bfbf6ba08d2",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_axis_machine_guns.rgt",
+   "texture": "mod/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapons_page_axis_machine_guns.rgt",
    "texture_sha256": "c10fc535c863b28c68b8399b67637d213358be4f7e5d8c9f1d707ee47ad1d53e"
   },
   {
    "name": "weapon boys_rifle",
    "source": "design/hedgefire/squad-weapons/hedgefire_drop_boys_rifle.png",
    "source_sha256": "5bfe8c7571ffea3422ac8b6531265de803b6568c69947b35fd1f79f02773eead",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_boys_rifle.rgt",
+   "texture": "mod/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_boys_rifle.rgt",
    "texture_sha256": "ae1f9883ffa9194e0c2b4f9d4a76c7a3fc1d88b8fc1d1805a9cdb97abad64845"
   },
   {
    "name": "weapon m1919",
    "source": "design/hedgefire/squad-weapons/hedgefire_drop_m1919.png",
    "source_sha256": "f62996aafd24221126f85198682b463d1c773374bd62bd202a987a44fe2bd06a",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_m1919.rgt",
+   "texture": "mod/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_m1919.rgt",
    "texture_sha256": "cbabcee9a5f5b529043a97319e72678e3e2070ad1f03e94eaae833ecfe5655ac"
   },
   {
    "name": "weapon cal50",
    "source": "design/hedgefire/squad-weapons/hedgefire_drop_cal50.png",
    "source_sha256": "1224aaf0806afdd4c54e83199bf5845af0811c757029cefd112518ee2cc5536a",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_cal50.rgt",
+   "texture": "mod/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_cal50.rgt",
    "texture_sha256": "245f62dc157cc2e1d341addf48986db3d380731b49194592dd5a180ea9236da2"
   },
   {
    "name": "weapon sharpshooter_rifle",
    "source": "design/hedgefire/squad-weapons/hedgefire_weapon_sharpshooter_rifle.png",
    "source_sha256": "0fe956a53e4761406dc0d0727bcd21f37c58c3467949c66d896e58f4c3fb9acd",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_sharpshooter_rifle.rgt",
+   "texture": "mod/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_sharpshooter_rifle.rgt",
    "texture_sha256": "81ef98ee395c88a556f03dbc61598bfa01467c78933705421acf1f3db512fb67"
   },
   {
    "name": "weapon m1941",
    "source": "design/hedgefire/squad-weapons/hedgefire_drop_m1941.png",
    "source_sha256": "10df1cb12eacd557211f82cd91bcdcc0f8dd4d35e0b9cebd6a5008f6899a241d",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_m1941.rgt",
+   "texture": "mod/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_m1941.rgt",
    "texture_sha256": "74faeef199c6e4c45dc379787e3aa019f5d72ad62759ea16bfd6abdfdd768f19"
   },
   {
    "name": "weapon m12_shotgun",
    "source": "design/hedgefire/squad-weapons/hedgefire_drop_m12_shotgun.png",
    "source_sha256": "3f4f3869bb0269cc2af9e4016577a8d09d5747e7f0188ea767113d16fcd6af49",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_m12_shotgun.rgt",
+   "texture": "mod/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_m12_shotgun.rgt",
    "texture_sha256": "fa79e6c29ba53d629a5010995ad32682d5f8d04099a909aac02a7e3cc705061a"
   },
   {
    "name": "weapon sten",
    "source": "design/hedgefire/squad-weapons/hedgefire_drop_sten.png",
    "source_sha256": "3a35179d5d6521cb21bba321926dbf88ea83e2e97b2e145cfc8bdac7466bf55e",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_sten.rgt",
+   "texture": "mod/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_sten.rgt",
    "texture_sha256": "94ca7d2ea4a26b9e8de0e10124b2a3413120d582373d21624b62251061cd2457"
   },
   {
    "name": "weapon mg42_hmg",
    "source": "design/hedgefire/squad-weapons/hedgefire_weapon_mg42_hmg.png",
    "source_sha256": "2c1d3b99a25b7b6f9e20646feb5c3942f3c359a4918b52e0d949826b0e54f48b",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_mg42_hmg.rgt",
+   "texture": "mod/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_mg42_hmg.rgt",
    "texture_sha256": "08324894946d26573e98930990816593fe26085a7363900f47b101f93a31f25d"
   },
   {
    "name": "weapon g43",
    "source": "design/hedgefire/squad-weapons/hedgefire_weapon_g43.png",
    "source_sha256": "49adbbae98390c35f1361942cffa3b738c1695e9d785ce0f702b2422129cd64d",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_g43.rgt",
+   "texture": "mod/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_g43.rgt",
    "texture_sha256": "23e600f9b06c4893502fa0734dd7bf53fa091f19addec6e45476b0648c8f3b81"
   },
   {
    "name": "weapon grb39",
    "source": "design/hedgefire/squad-weapons/hedgefire_drop_grb39.png",
    "source_sha256": "0c13bc0f772a174fb3b4fa3d1f41e8eb70bde8abb86ccbd6adbc3202e29514d5",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_grb39.rgt",
+   "texture": "mod/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_grb39.rgt",
    "texture_sha256": "c846fb1df2bca4d78280255ed3c1d1c35b833c3280a7d341b438c6e5ae3fc21f"
   },
   {
    "name": "weapon pzb39",
    "source": "design/hedgefire/squad-weapons/hedgefire_drop_pzb39.png",
    "source_sha256": "851e9cc3594c03a1b388224a794b579787090531afc50d620b37125f1f57f4d2",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_pzb39.rgt",
+   "texture": "mod/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_pzb39.rgt",
    "texture_sha256": "b3548e088040b28554092cbd08289cdecdd64fcb4df313ba20dfc8f4df66ce37"
   },
   {
    "name": "weapon stg44_zf4",
    "source": "design/hedgefire/squad-weapons/hedgefire_weapon_stg44_zf4.png",
    "source_sha256": "0bffa896a61aabdca9f6a82d7a3a98468ab923877778f2f4fba848e6735f70c4",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_stg44_zf4.rgt",
+   "texture": "mod/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_stg44_zf4.rgt",
    "texture_sha256": "7325ad6b5ce3811e3d437ce3a8fef6d0c034d040c9b15e929de82b1633086876"
   },
   {
    "name": "weapon g43_scoped",
    "source": "design/hedgefire/squad-weapons/hedgefire_drop_g43_scoped.png",
    "source_sha256": "08e2e35a2a0a8a2df872f9928c7b3023bf5fec90f1274bcad12d41598247e365",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_g43_scoped.rgt",
+   "texture": "mod/Hedgefire/Data/art/ui/ingame/abilities/hedgefire_weapon_g43_scoped.rgt",
    "texture_sha256": "9205c2d62fe14349ffb9e5b041493f1668a26cae8218a93aaa8ea0a4a5887bcc"
   },
   {
    "name": "held m1919",
    "source": "Blitzkrieg/Archives/BKArt.sga",
    "source_sha256": "e7d599d219a717215a2b6cfdddbefc97656788e5d8542f923b13aba1be2f364a",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/weapons/hedgefire_weapon_m1919.rgt",
+   "texture": "mod/Hedgefire/Data/art/ui/ingame/weapons/hedgefire_weapon_m1919.rgt",
    "texture_sha256": "e7d599d219a717215a2b6cfdddbefc97656788e5d8542f923b13aba1be2f364a"
   },
   {
    "name": "held cal50",
    "source": "Blitzkrieg/Archives/BKArt.sga",
    "source_sha256": "8f2db3203e8d40f58433936a2be150529d3d4acadd76c8a69a704419e5178ab9",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/weapons/hedgefire_weapon_50cal.rgt",
+   "texture": "mod/Hedgefire/Data/art/ui/ingame/weapons/hedgefire_weapon_50cal.rgt",
    "texture_sha256": "8f2db3203e8d40f58433936a2be150529d3d4acadd76c8a69a704419e5178ab9"
   },
   {
    "name": "dlc weapons\\weapon_boysAT",
    "source": "DLC1/Archives/DLC1Data.sga",
    "source_sha256": "0cdfdaff6cb4a952ae552f83f3b5185426fec030b86571e806da846f3a1f9a9c",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/weapons/weapon_boysAT.rgt",
+   "texture": "mod/Hedgefire/Data/art/ui/ingame/weapons/weapon_boysAT.rgt",
    "texture_sha256": "0cdfdaff6cb4a952ae552f83f3b5185426fec030b86571e806da846f3a1f9a9c"
   }
  ],

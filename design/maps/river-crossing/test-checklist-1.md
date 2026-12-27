@@ -10,7 +10,7 @@ decoration, and the lobby preview images belong to the template (Route N13). Tho
 ## Setup
 
 1. Close WorldBuilder if it is open.
-2. Start the game with `_Modding\Start-Mod.cmd` (or the Hedgefire desktop shortcut).
+2. Start the game with `Hedgefire\Source\Start-Mod.cmd` (or the Hedgefire desktop shortcut).
 3. Skirmish, map **Hedgefire River Crossing**, 8 slots: you plus 3 AI allies against 4 AI.
    Use an Allied faction that has jeeps and tanks early (US is fine). Resources: high, if offered.
 

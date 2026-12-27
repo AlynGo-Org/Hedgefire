@@ -37,7 +37,7 @@ public static class SyncPlanner
         var marker = manifest.ModFolder + "/" + OwnershipMarker.FileName;
         var delete = new List<string>();
         var modRoot = Path.Combine(gameRoot, manifest.ModFolder);
-        if (Directory.Exists(modRoot))
+        if (Directory.Exists(modRoot) && !RepositoryGuard.Holds(modRoot))
         {
             foreach (var path in Directory.EnumerateFiles(modRoot, "*", ModFolderFiles))
             {

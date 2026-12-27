@@ -12,7 +12,7 @@ Mesh formats read: FOLDTRIM version 5 (relic_chunky.mesh_triangles) and FOLDMRGM
 game's merged meshes. A texture coordinate is four bytes b: u = b2/256 + b0/65536 and, from the bottom,
 v = b1/256 + b3/65536.
 
-    tools\\art-venv\\Scripts\\python.exe scripts\\render-weapon-master.py [ID ...]
+    local\\tools\\art-venv\\Scripts\\python.exe scripts\\render-weapon-master.py [ID ...]
 """
 from __future__ import annotations
 
@@ -26,11 +26,11 @@ import tempfile
 from PIL import Image, ImageFilter
 
 import relic_chunky
-from rgt_icons import GAME, archive_file, reader
+from rgt_icons import archive_file, reader
+from places import GAME, KIT, SOURCE
 
-KIT = Path(__file__).resolve().parents[1]
 CONFIG = KIT / 'config/weapon-production.json'
-MOD_DATA = KIT / 'workspace/Hedgefire/Data'
+MOD_DATA = SOURCE / 'Hedgefire/Data'
 SIZE = 1024
 MARGIN = 24
 LIGHT = (-0.45, 0.75, 0.5)

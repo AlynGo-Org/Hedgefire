@@ -1,7 +1,7 @@
 -- The mod's own texts are found beside the game's, whatever language the game is installed in (docs/release.md, "Other languages"). For a game in another language:
 --
---   python scripts/release_game.py releases/<version>/publish/payload --language German
---   python scripts/run-runtime-test.py mod_texts --game releases/<version>/game-german
+--   python scripts/release_game.py local/releases/<version>/publish/payload --language German
+--   python scripts/run-runtime-test.py mod_texts --game local/releases/<version>/game-german
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
 

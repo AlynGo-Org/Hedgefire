@@ -5,8 +5,8 @@ Every place is a fraction of the window's client area, to which the lobby stretc
 from __future__ import annotations
 
 import json
+from places import KIT
 
-from branding import KIT
 
 LAYOUT = KIT / 'reports' / 'lobby-screens.json'  # each dropdown's widget and the point of its arrow (scripts/build-lobby-screens.js)
 # A dropdown's list opens under it: its first item 30 px below the dropdown's middle and the next ones

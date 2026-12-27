@@ -24,7 +24,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const lib = require('./rgd-edit');
-const {hash} = require(path.join(lib.kit, 'tools/rgd-suite/bundled/rgd-tools/dist/hash'));
+const {hash} = require(path.join(lib.places.tools, 'rgd-suite/bundled/rgd-tools/dist/hash'));
 
 const config = lib.readConfig('weapon-production.json');
 // The pages in the settings' order, and the two unlock steps (shops[].unlocks) their `steps` name.
@@ -63,7 +63,7 @@ const TEAM_SQUADS = new Set([...config.teams.map(team => team.squad), ...(config
 function layDown(data, animator) {
   const blueprint = lib.field(data, 'entity_blueprint_ext').value;
   lib.setField(blueprint, 'animator', animator);
-  const box = fs.readFileSync(path.join(lib.kit, 'workspace/Hedgefire/Data/art/models', `${animator.replaceAll('\\', '/').toLowerCase()}.sua`), 'latin1');
+  const box = fs.readFileSync(path.join(lib.places.source, 'Hedgefire/Data/art/models', `${animator.replaceAll('\\', '/').toLowerCase()}.sua`), 'latin1');
   const values = [...box.matchAll(/([xyz]) = (-?[\d.]+)/g)];
   assert.equal(values.length, 6, `${animator}: a box of two vectors`);
   values.forEach(([, axis, value], i) => lib.setField(lib.fieldAt(blueprint, ['simbox', i < 3 ? 'offset' : 'scale']).value, axis, Math.fround(Number(value))));

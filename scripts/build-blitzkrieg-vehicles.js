@@ -45,7 +45,7 @@ const buildMenus = require('./lib/build-menus');
 const forwardHqs = require('./lib/forward-hqs');
 const {createCopier, readUcs, eachString, sameUpgrade, tables} = require('./lib/blitzkrieg-copy');
 const {createSource} = require('./lib/blitzkrieg-source');
-const {hash} = require(path.join(lib.kit, 'tools/rgd-suite/bundled/rgd-tools/dist/hash'));
+const {hash} = require(path.join(lib.places.tools, 'rgd-suite/bundled/rgd-tools/dist/hash'));
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
@@ -126,7 +126,7 @@ function copyAll(gatePolicy) {
     // A file this build wrote before is not the mod's own: the walk copies it again.
     modHas: relative => !previousFiles.has(relative) && fs.existsSync(path.join(lib.source, relative)),
     defaultResolve: veterancy.defaultResolve, firstStringId: localization.firstId('blitzkrieg-vehicles'),
-    ucs: readUcs(path.join(lib.kit, '..', copies.team.ucs)),
+    ucs: readUcs(path.join(lib.places.game, copies.team.ucs)),
     // The teams' fixes and drops (config/blitzkrieg-copies.json team) and the vehicles' own.
     references: new Map(Object.entries({...copies.team.references, ...config.name_fixes}).map(([wrong, meant]) => [wrong.toLowerCase(), meant])),
     drop: [...copies.team.drop, ...config.drop].map(pattern => new RegExp(pattern)),

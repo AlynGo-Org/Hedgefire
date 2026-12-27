@@ -4,7 +4,7 @@
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const lib = require('./rgd-edit');
-const {SgaArchive} = require(path.join(lib.kit, 'tools/rgd-suite/bundled/rgd-tools/dist/sga'));
+const {SgaArchive} = require(path.join(lib.places.tools, 'rgd-suite/bundled/rgd-tools/dist/sga'));
 
 const LETTERS = {allies: 'l', axis: 'x', allies_commonwealth: 'c', axis_panzer_elite: 'p'}; // race_path.speech_code of racebps/*.rgd
 const OTHER_ARMY = {allies: 'allies_commonwealth', axis: 'axis_panzer_elite', allies_commonwealth: 'allies', axis_panzer_elite: 'axis'};
@@ -21,7 +21,7 @@ function block(text, army) {
 
 // The file as Hedgefire ships it.
 function tuning() {
-  const archive = new SgaArchive(path.join(lib.kit, '../WW2/Archives/WW2Data.sga'));
+  const archive = new SgaArchive(path.join(lib.places.game, 'WW2/Archives/WW2Data.sga'));
   const entry = archive.listFiles().find(file => /[\\/]game[\\/]speechtuning\.lua$/i.test(file.path));
   let text = archive.extractFile(entry.path).toString('latin1');
   for (const [army, voices] of Object.entries(ADDED)) for (const {code, kinds, who} of voices) {

@@ -1,5 +1,5 @@
 /* Test only: a Debug.dll with the one engine function Hedgefire's link layer calls. The game's writes a line into the
-   session's warnings log; this one prints it as `log TEXT`, for scripts/test-net-dll.py to read. */
+   session's warnings log; this one prints it as `log TEXT`, for tests/scripts/test_net_dll.py to read. */
 #include <stdarg.h>
 #include <stdio.h>
 

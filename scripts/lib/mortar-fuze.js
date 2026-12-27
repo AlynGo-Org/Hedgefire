@@ -13,7 +13,7 @@
 // mount what a squad's ranks give every order and mount of its gun (scripts/lib/veterancy.js).
 const assert = require('node:assert/strict');
 const lib = require('./rgd-edit');
-const {hash} = require(require('node:path').join(lib.kit, 'tools/rgd-suite/bundled/rgd-tools/dist/hash'));
+const {hash} = require(require('node:path').join(lib.places.tools, 'rgd-suite/bundled/rgd-tools/dist/hash'));
 
 const MARK_MODEL = 'upgrade/ability_lock_out.rgd';
 const get = (table, name) => table?.entries?.find(entry => entry.name === name)?.value;

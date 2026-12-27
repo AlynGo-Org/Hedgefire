@@ -33,7 +33,7 @@ public static class LauncherPaths
 
     /// <summary>
     /// "Hedgefire" for the package AlynGame.Hedgefire, installed in a folder of that name, and for a launcher that was never installed. A test package
-    /// (scripts/test-release-e2e.py, AlynGame.Hedgefire.E2E) so has data of its own and never touches the player's.
+    /// (tests/scripts/release_e2e.py, AlynGame.Hedgefire.E2E) so has data of its own and never touches the player's.
     /// </summary>
     internal static string DataNameOf(string appDirectory)
     {

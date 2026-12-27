@@ -2,7 +2,7 @@
 // Blitzkrieg's vehicles for Hedgefire (docs/blitzkrieg-vehicles.md, "Design (2026-12-09)", item 1): the
 // squads each of Blitzkrieg's production buildings makes that Hedgefire's version of the building lacks,
 // with each squad's cell, page and gates, and the research the gates name with the building that sells
-// it. Reads reference/blitzkrieg (the patch layer over the base) against the stock buildings (the mod
+// it. Reads local/reference/blitzkrieg (the patch layer over the base) against the stock buildings (the mod
 // source's carry this feature's layer, scripts/lib/blitzkrieg-vehicles.js) and writes the `inventory`,
 // `research_elsewhere`, `rewards` and `panel_cells` (Blitzkrieg's command cell of each research and
 // submenu toggle the layout places) of config/blitzkrieg-vehicles.json; the hand-set parts of that file
@@ -39,7 +39,7 @@ const check = process.argv.includes('--check');
 const CONFIG = path.join(lib.kit, 'config/blitzkrieg-vehicles.json');
 const config = JSON.parse(fs.readFileSync(CONFIG, 'utf8'));
 const COPIES = JSON.parse(fs.readFileSync(path.join(lib.kit, 'config/blitzkrieg-copies.json'), 'utf8'));
-const BK_LAYERS = ['patch', 'base'].map(layer => path.join(lib.kit, 'reference/blitzkrieg', layer, 'Data/attrib'));
+const BK_LAYERS = ['patch', 'base'].map(layer => path.join(lib.places.reference, 'blitzkrieg', layer, 'Data/attrib'));
 const SUBMENU = /submen/i;
 const get = (table, name) => table?.entries?.find(entry => entry.name === name)?.value;
 const tables = table => (table?.entries ?? []).filter(entry => entry.value?.entries);

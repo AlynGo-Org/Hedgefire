@@ -62,6 +62,34 @@ public sealed class SyncTests : IDisposable
         Assert.Empty(plan.Delete);
     }
 
+    [Theory]
+    [InlineData("Hedgefire/.git/HEAD")]
+    [InlineData("Hedgefire/Source/.git/HEAD")]
+    [InlineData("Hedgefire/Old/Source/.git/HEAD")]
+    public void Plan_NothingIsDeletedInAModFolderThatHoldsARepository(string repository)
+    {
+        _fixture.Add("Hedgefire/Data/a.rgd", "a");
+        _fixture.Install(repository, "ref: refs/heads/main");
+        _fixture.Install("Hedgefire/Source/mod/Hedgefire/Data/a.rgd", "the source of a");
+        _fixture.Install("Hedgefire/Data/retired.rgd", "left over");
+
+        var plan = Plan();
+
+        Assert.Empty(plan.Delete);
+        Assert.Equal(["Hedgefire/Data/a.rgd"], plan.Copy.Select(file => file.Path));
+    }
+
+    [Fact]
+    public void Apply_ADeletionBesideARepositoryIsRefusedWhoeverPlannedIt()
+    {
+        var left = _fixture.Install("Hedgefire/Data/retired.rgd", "left over");
+        _fixture.Install("Hedgefire/Source/.git/HEAD", "ref: refs/heads/main");
+        var plan = new SyncPlan([], ["Hedgefire/Data/retired.rgd"], 0);
+
+        Assert.Throws<InvalidDataException>(() => SyncExecutor.Apply(plan, _fixture.PayloadRoot, _fixture.GameRoot, progress: null, CancellationToken.None));
+        Assert.True(File.Exists(left));
+    }
+
     [Fact]
     public void Apply_KeepsThePlayersExecutableBeforeWritingHedgefiresBuild()
     {

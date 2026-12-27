@@ -3,15 +3,16 @@
 const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
-const kit = path.resolve(__dirname, '..');
-const suite = path.join(kit, 'tools', 'rgd-suite');
+const places = require('./lib/places');
+const {kit} = places;
+const suite = path.join(places.tools, 'rgd-suite');
 const dist = path.join(suite, 'bundled', 'rgd-tools', 'dist');
 const { createAndLoadDictionaries } = require(path.join(dist, 'dictionary'));
 const { readRgdFile, parseRgd } = require(path.join(dist, 'reader'));
 const { buildRgd } = require(path.join(dist, 'writer'));
 const { rgdToText, textToRgd } = require(path.join(dist, 'textFormat'));
 const dict = createAndLoadDictionaries([path.join(suite, 'dictionaries', 'RGD_DIC.TXT')]);
-const root = path.join(kit, 'reference', 'vanilla', 'Data', 'attrib');
+const root = path.join(places.reference, 'vanilla', 'Data', 'attrib');
 
 function filesIn(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(item => {

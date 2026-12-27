@@ -1,6 +1,6 @@
 {
   "design": "docs/stonewall.md",
-  "note": "The Stonewall maps (scripts/build-stonewall-maps.py): ordinary maps turned into towns to hold. Places are [x, z] in metres, x to the east, z to the north, as on the game's own grid; yaw is in degrees. The sources are other people's work (credit) and are not tracked: downloads/stonewall-maps/source/<id>/. Boucamps comes from the game's own Operations archive.",
+  "note": "The Stonewall maps (scripts/build-stonewall-maps.py): ordinary maps turned into towns to hold. Places are [x, z] in metres, x to the east, z to the north, as on the game's own grid; yaw is in degrees. The sources are other people's work (credit) and are not tracked: local/downloads/stonewall-maps/source/<id>/. Boucamps comes from the game's own Operations archive.",
   "fields": {
     "centre, radius": "the town the waves go for",
     "headquarters": "four places, by seat: [x, z], the point its door faces, where its units come out; `clear` metres around each lose their houses and props",

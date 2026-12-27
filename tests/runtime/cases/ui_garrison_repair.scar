@@ -4,7 +4,7 @@
 -- the spinning repair wrench, the health bar growing); at full health (the toggle switched itself
 -- off); after the squad left. Converted house (HQ health settings): the same, with the Repairing
 -- kicker instead of the wrench, and its broken walls back at full health. Unconverted house: no
--- Repair button. The screenshots land in reports/runtime/<run>/screens/; look at them.
+-- Repair button. The screenshots land in local/runs/<run>/screens/; look at them.
 -- Run: python scripts/run-runtime-test.py ui_garrison_repair   (tester race: allies)
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
@@ -96,5 +96,5 @@ TZ_Append(steps, scenario("hq", "structure", "ebps/races/allies/buildings/hq.lua
 TZ_Append(steps, scenario("bunker", "structure", "ebps/races/axis/buildings/axis_bunker.lua", 30, 40))
 TZ_Append(steps, scenario("converted-house", "converted", HOUSE, 55, -25))
 TZ_Append(steps, scenario("unconverted-house", "house", HOUSE, 55, 25))
-table.insert(steps, {name = "done", wait = 3, run = function() TZ_Check("screens requested", true, "see reports/runtime/<run>/screens") end})
+table.insert(steps, {name = "done", wait = 3, run = function() TZ_Check("screens requested", true, "see local/runs/<run>/screens") end})
 TZ_Run(steps)

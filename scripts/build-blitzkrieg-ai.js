@@ -140,7 +140,7 @@ if (installed) {
 }
 const report = installed ? {
   ok: !failures.length, design: 'docs/blitzkrieg-architecture.md (Copying from Blitzkrieg, rule 12)',
-  module: 'workspace/Hedgefire/Data/ai/hedgefire_blitzkrieg_ai.ai', module_sha256: sha(planned.text),
+  module: 'mod/Hedgefire/Data/ai/hedgefire_blitzkrieg_ai.ai', module_sha256: sha(planned.text),
   copied: planned.wanted.map(name => ({name, from: planned.functions.get(name).file, named_by: planned.names.get(name)})),
   helpers: [...planned.functions.keys()].filter(name => !planned.wanted.includes(name)).sort(),
   settings: [...planned.settings.keys()].sort(), failures,

@@ -5,11 +5,11 @@
  "icon": "upgrades/hedgefire_spotter",
  "master": "design/hedgefire/sniper-spotter/hedgefire_call_spotter.png",
  "master_sha256": "d3eb2bbc8a5aa23a2a7b8f40d0ce979ad5454a4b080f236dab4d21b20fa0e213",
- "template": "reference/ui-originals/WW2Art/art/ui/ingame/abilities/ability_allied_reinforcements.rgt",
- "texture": "workspace/Hedgefire/Data/art/ui/ingame/upgrades/hedgefire_spotter.rgt",
+ "template": "local/reference/ui-originals/WW2Art/art/ui/ingame/abilities/ability_allied_reinforcements.rgt",
+ "texture": "mod/Hedgefire/Data/art/ui/ingame/upgrades/hedgefire_spotter.rgt",
  "texture_sha256": "3755a364d49ced5ee3891ec18d79b131addcfd99fc58eff786159ffd606308ab",
  "spot_icon": {
-  "stock": "reference/ui-originals/WW2Art/art/ui/ingame/abilities/ability_axis_observational_status.rgt",
+  "stock": "local/reference/ui-originals/WW2Art/art/ui/ingame/abilities/ability_axis_observational_status.rgt",
   "sha256": "587db27351a93589e05b41edcd98c2d305055c0dc5303f18a3ee5ffd141d73bc"
  },
  "failures": []

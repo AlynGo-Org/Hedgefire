@@ -3,7 +3,7 @@
 The Operations mode of Tales of Valor in which one to four players, people or computers, hold a town against waves of
 enemies. Hedgefire has a Stonewall of its own on five maps: both armies of a side in one headquarters, 66 units a side,
 composed waves with bosses, events and missions, units that grow to level 99, and settings in the lobby. Asked by the owner on
-2026-12-25, built on 2026-12-26 in one run ([the plan and its rulings](plans/2026-12-26-stonewall.md)), and changed the same day after the
+2026-12-25, built on 2026-12-26 in one run, and changed the same day after the
 owner's first match (backlog TASK-1).
 
 ## Decisions (owner, 2026-12-26)
@@ -269,7 +269,7 @@ A person's squads and orders are never touched.
 After a build that changes a squad the headquarters sell, `build-stonewall.js --write` copies it again; it runs before the builds that
 list the mod's squads (crew flight, smart retreat, game options). `--check` of both builds fails when something is out of date.
 
-**A new map:** put its files under `downloads/stonewall-maps/source/<id>/`, add an entry to `config/stonewall-maps.json` (places are metres on
+**A new map:** put its files under `local/downloads/stonewall-maps/source/<id>/`, add an entry to `config/stonewall-maps.json` (places are metres on
 the map's own grid, x east and z north) and its two texts, then run both builds. The build refuses a map with a house the game never
 finished, and `--check` drives a car and a tank over the map's own path record (`reach`): every road to its end, out of every headquarters, to every
 special building. Then, in the game, `stonewall_seats` for the places and the roads; where units still stop short, `probe_stonewall_ground` puts a man on
@@ -277,7 +277,7 @@ every place of a grid and tells which ground the game itself keeps closed.
 
 ## Tests
 
-- **Without the game:** `python scripts/test-stonewall.py` plays twelve whole matches of the scripts against a stand-in of the engine
+- **Without the game:** `python tests/scripts/stonewall_headless.py` plays twelve whole matches of the scripts against a stand-in of the engine
   (`tests/headless/stonewall/`): both sides, one to four players, every style, up to 46 waves, in one to two minutes. A call with
   a wrong argument fails it, as it would end the game; so does an order to a squad that is gone, a shell on the enemy's own men, and a unit whose points do not add up to its level.
 - **In the game** (`scripts/run-runtime-test.py`, which fills an Operations map's places as its lobby does and passes the description):
@@ -475,7 +475,7 @@ production menus.
 | Central Island | 544 x 544 | `britainops.zip` (salvadorc17); author unknown | an island village with four bridges |
 
 None of the four places an entity the base game lacks. The files are kept with their hashes in
-`downloads/stonewall-maps/` (not tracked). They are other people's work: before a public release each
+`local/downloads/stonewall-maps/` (not tracked). They are other people's work: before a public release each
 needs its author's permission or at least their name. On the two maps with bridges a destroyed bridge would
 cut a way in, so bridges must not fall.
 
@@ -493,7 +493,7 @@ records, all in `SCEN/GEWD`, written with `scripts/relic_chunky.py`:
 | `WAYS`: `DATA`, `SIMP/DATA` | the count and the named paths: name, count, x and z of each point |
 | `GMGR/EGMP`: `EMSZ`, `ESGP` | the count and the entity groups: id and name, count and entity ids |
 
-The trial's tools are in `backups/2026-12-26-stonewall-spike/` (not tracked).
+The trial's tools are in `local/backups/2026-12-26-stonewall-spike/` (not tracked).
 
 ## Read more
 

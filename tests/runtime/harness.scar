@@ -103,7 +103,7 @@ function TZ_Check(name, ok, detail)
 	return ok
 end
 
--- Ask the runner for a screenshot of the game window (reports/runtime/<run>/screens/). The request
+-- Ask the runner for a screenshot of the game window (local/runs/<run>/screens/). The request
 -- travels through the scarlog, which the runner reads every 0.5 s, and a capture takes about 0.6 s.
 -- In a run faster than real time the game then runs at real time and the steps wait for
 -- TZ_CAPTURE_HOLD game seconds before the run's speed returns; at real time nothing changes. Give the

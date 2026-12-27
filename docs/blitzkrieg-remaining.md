@@ -1,7 +1,7 @@
 # What Blitzkrieg has and Hedgefire does not
 
 A survey of 2026-12-16, made after the owner noticed in the demo that "there still seem to be abilities of Blitzkrieg
-that you have not added". Read from `reference/blitzkrieg` (the patch layer first) against the mod source: what each
+that you have not added". Read from `local/reference/blitzkrieg` (the patch layer first) against the mod source: what each
 production building makes and sells, what the stock squads can do and buy, the commander trees. Hedgefire already has
 Blitzkrieg's weapons ([blitzkrieg-weapons.md](blitzkrieg-weapons.md)), its crewed team weapons, its vehicles
 ([blitzkrieg-vehicles.md](blitzkrieg-vehicles.md)) and its Tank Commander ([tank-commander.md](tank-commander.md)).
@@ -83,7 +83,7 @@ numbers (armour, gun, price, speed) stay Hedgefire's.
   shots, the Panther's rapid fire and smoke), the Panzer Elite 3 (the Hetzer's suppression, the Marder's shots), the British 1 (the
   Stuart's rounds), counted per order, so that one another vehicle carries too (HVAP, field repairs, PzGr. 40) may have come
   from it; the rest were on tanks the AI did not make in those games.
-- **Case:** `stock_tank_orders`, one part per army ([plan](plans/2026-12-18-stock-tank-orders.md#run-record)); manual scene
+- **Case:** `stock_tank_orders`, one part per army; manual scene
   `--play stock_tank_orders --race <army>`.
 
 ## 2. Abilities and packages of the infantry
@@ -136,8 +136,7 @@ commander trees' additions as the tanks' is; where each order stands on its squa
   guns' ambush and the sniper's Evasive Action among them. The pinning bursts and the scoped StG44's shot came only after their tactic got a target
   ([ai-usage.md](ai-usage.md)), seen in `ai_infantry_orders`. Without `--win-condition` the page and position rule does not run: the two AI games of
   group 1 and the first two here were played so.
-- **Cases:** `infantry_orders`, one part per army; `infantry_camouflage` (US, Wehrmacht, Panzer Elite); `infantry_auras` (Wehrmacht, Panzer Elite); `ai_infantry_orders`, one per army as the opponent; the cards for the eye, `ui_infantry_cards`
-  ([plan](plans/2026-12-22-infantry-orders.md#run-record)); manual scene `--play infantry_orders --race <army>`.
+- **Cases:** `infantry_orders`, one part per army; `infantry_camouflage` (US, Wehrmacht, Panzer Elite); `infantry_auras` (Wehrmacht, Panzer Elite); `ai_infantry_orders`, one per army as the opponent; the cards for the eye, `ui_infantry_cards`; manual scene `--play infantry_orders --race <army>`.
 
 ## 3. New infantry squads
 
@@ -191,7 +190,7 @@ to 63 hit points) and, of the commander trees, the Volkssturm (251 to 266).
 - **The AI** wants each of the sixteen by its own rating and makes it (`infantry_squads` asks it); in two watched games six came by themselves, with
   the Assault Squad's grenades and smoke, the Boys rifle's firing position and the Panzerjäger's ambush.
 - **Cases:** `infantry_squads` (made and refused by doctrine, men, fire, reinforcement), `infantry_orders --part <army>-new`,
-  `ui_infantry_cards --part new`, the buildings' panels `ui_infantry_panels` ([plan](plans/2026-12-22-infantry-squads.md#run-record)); manual scene `--play infantry_squads --race <army>`.
+  `ui_infantry_cards --part new`, the buildings' panels `ui_infantry_panels`; manual scene `--play infantry_squads --race <army>`.
 
 ## 4. Officers and retreat points
 
@@ -268,8 +267,7 @@ Settings: [config/defences-and-research.json](../config/defences-and-research.js
   trench. An emplacement never costs less than its open gun: the 105 mm ones of the trees went from 333 manpower and 35 fuel to the stock 25-pounder emplacement's
   450 and 75, the open German one from 20 fuel to 43. The emplaced le.IG 18 waits for the second phase, which Blitzkrieg asks for in a slot the game does not read.
   The forward Airborne HQ and the HQ glider came with group 4.
-- **Cases:** `defences` (each structure built by its builder, refused before its condition, its crew in it, firing; each order; `--part looks` a picture of each), `ai_defences`, `ui_build_menus`
-  ([plan](plans/2026-12-23-defences-and-research.md#run-record)); manual scene `--play defences --race <army>`, for both groups.
+- **Cases:** `defences` (each structure built by its builder, refused before its condition, its crew in it, firing; each order; `--part looks` a picture of each), `ai_defences`, `ui_build_menus`; manual scene `--play defences --race <army>`, for both groups.
 
 ## 6. Building research
 

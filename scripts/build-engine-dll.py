@@ -25,8 +25,8 @@ carry one (the loader rebases the new address), the data section's own pointers 
 their own (the relocation table is rewritten into a third new section, .hfreloc), and the routines
 reach import slots and data relative to their own address.
 
-    tools\\engine-venv\\Scripts\\python scripts\\build-engine-dll.py --write   build, write the module and its report
-    tools\\engine-venv\\Scripts\\python scripts\\build-engine-dll.py --check   rebuild and compare with the mod source
+    local\\tools\\engine-venv\\Scripts\\python scripts\\build-engine-dll.py --write   build, write the module and its report
+    local\\tools\\engine-venv\\Scripts\\python scripts\\build-engine-dll.py --check   rebuild and compare with the mod source
 """
 import json
 import struct
@@ -36,11 +36,9 @@ from pathlib import Path
 import pefile
 
 from pe_patch import NOP, Image, align, assemble, branch, relocation_table, routines, sha256
+from places import GAME, KIT, SOURCE
 
-KIT = Path(__file__).resolve().parents[1]
-GAME = KIT.parent
 CONFIG = KIT / 'config/engine-patch.json'
-SOURCE = KIT / 'workspace'
 REPORT = KIT / 'reports/engine-dll.json'
 
 

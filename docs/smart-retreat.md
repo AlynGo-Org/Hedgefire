@@ -7,8 +7,8 @@ instead of always to the HQ; engineers still go to the HQ. Request 6 of the owne
 Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's);
 **built on 2026-12-05 and tested in game for all four armies** ([Verification](#verification)),
 verified with the batch's whole set of cases on 2026-12-07 ([roadmap.md](roadmap.md#verified-together)), by
-[plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md), Task 4. Not released
-([changes.md](changes.md)); LAN and the manual scene are checked by hand. **Revision 2** (the engine
+plans/2026-12-05-request-batch.md, Task 4. Not released
+([changes.md](../CHANGELOG.md)); LAN and the manual scene are checked by hand. **Revision 2** (the engine
 chooses the point, so the path is right from the first moment) approved and built on 2026-12-07
 ([below](#revision-2-the-engine-chooses-the-point)): `smart_retreat` passes for every army with the
 first-decision checks; the owner's look at the path preview is pending.
@@ -182,7 +182,7 @@ HQ), the path preview shows the way there and the squad takes its first steps on
 quarter of a second later the rule sends it to the nearest point. The owner saw that correction in
 the manual scene and asked that the first decision be the right one.
 
-**Built on 2026-12-07** (plan [`plans/2026-12-07-retreat-target.md`](plans/2026-12-07-retreat-target.md);
+**Built on 2026-12-07** (plan `plans/2026-12-07-retreat-target.md`;
 `scripts/templates/retreat-target.asm`, engine patch version 4):
 
 - The engine module keeps a table in its data section: up to 128 entries `{Player *owner, entity
@@ -313,7 +313,7 @@ does, without which the rule stays off ([runtime-testing.md](runtime-testing.md)
   `20261207T204550Z` (US, 59 checks), `204721Z` (British, 59), `204854Z` (Wehrmacht, 59),
   `205020Z` (Panzer Elite, 54: no engineers); the engineers' own retreat to their HQ (stage 4)
   passed too, and so did stage 7, where the fleeing crewman's way never leads to the point. The
-  engine build's tests (`scripts/test-build-engine-dll.py`, 24) cover the hook, the registration
+  engine build's tests (`tests/scripts/test_build_engine_dll.py`, 24) cover the hook, the registration
   and the table; `build-smart-retreat.js --check` covers the engineer mark. Regressions:
   `crew_flight` US 28 (`20261207T205208Z`), British 25 (`205328Z`), Wehrmacht 28 (`205454Z`),
   Panzer Elite 28 (`20261208T093010Z`); `base_reinforcement_bunker` Wehrmacht 18 (`093130Z`);

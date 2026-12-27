@@ -10,7 +10,7 @@ labels:
   - release
 dependencies: []
 documentation:
-  - _Modding/docs/release.md
+  - Hedgefire/Source/docs/release.md
 parent_task_id: TASK-4
 priority: low
 type: enhancement

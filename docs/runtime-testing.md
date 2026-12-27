@@ -34,7 +34,7 @@ game. The runtime harness closes that gap for everything the simulation can obse
 
 ## Running a case
 
-From `_Modding`, with the change built and deployed:
+From `Hedgefire/Source`, with the change built and deployed:
 
 ```powershell
 python .\scripts\manage.py deploy
@@ -75,7 +75,7 @@ python .\scripts\run-runtime-test.py --boots 20
 A case run takes about 45 s before the case starts (start-up and map, [Speed](#speed)) plus the
 case's game time divided by the speed; a boot about 25 s. The runner prints the result and exits
 with 0 (passed), 1 (failed) or 2 (not run, with the reason). Each run leaves
-`reports/runtime/<UTC stamp>-<case or boots>/` (git-ignored): `result.json` (status, exit codes,
+`local/runs/<UTC stamp>-<case or boots>/` (git-ignored): `result.json` (status, exit codes,
 attempts, start-up crashes, the speed, the fatal error that ended the run if one did, every check line,
 and the `timeline`: each line with the wall second after the game's start at which the runner first
 saw it) and, for a case, the launcher it used and the session's log files.
@@ -92,9 +92,9 @@ A release holds the mod in archives ([release.md](release.md#the-archives)), and
 game and the release alone: no Blitzkrieg, nothing this PC has besides. It is made in two seconds, of hard links, and the deployed mod is not touched:
 
 ```powershell
-python .\scripts\release.py 1.1.0 --payload-only                  # or the payload a release has left in releases/<version>/publish
-python .\scripts\release_game.py releases/1.1.0/publish/payload   # makes releases/1.1.0/game
-python .\scripts\run-runtime-test.py --boots 20 --game releases/1.1.0/game
+python .\scripts\release.py 1.1.0 --payload-only                  # or the payload a release has left in local/releases/<version>/publish
+python .\scripts\release_game.py local/releases/1.1.0/publish/payload   # makes local/releases/1.1.0/game
+python .\scripts\run-runtime-test.py --boots 20 --game local/releases/1.1.0/game
 ```
 
 `release_game.py` puts the files where the launcher's sync puts them, and adds what the launcher makes before every start, the chosen pictures and the English texts with the mod's title. The first try put the packed
@@ -119,7 +119,7 @@ A scene (`--play`) never takes the whole screen or the mouse (owner, 2026-12-16)
   executable has no option for it. The runner writes the size there for the one game and puts the player's
   values back when the game has closed, leaving everything else the player changed. A resolution chosen
   in the options menu during a scene is therefore not kept. The player's values wait in
-  `reports/runtime/display-settings.json`; if the runner was killed, its next run restores them.
+  `local/runs/display-settings.json`; if the runner was killed, its next run restores them.
 - `-window` leaves the mouse free: in a window the engine confines it only with its own `-lockMouse`
   option (`Platform.dll`). Measured in the scene: the mouse's range is the whole desktop.
 - `-forceactive`: without it the engine draws nothing in a window that does not have the focus, and a scene
@@ -512,7 +512,7 @@ Measured on 2026-12-03 (`probe_ai_state`, runs `20261203T172050Z`, `172352Z`; th
 
 `TZ_Capture(name)` asks the runner for a screenshot of the game window; give the next step a
 `wait` of a few game seconds, because the request travels through the scarlog, which the runner
-follows while the game runs. The PNGs land in `reports/runtime/<run>/screens/`, listed under
+follows while the game runs. The PNGs land in `local/runs/<run>/screens/`, listed under
 `screens` in `result.json`. Before a capture, aim the camera and select what the player would
 select, as `ui_garrison_repair.scar` does:
 
@@ -530,7 +530,7 @@ The full frame is 2560 by 1421 on this machine; the command panel is the bottom 
 `Camera_FocusOnPosition` does not put a squad at the frame's centre (a Panzer Grenadiers squad's
 badge stood about 100 pixels left of it and 150 above), so find the badge in the full frame first.
 Crop and enlarge the area that matters before judging small details (the art environment
-`tools/art-venv` has Pillow). To tell two textures apart (a lit and a plain button), compare the
+`local/tools/art-venv` has Pillow). To tell two textures apart (a lit and a plain button), compare the
 mean colour of the button's centre with that of each texture rather than judging by eye
 (`probe_toggle_icon`).
 

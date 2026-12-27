@@ -4,5 +4,5 @@
   "source": "https://github.com/linebender/resvg/releases/download/v0.49.0/resvg-win-x86_64.zip",
   "sha256": "38af9631b37e61118a32a5ef31e6be6af083eda63b4c17ffc4fdc63e449277df",
   "checked_against": "GitHub release asset digest",
-  "installed_to": "tools/resvg/"
+  "installed_to": "local/tools/resvg/"
 }

@@ -338,7 +338,7 @@ assert(!scarTemplate.includes('\r'), `${config.scar.template}: LF line endings`)
 const importLine = `import("${path.basename(config.scar.module)}")`;
 assert(scarutil.imports(importLine), `config/scarutil.json lacks ${importLine}`);
 const dataFiles = [{relative: config.scar.module, text: scarTemplate.replace(DATA_MARK, scarData)}, {relative: scarutil.path, text: scarutil.build()}];
-const dataPath = relative => path.join(lib.kit, 'workspace/Hedgefire', relative);
+const dataPath = relative => path.join(lib.places.source, 'Hedgefire', relative);
 
 // --- Write or verify ---------------------------------------------------------------------------
 const files = [...itemFiles, ...packageFiles, ...companionFiles, ...markFiles, ...abilityFiles, ...squadFiles];

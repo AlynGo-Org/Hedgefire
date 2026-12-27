@@ -46,7 +46,7 @@ Skirmish, Options, Tutorial, Exit) the lower right, x 68-100 % and y 56-93 %.
 
 ## Rotation and deployment
 
-The catalog (`workspace/Hedgefire/Branding/catalog.json`) holds three loading and three menu
+The catalog (`mod/Hedgefire/Branding/catalog.json`) holds three loading and three menu
 variants; `Start-Mod.cmd` on the development PC, and the launcher on friends' PCs, pick one of
 each per launch without an immediate repeat and copy it to the 25 alias paths. The exporter changes
 source only and records a pending update; the next preparation verifies the staged catalog,
@@ -55,7 +55,7 @@ descriptors are never edited.
 
 ## Checks
 
-- `scripts/test-branding.py`: every selection, checksums, repeat prevention, the running-game
+- `tests/scripts/test_branding.py`: every selection, checksums, repeat prevention, the running-game
   guard, the catalog's brand and layout revision, and the seven title-logo overrides.
 - `scripts/run-runtime-test.py branding_strings`: native resolution of all 14 replacements and
   one inherited campaign name.

@@ -44,8 +44,8 @@ Buttons keep every DXT block outside the box of their marks byte for byte.
 Every texture is then placed on its family's stock anchor (rank 3's top line, left edge or centre),
 and compressed block by block with Pillow's DXT5 encoder or a direct one, whichever is closer.
 
-  tools\\art-venv\\Scripts\\python.exe scripts\\export-veterancy-icons.py            export and verify
-  tools\\art-venv\\Scripts\\python.exe scripts\\export-veterancy-icons.py --check    verify only
+  local\\tools\\art-venv\\Scripts\\python.exe scripts\\export-veterancy-icons.py            export and verify
+  local\\tools\\art-venv\\Scripts\\python.exe scripts\\export-veterancy-icons.py --check    verify only
   ... --sheet DIR    also write review sheets (stock ranks beside the new ones) into DIR
 """
 from __future__ import annotations
@@ -60,10 +60,10 @@ import sys
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageStat
 
 from rgt_icons import encode, from_master, reader
+from places import KIT, REFERENCE, SOURCE
 
-KIT = Path(__file__).resolve().parents[1]
-STOCK = KIT / 'reference/ui-originals/WW2Art/art/ui/ingame'
-TARGET = KIT / 'workspace/Hedgefire/Data/art/ui/ingame'
+STOCK = REFERENCE / 'ui-originals/WW2Art/art/ui/ingame'
+TARGET = SOURCE / 'Hedgefire/Data/art/ui/ingame'
 MASTERS = KIT / 'design/hedgefire/veterancy'
 REPORT = KIT / 'reports/veterancy-icons.json'
 

@@ -9,8 +9,8 @@ labels:
   - maps
 dependencies: []
 documentation:
-  - _Modding/docs/river-map-design.md
-  - _Modding/docs/map-making.md
+  - Hedgefire/Source/docs/river-map-design.md
+  - Hedgefire/Source/docs/map-making.md
 priority: low
 type: feature
 ordinal: 20000
@@ -32,6 +32,6 @@ Designed with the owner on 2026-11-09 and begun in WorldBuilder; 15 of 47 build 
 <!-- DOD:BEGIN -->
 - [ ] #1 Its own case was seen failing before the change and passing after it, in the game where the game can show it (docs/runtime-testing.md)
 - [ ] #2 Looked at in the running game, or in the picture it makes, and not only in the code
-- [ ] #3 The matching page under _Modding/docs and the line in docs/changes.md are part of the same commit
+- [ ] #3 The matching page under Hedgefire/Source/docs and the line in CHANGELOG.md are part of the same commit
 - [ ] #4 Computer players use it too, where it is something a player can use (docs/ai-usage.md)
 <!-- DOD:END -->

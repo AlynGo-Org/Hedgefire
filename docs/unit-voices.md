@@ -36,7 +36,7 @@ Army, `x` the Wehrmacht, `c` the British Army, `p` the Panzer Elite). `cdc` is t
 | `scripts/templates/unit-voices.asm` | the engine module's part: the army of a letter, the lookup by the unit's army, the file's letter and folder, the codes' numbers |
 | `config/engine-patch.json` | its places in `WW2Mod.dll`: 0x1014784C, 0x10147AFF, 0x10147B50, 0x1018027D, 0x10180377, 0x1014B29A, 0x10180AE2 |
 | `scripts/build-unit-voices.js [--write, --check]`, `scripts/lib/unit-voices.js` | `Data/game/speechtuning.lua`, the stock file with one line more; which army knows which code |
-| `workspace/Hedgefire.module` | names the speech cache |
+| `mod/Hedgefire.module` | names the speech cache |
 
 A code that no army of its side knows is an error of the Stonewall build. In the game such a one is told in the warnings log
 ("Missing character code").

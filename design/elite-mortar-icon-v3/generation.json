@@ -6,11 +6,11 @@
   "references": [
     {
       "role": "edit target",
-      "file": "reference/ui-previews/mortar-game-orientation-256.png"
+      "file": "local/reference/ui-previews/mortar-game-orientation-256.png"
     },
     {
       "role": "style reference",
-      "file": "reference/ui-previews/sniper-game-orientation-256.png"
+      "file": "local/reference/ui-previews/sniper-game-orientation-256.png"
     },
     {
       "role": "in-game layout reference",
@@ -25,7 +25,7 @@
   "transparency": true,
   "master_sha256": "43fb8ecef098be6e787f5b2379abd74697381ef8f8fde4f993a626fbea88f9ab",
   "texture_sha256": "339c7b5c9cfdb5b3573d94b8c0f111c678d4284b02b476c1a66c7124419d734c",
-  "exported_texture": "workspace/Hedgefire/Data/art/ui/ingame/units/unit_hedgefire_elite_mortar.rgt",
+  "exported_texture": "mod/Hedgefire/Data/art/ui/ingame/units/unit_hedgefire_elite_mortar.rgt",
   "export_format": "64x64 DXT5 RGBA; bottom-up RGT storage; upright preview",
   "native_preview": "icon-export-preview.png",
   "family_comparison_order": [
@@ -35,7 +35,7 @@
   ],
   "ui_family": {
     "production": {
-      "target": "workspace/Hedgefire/Data/art/ui/ingame/units/unit_hedgefire_elite_mortar.rgt",
+      "target": "mod/Hedgefire/Data/art/ui/ingame/units/unit_hedgefire_elite_mortar.rgt",
       "dimensions": [
         64,
         64
@@ -45,24 +45,24 @@
       "role": "Custom native-style Weapons Support Center button"
     },
     "portrait": {
-      "target": "workspace/Hedgefire/Data/art/ui/ingame/portraits/unit_hedgefire_elite_mortar_portrait.rgt",
+      "target": "mod/Hedgefire/Data/art/ui/ingame/portraits/unit_hedgefire_elite_mortar_portrait.rgt",
       "dimensions": [
         104,
         72
       ],
       "sha256": "bb30f697c212fa6cad35ef32da67fb11337abc288cfda87f5a02841c9633864b",
-      "source": "reference/ui-originals/WW2Art/art/ui/ingame/portraits/unit_allied_mortar_portrait.rgt",
+      "source": "local/reference/ui-originals/WW2Art/art/ui/ingame/portraits/unit_allied_mortar_portrait.rgt",
       "native_bytes_preserved": true,
       "role": "Native mortar selection portrait"
     },
     "symbol": {
-      "target": "workspace/Hedgefire/Data/art/ui/ingame/symbols/unit_hedgefire_elite_mortar_symbol.rgt",
+      "target": "mod/Hedgefire/Data/art/ui/ingame/symbols/unit_hedgefire_elite_mortar_symbol.rgt",
       "dimensions": [
         36,
         36
       ],
       "sha256": "e123db4b4f1d375a590cafcb141de45567fd0c1c89fac7a7ff65c82208178fce",
-      "source": "reference/ui-originals/WW2Art/art/ui/ingame/symbols/unit_allied_mortar_symbol.rgt",
+      "source": "local/reference/ui-originals/WW2Art/art/ui/ingame/symbols/unit_allied_mortar_symbol.rgt",
       "native_bytes_preserved": true,
       "role": "Native mortar world/tracker symbol"
     }

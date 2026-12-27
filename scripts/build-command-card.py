@@ -1,4 +1,4 @@
-"""Hedgefire's command card layout: workspace/Hedgefire/Data/game/taskbar.lua, the stock file with one change of Blitzkrieg's and the
+"""Hedgefire's command card layout: mod/Hedgefire/Data/game/taskbar.lua, the stock file with one change of Blitzkrieg's and the
 unit pages of the Operations modes.
 
 The stock card shows a squad's build menu in cell 5 (a second and a third menu in 6). Blitzkrieg moved it to 6 (and 7) and gave cell 5 to
@@ -27,10 +27,10 @@ import sys
 from pathlib import Path
 
 from rgt_icons import archive_file
+from places import GAME, KIT, SOURCE
 
-KIT = Path(__file__).resolve().parents[1]
-TARGET = KIT / 'workspace/Hedgefire/Data/game/taskbar.lua'
-ARCHIVE = KIT.parent / 'WW2/Archives/WW2Data.sga'
+TARGET = SOURCE / 'Hedgefire/Data/game/taskbar.lua'
+ARCHIVE = GAME / 'WW2/Archives/WW2Data.sga'
 SQUAD_COMMANDS = b'squad_commands = '
 ENTITY_COMMANDS = b'entity_commands ='
 CHANGES = (

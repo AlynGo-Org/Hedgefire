@@ -12,8 +12,8 @@ labels:
   - documents
 dependencies: []
 documentation:
-  - _Modding/docs/plans/2026-12-27-one-repository-and-setup-design.md
-  - _Modding/docs/release.md
+  - Hedgefire/Source/docs/plans/2026-12-27-one-repository-and-setup-design.md
+  - Hedgefire/Source/docs/release.md
 priority: high
 type: feature
 ordinal: 33000
@@ -39,12 +39,12 @@ The owner, 2026-12-27: friends download one setup file; it finds the installed g
 <!-- DOD:BEGIN -->
 - [ ] #1 Its own case was seen failing before the change and passing after it, in the game where the game can show it (docs/runtime-testing.md)
 - [ ] #2 Looked at in the running game, or in the picture it makes, and not only in the code
-- [ ] #3 The matching page under _Modding/docs and the line in docs/changes.md are part of the same commit
+- [ ] #3 The matching page under Hedgefire/Source/docs and the line in CHANGELOG.md are part of the same commit
 - [ ] #4 Computer players use it too, where it is something a player can use (docs/ai-usage.md)
 <!-- DOD:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-The owner approved the design on 2026-12-27, everything up to the release of 1.1.0. Plan: _Modding/docs/plans/2026-12-27-one-repository-and-setup.md
+The owner approved the design on 2026-12-27, everything up to the release of 1.1.0. Plan: Hedgefire/Source/docs/plans/2026-12-27-one-repository-and-setup.md
 <!-- SECTION:NOTES:END -->

@@ -11,7 +11,7 @@ labels:
   - computer-players
 dependencies: []
 documentation:
-  - _Modding/docs/runtime-testing.md
+  - Hedgefire/Source/docs/runtime-testing.md
 priority: low
 type: chore
 ordinal: 22000

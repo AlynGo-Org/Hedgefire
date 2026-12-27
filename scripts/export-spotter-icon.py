@@ -12,8 +12,8 @@ Settings: config/sniper-spotter.json (`upgrade.icon`, `spot.icon`, `icons`).
    template, so the size, DXT5 format and chunk layout stay stock.
 4. Spot shows a stock texture as it is (`spot.icon`); it is only checked to exist in WW2Art.sga.
 
-    tools\\art-venv\\Scripts\\python.exe scripts\\export-spotter-icon.py            export and verify
-    tools\\art-venv\\Scripts\\python.exe scripts\\export-spotter-icon.py --check    verify only
+    local\\tools\\art-venv\\Scripts\\python.exe scripts\\export-spotter-icon.py            export and verify
+    local\\tools\\art-venv\\Scripts\\python.exe scripts\\export-spotter-icon.py --check    verify only
 """
 from __future__ import annotations
 
@@ -26,10 +26,10 @@ import sys
 from PIL import Image
 
 from rgt_icons import STOCK, badge_layer, encode, fitted, reader, stock_texture
+from places import KIT, SOURCE
 
-KIT = Path(__file__).resolve().parents[1]
 CONFIG = KIT / 'config/sniper-spotter.json'
-TARGET = KIT / 'workspace/Hedgefire/Data/art/ui/ingame'
+TARGET = SOURCE / 'Hedgefire/Data/art/ui/ingame'
 REPORT = KIT / 'reports/spotter-icon.json'
 
 

@@ -27,6 +27,11 @@ public static class SyncExecutor
     public static void Apply(SyncPlan plan, string payloadRoot, string gameRoot, IProgress<SyncProgress>? progress, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(plan);
+        if (plan.Delete.Select(relative => relative.Split('/')[0]).Distinct(StringComparer.OrdinalIgnoreCase).FirstOrDefault(folder => RepositoryGuard.Holds(Path.Combine(gameRoot, folder))) is { } guarded)
+        {
+            throw new InvalidDataException($"{Path.Combine(gameRoot, guarded)} holds a source repository; the launcher deletes nothing there.");
+        }
+
         var total = plan.Copy.Sum(file => file.Size) + ((long)plan.Delete.Count * DeletionWeight);
         var done = 0L;
         foreach (var relative in plan.Delete)

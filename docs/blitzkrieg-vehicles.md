@@ -63,7 +63,7 @@ Answers to the questions below the [proposed inventory](#proposed-inventory-2026
 - Blitzkrieg's `sbps/races/<army>/vehicles` hold 55 squad files for the US, 61 for the British, 80
   for the Wehrmacht and 67 for the Panzer Elite (2026-12-07), stock vehicles, variants and towed
   guns among them; the inventory separates the distinct new vehicles.
-- **How Blitzkrieg's buildings list them** (2026-12-09, read from `reference/blitzkrieg`, patch layer
+- **How Blitzkrieg's buildings list them** (2026-12-09, read from `local/reference/blitzkrieg`, patch layer
   first): a building that makes more than its panel holds (the US Motor Pool 17 squads, the Tank Depot
   13, the Wehrmacht Krieg Barracks, the Panzer Elite Logistik Kompanie, the British trucks) carries a
   submenu ability (`abilities/building_submenue`, the British `building_submenue_cw`) that toggles an
@@ -101,7 +101,7 @@ recorded before the next.
    lacks (the new vehicles, the stock vehicles Blitzkrieg makes buildable, the ace and reward Tigers),
    each with Blitzkrieg's cell, page and gates; the research its gates name; and the stock reference
    vehicle of its class (item 5). Towed guns stay out (row 2 placed them).
-2. **Copies** (`scripts/build-blitzkrieg-vehicles.js`): each squad from `reference/blitzkrieg`
+2. **Copies** (`scripts/build-blitzkrieg-vehicles.js`): each squad from `local/reference/blitzkrieg`
    (patch layer first) with every attribute file it names that only Blitzkrieg holds, recursively, by
    the copier the team weapons use (`scripts/lib/blitzkrieg-team.js`), taken out into a module both
    builds share; a file the mod already holds (a team's copy, a stock file) is used as it is. Strings
@@ -146,7 +146,7 @@ recorded before the next.
 
 ## As built (2026-12-09)
 
-Plan: [plans/2026-12-09-blitzkrieg-vehicles-us.md](plans/2026-12-09-blitzkrieg-vehicles-us.md), whose
+Plan: plans/2026-12-09-blitzkrieg-vehicles-us.md, whose
 Run record holds every ruling with its reason. US first.
 
 ### The copies (US)
@@ -309,7 +309,7 @@ before the copies (26 squad blueprints missing, run `20261209T222301Z`), green w
 
 ## As built (British, 2026-12-10)
 
-Plan: [plans/2026-12-10-blitzkrieg-vehicles-british.md](plans/2026-12-10-blitzkrieg-vehicles-british.md), on the
+Plan: plans/2026-12-10-blitzkrieg-vehicles-british.md, on the
 US machinery; its Measured section and rulings hold the facts this section rests on.
 
 - **The trucks.** Blitzkrieg's British vehicles come from four truck entities: the HQ truck and its second form
@@ -402,7 +402,7 @@ missing, run `20261210T074453Z`), green with them (`20261210T075843Z`, 239 check
 
 ## As built (Wehrmacht, 2026-12-10)
 
-Plan: [plans/2026-12-10-blitzkrieg-vehicles-wehrmacht.md](plans/2026-12-10-blitzkrieg-vehicles-wehrmacht.md), on the
+Plan: plans/2026-12-10-blitzkrieg-vehicles-wehrmacht.md, on the
 US and British machinery; its Measured section and Run record hold the facts this section rests on.
 
 - **The buildings.** Blitzkrieg reorganised the Wehrmacht (its Sturm Armory makes the Panzer IV and the Ostwind, its
@@ -505,7 +505,7 @@ python scripts/run-runtime-test.py --play blitzkrieg_vehicles --race axis_panzer
 
 ## As built (Panzer Elite, 2026-12-10)
 
-Plan: [plans/2026-12-10-blitzkrieg-vehicles-panzer-elite.md](plans/2026-12-10-blitzkrieg-vehicles-panzer-elite.md), on the
+Plan: plans/2026-12-10-blitzkrieg-vehicles-panzer-elite.md, on the
 machinery of the three earlier armies; its Measured section and Run record hold the facts this section rests on.
 
 - **The buildings.** 39 vehicles: the HQ 2 (Blitzkrieg's recon motorcycle, the Flak 38 Opel Blitz, which requires
@@ -594,7 +594,7 @@ the shop pages' fix below (`154455Z`, 362 checks).
 
 ## Proposed inventory (2026-12-09, for the owner's approval)
 
-Read from `reference/blitzkrieg` (the patch layer over the base) against the stock data: the vehicle
+Read from `local/reference/blitzkrieg` (the patch layer over the base) against the stock data: the vehicle
 squads the stock game lacks that a Blitzkrieg building makes (its `spawner_ext` squad table), folded
 by their vehicle entity. The names are read from Blitzkrieg's file names and checked against its strings when the build copies them. Blitzkrieg makes all of them in **stock buildings** whose production lists it
 extends, but one (its own Airborne barracks), so each goes to the same building in Hedgefire: the

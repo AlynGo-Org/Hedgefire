@@ -11,8 +11,8 @@ labels:
   - launcher
 dependencies: []
 documentation:
-  - _Modding/docs/game-options.md
-  - _Modding/docs/hedgefire-design.md
+  - Hedgefire/Source/docs/game-options.md
+  - Hedgefire/Source/docs/hedgefire-design.md
 parent_task_id: TASK-4
 priority: medium
 type: spike

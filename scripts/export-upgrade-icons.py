@@ -12,8 +12,8 @@ Settings: config/base-reinforcement.json (`armies.<army>.icon`, `icons`). For ea
 3. The image is written in the stock form of its family: the army's stock upgrade icon is the
    template (scripts/rgt_icons.py), so the size, DXT5 format and chunk layout stay stock.
 
-    tools\\art-venv\\Scripts\\python.exe scripts\\export-upgrade-icons.py            export and verify
-    tools\\art-venv\\Scripts\\python.exe scripts\\export-upgrade-icons.py --check    verify only
+    local\\tools\\art-venv\\Scripts\\python.exe scripts\\export-upgrade-icons.py            export and verify
+    local\\tools\\art-venv\\Scripts\\python.exe scripts\\export-upgrade-icons.py --check    verify only
 """
 from __future__ import annotations
 
@@ -26,11 +26,11 @@ import sys
 from PIL import Image
 
 from rgt_icons import badge_layer, encode, fitted, reader
+from places import KIT, REFERENCE, SOURCE
 
-KIT = Path(__file__).resolve().parents[1]
 CONFIG = KIT / 'config/base-reinforcement.json'
-STOCK = KIT / 'reference/ui-originals/WW2Art/art/ui/ingame'
-TARGET = KIT / 'workspace/Hedgefire/Data/art/ui/ingame'
+STOCK = REFERENCE / 'ui-originals/WW2Art/art/ui/ingame'
+TARGET = SOURCE / 'Hedgefire/Data/art/ui/ingame'
 REPORT = KIT / 'reports/upgrade-icons.json'
 
 

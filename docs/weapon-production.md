@@ -18,17 +18,17 @@ unit: it waits in the building's queue with a progress bar, several of one weapo
 a cancelled one is refunded.
 
 Status: **design approved by the owner on 2026-12-02, built and verified in Skirmish the same day**
-by [`plans/2026-12-02-weapon-production.md`](plans/2026-12-02-weapon-production.md) (results:
+by `plans/2026-12-02-weapon-production.md` (results:
 [Verified](#verified-2026-12-02)). Production through a building's buttons (the queue, its time and
 price, cancelling, the rally point) is checked with posted clicks in the test game's window, because
-no script call makes a building produce ([Measured](#measured-2026-12-02)). Not released ([`changes.md`](changes.md)); LAN and the
+no script call makes a building produce ([Measured](#measured-2026-12-02)). Not released ([`changes.md`](../CHANGELOG.md)); LAN and the
 campaign are checked by hand. **Extension approved by the owner on 2026-12-03, built and verified in
-Skirmish the same day** by [`plans/2026-12-03-weapon-unlocks-and-ai.md`](plans/2026-12-03-weapon-unlocks-and-ai.md):
+Skirmish the same day** by `plans/2026-12-03-weapon-unlocks-and-ai.md`:
 the weapons unlock in two steps per army, and the AI buys them too
 ([Unlocks and the AI](#unlocks-and-the-ai-designed-2026-12-03); results:
 [Verified (2026-12-03)](#verified-2026-12-03)). **Four pages** (owner, 2026-12-05, for Blitzkrieg's
 weapons): built and verified in Skirmish on 2026-12-06 by Task 12 of
-[`plans/2026-12-05-request-batch.md`](plans/2026-12-05-request-batch.md) (results:
+`plans/2026-12-05-request-batch.md` (results:
 [Verified (2026-12-06)](#verified-2026-12-06)); the heavy weapons page held Blitzkrieg's team
 weapons from Task 14 until 2026-12-07, when the owner moved them to the production buildings of their
 kind and the page went: **three pages** since
@@ -661,7 +661,7 @@ What ran is in [Verified (2026-12-03)](#verified-2026-12-03):
     tactic to find.
 22. **The AI's reserve, budget weights and weapon preferences** (config `ai`).
 
-Settled while planning (2026-12-03, [`plans/2026-12-03-weapon-unlocks-and-ai.md`](plans/2026-12-03-weapon-unlocks-and-ai.md)):
+Settled while planning (2026-12-03, `plans/2026-12-03-weapon-unlocks-and-ai.md`):
 
 23. **Receivers.** An AI's weapon goes to line infantry first (US Riflemen, Airborne, Rangers;
     Volksgrenadiers, Grenadiers, Stormtroopers, Knight's Cross Holders; Infantry Sections, Canadian
@@ -813,7 +813,7 @@ receivers have no room: the Panzer Elite AI may spend munitions on weapons that 
 ## Verified (2026-12-02)
 
 Skirmish on `2p_argentan_crossroads`, the opponent's AI off unless stated, at speed 8
-([runtime-testing.md](runtime-testing.md#speed)); run ids are folders under `reports/runtime/`. All
+([runtime-testing.md](runtime-testing.md#speed)); run ids are folders under `local/runs/`. All
 runs below are of the final build: stand-ins with AI rating 0 and no weapon, the arrow page buttons.
 
 - **Pages** (`weapon_production_pages`, no failure): US `20261202T131957Z` (6 checks), British
@@ -862,7 +862,7 @@ runs below are of the final build: stand-ins with AI rating 0 and no weapon, the
 ## Verified (2026-12-03)
 
 Skirmish on `2p_argentan_crossroads`, the opponent's AI off, at real time with the buttons pressed by
-posted clicks in the test game's window; run ids are folders under `reports/runtime/`.
+posted clicks in the test game's window; run ids are folders under `local/runs/`.
 
 - **Locks** (`weapon_production_locks`): US `20261203T185731Z` (9 checks, no failure), British
   `20261203T190103Z` (14 checks), Wehrmacht `20261203T190656Z` (15), Panzer Elite `20261203T191142Z`
@@ -962,7 +962,7 @@ posted clicks in the test game's window; run ids are folders under `reports/runt
 
 ## Verified (2026-12-06)
 
-The four pages, on `2p_argentan_crossroads`; run ids are folders under `reports/runtime/`. The
+The four pages, on `2p_argentan_crossroads`; run ids are folders under `local/runs/`. The
 interactive cases ran at real time with their ACTION lines pressed by posted clicks in the test game's
 window (plan Run record 105).
 

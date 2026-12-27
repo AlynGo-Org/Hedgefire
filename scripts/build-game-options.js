@@ -77,7 +77,7 @@ const blueprints = folder => [...new Set([
   ...walk(path.join(lib.source, folder)).map(file => relativeTo(lib.source, file)),
 ])].sort();
 const readData = relative => lib.parse(fs.existsSync(path.join(lib.source, relative)) ? lib.readSource(relative) : lib.readVanilla(relative)).gameData;
-const dataPath = relative => path.join(lib.kit, 'workspace/Hedgefire', relative);
+const dataPath = relative => path.join(lib.places.source, 'Hedgefire', relative);
 const failures = [];
 const verify = (ok, message) => { if (!ok) failures.push(message); };
 

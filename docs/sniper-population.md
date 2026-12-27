@@ -25,7 +25,7 @@ Evidence is in `reports/sniper-population-verification.json`.
 
 The general reference validator emits 58 fallback warnings on these six vanilla
 files and the same 58 warnings on the modified copies. Comparison found no new
-issues; see `reports/sniper-reference-validation.json`. Original references were
+issues. Original references were
 preserved rather than rewritten for that validator.
 
 ## Runtime acceptance
@@ -35,5 +35,5 @@ preserved rather than rewritten for that validator.
 - Campaign, still pending: start fresh relevant US, Wehrmacht and Tales of Valor missions;
   verify the population change where their counters and sniper units are exposed.
 
-Run `_Modding/Start-Mod.cmd` for the mod. A running match must be restarted to
+Run `Hedgefire/Source/Start-Mod.cmd` for the mod. A running match must be restarted to
 load the changed attributes. Existing saves are not acceptance evidence.

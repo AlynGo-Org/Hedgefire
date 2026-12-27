@@ -3,7 +3,7 @@
 Small sizes (32 px and below) can come from a simpler master so the emblem stays readable. Needs
 Pillow, so run it with the art environment:
 
-    tools\\art-venv\\Scripts\\python.exe scripts\\export-app-icon.py MASTER.png OUT.ico [--small SMALL.png]
+    local\\tools\\art-venv\\Scripts\\python.exe scripts\\export-app-icon.py MASTER.png OUT.ico [--small SMALL.png]
 """
 from __future__ import annotations
 

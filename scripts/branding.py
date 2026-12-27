@@ -11,9 +11,8 @@ from pathlib import Path
 import random
 import shutil
 import tempfile
+from places import GAME, KIT
 
-KIT = Path(__file__).resolve().parents[1]
-GAME = KIT.parent
 MOD = GAME / 'Hedgefire'
 STATE = KIT / 'reports' / 'branding-state.json'
 CATALOG = 'Branding/catalog.json'

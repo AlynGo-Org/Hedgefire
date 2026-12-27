@@ -3,8 +3,8 @@
 Squads earn five veterancy ranks instead of three. Every army keeps its own stock way of earning
 them and gains two more steps; ranks 1 to 3 are stock, ranks 4 and 5 are new and strong. Approved by
 the user on 2026-11-26 and built on 2026-11-26 and 2026-11-27 by
-[`plans/2026-11-26-five-star-veterancy.md`](plans/2026-11-26-five-star-veterancy.md); not released
-yet ([`changes.md`](changes.md)).
+`plans/2026-11-26-five-star-veterancy.md`; not released
+yet ([`changes.md`](../CHANGELOG.md)).
 
 In [Stonewall](stonewall.md#the-levels) the ranks have no marks and no thresholds of their own: a unit there grows to level 99, and what its five ranks
 give comes at levels 5, 10, 20, 30 and 40.
@@ -124,12 +124,12 @@ paths put their mark there.
   buttons, the eight Panzer Elite paths (`upgrade/axis_pe/hedgefire_vet_<kind>_<path>_<4|5>`), the
   strings (localization range `veterancy`), the decorator screens and flashes with the fourth and
   fifth path marks (`Data/art/ui/screens/decorators*.screen`, which hold [the sign of a Stonewall unit's level](stonewall.md#the-sign-of-a-level) too, `Data/art/ui/animations/decorators.lua`,
-  made by `scripts/lib/path-marks.js` from the stock files in `reference/ui-originals/WW2Art`), and
+  made by `scripts/lib/path-marks.js` from the stock files in `local/reference/ui-originals/WW2Art`), and
   `reports/veterancy-build.json` (every squad's kind, thresholds and rank contents, for review).
   Check mode also verifies that every squad file in the mod source carries the layer, that ranks 1
   to 3 stay stock, that every rank 4 and 5 texture exists, and that every path mark the new ranks
   and paths switch exists in both screens with a flash bound to it.
-- `tools\art-venv\Scripts\python.exe scripts\export-veterancy-icons.py [--check]`: the 26 textures
+- `local\tools\art-venv\Scripts\python.exe scripts\export-veterancy-icons.py [--check]`: the 26 textures
   from the masters in `design/hedgefire/veterancy/`, and `reports/veterancy-icons.json`.
 - In game: `tests/runtime/cases/veterancy_five_ranks.scar`, once per army (commands in its header),
   then the start-up check (`--boots 20`).

@@ -9,7 +9,7 @@ labels:
   - sound
 dependencies: []
 documentation:
-  - _Modding/docs/intro.md
+  - Hedgefire/Source/docs/intro.md
 priority: low
 type: bug
 ordinal: 21000

@@ -32,11 +32,10 @@ import sys
 
 import relic_chunky
 from sga import Sga
+from places import GAME, KIT, SOURCE
 
-KIT = Path(__file__).resolve().parents[1]
-GAME = KIT.parent
 CONFIG = KIT / 'config/held-weapon-models.json'
-DATA = KIT / 'workspace/Hedgefire/Data'
+DATA = SOURCE / 'Hedgefire/Data'
 REPORT = KIT / 'reports/held-weapon-models.json'
 # The art scripts/copy-blitzkrieg-art.py copies into the same tree: its files, not strays of this build.
 BLITZKRIEG_ART = KIT / 'reports/blitzkrieg-art.json'

@@ -16,8 +16,9 @@ const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
 const {crc32} = require('node:zlib');
 
-const kit = path.resolve(__dirname, '..', '..');
-const suite = path.join(kit, 'tools/rgd-suite');
+const places = require('./places');
+const {kit} = places;
+const suite = path.join(places.tools, 'rgd-suite');
 const dist = path.join(suite, 'bundled/rgd-tools/dist');
 const {createAndLoadDictionaries, addToDictionary, nameToHash} = require(path.join(dist, 'dictionary'));
 const {parseRgd} = require(path.join(dist, 'reader'));
@@ -31,8 +32,8 @@ for (let i = 21; i <= 99; i++) addToDictionary(dict, `squad_${i}`);
 for (let i = 1; i <= 11; i++) for (const name of ['squad_table_submenu', 'squad_table_submenu_ui']) addToDictionary(dict, `${name}_${String(i).padStart(2, '0')}`);
 // A building's upgrade list past the 43 places of the Operations files: the engine reads upgrade_01, upgrade_02 and so on until a name is missing (WW2Mod.dll 0x101C65C0).
 for (let i = 44; i <= 99; i++) addToDictionary(dict, `upgrade_${i}`);
-const vanilla = path.join(kit, 'reference/vanilla/Data/attrib');
-const source = path.join(kit, 'workspace/Hedgefire/DataAttrib/attrib');
+const vanilla = path.join(places.reference, 'vanilla/Data/attrib');
+const source = path.join(places.source, 'Hedgefire/DataAttrib/attrib');
 const TABLE_TYPES = [100, 101];
 const FLOAT_TYPE = 0;
 
@@ -232,7 +233,7 @@ const withCopies = list => list.flatMap(relative => { const copy = relative.repl
 
 module.exports = {
   originOf, withCopies,
-  kit, vanilla, source, dict, sha, parse, field, fieldAt, readVanilla, readSource, readConfig,
+  places, kit, vanilla, source, dict, sha, parse, field, fieldAt, readVanilla, readSource, readConfig,
   patchFloats, rebuild, canonical, plannedFloatEdits, buildFloatFile, writeSource,
   instance, replaceNode, setField, addEntry,
 };

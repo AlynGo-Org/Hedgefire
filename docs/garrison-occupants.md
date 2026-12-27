@@ -2,7 +2,7 @@
 
 Infantry inside a structure fight and see with their own range and sight, 10 % more of both for the height, and
 houses and headquarters hold twice the soldiers. Requested by the owner on 2026-12-11 after the smart retreat scene, where a sniper in
-a house reached far less than on the ground. Plan: [plans/2026-12-11-garrison-occupants.md](plans/2026-12-11-garrison-occupants.md).
+a house reached far less than on the ground. Plan: plans/2026-12-11-garrison-occupants.md.
 
 Status: **built and verified in game on 2026-12-16** ([Verification](#verification)); the owner looked at
 it in the [manual scene](#manual-scene) the same day and asked for the headquarters' capacity too, built then.

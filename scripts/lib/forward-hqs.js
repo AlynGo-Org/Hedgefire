@@ -145,7 +145,7 @@ function applyList(data, {structure, squads}) {
 function applyGlider(data) {
   applyList(data, config.glider);
   // An entity holds an upgrade only with both extensions: with the first alone the mark never came, and the glider made nothing (forward_hqs, 2026-12-24).
-  const airborneHq = lib.parse(fs.readFileSync(path.join(lib.kit, 'reference/blitzkrieg/patch/Data/attrib/ebps/races/allies/buildings/barracks_airborne.rgd'))).gameData;
+  const airborneHq = lib.parse(fs.readFileSync(path.join(lib.places.reference, 'blitzkrieg/patch/Data/attrib/ebps/races/allies/buildings/barracks_airborne.rgd'))).gameData;
   for (const name of ['upgrade_apply_ext', 'upgrade_ext']) {
     if (get(data, name)) continue;
     const model = airborneHq.entries.find(entry => entry.name === name);
@@ -187,7 +187,7 @@ function stripHouse(data) {
 // --- The conversions -----------------------------------------------------------------------------------------
 // Blitzkrieg's action of its conversion: production half as fast again with the Infantry Company's first node.
 function speedAction() {
-  const theirs = lib.parse(fs.readFileSync(path.join(lib.kit, 'reference/blitzkrieg/base/Data/attrib', HOUSE))).gameData;
+  const theirs = lib.parse(fs.readFileSync(path.join(lib.places.reference, 'blitzkrieg/base/Data/attrib', HOUSE))).gameData;
   const action = structuredClone(get(get(get(theirs, 'upgrade_bag'), 'actions'), 'action_04'));
   const node = get(get(action, 'requirement_table'), 'required_1');
   assert.equal(get(node, 'upgrade_name'), 'upgrade\\allied_infantry_00.lua', `${HOUSE}: Blitzkrieg's action_04 is the Infantry Company's`);
@@ -240,7 +240,7 @@ function applyRace(relative, data) {
   for (const [style, squads] of Object.entries(config.houses[relative] ?? {})) {
     const styles = lib.fieldAt(data, ['race_bag', 'ambient_building_upgrade_squads']).value;
     // Blitzkrieg's table, which has the slots its longer lists need.
-    const file = ['patch', 'base'].map(layer => path.join(lib.kit, 'reference/blitzkrieg', layer, 'Data/attrib', relative)).find(name => fs.existsSync(name));
+    const file = ['patch', 'base'].map(layer => path.join(lib.places.reference, 'blitzkrieg', layer, 'Data/attrib', relative)).find(name => fs.existsSync(name));
     const theirs = structuredClone(get(get(get(lib.parse(fs.readFileSync(file)).gameData, 'race_bag'), 'ambient_building_upgrade_squads'), style));
     const slots = numbered(theirs, 'squad');
     assert(squads.length <= slots.length, `${relative} ${style}: ${squads.length} squads for ${slots.length} slots`);

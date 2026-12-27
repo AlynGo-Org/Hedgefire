@@ -16,8 +16,8 @@ relocations), and the routines in that section make and destroy the rows and sta
 instructions too short for the new offsets. Where the game's network transport starts, one more
 routine calls LoadLibraryA with the path of Hedgefire's link layer, which follows the id list there.
 
-    tools\\engine-venv\\Scripts\\python scripts\\build-executable.py --write   build, write the copy and its report
-    tools\\engine-venv\\Scripts\\python scripts\\build-executable.py --check   rebuild and compare with the mod source
+    local\\tools\\engine-venv\\Scripts\\python scripts\\build-executable.py --write   build, write the copy and its report
+    local\\tools\\engine-venv\\Scripts\\python scripts\\build-executable.py --check   rebuild and compare with the mod source
 """
 import json
 import struct
@@ -25,11 +25,9 @@ import sys
 from pathlib import Path
 
 from pe_patch import NOP, Image, assemble, branch, routines, sha256
+from places import GAME, KIT, SOURCE
 
-KIT = Path(__file__).resolve().parents[1]
-GAME = KIT.parent
 CONFIG = KIT / 'config/executable-patch.json'
-SOURCE = KIT / 'workspace'
 REPORT = KIT / 'reports/executable.json'
 
 

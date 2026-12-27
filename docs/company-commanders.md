@@ -98,7 +98,7 @@ On the decisions above. The calls marked *ruling* are the agent's; the owner may
   is full.
 - **What the stock game gave freely and Blitzkrieg puts behind a node waits for it**: the Firefly, the Captain's Victor Target, and the
   4.2-inch mortar team, which needs both unlock steps as well and shows to its company only.
-- **The stock guns and orders keep their stock numbers**; only the node they wait for changes ([the table](plans/2026-12-17-company-commanders-british.md#what-the-trees-bring-read-2026-12-17)).
+- **The stock guns and orders keep their stock numbers**; only the node they wait for changes.
   The Captain gives the mortars' Victor Target too (cell 8), with a timer of its own.
 - **Prices.** The Royal Engineer Sappers, six men, are priced against the Infantry Section, not against the stock Sappers, four dear men.
 
@@ -148,12 +148,12 @@ On the decisions above. The calls marked *ruling* are the agent's; the owner may
 - **A discount keeps Blitzkrieg's share of the price** (`scaled_costs`, as the Wehrmacht's): Panzer Reserves, the Logistik supply,
   Infantry mobilization (5 manpower off a Panzergrenadier of 56 is 8 off the stock one of 85).
 - **The HQ's butterfly bombs** are given by the AI orders rule (`strikes`, [ai-usage.md](ai-usage.md)), as the stock AI reads only the bar.
-- **What the stock game gave freely and Blitzkrieg puts behind a node waits for it** ([the table](plans/2026-12-18-company-commanders-panzer-elite.md#what-the-trees-bring-read-2026-12-18)),
+- **What the stock game gave freely and Blitzkrieg puts behind a node waits for it**,
   the stock research it asked for kept (the incendiary grenade's).
 
 ## As built: US, 2026-12-17
 
-Plan and run record: [2026-12-17-company-commanders-us.md](plans/2026-12-17-company-commanders-us.md).
+Plan and run record: 2026-12-17-company-commanders-us.md.
 
 - **Where.** `config/company-commanders.json` names everything; `scripts/lib/company-commanders.js` changes the stock
   files around the trees; `scripts/build-blitzkrieg-vehicles.js` copies them (one build with the vehicles, whose gates name the
@@ -173,7 +173,7 @@ nodes). The owner's scene: `--play company_commanders --race allies --enemy-race
 
 ## As built: British, 2026-12-17
 
-Plan and run record: [2026-12-17-company-commanders-british.md](plans/2026-12-17-company-commanders-british.md). What it adds to the US's way:
+Plan and run record: 2026-12-17-company-commanders-british.md. What it adds to the US's way:
 
 - **One Commando glider and one Tetrarch glider of a player's stand at a time**, as in Blitzkrieg: the condition was lost in the copies until 2026-12-24. The Wehrmacht's fire direction counts the emplaced
   howitzer too since then.
@@ -194,7 +194,7 @@ allies_commonwealth --enemy-race axis`.
 
 ## As built: Wehrmacht, 2026-12-18
 
-Plan and run record: [2026-12-17-company-commanders-wehrmacht.md](plans/2026-12-17-company-commanders-wehrmacht.md). What it adds to the
+Plan and run record: 2026-12-17-company-commanders-wehrmacht.md. What it adds to the
 British way:
 
 - **Upgrades and actions a node opens on stock units** (`added_upgrades`, `added_actions`): the bunker's Observation Bunker and what it does,
@@ -213,7 +213,7 @@ supplies), `company_commanders_looks`, `blitzkrieg_vehicles`. The owner's scene:
 
 ## As built: Panzer Elite, 2026-12-18
 
-Plan and run record: [2026-12-18-company-commanders-panzer-elite.md](plans/2026-12-18-company-commanders-panzer-elite.md). What it adds to the
+Plan and run record: 2026-12-18-company-commanders-panzer-elite.md. What it adds to the
 Wehrmacht way:
 
 - **A stock requirement Blitzkrieg drops or turns into its doctrine** (`regates` with null or a company): the Luftlande Pioneers' barbed wire
@@ -231,7 +231,7 @@ scene: `--play company_commanders --race axis_panzer_elite --enemy-race allies`.
 ## Inventory
 
 Per tree, Blitzkrieg's nodes: the command points each costs, the node it needs first, and what Hedgefire has of it. Read
-from `reference/blitzkrieg` (the patch layer first); each node's content is read again when its army is built.
+from `local/reference/blitzkrieg` (the patch layer first); each node's content is read again when its army is built.
 
 ### US
 

@@ -13,16 +13,16 @@
       "entities": 797,
       "source": "be855f5607e3c91850e6d106ef69017f7966c3f75517217a23bb509b199bb49f",
       "files": {
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_boucamps_town.sgb": "f34eba2cff04e9dd786efb6c5230743f0aa7ebb5c0eff4ded85a5dd6e0e55aab",
-        "workspace/Hedgefire/Data/art/scenarios/presets/atmosphere/hedgefire_sw_boucamps_town.aps": "32844e33072fe598a6b713ca3a3db20b1ad3bcaf3ba86613c9ef805075b1c2da",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_boucamps_town_mm.tga": "3bb58ffc0caccf988f1078162b38c17102ff093cd1dfa55f9b7e7b29a4baf657",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_boucamps_town_tml.tga": "566786cab4560c14c1eac91f18a04811e16b3460fcac6ac8dcf637baad3322a6",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_boucamps_town_map_base.tga": "5184196d8532b2a0c5d503d8d398e752ce0badeeaa1d3ef22c8c69c4d5f9fa16",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_boucamps_town_map_slots.tga": "3baa539e3ff31ec0ab0a4077584d8fe7d2043fe14a9bd97f26398ee157cc0057",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_boucamps_town.scar": "2501a172f8d1ea2acb19ff8671a8e976dd3359c628dc66e6096c4110d37af3c1",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_boucamps_town_id.scar": "59059f12cbb497c9ba506219c1b990e5e3caa93ce21977c3d26338c9bca147e6",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_boucamps_town.info": "54a8f641d8ad2986ea6b4d6803bce9a4fb5a43671ff80c2fad78cc034d59792f",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_boucamps_town.options": "9c5d090fac3f45fcb71e0027f2139ec9719d8eac5c19cbdada3fc5ce89367fcc"
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_boucamps_town.sgb": "f34eba2cff04e9dd786efb6c5230743f0aa7ebb5c0eff4ded85a5dd6e0e55aab",
+        "mod/Hedgefire/Data/art/scenarios/presets/atmosphere/hedgefire_sw_boucamps_town.aps": "32844e33072fe598a6b713ca3a3db20b1ad3bcaf3ba86613c9ef805075b1c2da",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_boucamps_town_mm.tga": "3bb58ffc0caccf988f1078162b38c17102ff093cd1dfa55f9b7e7b29a4baf657",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_boucamps_town_tml.tga": "566786cab4560c14c1eac91f18a04811e16b3460fcac6ac8dcf637baad3322a6",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_boucamps_town_map_base.tga": "5184196d8532b2a0c5d503d8d398e752ce0badeeaa1d3ef22c8c69c4d5f9fa16",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_boucamps_town_map_slots.tga": "3baa539e3ff31ec0ab0a4077584d8fe7d2043fe14a9bd97f26398ee157cc0057",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_boucamps_town.scar": "2501a172f8d1ea2acb19ff8671a8e976dd3359c628dc66e6096c4110d37af3c1",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_boucamps_town_id.scar": "59059f12cbb497c9ba506219c1b990e5e3caa93ce21977c3d26338c9bca147e6",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_boucamps_town.info": "54a8f641d8ad2986ea6b4d6803bce9a4fb5a43671ff80c2fad78cc034d59792f",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_boucamps_town.options": "9c5d090fac3f45fcb71e0027f2139ec9719d8eac5c19cbdada3fc5ce89367fcc"
       }
     },
     "urban_battle": {
@@ -34,16 +34,16 @@
       "entities": 2125,
       "source": "1bf288fc6b76312d121499f782420e6ac2b2ffd2d29d66507752232d3ce34e73",
       "files": {
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_urban_battle.sgb": "dd2110ccdc9de13b172ceab9e75f2330b6d297de47f6b89c2fc1050dff24721a",
-        "workspace/Hedgefire/Data/art/scenarios/presets/atmosphere/hedgefire_sw_urban_battle.aps": "c55b8a3468bc195901fb299d46d251a72c3357df9bb810ad5fc2b2dc16a69a1e",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_urban_battle_mm.tga": "995eb9fc3ec775f8af5ee1b804437ecc80bdca5073e66a98b9132144bfad6832",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_urban_battle_tml.tga": "4a8eb3b581aa2b3aaaec91ec9dd41f21af886d15a2c6fc6de4f1ec740deec9c0",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_urban_battle_map_base.tga": "b2b998fd780edfd4a6a4beed3c2ac4d52269f4fab589c65cfd93bee8ce11136a",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_urban_battle_map_slots.tga": "df97083dd1de48d5bf2431e5acf51a17b29dc4a208e01220a82b64319feff131",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_urban_battle.scar": "930eaac740728d42120812ffd1d15f449d77d68470eb63d641c11656c3927da9",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_urban_battle_id.scar": "09ebdb7d86ca746963fb87e83e393dcc65ec1aeea3211c275d496e9c5bdb2a32",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_urban_battle.info": "b4fe1e52f88a4699a639037bc469ea67cfb72f967b890064ff56f7f7eab6cbbf",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_urban_battle.options": "9c5d090fac3f45fcb71e0027f2139ec9719d8eac5c19cbdada3fc5ce89367fcc"
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_urban_battle.sgb": "dd2110ccdc9de13b172ceab9e75f2330b6d297de47f6b89c2fc1050dff24721a",
+        "mod/Hedgefire/Data/art/scenarios/presets/atmosphere/hedgefire_sw_urban_battle.aps": "c55b8a3468bc195901fb299d46d251a72c3357df9bb810ad5fc2b2dc16a69a1e",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_urban_battle_mm.tga": "995eb9fc3ec775f8af5ee1b804437ecc80bdca5073e66a98b9132144bfad6832",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_urban_battle_tml.tga": "4a8eb3b581aa2b3aaaec91ec9dd41f21af886d15a2c6fc6de4f1ec740deec9c0",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_urban_battle_map_base.tga": "b2b998fd780edfd4a6a4beed3c2ac4d52269f4fab589c65cfd93bee8ce11136a",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_urban_battle_map_slots.tga": "df97083dd1de48d5bf2431e5acf51a17b29dc4a208e01220a82b64319feff131",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_urban_battle.scar": "930eaac740728d42120812ffd1d15f449d77d68470eb63d641c11656c3927da9",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_urban_battle_id.scar": "09ebdb7d86ca746963fb87e83e393dcc65ec1aeea3211c275d496e9c5bdb2a32",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_urban_battle.info": "b4fe1e52f88a4699a639037bc469ea67cfb72f967b890064ff56f7f7eab6cbbf",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_urban_battle.options": "9c5d090fac3f45fcb71e0027f2139ec9719d8eac5c19cbdada3fc5ce89367fcc"
       }
     },
     "dawnville": {
@@ -55,16 +55,16 @@
       "entities": 1284,
       "source": "76bc664e4d45c8535aa4adac5bdf306ffdd952070e748350a32a0e0652079347",
       "files": {
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_dawnville.sgb": "032046a35133fffc87e82b61fcc0f90136b844065eb68789cfce4b25be4d50b9",
-        "workspace/Hedgefire/Data/art/scenarios/presets/atmosphere/hedgefire_sw_dawnville.aps": "4d673bd1be895cb7c33b5b8e4126f6c8f8df5c1e24dd32989f4be61fea2be8bf",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_dawnville_mm.tga": "0db645aa131ee2fe12faa6e0e0110199996822019f31ea1c5aeea683fcf5cfc4",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_dawnville_tml.tga": "964a2fcc66f8059e94b3e32e69bbf168eaf247afbc1ca72b67631d7c1cb35667",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_dawnville_map_base.tga": "ad0bc5fe077f37d40dd5537816a13c7c420b25ebfa00f5cbaa805b4e5d58ed2d",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_dawnville_map_slots.tga": "47175b34e2f5ac7c06eab139caf9a72f53da7390c7c8c929cb5086e3e0bc5631",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_dawnville.scar": "6e9e5598524ffa52fb153c5cb64c9818794899dc4ae066026689c7a1b4e5f804",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_dawnville_id.scar": "09ebdb7d86ca746963fb87e83e393dcc65ec1aeea3211c275d496e9c5bdb2a32",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_dawnville.info": "cb52dfe2a3c15976b3bd94a35ec3b8b62de7605b9de68c3d6e8deef5a9497d0f",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_dawnville.options": "9c5d090fac3f45fcb71e0027f2139ec9719d8eac5c19cbdada3fc5ce89367fcc"
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_dawnville.sgb": "032046a35133fffc87e82b61fcc0f90136b844065eb68789cfce4b25be4d50b9",
+        "mod/Hedgefire/Data/art/scenarios/presets/atmosphere/hedgefire_sw_dawnville.aps": "4d673bd1be895cb7c33b5b8e4126f6c8f8df5c1e24dd32989f4be61fea2be8bf",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_dawnville_mm.tga": "0db645aa131ee2fe12faa6e0e0110199996822019f31ea1c5aeea683fcf5cfc4",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_dawnville_tml.tga": "964a2fcc66f8059e94b3e32e69bbf168eaf247afbc1ca72b67631d7c1cb35667",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_dawnville_map_base.tga": "ad0bc5fe077f37d40dd5537816a13c7c420b25ebfa00f5cbaa805b4e5d58ed2d",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_dawnville_map_slots.tga": "47175b34e2f5ac7c06eab139caf9a72f53da7390c7c8c929cb5086e3e0bc5631",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_dawnville.scar": "6e9e5598524ffa52fb153c5cb64c9818794899dc4ae066026689c7a1b4e5f804",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_dawnville_id.scar": "09ebdb7d86ca746963fb87e83e393dcc65ec1aeea3211c275d496e9c5bdb2a32",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_dawnville.info": "cb52dfe2a3c15976b3bd94a35ec3b8b62de7605b9de68c3d6e8deef5a9497d0f",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_dawnville.options": "9c5d090fac3f45fcb71e0027f2139ec9719d8eac5c19cbdada3fc5ce89367fcc"
       }
     },
     "castle_war": {
@@ -76,15 +76,15 @@
       "entities": 5274,
       "source": "aba2f9feed4141bfe7102320c13e8d9a85a6f701fee1d32e1206ee6a058348f1",
       "files": {
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_castle_war.sgb": "44979c390bc12a010513b95677dacad9c410314853a8dde0a7c46eef7ec8ba4a",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_castle_war_mm.tga": "ba49a7827638cb65c058b721bac25f41b36212761b776b989e460673f89f6f6e",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_castle_war_tml.tga": "f4100239e5bcda93f78cce3995c2edcbeb7616cb44a304b6eb5da38f09d49b73",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_castle_war_map_base.tga": "40cab27a2f63314f13913bdeac9ae9de26e6684abf11a319369debef77d99468",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_castle_war_map_slots.tga": "bc8f5e8cd118b005c1262ec24fc544e6c900b1836a5107cf6d0fc7c16b53dc39",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_castle_war.scar": "a50868c9c3f6361bf7fcbf81ef52279a98f267f14c8d220982eb706d25b77407",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_castle_war_id.scar": "09ebdb7d86ca746963fb87e83e393dcc65ec1aeea3211c275d496e9c5bdb2a32",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_castle_war.info": "07b77eb9c9828a71dc8617a41ce0bd5d19972feed73b62351c489837880bafb5",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_castle_war.options": "9c5d090fac3f45fcb71e0027f2139ec9719d8eac5c19cbdada3fc5ce89367fcc"
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_castle_war.sgb": "44979c390bc12a010513b95677dacad9c410314853a8dde0a7c46eef7ec8ba4a",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_castle_war_mm.tga": "ba49a7827638cb65c058b721bac25f41b36212761b776b989e460673f89f6f6e",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_castle_war_tml.tga": "f4100239e5bcda93f78cce3995c2edcbeb7616cb44a304b6eb5da38f09d49b73",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_castle_war_map_base.tga": "40cab27a2f63314f13913bdeac9ae9de26e6684abf11a319369debef77d99468",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_castle_war_map_slots.tga": "bc8f5e8cd118b005c1262ec24fc544e6c900b1836a5107cf6d0fc7c16b53dc39",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_castle_war.scar": "a50868c9c3f6361bf7fcbf81ef52279a98f267f14c8d220982eb706d25b77407",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_castle_war_id.scar": "09ebdb7d86ca746963fb87e83e393dcc65ec1aeea3211c275d496e9c5bdb2a32",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_castle_war.info": "07b77eb9c9828a71dc8617a41ce0bd5d19972feed73b62351c489837880bafb5",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_castle_war.options": "9c5d090fac3f45fcb71e0027f2139ec9719d8eac5c19cbdada3fc5ce89367fcc"
       }
     },
     "central_island": {
@@ -96,16 +96,16 @@
       "entities": 1065,
       "source": "4c33ba8a34978582f386493d5e424e28f4ba635adc69d5e09073489e37e28520",
       "files": {
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_central_island.sgb": "c9ce8435c408af2337bfefdba8feaed95020a42068d3c8a42d0aa54898a5db2b",
-        "workspace/Hedgefire/Data/art/scenarios/presets/atmosphere/hedgefire_sw_central_island.aps": "8223022abafb69f24e7bf7c03d7914def0f3069c71740b0c5672d82da7de0773",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_central_island_mm.tga": "3b11d55edd0885a2e765e75a06a700bd34b2b01da2da4e69a23e8c80695cb5da",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_central_island_tml.tga": "9cc0fa6bf7a019ef833b6e1441df64c8b26a0452e91eb5f5121925e178324590",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_central_island_map_base.tga": "6842d93c12515c4588b8ecd1dba8b71581cdca722ffba1f284a06f85c3c3ebbe",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_central_island_map_slots.tga": "09076e60d928349d520740f22fb0fc6943c1abc7ba51276b592cd4d661731181",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_central_island.scar": "20521f49ee57af2499d3b38ffa207b1d103f64cd35d45fc68cb19d0ce49c91bf",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_central_island_id.scar": "09ebdb7d86ca746963fb87e83e393dcc65ec1aeea3211c275d496e9c5bdb2a32",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_central_island.info": "75c7d98209afc99e0d95e581842ff4bf7a3098e461533881881f381434a05150",
-        "workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_central_island.options": "9c5d090fac3f45fcb71e0027f2139ec9719d8eac5c19cbdada3fc5ce89367fcc"
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_central_island.sgb": "c9ce8435c408af2337bfefdba8feaed95020a42068d3c8a42d0aa54898a5db2b",
+        "mod/Hedgefire/Data/art/scenarios/presets/atmosphere/hedgefire_sw_central_island.aps": "8223022abafb69f24e7bf7c03d7914def0f3069c71740b0c5672d82da7de0773",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_central_island_mm.tga": "3b11d55edd0885a2e765e75a06a700bd34b2b01da2da4e69a23e8c80695cb5da",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_central_island_tml.tga": "9cc0fa6bf7a019ef833b6e1441df64c8b26a0452e91eb5f5121925e178324590",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_central_island_map_base.tga": "6842d93c12515c4588b8ecd1dba8b71581cdca722ffba1f284a06f85c3c3ebbe",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_central_island_map_slots.tga": "09076e60d928349d520740f22fb0fc6943c1abc7ba51276b592cd4d661731181",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_central_island.scar": "20521f49ee57af2499d3b38ffa207b1d103f64cd35d45fc68cb19d0ce49c91bf",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_central_island_id.scar": "09ebdb7d86ca746963fb87e83e393dcc65ec1aeea3211c275d496e9c5bdb2a32",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_central_island.info": "75c7d98209afc99e0d95e581842ff4bf7a3098e461533881881f381434a05150",
+        "mod/Hedgefire/Data/scenarios/mp/ops/stonewall/stonewall_central_island.options": "9c5d090fac3f45fcb71e0027f2139ec9719d8eac5c19cbdada3fc5ce89367fcc"
       }
     }
   },

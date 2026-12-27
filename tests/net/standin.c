@@ -1,5 +1,5 @@
 /* Test only: a small program that uses its socket as the game's transport does, to test Hedgefire's link layer without
-   the game (scripts/test-net-dll.py). One non-blocking UDP socket on port 6112, broadcasts to find others, answers to
+   the game (tests/scripts/test_net_dll.py). One non-blocking UDP socket on port 6112, broadcasts to find others, answers to
    whatever address a datagram came from, a poll every 10 ms. It loads Hedgefire\HedgefireNet.dll as the game's
    executable does, and makes its calls from the addresses the game's transport makes them from (0xE0000 to 0xE4000 of
    the image), which is how the link layer knows them.

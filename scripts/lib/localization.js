@@ -8,8 +8,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 
-const kit = path.resolve(__dirname, '..', '..');
-const UCS_PATH = path.join(kit, 'workspace/Hedgefire/Locale/English/Hedgefire.ucs');
+const places = require('./places');
+const {kit} = places;
+const UCS_PATH = path.join(places.source, 'Hedgefire/Locale/English/Hedgefire.ucs');
 const BOM = Buffer.from([0xff, 0xfe]);
 
 // Feature ID ranges. Add a new feature here before giving it strings.

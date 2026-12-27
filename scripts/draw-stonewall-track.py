@@ -2,9 +2,9 @@
 
 The match case writes the track when it is asked for (tests/runtime/cases/stonewall_match.scar, --part 13t):
 
-  tools/art-venv/Scripts/python.exe scripts/draw-stonewall-track.py RUN OUT.png [--from S] [--to S] [--every S] [--columns N]
+  local/tools/art-venv/Scripts/python.exe scripts/draw-stonewall-track.py RUN OUT.png [--from S] [--to S] [--every S] [--columns N]
 
-RUN is a folder of reports/runtime or a SCAR log. Defenders are drawn in their seat's colour with a letter for their job (green ring: at the post, white: in a house,
+RUN is a folder of local/runs or a SCAR log. Defenders are drawn in their seat's colour with a letter for their job (green ring: at the post, white: in a house,
 yellow: called to an alarm, orange: out on a strike, grey: gone back to be mended, none: on the way); the enemy's squads are red, dark red the vehicles.
 """
 

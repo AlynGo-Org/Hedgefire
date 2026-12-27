@@ -19,7 +19,7 @@
 // - the town's four special buildings: the mod's own houses (hit points and all) with one conversion, no units, and the stock mode's auras;
 // - the levels of the units (scripts/lib/stonewall-levels.js): the copies' ranks, the upgrades a unit's points are spent on, and the gifts past the ranks;
 // - Data/scar/hedgefire_stonewall_data.scar: the tables the script reads (scripts by hand: Data/scar/hedgefire_stonewall*.scar);
-// - Ops/Data/ai/: the three stock AI files that Hedgefire replaces, for the Operations module (workspace/HedgefireOps.module names the folder), in
+// - Ops/Data/ai/: the three stock AI files that Hedgefire replaces, for the Operations module (mod/HedgefireOps.module names the folder), in
 //   which Hedgefire's do not load and leave the stock maps black (docs/stonewall.md, "The Operations module").
 //
 // It runs after every build that writes a squad copied, and before those that list the squads of the mod (crew flight, smart retreat, game options).
@@ -29,7 +29,7 @@ const assert = require('node:assert/strict');
 const lib = require('./lib/rgd-edit');
 const localization = require('./lib/localization');
 const unitVoices = require('./lib/unit-voices');
-const {SgaArchive} = require(path.join(lib.kit, 'tools/rgd-suite/bundled/rgd-tools/dist/sga'));
+const {SgaArchive} = require(path.join(lib.places.tools, 'rgd-suite/bundled/rgd-tools/dist/sga'));
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
@@ -38,7 +38,7 @@ const config = lib.readConfig('stonewall.json');
 const REPORT = path.join(lib.kit, 'reports/stonewall-verification.json');
 const previous = fs.existsSync(REPORT) ? JSON.parse(fs.readFileSync(REPORT, 'utf8')) : null;
 const earlier = new Map((previous?.files ?? []).map(item => [item.file, item.sha256]));
-const MOD = path.join(lib.kit, 'workspace/Hedgefire');
+const MOD = path.join(lib.places.source, 'Hedgefire');
 const FEATURE = 'stonewall';
 const OVERLAY = 0x87A3807A; // the overlay icon of a ui_info, which only the Operations files carry
 
@@ -51,7 +51,7 @@ const NONE = 'requirements\\required_none.lua';
 const numbered = (table, name) => table.entries.filter(entry => new RegExp(`^${name}_\\d+$`).test(entry.name)).sort((a, b) => Number(a.name.replace(/\D/g, '')) - Number(b.name.replace(/\D/g, '')));
 
 // --- Sources ---------------------------------------------------------------------------------------------------
-const archive = name => { const sga = new SgaArchive(path.join(lib.kit, '..', name)); const files = new Map(sga.listFiles().map(file => [file.path.replaceAll('\\', '/').toLowerCase(), file.path])); return relative => { const file = files.get(relative.toLowerCase()); assert(file, `${name}: no ${relative}`); return sga.extractFile(file); }; };
+const archive = name => { const sga = new SgaArchive(path.join(lib.places.game, name)); const files = new Map(sga.listFiles().map(file => [file.path.replaceAll('\\', '/').toLowerCase(), file.path])); return relative => { const file = files.get(relative.toLowerCase()); assert(file, `${name}: no ${relative}`); return sga.extractFile(file); }; };
 const operations = archive('CoH/OPS/Archives/OPSAttribArchive.sga');
 const stockData = archive('WW2/Archives/WW2Data.sga');
 const fromOperations = relative => operations('data/attrib/' + relative);
@@ -70,7 +70,7 @@ for (const [name, value] of Object.entries(lib.readConfig('stonewall-texts.json'
   strings.push(value, null);
 }
 const names = new Map([...localization.readEntries()]);
-for (const file of ['CoH/Engine/Locale/English/RelicCOH.English.ucs', 'WW2/Locale/English/RelicCOH.English.ucs'].map(name => path.join(lib.kit, '..', name))) {
+for (const file of ['CoH/Engine/Locale/English/RelicCOH.English.ucs', 'WW2/Locale/English/RelicCOH.English.ucs'].map(name => path.join(lib.places.game, name))) {
   if (!fs.existsSync(file)) continue;
   for (const line of fs.readFileSync(file).subarray(2).toString('utf16le').split(/\r?\n/)) { const match = /^(\d+)\t(.*)$/.exec(line); if (match && !names.has(Number(match[1]))) names.set(Number(match[1]), match[2]); }
 }
@@ -574,7 +574,7 @@ for (const name of ['default.ai', 'rules_tech_purchase.ai', 'strategy_unit_purch
   assert(fs.existsSync(path.join(MOD, 'Data/ai', name)), `${name} is no longer replaced by the mod`);
   others.set(`Ops/Data/ai/${name}`, stockData(`data/ai/${name}`));
 }
-const operationsModule = fs.readFileSync(path.join(lib.kit, 'workspace/HedgefireOps.module'), 'latin1');
+const operationsModule = fs.readFileSync(path.join(lib.places.source, 'HedgefireOps.module'), 'latin1');
 assert(/\[data:common\]\r?\nfolder = Hedgefire\\Ops\\Data\r?\n/.test(operationsModule), 'HedgefireOps.module does not name Hedgefire\\Ops\\Data');
 
 const failures = [];

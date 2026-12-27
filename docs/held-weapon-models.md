@@ -257,7 +257,7 @@ was not tried.
   and every stock HMG animation writes back byte for byte) and their variables, selectors,
   conditions, transitions, markers, bones, mesh nodes, animation channels and counts; moves a mesh
   between frames and an animation's keys out of a frame; poses a skeleton.
-- Tests: `scripts/test-relic-chunky.py`, `scripts/test-build-held-weapon-models.py`; in game
+- Tests: `tests/scripts/test_relic_chunky.py`, `tests/scripts/test_build_held_weapon_models.py`; in game
   `probe_held_weapons` (every sold weapon on every soldier animator of an army, captures),
   `held_heavy_machine_guns` (the three guns carried, set up, firing at their own targets, carried and
   set up again, each gunner's front and right side in view, the army's stock heavy machine gun team
@@ -268,10 +268,10 @@ was not tried.
 Build order after a change:
 
 ```powershell
-tools\art-venv\Scripts\python.exe scripts\copy-blitzkrieg-art.py   # Blitzkrieg's models, before this build reads them
+local\tools\art-venv\Scripts\python.exe scripts\copy-blitzkrieg-art.py   # Blitzkrieg's models, before this build reads them
 node scripts/build-held-weapons.js --write
 node scripts/build-weapon-production.js --write          # refreshes the item icons it reports
-tools\art-venv\Scripts\python.exe scripts\export-weapon-icons.py
+local\tools\art-venv\Scripts\python.exe scripts\export-weapon-icons.py
 python scripts/build-held-weapon-models.py --write
 python scripts/manage.py deploy
 ```
@@ -295,7 +295,7 @@ python scripts/manage.py deploy
 
 ## Verified (2026-12-02)
 
-Skirmish on `2p_argentan_crossroads` at speed 8; run ids are folders under `reports/runtime/`.
+Skirmish on `2p_argentan_crossroads` at speed 8; run ids are folders under `local/runs/`.
 
 - **Before the fix** (`probe_held_weapons`): `20261202T153950Z` to `20261202T160400Z`, read in
   [What was missing](#what-was-missing-stock-tales-of-valor-2602).

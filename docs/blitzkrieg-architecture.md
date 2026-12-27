@@ -18,8 +18,8 @@ Read-only. Nothing in the installed `Blitzkrieg/` folder was changed.
 - Attribute archives extracted for study (git-ignored), patch over base:
 
   ```powershell
-  .\rgd.cmd extract-sga ..\Blitzkrieg\Archives\BKAttrib.sga reference\blitzkrieg\base
-  .\rgd.cmd extract-sga ..\Blitzkrieg\Archives\BKAttribPatch.sga reference\blitzkrieg\patch
+  .\rgd.cmd extract-sga ..\..\Blitzkrieg\Archives\BKAttrib.sga local\reference\blitzkrieg\base
+  .\rgd.cmd extract-sga ..\..\Blitzkrieg\Archives\BKAttribPatch.sga local\reference\blitzkrieg\patch
   ```
 
 ## Packaging and launch
@@ -299,7 +299,7 @@ measured from 2026-11-09 to 2026-12-06, with US units unless a row names another
 | `RT_Action` is experience, which turns into command points, `RT_Command`, which the commander tree's choices cost: after a two-minute fight the tester held 10 to 20 experience and 1 command point, and the AI had taken three choices | `game_options` controls (runs `20261206T040201Z`, `20261206T040622Z`) |
 | A targeted ability with `can_target_in_fow` false does nothing on a point in the fog. Its `reveal_area` with `fire_and_forget` false ends with the ability, which ends with the caster's next action (a squad shown for under 2 s; with the casters' fire held, 10.3 s); with `true`, as in every stock targeted reveal (26 abilities), it lasts its `duration` | `sniper_spotter` (runs `20261205T232353Z`, `20261205T235002Z`, `20261205T235225Z`) |
 | A held weapon's model shows on its variable, but the soldier's pose and the weapon's bone come from the motion objects of the shared motion tree, which answer named variables: Blitzkrieg's M1919A6 and M1941 on stock soldiers stood unarmed with the gun at their feet. Blitzkrieg lists motion objects of its own for its guns there (`art/models/weapons/light_machineguns`, `rifles`, `submachineguns`: the stock motions with its variables added) ([held-weapon-models.md](held-weapon-models.md)) | `blitzkrieg_weapons` (run `20261206T084812Z`) |
-| A building's squad table may run past `squad_20` (Blitzkrieg's platoon support building lists `squad_21` to `squad_23`); the RGD suite's dictionary names entries to `squad_20` only, so later ones read back as bare hashes until the kit names them (`scripts/lib/rgd-edit.js`) | `reference/blitzkrieg` (2026-12-06) |
+| A building's squad table may run past `squad_20` (Blitzkrieg's platoon support building lists `squad_21` to `squad_23`); the RGD suite's dictionary names entries to `squad_20` only, so later ones read back as bare hashes until the kit names them (`scripts/lib/rgd-edit.js`) | `local/reference/blitzkrieg` (2026-12-06) |
 | A one-man squad holding a Blitzkrieg weapon (M12, M3, Sten, or his Garand) fires at a one-man target 32 m and 6 m away within 2 to 5 s, whether `Cmd_Stop` or `SGroup_SnapFacePosition` came before its placement. Squads move by their own squad AI plans when they meet an enemy, so a range test sets both sides' plans to the stock `empty-plan` (`Squad_SetRetaliationPlan`, `Squad_SetReactionPlan`, as stock `groups.scar` does); `Squad_GetAttackTargets(squad, group)` reads a squad's current targets | `probe_held_weapon_fire`, `blitzkrieg_weapons` |
 | A squad's retaliation plan (`squad_ai_retaliation_file`) also runs when an idle squad only meets an enemy, before either fires. A plan whose cover move takes the squad away from the enemy (`DT_AWAY_FROM_TARGET`, cover within 6 m) carried two idle squads that met near the edge of their range out of each other's reach, and they stopped firing; a plan table with no phase, as the stock `empty-plan` holds, leaves them where they stand, firing | `probe_idle_contact`, `blitzkrieg_weapons` |
 | A towed gun moved by `Squad_SetPosition` takes no attack order: Blitzkrieg's M3 37 mm kept command 0 for 25 s and the stock 57 mm attacked only after 23 s, while the same guns spawned in place (`Util_CreateSquads`) fired within 3 to 4 s | `probe_towed_attack` (run `20261206T143459Z`) |
@@ -331,7 +331,7 @@ measured from 2026-11-09 to 2026-12-06, with US units unless a row names another
 
 | Feature | Mechanism here | Blitzkrieg pattern | Verdict |
 | --- | --- | --- | --- |
-| Range and sight (withdrawn 2026-11-26, `docs/changes.md`) | Weapon and sight values in attribute data | Same kind of data edits; for cannons, extended sight against vehicles (9) | Aligned while it existed |
+| Range and sight (withdrawn 2026-11-26, `CHANGELOG.md`) | Weapon and sight values in attribute data | Same kind of data edits; for cannons, extended sight against vehicles (9) | Aligned while it existed |
 | Sniper population (`docs/sniper-population.md`) | Squad population values | Same | Aligned |
 | Crew population (`docs/crew-population.md`) | Population values of the crewed weapons and their men | Same, with other numbers: in Blitzkrieg the gun counts too | Aligned in form, the numbers are the owner's |
 | Elite mortar (`docs/elite-mortar.md`) | New blueprints, art and strings | 6 | Aligned; the AI uses it since 2026-12-17 (`docs/ai-usage.md`) |
@@ -372,7 +372,7 @@ that gate, not the squad-upgrade gate, explains the visible button.
   always_on ability that squads on the field may already own: give the squads every variant and
   gate each on the player upgrade (pattern 2).
 - Before relying on an engine behaviour, find a precedent in the stock data or in
-  `reference/blitzkrieg/`, and name it in the feature's documentation. The precedent must
+  `local/reference/blitzkrieg/`, and name it in the feature's documentation. The precedent must
   show the same action in the same situation (for example, an effect on the caster's own
   structure from inside it), not only share flags with the new ability.
 - An effect without a target click (an aura, an in-structure repair): an area target action
@@ -421,8 +421,8 @@ that gate, not the squad-upgrade gate, explains the visible button.
 Allowed, provided the mod still runs on a game where Blitzkrieg is not installed
 (user decision, 2026-11-07). For every copied file:
 
-1. Copy it from `reference/blitzkrieg/` (patch layer first, then base) into
-   `workspace/Hedgefire/`. Never mount, read or reference anything under the game's
+1. Copy it from `local/reference/blitzkrieg/` (patch layer first, then base) into
+   `mod/Hedgefire/`. Never mount, read or reference anything under the game's
    `Blitzkrieg\` folder or its archives at run time.
 2. Follow every reference it contains, recursively: abilities, upgrades, squad and
    entity blueprints, weapons, slot items, criticals and other attribute files, plus

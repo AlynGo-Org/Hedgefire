@@ -7,7 +7,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {kit} = require('./rgd-edit');
 
-const GAME = path.resolve(kit, '..');
+const GAME = require('./places').game;
 const MODULE = path.join(GAME, 'Hedgefire.module');
 
 // A path as the game compares them: lower case, forward slashes, no "data:" drive, no doubled slashes.

@@ -58,7 +58,7 @@ public static class GameProcess
     /// </summary>
     public static ProcessStartInfo CreateDevKitPrepareInfo(string gameRoot)
     {
-        var kit = Path.Combine(gameRoot, "_Modding");
+        var kit = DevInstall.KitOf(gameRoot);
         var info = new ProcessStartInfo("python")
         {
             WorkingDirectory = kit,

@@ -10,7 +10,7 @@ labels:
 dependencies:
   - TASK-4
 documentation:
-  - _Modding/docs/rustdesk-play.md
+  - Hedgefire/Source/docs/rustdesk-play.md
 priority: high
 type: chore
 ordinal: 19000

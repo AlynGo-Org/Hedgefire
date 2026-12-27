@@ -9,7 +9,7 @@ const assert = require('node:assert/strict');
 const lib = require('./lib/rgd-edit');
 const voices = require('./lib/unit-voices');
 
-const TARGET = path.join(lib.kit, 'workspace/Hedgefire/Data/game/speechtuning.lua');
+const TARGET = path.join(lib.places.source, 'Hedgefire/Data/game/speechtuning.lua');
 const SQUADS = path.join(lib.source, 'sbps/races');
 // Codes without recordings in either army of the side; each of these squads has another voice beside it, or none in the stock game.
 const MUTE = new Set(['allies mh', 'allies_commonwealth mh', 'axis in', 'axis gs', 'axis_panzer_elite h3', 'axis_panzer_elite ww']);

@@ -2,7 +2,7 @@
   "description": "Camera zoom range. See docs/camera-zoom.md.",
   "source_archive": "Engine/Archives/Engine.sga",
   "source_path": "Data\\camera.lua",
-  "output": "workspace/Hedgefire/Data/camera.lua",
+  "output": "mod/Hedgefire/Data/camera.lua",
   "settings": {
     "DistMax": {"vanilla": 40, "multiplier": 1.5}
   }

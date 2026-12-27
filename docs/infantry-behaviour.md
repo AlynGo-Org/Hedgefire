@@ -11,7 +11,7 @@ Status: **built on 2026-12-05 and verified** for every army with the batch's who
 2026-12-05); the idle plan makes no move since 2026-12-06 (ruling 125); the US Engineers, who at
 times stayed at 15 to 16 m, close every time since 2026-12-24 ([When a plan's move
 runs](#when-a-plans-move-runs)); tested by the owner on 2026-12-07; not released (releases are on
-hold). The plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md), Task 2.
+hold). The plan: plans/2026-12-05-request-batch.md, Task 2.
 
 ## Decisions (owner, 2026-12-05)
 
@@ -98,7 +98,7 @@ as Blitzkrieg does. `scripts/build-infantry-behaviour.js` writes them from each 
   `cw-infantry-idle-plan` no archive holds (an idle Tommy squad under machine-gun fire from beyond its
   range moved 2.6 m and came no closer, run `20261205T184125Z`); a squad that is suppressed still
   dives for cover by its stock reaction plan. The plan file holds no phase, as the stock `empty-plan`
-  holds none (ruling 125 of the [plan's run record](plans/2026-12-05-request-batch.md#run-record)).
+  holds none (ruling 125 of the plan's run record).
   The first version (2026-12-05) took the best cover within 6 m that did not bring the squad closer
   (`DT_AWAY_FROM_TARGET`) and stayed there 100 s. The plan also runs when the squad only meets the
   enemy, so when two idle squads met near the edge of their range each stepped 2 to 4 m back and

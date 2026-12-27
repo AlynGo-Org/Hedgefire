@@ -3,7 +3,7 @@ using System.Text.Json;
 namespace Hedgefire.Launcher.Core.Artwork;
 
 /// <summary>
-/// The branding catalog the kit's exporter writes (workspace/Hedgefire/Branding/catalog.json, read by
+/// The branding catalog the kit's exporter writes (mod/Hedgefire/Branding/catalog.json, read by
 /// scripts/branding.py on the development PC): per surface, the variant assets and the alias paths
 /// the selected variant is copied to.
 /// </summary>

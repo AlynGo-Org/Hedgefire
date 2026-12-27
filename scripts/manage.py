@@ -14,10 +14,8 @@ import shutil
 
 import title_localization
 from zig_build import source_hashes
+from places import BACKUPS, GAME, KIT, SOURCE
 
-KIT = Path(__file__).resolve().parents[1]
-GAME = KIT.parent
-SOURCE = KIT / "workspace"
 NAME = "Hedgefire"
 MODULES = [f"{NAME}{suffix}.module" for suffix in ("", "DLC1", "DLC2", "DLC3", "Ops")]
 # The game's own executable carries Hedgefire's patch (owner, 2026-12-07), built by
@@ -68,7 +66,7 @@ def initialize() -> None:
         baseline.append({"path": path.relative_to(GAME).as_posix(),
                          "size": path.stat().st_size, "sha256": sha256(path)})
         if path.suffix.lower() in {".module", ".ini"}:
-            target = KIT / "backups" / "original-descriptors" / path.name
+            target = BACKUPS / "original-descriptors" / path.name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(path, target)
     save_json(KIT / "reports" / "original-baseline.json", baseline)
@@ -135,7 +133,7 @@ def deploy() -> None:
         raise RuntimeError("Existing mod has no deployment manifest; refusing to overwrite it.")
     retired = retired_files(previous_manifest, {target for _, target in pairs}, allowed)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-    backup = KIT / "backups" / f"before-deploy-{stamp}"
+    backup = BACKUPS / f"before-deploy-{stamp}"
     for target in retired:
         # Deployed earlier, gone from source: move it out of the game into the backup.
         copy = backup / target.relative_to(GAME)
@@ -200,10 +198,10 @@ def retired_files(manifest_path: Path, current: set[Path], allowed: Path) -> lis
     return retired
 
 
-def identity_problems(terms: Path | None = None, digests: dict[Path, str] | None = None) -> list[str]:
+def identity_problems(terms: Path | None = None, digests: dict[Path, str] | None = None, files: tuple | None = None) -> list[str]:
     """Forbidden personal or machine identifiers in tracked files or the deployed mod
     (scripts/check-identity.py; the terms live in the git-ignored .secrets/identity-terms.txt).
-    `digests`: the hashes the caller already has, by path."""
+    `digests`: the hashes the caller already has, by path; `files`: a test's own, tracked and deployed, each with their folder."""
     import importlib.util
     import sys
     spec = importlib.util.spec_from_file_location('check_identity', Path(__file__).with_name('check-identity.py'))
@@ -214,13 +212,12 @@ def identity_problems(terms: Path | None = None, digests: dict[Path, str] | None
         patterns = identity.patterns(identity.load_terms(terms or identity.TERMS))
     except (OSError, ValueError) as error:
         return [f"Identity check not possible: {error}"]
-    tracked = identity.tracked_files(KIT)
-    root, deployed = identity.deployed_files()
+    (kit, tracked), (root, deployed) = files or ((KIT, identity.tracked_files(KIT)), identity.deployed_files())
     known = digests or {}
     known = known | hashes(path for path in [*tracked, *deployed] if path not in known)
     # The project's own terms only: a test's terms say nothing about what is clean.
     cleared = identity.Cleared(identity.CLEARED, patterns) if terms is None else None
-    findings = identity.scan_files(KIT, tracked, patterns, cleared, known)
+    findings = identity.scan_files(kit, tracked, patterns, cleared, known)
     findings += identity.scan_files(root, deployed, patterns, cleared, known)
     if cleared:
         cleared.save()
@@ -374,7 +371,7 @@ def check() -> None:
 
 def snapshot() -> None:
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-    target = KIT / "backups" / f"workspace-{stamp}"
+    target = BACKUPS / f"workspace-{stamp}"
     shutil.copytree(SOURCE, target)
     print(f"Source snapshot created: {target}")
 

@@ -16,8 +16,8 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+from places import KIT, installed_files
 
-KIT = Path(__file__).resolve().parents[1]
 TERMS = KIT / '.secrets' / 'identity-terms.txt'
 CLEARED = KIT / '.secrets' / 'identity-cleared.json'  # beside the terms, whose hash it holds: never tracked
 
@@ -118,8 +118,7 @@ def tracked_files(repo: Path) -> list[Path]:
 def deployed_files() -> tuple[Path, list[Path]]:
     from manage import GAME, MODULES, NAME
     files = [GAME / name for name in MODULES if (GAME / name).is_file()]
-    if (GAME / NAME).is_dir():
-        files += [path for path in (GAME / NAME).rglob('*') if path.is_file()]
+    files += installed_files(GAME / NAME)
     return GAME, files
 
 

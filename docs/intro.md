@@ -42,7 +42,7 @@ of 2026-11-22, which was never released and which the owner disliked.
 
 ## How the game plays it
 
-- `workspace/Hedgefire.module` lists `Hedgefire\Movies` as the first movie folder, before the
+- `mod/Hedgefire.module` lists `Hedgefire\Movies` as the first movie folder, before the
   stock `WW2\Movies` and `Engine\Movies`; a descriptor there wins over the stock one of the same
   name (proved in game, below). `manage.py check` fails if a `Movies` folder exists and is not the
   first movie folder.
@@ -53,7 +53,7 @@ of 2026-11-22, which was never released and which the owner disliked.
 - The engine does not play a movie's own sound track (the owner heard a silent intro on
   2026-11-14). Like the stock intros, the sound comes from the game's sound banks:
   `Hedgefire/Data/sound/intromovies/alyngame.bsc` is the stock `relic.bsc` definition (from
-  `Engine\Archives\Engine.sga`; `build-intro.py` extracts it into the git-ignored `reference/`
+  `Engine\Archives\Engine.sga`; `build-intro.py` extracts it into the git-ignored `local/reference/`
   when missing) with its one length-prefixed name changed to `IntroMovies\alyngame`; it plays
   `Hedgefire/Data/sound/wav/intromovies/alyngame.smf`, which is an `fssm` header (version 1, value
   2) followed by an MP3 stream, as the stock files are. The owner heard it in game on 2026-11-14.
@@ -64,11 +64,11 @@ of 2026-11-22, which was never released and which the owner disliked.
 
 ```powershell
 # Rebuild the AlynGame lockup after an edit to the studio emblem or lettering.
-.\tools\art-venv\Scripts\python.exe .\scripts\build-intro.py mark
+.\local\tools\art-venv\Scripts\python.exe .\scripts\build-intro.py mark
 # Rebuild the shared two-line title and the game's title textures.
-.\tools\art-venv\Scripts\python.exe .\scripts\export-branding.py
+.\local\tools\art-venv\Scripts\python.exe .\scripts\export-branding.py
 # Build the game files and an optional review MP4 with sound.
-.\tools\art-venv\Scripts\python.exe .\scripts\build-intro.py build --preview reports/runtime/alyngame-hedgerows-preview.mp4
+.\local\tools\art-venv\Scripts\python.exe .\scripts\build-intro.py build --preview local/runs/alyngame-hedgerows-preview.mp4
 python .\scripts\manage.py deploy
 ```
 
@@ -80,7 +80,7 @@ renders (above), with a keyframe forced on every cut. Run the tests from `script
 
 The game decodes movies with its own DivX 5 decoder (`DivxDecoder.dll`) while it loads, and drops
 frames under that load. Each finding below comes from an in-game probe
-(`run-runtime-test.py --frontend-screens ... --movies`, run ids under `reports/runtime/`):
+(`run-runtime-test.py --frontend-screens ... --movies`, run ids under `local/runs/`):
 
 | Encoding | Result | Run |
 | --- | --- | --- |

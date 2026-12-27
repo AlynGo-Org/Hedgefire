@@ -38,8 +38,8 @@ A dependency a stock archive holds is used from there and not copied. The files 
 Data folder at their own paths; none of them has a stock file's path (refused). Without Blitzkrieg
 installed, the files an earlier run copied are kept while they match the hashes it recorded.
 
-    tools\\art-venv\\Scripts\\python.exe scripts\\copy-blitzkrieg-art.py            copy and verify
-    tools\\art-venv\\Scripts\\python.exe scripts\\copy-blitzkrieg-art.py --check    verify only
+    local\\tools\\art-venv\\Scripts\\python.exe scripts\\copy-blitzkrieg-art.py            copy and verify
+    local\\tools\\art-venv\\Scripts\\python.exe scripts\\copy-blitzkrieg-art.py --check    verify only
 """
 from __future__ import annotations
 
@@ -54,11 +54,10 @@ import struct
 import sys
 
 import relic_chunky
+from places import GAME, KIT, SOURCE
 
-KIT = Path(__file__).resolve().parents[1]
-GAME = KIT.parent
 CONFIG = KIT / 'config/blitzkrieg-copies.json'
-DATA = KIT / 'workspace/Hedgefire/Data'
+DATA = SOURCE / 'Hedgefire/Data'
 REPORT = KIT / 'reports/blitzkrieg-art.json'
 Archive = runpy.run_path(str(KIT / 'scripts/build-held-weapon-models.py'))['Archive']
 # Every stock archive a dependency may come from: the ones the module mounts, and the sound archives the

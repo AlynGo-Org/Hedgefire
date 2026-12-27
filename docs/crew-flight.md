@@ -8,7 +8,7 @@ Request 1 of the owner's batch of 2026-12-05 ([roadmap](roadmap.md#batch-of-2026
 
 Status: **built on 2026-12-05 and verified** for every army with the batch's whole set of cases on 2026-12-07 ([roadmap.md](roadmap.md#verified-together)) (designed and
 approved by the owner on 2026-12-05); the owner's manual test is pending; not released (releases
-are on hold). The plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md),
+are on hold). The plan: plans/2026-12-05-request-batch.md,
 Task 3.
 
 ## Decisions (owner, 2026-12-05)
@@ -24,7 +24,7 @@ Task 3.
 
 ## The stock behaviour
 
-Read in `reference/vanilla` and measured in game (`probe_batch_feasibility`):
+Read in `local/reference/vanilla` and measured in game (`probe_batch_feasibility`):
 
 - A team weapon entity's `team_weapon_ext.role_list` marks roles `required`. With two required roles
   (gunner and loader) the weapon is abandoned when one man is left, and its

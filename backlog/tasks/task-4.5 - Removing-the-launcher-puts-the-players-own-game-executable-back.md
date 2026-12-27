@@ -11,7 +11,7 @@ labels:
   - launcher
 dependencies: []
 documentation:
-  - _Modding/docs/release.md
+  - Hedgefire/Source/docs/release.md
 parent_task_id: TASK-4
 priority: high
 type: enhancement
@@ -39,5 +39,5 @@ The next release replaces `RelicCOH.exe` in the game folder for the first time a
 
 A test package has data folders of its own now (Core/LauncherPaths.cs), so that the end-to-end test keeps its hands off the player's settings. It installs, removes and looks at the executable: it runs with TASK-4.6, for it needs a committed tree and the new package.
 
-**Proved, 2026-12-27:** the end-to-end test `releases/e2e-20261227T023638Z` (24 checks, all passed) installs a test release, syncs it into a game folder, removes the launcher and compares: `RelicCOH.exe` is the stock file byte for byte and no `.original` is left. The player's own settings and data folders were not touched.
+**Proved, 2026-12-27:** the end-to-end test `local/releases/e2e-20261227T023638Z` (24 checks, all passed) installs a test release, syncs it into a game folder, removes the launcher and compares: `RelicCOH.exe` is the stock file byte for byte and no `.original` is left. The player's own settings and data folders were not touched.
 <!-- SECTION:NOTES:END -->

@@ -1,8 +1,8 @@
 'use strict';
 // Blitzkrieg's weapons for Hedgefire (docs/blitzkrieg-weapons.md): the inventory of every distinct
 // Blitzkrieg hand-held and team weapon, with the army that has it, its shop page and the stock weapon
-// of its class that sets its scale. Reads reference/blitzkrieg (the patch layer over the base) against
-// the stock data (reference/vanilla) and writes config/blitzkrieg-weapons.json, which the copying build
+// of its class that sets its scale. Reads local/reference/blitzkrieg (the patch layer over the base) against
+// the stock data (local/reference/vanilla) and writes config/blitzkrieg-weapons.json, which the copying build
 // (scripts/build-blitzkrieg-weapons.js) reads.
 //
 //   node scripts/inventory-blitzkrieg-weapons.js           write config/blitzkrieg-weapons.json
@@ -26,7 +26,7 @@ const lib = require('./lib/rgd-edit');
 
 const check = process.argv.includes('--check');
 const OUTPUT = path.join(lib.kit, 'config/blitzkrieg-weapons.json');
-const BK_LAYERS = ['patch', 'base'].map(layer => path.join(lib.kit, 'reference/blitzkrieg', layer, 'Data/attrib'));
+const BK_LAYERS = ['patch', 'base'].map(layer => path.join(lib.places.reference, 'blitzkrieg', layer, 'Data/attrib'));
 const VARIANT = /(_single|_starting|_stellung|_fhq|_nest|_gunnest|_bunker|_emplacement|_mobile|_securement|_folded|_dummy|_commandos?|_fsj|_82nd|_gebirgs|_build|_callin|_brandtrupp|_no_slotsize|_no_icon|_ts)$/;
 const VEHICLE_MOUNT = /turret|vehicle|halftrack|_mount|sidecar|carrier|dingo|cckw|tripod|stuka|calliope|_m21|scott|stuart/i;
 const LINE_RIFLE = /garand|kar_?98|lee_enfield|carbine/i;
@@ -370,7 +370,7 @@ verify(!handHeld.some(entry => /grenades|mine|barrage|panzerfaust/.test(entry.id
 
 const result = {
   version: 1,
-  note: 'Written by scripts/inventory-blitzkrieg-weapons.js from reference/blitzkrieg (5.3.6, the patch layer over the base) against the stock data; docs/blitzkrieg-weapons.md. Edit the script, not this file.',
+  note: 'Written by scripts/inventory-blitzkrieg-weapons.js from local/reference/blitzkrieg (5.3.6, the patch layer over the base) against the stock data; docs/blitzkrieg-weapons.md. Edit the script, not this file.',
   hand_held: handHeld, team, pages,
   excluded: excluded.sort((a, b) => byCode(a.item, b.item) || byCode(a.reason, b.reason)),
 };

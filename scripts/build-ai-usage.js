@@ -36,7 +36,7 @@ const {orders} = config;
 const failures = [];
 const file = name => `abilities/${name}.rgd`;
 const lua = relative => relative.replace(/\.rgd$/, '.lua');
-const dataPath = relative => path.join(lib.kit, 'workspace/Hedgefire', relative);
+const dataPath = relative => path.join(lib.places.source, 'Hedgefire', relative);
 const inSource = relative => fs.existsSync(path.join(lib.source, relative));
 
 // --- The tactics of the stock files ------------------------------------------------------------------------

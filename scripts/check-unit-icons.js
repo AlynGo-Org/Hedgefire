@@ -11,7 +11,7 @@ const {config} = require('./lib/unit-icons');
 const {filesUnder: filesIn, stockFiles} = require('./lib/game-files');
 
 const ARMIES = ['allies', 'allies_commonwealth', 'axis', 'axis_panzer_elite'];
-const TEXTURES = path.resolve(__dirname, '../workspace/Hedgefire/Data/art/ui/ingame');
+const TEXTURES = path.join(require('./lib/places').source, 'Hedgefire/Data/art/ui/ingame');
 // The campaign's blueprints, which no skirmish army makes, and the weapon shops' stand-ins, whose
 // buttons show weapons.
 const CAMPAIGN = /(^|_)sp(_|$)/, STAND_IN = /hedgefire_weapons/;

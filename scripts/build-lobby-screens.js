@@ -16,11 +16,12 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
-const lua = require('../tools/ui-validation/node_modules/luaparse');
+const lua = require(require('./lib/places').tools + '/ui-validation/node_modules/luaparse');
 
-const kit = path.resolve(__dirname, '..');
-const ORIGINAL = path.join(kit, 'reference/ui-originals/RelicOnline/Data/art/ui/screens/onlinegamesetup.screen');
-const TARGET = path.join(kit, 'workspace/Hedgefire/Data/art/ui/screens/onlinegamesetup.screen');
+const places = require('./lib/places');
+const {kit} = places;
+const ORIGINAL = path.join(places.reference, 'ui-originals/RelicOnline/Data/art/ui/screens/onlinegamesetup.screen');
+const TARGET = path.join(places.source, 'Hedgefire/Data/art/ui/screens/onlinegamesetup.screen');
 // Where each row's dropdown opens (its arrow), in fractions of the window's client area, for the
 // runtime runner's lobby check (scripts/run-runtime-test.py --lobby).
 const REPORT = path.join(kit, 'reports/lobby-screens.json');

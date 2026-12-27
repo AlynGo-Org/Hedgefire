@@ -338,7 +338,7 @@ marker: their own panels then show Repair, and switching it on there orders the 
 
 ## Commands
 
-From `_Modding`:
+From `Hedgefire/Source`:
 
 ```powershell
 python .\scripts\manage.py snapshot

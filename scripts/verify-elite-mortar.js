@@ -9,15 +9,16 @@ const localization = require('./lib/localization');
 const weaponProduction = require('./lib/weapon-production');
 const blitzkriegVehicles = require('./lib/blitzkrieg-vehicles');
 const {config: unitIcons} = require('./lib/unit-icons');
-const kit = path.resolve(__dirname, '..');
-const game = path.dirname(kit);
-const suite = path.join(kit, 'tools/rgd-suite');
+const places = require('./lib/places');
+const {kit} = places;
+const {game} = places;
+const suite = path.join(places.tools, 'rgd-suite');
 const dist = path.join(suite, 'bundled/rgd-tools/dist');
 const {createAndLoadDictionaries} = require(path.join(dist, 'dictionary'));
 const {parseRgd} = require(path.join(dist, 'reader'));
 const dict = createAndLoadDictionaries([path.join(suite, 'dictionaries/RGD_DIC.TXT')]);
-const source = path.join(kit, 'workspace/Hedgefire/DataAttrib/attrib');
-const vanilla = path.join(kit, 'reference/vanilla/Data/attrib');
+const source = path.join(places.source, 'Hedgefire/DataAttrib/attrib');
+const vanilla = path.join(places.reference, 'vanilla/Data/attrib');
 const manifest = JSON.parse(fs.readFileSync(path.join(kit, 'reports/elite-mortar-build.json'), 'utf8'));
 const config = manifest.config;
 const files = manifest.files;
@@ -142,7 +143,7 @@ check('The icon basename resolves its build, portrait and symbol resources and u
   // The textures themselves are checked by scripts/export-unit-icons.py --check (docs/unit-icons.md).
   assert(basename in unitIcons.drawn, 'The icon must be one that Hedgefire draws');
   for (const file of [`units/${basename}`, `portraits/${basename}_portrait`, `symbols/${basename}_symbol`]) {
-    assert(fs.existsSync(path.join(kit, 'workspace/Hedgefire/Data/art/ui/ingame', `${file}.rgt`)), `${file}.rgt must be exported`);
+    assert(fs.existsSync(path.join(places.source, 'Hedgefire/Data/art/ui/ingame', `${file}.rgt`)), `${file}.rgt must be exported`);
   }
 });
 check('Automatic fire, HE barrage and smoke resolve to custom weapons with matching triple range', () => {
@@ -209,7 +210,7 @@ check('All new blueprint references resolve; inherited reference warnings remain
 let localizationCount = 0;
 check('Custom English strings resolve and their IDs do not collide with installed base-game English files', () => {
   // The UCS file is shared between features; verify this feature's own ID range.
-  const bytes = fs.readFileSync(path.join(kit, 'workspace/Hedgefire', manifest.localization.file));
+  const bytes = fs.readFileSync(path.join(places.source, 'Hedgefire', manifest.localization.file));
   assert.equal(bytes.readUInt16LE(0), 0xfeff);
   const strings = new Map(bytes.toString('utf16le').replace(/^\ufeff/, '').trim().split(/\r?\n/).map(line => {
     const index = line.indexOf('\t');

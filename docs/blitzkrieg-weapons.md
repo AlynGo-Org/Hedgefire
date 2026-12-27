@@ -6,7 +6,7 @@ which makes the crewed team. Every shop then has four pages by kind. Request 3 o
 ([roadmap](roadmap.md#batch-of-2026-12-05)). The shops and their pages:
 [weapon-production.md](weapon-production.md).
 
-Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). The inventory is final (2026-12-06, below), the shops' four pages are built and verified (2026-12-06, [weapon-production.md](weapon-production.md#1-pages)), and the hand-held weapons are built and verified (2026-12-06, [below](#verified-the-hand-held-weapons-2026-12-06)), and so are the team weapons (2026-12-06, [below](#verified-the-team-weapons-2026-12-06)); all of it verified with the batch's whole set of cases on 2026-12-07 ([roadmap.md](roadmap.md#verified-together)), and the owner's manual test is pending. Not released (releases are on hold). The plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
+Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). The inventory is final (2026-12-06, below), the shops' four pages are built and verified (2026-12-06, [weapon-production.md](weapon-production.md#1-pages)), and the hand-held weapons are built and verified (2026-12-06, [below](#verified-the-hand-held-weapons-2026-12-06)), and so are the team weapons (2026-12-06, [below](#verified-the-team-weapons-2026-12-06)); all of it verified with the batch's whole set of cases on 2026-12-07 ([roadmap.md](roadmap.md#verified-together)), and the owner's manual test is pending. Not released (releases are on hold). The plan: plans/2026-12-05-request-batch.md.
 
 ## Decisions (owner, 2026-12-05)
 
@@ -32,7 +32,7 @@ Answers to the design review (owner, 2026-12-05):
 - **Statistics on the stock scale:** each weapon takes the range of the stock weapon of its class
   (a Blitzkrieg MG34 the MG42's 40 m, not 60 m), and keeps Blitzkrieg's differences in damage and
   accuracy relative to that weapon. The owner withdrew Hedgefire's own range increases on 2026-11-26
-  ([changes.md](changes.md)).
+  ([changes.md](../CHANGELOG.md)).
 
 ## Decisions (owner, 2026-12-07, after playing the manual scene with the US)
 
@@ -90,7 +90,7 @@ Blitzkrieg's own half-track models.
 
 ## What Blitzkrieg has
 
-Read in `reference/blitzkrieg` (5.3.6, base and patch layers) against the stock data: 464 weapon
+Read in `local/reference/blitzkrieg` (5.3.6, base and patch layers) against the stock data: 464 weapon
 files, 210 slot items and 69 team weapon entities that the stock game lacks.
 `scripts/inventory-blitzkrieg-weapons.js` narrows them to the list below and writes it, with every
 item's weapon, squads, makers, folded variants and the reasons each other file stays out, to
@@ -162,7 +162,7 @@ inherits):
 
 ### Copies
 
-Every weapon is copied by `scripts/build-blitzkrieg-weapons.js` from `reference/blitzkrieg` (patch
+Every weapon is copied by `scripts/build-blitzkrieg-weapons.js` from `local/reference/blitzkrieg` (patch
 layer first) following the checklist in
 [blitzkrieg-architecture.md](blitzkrieg-architecture.md#copying-from-blitzkrieg): its slot item,
 weapon, upgrade or squad and entity blueprints, criticals, models, animations, textures, icons, sounds
@@ -660,7 +660,7 @@ failing). `blitzkrieg_effects` hears and sees the bursting shells land from the 
 
 ### Verified: the team weapons (2026-12-06)
 
-On `2p_argentan_crossroads`; run ids are folders under `reports/runtime/`; rulings are the plan's
+On `2p_argentan_crossroads`; run ids are folders under `local/runs/`; rulings are the plan's
 Run record.
 
 - **Data**: `build-blitzkrieg-weapons.js --check` (19 teams, 192 files), `check-blitzkrieg-references.js`

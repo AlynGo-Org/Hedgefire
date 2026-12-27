@@ -7,10 +7,10 @@ usually name the file the game was loading when it crashed. See docs/runtime-tes
 
 Needs the `minidump` package, kept out of the system Python in a git-ignored environment:
 
-    python -m venv tools\\diag-venv
-    tools\\diag-venv\\Scripts\\python -m pip install minidump==0.0.24
-    tools\\diag-venv\\Scripts\\python scripts\\read-crash-dumps.py            (all dumps, oldest first)
-    tools\\diag-venv\\Scripts\\python scripts\\read-crash-dumps.py --since 2026-11-09T20:00
+    python -m venv local\\tools\\diag-venv
+    local\\tools\\diag-venv\\Scripts\\python -m pip install minidump==0.0.24
+    local\\tools\\diag-venv\\Scripts\\python scripts\\read-crash-dumps.py            (all dumps, oldest first)
+    local\\tools\\diag-venv\\Scripts\\python scripts\\read-crash-dumps.py --since 2026-11-09T20:00
 """
 from __future__ import annotations
 

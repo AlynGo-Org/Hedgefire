@@ -1,7 +1,7 @@
 {
   "ok": true,
   "design": "docs/blitzkrieg-architecture.md (Copying from Blitzkrieg, rule 12)",
-  "module": "workspace/Hedgefire/Data/ai/hedgefire_blitzkrieg_ai.ai",
+  "module": "mod/Hedgefire/Data/ai/hedgefire_blitzkrieg_ai.ai",
   "module_sha256": "20b39c83569cdfc1a1258a6f4dbd2c119f95fd2a6b249d4fb58a20d4f2693fbe",
   "copied": [
     {

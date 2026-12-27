@@ -81,14 +81,14 @@ public sealed class LauncherFlowTests : IDisposable
         await flow.PlayAsync();
 
         var prepared = Assert.Single(_fixture.Processes.RanHidden);
-        Assert.Equal([Path.Combine(_fixture.Game, "_Modding", "scripts", "launch-mod.py"), "--prepare-only"], prepared.ArgumentList);
+        Assert.Equal([Path.Combine(_fixture.Game, "Hedgefire", "Source", "scripts", "launch-mod.py"), "--prepare-only"], prepared.ArgumentList);
         Assert.True(prepared.CreateNoWindow);
         var started = Assert.Single(_fixture.Processes.Started);
         Assert.Equal(Path.Combine(_fixture.Game, "RelicCOH.exe"), started.FileName);
         Assert.Equal(["-mod", "Hedgefire", "-dev"], started.ArgumentList);
         Assert.Equal(["prepare", "start", "close"], _fixture.Events);
         Assert.Equal(GameStatus.Running, flow.State.Game);
-        Assert.False(Directory.Exists(_fixture.ModRoot));
+        Assert.Equal(["Source"], Directory.EnumerateFileSystemEntries(_fixture.ModRoot).Select(Path.GetFileName));
     }
 
     [Fact]

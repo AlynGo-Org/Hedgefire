@@ -1,6 +1,6 @@
 """The Stonewall maps (docs/stonewall.md; settings: config/stonewall-maps.json): ordinary maps turned into towns to hold.
 
-  python scripts/build-stonewall-maps.py --write [MAP...]   write the maps into workspace/Hedgefire/Data/scenarios/mp/ops/stonewall/
+  python scripts/build-stonewall-maps.py --write [MAP...]   write the maps into mod/Hedgefire/Data/scenarios/mp/ops/stonewall/
   python scripts/build-stonewall-maps.py --check            verify them against the report and the settings
 
 A map keeps its ground, roads and houses. Changed: its strategic points become invisible control structures, which the players hold from the
@@ -18,7 +18,7 @@ The stock Boucamps map itself leaves the lobby's list: the engine mounts the Ope
 module's archive holds (run 20261226T030202Z), and the lobby's settings do not reach the stock mode. Its .info is laid over with the kind of a campaign map
 and its .options without the kind of operation, by which the lobby picks the first map of a new game.
 
-The maps and pictures are large and other people's work: not tracked by Git. Their sources: downloads/stonewall-maps/source/<id>/ (not tracked,
+The maps and pictures are large and other people's work: not tracked by Git. Their sources: local/downloads/stonewall-maps/source/<id>/ (not tracked,
 hashes in the report), Boucamps from the game's own archive.
 """
 from __future__ import annotations
@@ -33,6 +33,7 @@ import struct
 import subprocess
 import sys
 from pathlib import Path
+from places import DOWNLOADS, GAME, KIT, SOURCE
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
@@ -41,14 +42,13 @@ import relic_chunky as rc
 from rgt_icons import archive_file as stored
 from sga import Sga
 
-KIT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((KIT / 'config/stonewall-maps.json').read_text(encoding='utf-8'))
-OUT = KIT / 'workspace/Hedgefire/Data/scenarios/mp/ops/stonewall'
-WEATHER = KIT / 'workspace/Hedgefire/Data/art/scenarios/presets/atmosphere'
-SOURCES = KIT / 'downloads/stonewall-maps/source'
+OUT = SOURCE / 'Hedgefire/Data/scenarios/mp/ops/stonewall'
+WEATHER = SOURCE / 'Hedgefire/Data/art/scenarios/presets/atmosphere'
+SOURCES = DOWNLOADS / 'stonewall-maps/source'
 REPORT = KIT / 'reports/stonewall-maps-verification.json'
-STRINGS = KIT / 'workspace/Hedgefire/Locale/English/Hedgefire.ucs'
-ART = KIT.parent / 'WW2/Archives/WW2Art.sga'
+STRINGS = SOURCE / 'Hedgefire/Locale/English/Hedgefire.ucs'
+ART = GAME / 'WW2/Archives/WW2Art.sga'
 HOUSES = 'ebps\\environment\\art_ambient\\buildings\\normandy_urban\\buildings\\'
 BUILDINGS = {name: f'{HOUSES}{spec["house"]}\\hedgefire_sw_{name}' for name, spec in
              json.loads((KIT / 'config/stonewall-texts.json').read_text(encoding='utf-8'))['buildings'].items()}
@@ -186,7 +186,7 @@ class Map:
 def source(name: str, spec: dict) -> tuple[bytes, dict[str, bytes]]:
     place = spec['source']
     if 'archive' in place:
-        archive = KIT.parent / place['archive']
+        archive = GAME / place['archive']
         read = lambda ending: archive_file(archive, place['path'] + ending)
         return read('.sgb'), {ending: read(ending) for ending in ('_mm.tga', '_tml.tga', '_map_base.tga', '_map_slots.tga')}
     folder = SOURCES / place['folder']
@@ -406,7 +406,7 @@ def settings(name: str, spec: dict) -> dict[str, str]:
 }}
 
 '''
-    stock = archive_file(KIT.parent / 'CoH/OPS/Archives/OPSData.sga', 'scenarios/mp/ops/stonewall/stonewall_boucamps.options').decode('latin-1')
+    stock = archive_file(GAME / 'CoH/OPS/Archives/OPSData.sga', 'scenarios/mp/ops/stonewall/stonewall_boucamps.options').decode('latin-1')
     options = re.sub(r'disallow_ai_partners\s*=\s*true', 'disallow_ai_partners = false', stock)
     if options == stock:
         raise SystemExit('the stock .options no longer forbid computer partners')
@@ -473,14 +473,14 @@ def build(name: str) -> tuple[dict[Path, bytes], dict]:
 
 
 def hidden_stock_map() -> dict[Path, bytes]:
-    stock = archive_file(KIT.parent / 'CoH/OPS/Archives/OPSData.sga', 'scenarios/mp/ops/stonewall/stonewall_boucamps.info').decode('latin-1')
+    stock = archive_file(GAME / 'CoH/OPS/Archives/OPSData.sga', 'scenarios/mp/ops/stonewall/stonewall_boucamps.info').decode('latin-1')
     hidden, count = re.subn(r'scenariotype(\s*)=(\s*)2', r'scenariotype\1=\g<2>1', stock)
     if count != 1:
         raise SystemExit('the stock Boucamps .info has no scenario type to change')
     # Without its kind of operation it is no Stonewall map at all. As long as it was one, a new game of the lobby began with it, although the list showed
     # Hedgefire's: whoever started without touching the list got the stock mode, and nobody else could join ("Incompatible map", LAN match
     # 20261226T052914Z).
-    stock = archive_file(KIT.parent / 'CoH/OPS/Archives/OPSData.sga', 'scenarios/mp/ops/stonewall/stonewall_boucamps.options').decode('latin-1')
+    stock = archive_file(GAME / 'CoH/OPS/Archives/OPSData.sga', 'scenarios/mp/ops/stonewall/stonewall_boucamps.options').decode('latin-1')
     options, count = re.subn(r'operation_map_type\s*=\s*stonewall\s*', '', stock)
     if count != 1:
         raise SystemExit('the stock Boucamps .options names no kind of operation')

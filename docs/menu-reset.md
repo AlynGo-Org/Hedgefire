@@ -61,7 +61,7 @@ button that closes the page is pressed: Back for the weapon pages, the submenu's
   13 (`20261216T120255Z`), Panzer Elite 13 (`20261216T120513Z`), no failure; the captures show the main page. (The
   British run `20261216T120042Z` failed by the case's own fault: `Misc_SelectSquad` adds to a selection, so the
   truck had never been left.)
-- `scripts/test-build-engine-dll.py`: the function is registered, builds the click's command and sends it through
+- `tests/scripts/test_build_engine_dll.py`: the function is registered, builds the click's command and sends it through
   the sender's slot; `node scripts/build-menu-reset.js --check`.
 
 - Between two copies of the game (2026-12-27, `run-runtime-test.py --lan plain --options`, `20261226T230507Z`): each person opens a page of his

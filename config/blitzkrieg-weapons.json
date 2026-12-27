@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Written by scripts/inventory-blitzkrieg-weapons.js from reference/blitzkrieg (5.3.6, the patch layer over the base) against the stock data; docs/blitzkrieg-weapons.md. Edit the script, not this file.",
+  "note": "Written by scripts/inventory-blitzkrieg-weapons.js from local/reference/blitzkrieg (5.3.6, the patch layer over the base) against the stock data; docs/blitzkrieg-weapons.md. Edit the script, not this file.",
   "hand_held": [
     {
       "id": "allies_m9bazooka_m6a3c",

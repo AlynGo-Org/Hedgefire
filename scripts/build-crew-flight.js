@@ -37,7 +37,7 @@ const luaPath = relative => relative.replace(/\.rgd$/, '.lua');
 const walk = folder => fs.existsSync(folder) ? fs.readdirSync(folder, {withFileTypes: true}).flatMap(entry =>
   entry.isDirectory() ? walk(path.join(folder, entry.name)) : entry.name.endsWith('.rgd') ? [path.join(folder, entry.name)] : []) : [];
 const relativeTo = (root, file) => path.relative(root, file).replaceAll('\\', '/');
-const dataPath = relative => path.join(lib.kit, 'workspace/Hedgefire', relative);
+const dataPath = relative => path.join(lib.places.source, 'Hedgefire', relative);
 const reportPath = path.join(lib.kit, 'reports/crew-flight-verification.json');
 const previousReport = fs.existsSync(reportPath) ? JSON.parse(fs.readFileSync(reportPath, 'utf8')) : null;
 const previousFiles = new Map((previousReport?.files ?? []).map(item => [item.file, item.sha256]));

@@ -581,7 +581,7 @@ assert(structurePlan.houses.length > 0, 'No convertible house found');
 {
   const stock = lib.readVanilla(structurePlan.houses[0]);
   assert(lib.rebuild(stock, structuredClone(lib.parse(stock).gameData)).equals(stock),
-    'The RGD writer does not reproduce a stock house: apply patches/rgd-suite-preserve-table-int.patch to tools/rgd-suite');
+    'The RGD writer does not reproduce a stock house: apply patches/rgd-suite-preserve-table-int.patch to local/tools/rgd-suite');
 }
 // A panel house gets the HQ health settings with its hit points scaled; a house that already uses
 // hit points in vanilla (two campaign towers) only becomes repairable, keeping its durability.
@@ -648,7 +648,7 @@ const scarTemplate = fs.readFileSync(path.join(lib.kit, scarSpec.template), 'lat
 assert.equal(scarTemplate.split(DATA_MARK).length, 2, `${scarSpec.template}: one ${DATA_MARK.trim()} line`);
 assert(!scarTemplate.includes('\r'), `${scarSpec.template}: LF line endings`);
 const scarModule = scarTemplate.replace(DATA_MARK, scarData);
-const {SgaArchive} = require(path.join(lib.kit, 'tools/rgd-suite/bundled/rgd-tools/dist/sga'));
+const {SgaArchive} = require(path.join(lib.places.tools, 'rgd-suite/bundled/rgd-tools/dist/sga'));
 // The mod's scarutil.scar has one source (scripts/lib/scarutil.js, config/scarutil.json): the stock
 // file plus every Hedgefire module's import, this one's among them.
 const moduleImport = `import("${path.basename(scarSpec.module)}")`;
@@ -656,7 +656,7 @@ assert(scarutilLib.imports(moduleImport), `config/scarutil.json lacks ${moduleIm
 const stockScarutil = scarutilLib.stock();
 const scarutil = scarutilLib.build();
 const dataFiles = [{relative: scarSpec.module, text: scarModule}, {relative: scarutilLib.path, text: scarutil}];
-const dataPath = relative => path.join(lib.kit, 'workspace/Hedgefire', relative);
+const dataPath = relative => path.join(lib.places.source, 'Hedgefire', relative);
 
 // --- Write or verify -----------------------------------------------------------------
 const markFiles = Object.keys(config.crew.mark).map(buildMark);
@@ -836,7 +836,7 @@ assert(!inHoldPositions.has(toggleSpec.ui_group_position), `The toggle position 
 // A toggle's button shows ui_info.icon_name while on and ui_alternate_icon while off (measured
 // with probe_toggle_icon). Both icons must exist in the stock archive.
 const iconKey = name => `${toggleSpec.icon_folder}\\${name}.rgt`.replaceAll('/', '\\').toLowerCase();
-const archiveIcons = new Set(new SgaArchive(path.resolve(lib.kit, '..', toggleSpec.icon_archive)).listFiles()
+const archiveIcons = new Set(new SgaArchive(path.resolve(lib.places.game, toggleSpec.icon_archive)).listFiles()
   .map(entry => (typeof entry === 'string' ? entry : entry.path ?? entry.name).replaceAll('/', '\\').toLowerCase()));
 const subsetsOf = items => items.reduce((all, item) => [...all, ...all.map(set => [...set, item])], [[]]);
 const toggleChecks = [[toggleSpec.file, toggle, STRING.toggleHelp, false], [houseSpec.file, houseToggle, STRING.houseToggleHelp, true]].map(([file, bag, help, kicker]) => {

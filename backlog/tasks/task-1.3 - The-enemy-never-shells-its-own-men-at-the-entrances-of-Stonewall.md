@@ -35,7 +35,7 @@ One suspect to look at first: the player's own reward, the battery that shells t
 <!-- DOD:BEGIN -->
 - [x] #1 Its own case was seen failing before the change and passing after it, in the game where the game can show it (docs/runtime-testing.md)
 - [x] #2 Looked at in the running game, or in the picture it makes, and not only in the code
-- [x] #3 The matching page under _Modding/docs and the line in docs/changes.md are part of the same commit
+- [x] #3 The matching page under Hedgefire/Source/docs and the line in CHANGELOG.md are part of the same commit
 - [x] #4 Computer players use it too, where it is something a player can use (docs/ai-usage.md)
 <!-- DOD:END -->
 

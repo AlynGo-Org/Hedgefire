@@ -3,7 +3,7 @@
 The image server writes the calling machine's name into a PNG text chunk and into the JSON sidecar
 next to the image; the video server writes it into its sidecar. An image is copied with every text
 chunk removed (pixels untouched, nothing re-encoded); a video is remuxed without metadata (streams
-copied, nothing re-encoded; needs tools/ffmpeg). Either way the new sidecar keeps only what
+copied, nothing re-encoded; needs local/tools/ffmpeg). Either way the new sidecar keeps only what
 reproduces the file: prompt(s), model, seed, size and options.
 
     python scripts/import-art.py SOURCE.png DESTINATION.png
@@ -17,9 +17,9 @@ from pathlib import Path
 import struct
 import subprocess
 import sys
+from places import TOOLS
 
-KIT = Path(__file__).resolve().parents[1]
-FFMPEG = KIT / 'tools' / 'ffmpeg' / 'ffmpeg.exe'
+FFMPEG = TOOLS / 'ffmpeg' / 'ffmpeg.exe'
 SIGNATURE = b'\x89PNG\r\n\x1a\n'
 # Ancillary chunks that carry free text or machine data.
 DROPPED = {b'tEXt', b'zTXt', b'iTXt', b'tIME', b'eXIf'}

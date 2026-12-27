@@ -1,7 +1,7 @@
 """Compiles the kit's C: Hedgefire's link layer (scripts/build-net-dll.py) and the small programs its tests need
-(scripts/test-net-dll.py, scripts/lan_match.py).
+(tests/scripts/test_net_dll.py, scripts/lan_match.py).
 
-The compiler is Zig 0.17.1 in tools/zig (reports/zig-provenance.json), which brings its own headers and libraries for
+The compiler is Zig 0.17.1 in local/tools/zig (reports/zig-provenance.json), which brings its own headers and libraries for
 32-bit Windows: nothing has to be installed, and the same sources give the same bytes in every folder.
 """
 from __future__ import annotations
@@ -12,9 +12,9 @@ import shutil
 import subprocess
 import tempfile
 from pathlib import Path
+from places import TOOLS
 
-KIT = Path(__file__).resolve().parents[1]
-ZIG = KIT / 'tools' / 'zig' / 'zig.exe'
+ZIG = TOOLS / 'zig' / 'zig.exe'
 VERSION = '0.17.1'
 # The game is a 32-bit program. -s leaves out the debug database, whose path would differ from folder to folder.
 FLAGS = ['-target', 'x86-windows-gnu', '-std=c17', '-O2', '-s', '-Wall', '-Wextra', '-Werror']

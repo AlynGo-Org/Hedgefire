@@ -11,7 +11,7 @@ labels:
   - maps
 dependencies: []
 documentation:
-  - _Modding/docs/stonewall.md
+  - Hedgefire/Source/docs/stonewall.md
 parent_task_id: TASK-4
 priority: medium
 type: chore

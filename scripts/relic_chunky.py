@@ -2,7 +2,7 @@
 the parts of them that held weapon models change (docs/held-weapon-models.md).
 
 The format, as measured on the stock files (2026-12-02; every stock weapon model reads and writes back
-byte for byte, scripts/test-relic-chunky.py):
+byte for byte, tests/scripts/test_relic_chunky.py):
 
 - A file header: "Relic Chunky\\r\\n\\x1a\\0", then version 3, platform 1, the header's own size (36),
   the size of a chunk header (28) and the value 1; kept as it is.
@@ -377,7 +377,7 @@ def write_markers(markers: list[Marker]) -> bytes:
 
 # --- Frames: bones, mesh nodes and moving a mesh (held models) ----------------------------------------
 #
-# Measured on Blitzkrieg's M1919A4 and M2HB models (2026-12-02, scripts/test-relic-chunky.py): a transform
+# Measured on Blitzkrieg's M1919A4 and M2HB models (2026-12-02, tests/scripts/test_relic_chunky.py): a transform
 # is a 3x3 rotation, stored row by row, and a position, applied to row vectors (p' = p R + t); a bone's
 # world transform is its own followed by its parent's. A mesh kept as its own FOLDMESH stores its vertices
 # in model space, and its DATANODE names the bone it moves with and that bone's world transform in the
@@ -477,7 +477,7 @@ def append_bones(chunky: Chunky, bones: list[Bone]) -> None:
 
 # --- Animations (.rga DATACHRC) ------------------------------------------------------------------------
 #
-# Measured on the stock heavy_machine_guns.rga (2026-12-03, scripts/test-relic-chunky.py): an animation file
+# Measured on the stock heavy_machine_guns.rga (2026-12-03, tests/scripts/test_relic_chunky.py): an animation file
 # is a FOLDMODL whose DATAINFO counts its animations (32 bits at byte 20: the engine reads that many and
 # logs "Missing Chunk Type! (ANIM)" when the file holds fewer); each FOLDANIM holds a FOLDCMPS with a
 # DATAINFO (the duration, then two boxes) and a DATACHRC. A DATACHRC holds the channel count and the size of

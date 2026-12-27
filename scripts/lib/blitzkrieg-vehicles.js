@@ -57,7 +57,7 @@ const garrisonOccupants = require('./garrison-occupants');
 const tankCommander = require('./tank-commander');
 const companyCommanders = require('./company-commanders');
 const forwardHqs = require('./forward-hqs');
-const {hash} = require(path.join(lib.kit, 'tools/rgd-suite/bundled/rgd-tools/dist/hash'));
+const {hash} = require(path.join(lib.places.tools, 'rgd-suite/bundled/rgd-tools/dist/hash'));
 
 const config = lib.readConfig('blitzkrieg-vehicles.json');
 const MARK = config.submenu_mark;

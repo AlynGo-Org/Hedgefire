@@ -18,7 +18,7 @@ import re
 import subprocess
 import tempfile
 
-from branding import GAME
+from places import GAME
 from sga import Sga
 
 PACKER = GAME / 'Archive.exe'

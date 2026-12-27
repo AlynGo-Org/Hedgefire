@@ -12,8 +12,8 @@ Two changes to how squads get their losses replaced, for all four armies:
    `WW2Mod.dll`, which stays untouched.
 
 Status: **approved by the user on 2026-12-01; built and verified in Skirmish on 2026-12-01** by
-[`plans/2026-12-01-base-reinforcement.md`](plans/2026-12-01-base-reinforcement.md) (results:
-[Verified](#verified-2026-12-01)). Not released ([`changes.md`](changes.md)); LAN and the campaign are
+`plans/2026-12-01-base-reinforcement.md` (results:
+[Verified](#verified-2026-12-01)). Not released ([`changes.md`](../CHANGELOG.md)); LAN and the campaign are
 checked by hand.
 
 ## Decisions (user, 2026-11-30)
@@ -400,7 +400,7 @@ Wehrmacht).
   the HQ rule, campaign scripts); a stock script that reinforced a held squad and expected nothing
   now gets the soldiers inside.
 - The build's Python tools (`pefile`, and `keystone-engine` to assemble the routine) live in a
-  git-ignored environment under `tools/`, pinned, like `tools/diag-venv`. Frida was used only to
+  git-ignored environment under `local/tools/`, pinned, like `local/tools/diag-venv`. Frida was used only to
   find why the first seating attempt failed; the build does not need it.
 
 ## Reference: the experiment that passed (2026-11-30)

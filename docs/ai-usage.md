@@ -4,7 +4,7 @@ Asked by the owner on 2026-12-17: "all these abilities, vehicles and new groups 
 normal player. All the abilities." It covers what is there today and every group that still comes
 ([blitzkrieg-remaining.md](blitzkrieg-remaining.md)): a group is finished when the AI uses it too.
 
-Status: **built and verified in game on 2026-12-17** for what Hedgefire has today ([plan](plans/2026-12-17-ai-usage.md)).
+Status: **built and verified in game on 2026-12-17** for what Hedgefire has today.
 
 ## How an AI player decides (read in the stock scripts, `WW2Data.sga`, 2026-12-17)
 
@@ -44,7 +44,7 @@ player. Of the orders the four armies' squads have in Hedgefire, 265 are on for 
 **How many defences come.** An AI asks for one of its list every 13 seconds, and few are put up: its builders capture and fight first, and with four of them
 standing nothing more came in thirteen minutes, though a full purse asked for one each time (trace of 2026-12-23, the Wehrmacht). In the watched games an AI
 put up one to seven in 25 minutes, in the stock game's list and Hedgefire's alike. So `ai_defences` takes each thing down once it is finished: then the AI put up every
-one of its list by its own choice, at a place of its own ([plan](plans/2026-12-23-defences-and-research.md#run-record), item 16).
+one of its list by its own choice, at a place of its own (plan, item 16).
 
 ## The orders that were off
 

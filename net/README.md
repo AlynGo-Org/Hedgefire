@@ -13,13 +13,13 @@ does and why: [`docs/rustdesk-play.md`](../docs/rustdesk-play.md).
 
 Each file knows only the ones above it, but for `log.c`, which knows none.
 
-From `_Modding`:
+From `Hedgefire/Source`:
 
 ```powershell
 python .\scripts\build-net-dll.py --write            # build it into the mod source
 cd scripts; python -m unittest test-net-dll          # every rule, through real sockets, without the game (about 25 s)
 ```
 
-The compiler is Zig 0.17.1 in `tools/zig/` ([`scripts/zig_build.py`](../scripts/zig_build.py)); a warning is an error. The library
+The compiler is Zig 0.17.1 in `local/tools/zig/` ([`scripts/zig_build.py`](../scripts/zig_build.py)); a warning is an error. The library
 has no switch for tests: [`tests/net/`](../tests/net/) holds the programs that stand around it instead, and the harness's
 `--lan` mode plays a match with it ([`docs/runtime-testing.md`](../docs/runtime-testing.md)).

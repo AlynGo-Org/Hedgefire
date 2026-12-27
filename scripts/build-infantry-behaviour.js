@@ -1,6 +1,6 @@
 'use strict';
 // Infantry behaviour in combat (docs/infantry-behaviour.md; settings: config/infantry-behaviour.json):
-// Hedgefire's copies of stock squad AI plans (workspace/Hedgefire/Data/squadai/), and the squads the
+// Hedgefire's copies of stock squad AI plans (mod/Hedgefire/Data/squadai/), and the squads the
 // squad layer (scripts/lib/infantry-behaviour.js) changes that no other build writes.
 //
 //   node scripts/build-infantry-behaviour.js --write   write them and reports/infantry-behaviour-verification.json
@@ -24,7 +24,7 @@ const reportPath = path.join(lib.kit, 'reports/infantry-behaviour-verification.j
 const previousReport = fs.existsSync(reportPath) ? JSON.parse(fs.readFileSync(reportPath, 'utf8')) : null;
 const previousFiles = new Map((previousReport?.files ?? []).map(item => [item.file, item.sha256]));
 const previousData = new Map((previousReport?.data_files ?? []).map(item => [item.file, item.sha256]));
-const dataPath = relative => path.join(lib.kit, 'workspace/Hedgefire', relative);
+const dataPath = relative => path.join(lib.places.source, 'Hedgefire', relative);
 const failures = [];
 const verify = (ok, message) => { if (!ok) failures.push(message); };
 

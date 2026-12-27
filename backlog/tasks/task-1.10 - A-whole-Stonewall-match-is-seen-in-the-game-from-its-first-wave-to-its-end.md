@@ -12,7 +12,7 @@ labels:
 dependencies:
   - TASK-1.4
 documentation:
-  - _Modding/docs/stonewall.md
+  - Hedgefire/Source/docs/stonewall.md
 parent_task_id: TASK-1
 priority: medium
 type: chore
@@ -29,7 +29,7 @@ On 2026-12-26 no match was watched in the game from the first wave to the last i
 <!-- AC:BEGIN -->
 - [x] #1 A match of 16 waves runs in the game from its preparation to the relief column and the end, without a hand in between
 - [x] #2 No part of the scripts fails in it, and the pace stays playable to the last wave
-- [x] #3 How the defenders stood wave by wave is written into _Modding/docs/stonewall.md
+- [x] #3 How the defenders stood wave by wave is written into Hedgefire/Source/docs/stonewall.md
 <!-- AC:END -->
 
 ## Implementation Notes

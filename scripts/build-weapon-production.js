@@ -556,7 +556,7 @@ const aiImport = `import( '${path.basename(config.ai.module)}' )`;
 assert(aiScripts.imports(aiImport), `config/ai-scripts.json lacks ${aiImport}`);
 const dataFiles = [{relative: config.scar.module, text: scarTemplate.replace(DATA_MARK, scarData)}, {relative: scarutil.path, text: scarutil.build()},
   {relative: config.ai.module, text: aiTemplate.replace(DATA_MARK, aiData)}, ...aiScripts.build()];
-const dataPath = relative => path.join(lib.kit, 'workspace/Hedgefire', relative);
+const dataPath = relative => path.join(lib.places.source, 'Hedgefire', relative);
 
 // --- Write or verify ---------------------------------------------------------------------------------
 const files = [...markFiles, ...buttonFiles, ...groundFiles, ...standinFiles, ...shopFiles];
@@ -636,11 +636,11 @@ for (const {relative, text} of dataFiles) {
 const iconFile = (root, icon) => path.join(lib.kit, root, `${icon.replaceAll('\\', '/')}.rgt`);
 for (const shop of config.shops) for (const page of PAGES) {
   const icon = enterIcon(shop.list, page);
-  verify(fs.existsSync(iconFile('workspace/Hedgefire/Data/art/ui/ingame', icon)), `${icon}: run scripts/export-weapon-icons.py`);
+  verify(fs.existsSync(iconFile('mod/Hedgefire/Data/art/ui/ingame', icon)), `${icon}: run scripts/export-weapon-icons.py`);
 }
 // The stock back icon (icons.back_icon) is checked against WW2Art.sga by scripts/export-weapon-icons.py.
 for (const weapon of items.filter(w => w.master)) {
-  verify(fs.existsSync(path.join(lib.kit, 'workspace/Hedgefire/Data/art/ui/ingame', `${weapon.icon.replaceAll('\\', '/')}.rgt`)), `${weapon.icon}: run scripts/export-weapon-icons.py`);
+  verify(fs.existsSync(path.join(lib.places.source, 'Hedgefire/Data/art/ui/ingame', `${weapon.icon.replaceAll('\\', '/')}.rgt`)), `${weapon.icon}: run scripts/export-weapon-icons.py`);
 }
 
 if (write && !failures.length) {

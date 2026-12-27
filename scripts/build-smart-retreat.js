@@ -62,7 +62,7 @@ const blueprints = folder => [...new Set([
   ...walk(path.join(lib.vanilla, folder)).map(file => relativeTo(lib.vanilla, file)),
   ...walk(path.join(lib.source, folder)).map(file => relativeTo(lib.source, file)),
 ])].sort();
-const dataPath = relative => path.join(lib.kit, 'workspace/Hedgefire', relative);
+const dataPath = relative => path.join(lib.places.source, 'Hedgefire', relative);
 const reportPath = path.join(lib.kit, 'reports/smart-retreat-verification.json');
 const previousReport = fs.existsSync(reportPath) ? JSON.parse(fs.readFileSync(reportPath, 'utf8')) : null;
 const failures = [];

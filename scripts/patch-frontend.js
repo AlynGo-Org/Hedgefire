@@ -3,10 +3,11 @@
 const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
-const lua = require('../tools/ui-validation/node_modules/luaparse');
-const kit = path.resolve(__dirname, '..');
-const originalPath = path.join(kit, 'reference/ui-originals/Engine/art/ui/screens/fe_mm_01.screen');
-const targetPath = path.join(kit, 'workspace/Hedgefire/Data/art/ui/screens/fe_mm_01.screen');
+const lua = require(require('./lib/places').tools + '/ui-validation/node_modules/luaparse');
+const places = require('./lib/places');
+const {kit} = places;
+const originalPath = path.join(places.reference, 'ui-originals/Engine/art/ui/screens/fe_mm_01.screen');
+const targetPath = path.join(places.source, 'Hedgefire/Data/art/ui/screens/fe_mm_01.screen');
 const options = { luaVersion: '5.1', encodingMode: 'pseudo-latin1', ranges: true, comments: false };
 const portraits = ['art_Brits', 'art_USA', 'art_German', 'art_DLC2_usa', 'art_DLC3_german', 'art_character_TOV'];
 const field = (table, key) => table.fields.find(x => x.key?.name === key)?.value;

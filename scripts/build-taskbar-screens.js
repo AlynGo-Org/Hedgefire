@@ -8,11 +8,12 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
-const lua = require('../tools/ui-validation/node_modules/luaparse');
+const lua = require(require('./lib/places').tools + '/ui-validation/node_modules/luaparse');
 
-const kit = path.resolve(__dirname, '..');
-const {SgaArchive} = require(path.join(kit, 'tools/rgd-suite/bundled/rgd-tools/dist/sga'));
-const TARGET = path.join(kit, 'workspace/Hedgefire/Data/art/ui/screens');
+const places = require('./lib/places');
+const {kit} = places;
+const {SgaArchive} = require(path.join(places.tools, 'rgd-suite/bundled/rgd-tools/dist/sga'));
+const TARGET = path.join(places.source, 'Hedgefire/Data/art/ui/screens');
 const PARSE = {luaVersion: '5.1', encodingMode: 'pseudo-latin1', ranges: true, comments: false};
 const MODEL = 'upgrade_button_01';
 const AFTER = 'GROUP_upgrades'; // the group the new one follows, so that it is drawn over the panel
@@ -79,7 +80,7 @@ function build(source, {size, places}) {
 
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
-const archive = new SgaArchive(path.join(kit, '../WW2/Archives/WW2Art.sga'));
+const archive = new SgaArchive(path.join(places.game, 'WW2/Archives/WW2Art.sga'));
 const files = new Map(archive.listFiles().map(file => [file.path.replaceAll('\\', '/').toLowerCase(), file.path]));
 const failures = [];
 for (const [name, settings] of Object.entries(SCREENS)) {

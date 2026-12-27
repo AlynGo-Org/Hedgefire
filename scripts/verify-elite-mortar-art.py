@@ -5,9 +5,8 @@ import posixpath
 import re
 
 from sga import Sga
+from places import GAME, KIT
 
-KIT = Path(__file__).resolve().parents[1]
-GAME = KIT.parent
 archives = ['WW2/Archives/WW2Art.sga', 'WW2/Archives/WW2ArtHigh.sga']
 index = {}
 for relative in archives:

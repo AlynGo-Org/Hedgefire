@@ -51,7 +51,7 @@ const APPLY_MODIFIERS = 'action\\ability_action\\apply_modifiers_action.lua';
 const REVEAL = 'action\\ability_action\\reveal_area.lua';
 const firstId = localization.firstId('sniper-spotter');
 assert.equal(config.strings.length, 9, 'Nine strings: the spotter, the upgrade, Spot, the near-point requirement\'s line');
-const dataPath = relative => path.join(lib.kit, 'workspace/Hedgefire', relative);
+const dataPath = relative => path.join(lib.places.source, 'Hedgefire', relative);
 const reportPath = path.join(lib.kit, 'reports/sniper-spotter-verification.json');
 const previousReport = fs.existsSync(reportPath) ? JSON.parse(fs.readFileSync(reportPath, 'utf8')) : null;
 const previousFiles = new Map((previousReport?.files ?? []).map(item => [item.file, item.sha256]));

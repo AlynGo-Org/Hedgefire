@@ -11,7 +11,7 @@ newest release in the feed. Then: the launcher's tests, a self-contained win-x64
 licences of its packages (licences.py), the payload (exactly what manage.py deploy installs, minus
 config/release.json's exclusions, looked through by the identity check and packed into archives by
 archives.py) with its manifest, launcher-config.json and the notes, an identity check over the
-published folder, and vpk pack into the feed folder. Without --feed-dir the feed folder is releases/feed, first filled by
+published folder, and vpk pack into the feed folder. Without --feed-dir the feed folder is local/releases/feed, first filled by
 vpk download github (the previous release, from which vpk makes the delta). Only --publish uploads
 (vpk upload github); the token comes from gh auth token and is handed to vpk in VPK_TOKEN, never on
 a command line, in a file or in a log. Steps and checks: docs/release.md.
@@ -33,11 +33,10 @@ from typing import Callable
 
 import archives
 import licences
+from places import KIT, RELEASES, SOURCE
 
-KIT = Path(__file__).resolve().parents[1]
 CONFIG = KIT / 'config' / 'release.json'
-WORKSPACE = KIT / 'workspace'
-RELEASES = KIT / 'releases'
+WORKSPACE = SOURCE
 LAUNCHER = KIT / 'launcher'
 MANIFEST = 'payload-manifest.json'
 
@@ -232,8 +231,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('version')
     parser.add_argument('--notes', type=Path)
     parser.add_argument('--payload-only', action='store_true',
-                        help='make releases/VERSION/publish/payload of the source as it stands and nothing else, to run it in the game (scripts/release_game.py)')
-    parser.add_argument('--feed-dir', type=Path, help='a local feed folder instead of releases/feed and the download (end-to-end test)')
+                        help='make local/releases/VERSION/publish/payload of the source as it stands and nothing else, to run it in the game (scripts/release_game.py)')
+    parser.add_argument('--feed-dir', type=Path, help='a local feed folder instead of local/releases/feed and the download (end-to-end test)')
     parser.add_argument('--feed-url', help="the feed the packed launcher reads instead of config/release.json's feed")
     parser.add_argument('--package-id', help="instead of config/release.json's package id (end-to-end test)")
     parser.add_argument('--publish', action='store_true', help='upload to the releases repository (needs the owner\'s go-ahead)')

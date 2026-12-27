@@ -11,7 +11,7 @@ Status: **designed and approved by the owner on 2026-12-05**, **built on 2026-12
 2026-12-07 ([Verification](#verification)); the owner's manual test of 2026-12-07 led to
 [Revision 2](#revision-2-approved-2026-12-07), **approved on 2026-12-07 and built on 2026-12-09**
 ([As built (Revision 2)](#as-built-revision-2); plan:
-[plans/2026-12-09-sniper-spotter-revision-2.md](plans/2026-12-09-sniper-spotter-revision-2.md)). The
+plans/2026-12-09-sniper-spotter-revision-2.md). The
 sections from [Design](#design) to [Verification](#verification) describe the first build; Revision 2
 replaces its button, cost and arrival and keeps the rest.
 

@@ -1,7 +1,7 @@
 """Export the pictures of the Stonewall headquarters and of the units' levels from their Codex masters (docs/stonewall.md).
 
 Settings: config/stonewall-icons.json; the menus, the pages and the steps of the upgrades: config/stonewall.json. The masters stand in
-design/hedgefire/stonewall/ (512 x 512, their prompts in masters.json). Written to workspace/Hedgefire/Data/art/ui/ingame/stonewall/, in
+design/hedgefire/stonewall/ (512 x 512, their prompts in masters.json). Written to mod/Hedgefire/Data/art/ui/ingame/stonewall/, in
 the stock form of a 64 x 64 icon (scripts/rgt_icons.py):
 
 - menu_<side>_<menu>        the plate that opens a menu of units, as drawn;
@@ -15,8 +15,8 @@ the stock form of a 64 x 64 icon (scripts/rgt_icons.py):
                             wide in a match, and the stock form's blocks smeared them;
 - ../mini_icons/<name>      the small pictures over a unit that is mended or helped, files of the game's Operations archive as they are.
 
-    tools\\art-venv\\Scripts\\python.exe scripts\\export-stonewall-icons.py            export and verify
-    tools\\art-venv\\Scripts\\python.exe scripts\\export-stonewall-icons.py --check    verify only
+    local\\tools\\art-venv\\Scripts\\python.exe scripts\\export-stonewall-icons.py            export and verify
+    local\\tools\\art-venv\\Scripts\\python.exe scripts\\export-stonewall-icons.py --check    verify only
 """
 from __future__ import annotations
 
@@ -29,13 +29,13 @@ import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from level_signs import sign
-from rgt_icons import GAME, STOCK, archive_file, badge_layer, encode, encode_plain, fitted, from_master, reader, stock_texture
+from rgt_icons import STOCK, archive_file, badge_layer, encode, encode_plain, fitted, from_master, reader, stock_texture
+from places import GAME, KIT, SOURCE
 
-KIT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((KIT / 'config/stonewall-icons.json').read_text(encoding='utf-8'))
 MODE = json.loads((KIT / 'config/stonewall.json').read_text(encoding='utf-8'))
 LEVELS = json.loads((KIT / 'config/stonewall-levels.json').read_text(encoding='utf-8'))
-TARGET = KIT / 'workspace/Hedgefire/Data/art/ui/ingame' / CONFIG['folder']
+TARGET = SOURCE / 'Hedgefire/Data/art/ui/ingame' / CONFIG['folder']
 SIZE, SCALE = 64, 16
 
 

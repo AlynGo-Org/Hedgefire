@@ -9,7 +9,7 @@
 
 Needs Pillow, so run it with the art environment:
 
-    tools\\art-venv\\Scripts\\python.exe scripts\\export-launcher-assets.py
+    local\\tools\\art-venv\\Scripts\\python.exe scripts\\export-launcher-assets.py
 """
 from __future__ import annotations
 
@@ -17,8 +17,8 @@ import json
 from pathlib import Path
 
 from PIL import Image
+from places import KIT
 
-KIT = Path(__file__).resolve().parents[1]
 DESIGN = KIT / 'design' / 'hedgefire'
 ASSETS = KIT / 'launcher' / 'src' / 'Hedgefire.Launcher' / 'Assets'
 WINDOW = (1100, 620)

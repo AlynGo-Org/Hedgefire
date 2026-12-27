@@ -12,8 +12,8 @@ const config = JSON.parse(fs.readFileSync(path.join(lib.kit, 'config/scarutil.js
 
 // The stock scarutil.scar, from the game's data archive.
 function stock() {
-  const {SgaArchive} = require(path.join(lib.kit, 'tools/rgd-suite/bundled/rgd-tools/dist/sga'));
-  return new SgaArchive(path.resolve(lib.kit, '..', config.stock_archive)).extractFile(config.stock_path).toString('latin1');
+  const {SgaArchive} = require(path.join(lib.places.tools, 'rgd-suite/bundled/rgd-tools/dist/sga'));
+  return new SgaArchive(path.resolve(lib.places.game, config.stock_archive)).extractFile(config.stock_path).toString('latin1');
 }
 
 // The mod's scarutil.scar.

@@ -1,9 +1,9 @@
 """A game folder of its own for a release: the stock game and the release's payload, nothing else (docs/runtime-testing.md, "The packed form").
 
     python scripts/release.py 1.1.0 --payload-only                        the payload of the source as it stands, or that of a release made before
-    python scripts/release_game.py releases/1.1.0/publish/payload         makes releases/1.1.0/game
-    python scripts/run-runtime-test.py --boots 20 --game releases/1.1.0/game
-    python scripts/release_game.py releases/1.1.0/publish/payload --language German    the same as a game installed in German (releases/1.1.0/game-german)
+    python scripts/release_game.py local/releases/1.1.0/publish/payload         makes local/releases/1.1.0/game
+    python scripts/run-runtime-test.py --boots 20 --game local/releases/1.1.0/game
+    python scripts/release_game.py local/releases/1.1.0/publish/payload --language German    the same as a game installed in German (local/releases/1.1.0/game-german)
 
 The player's game folder and the mod deployed in it are not touched. The large files are hard links, which cost no room and whose removal harms nothing. No other mod is in
 there, so what runs is what a player gets who has the game alone. The payload's files come in as the launcher's sync leaves them, and with them what the launcher
@@ -19,7 +19,7 @@ import shutil
 import sys
 
 import branding
-from branding import GAME, MOD
+from places import GAME, MOD
 import title_localization
 
 EXECUTABLE, ORIGINAL = 'RelicCOH.exe', 'RelicCOH.exe.original'
@@ -98,8 +98,8 @@ def install(folder: Path, payload: Path) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('payload', type=Path, help='releases/<version>/publish/payload')
-    parser.add_argument('folder', type=Path, nargs='?', help='default: releases/<version>/game, with another language game-<language>')
+    parser.add_argument('payload', type=Path, help='local/releases/<version>/publish/payload')
+    parser.add_argument('folder', type=Path, nargs='?', help='default: local/releases/<version>/game, with another language game-<language>')
     parser.add_argument('--language', default='English', help="the installed game's language, as the module file writes it (default: %(default)s)")
     args = parser.parse_args(argv)
     payload = args.payload.resolve()

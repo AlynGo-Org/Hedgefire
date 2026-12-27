@@ -20,7 +20,7 @@ public sealed class CreditsTests
     [Fact]
     public void TheModsFile_NamesThoseWhoseWorkIsInIt()
     {
-        var sections = Credits.Parse(File.ReadAllText(Path.Combine(TestGame.Root, "_Modding", "workspace", "Hedgefire", "Credits.txt")));
+        var sections = Credits.Parse(File.ReadAllText(Path.Combine(TestKit.Root, "mod", "Hedgefire", "Credits.txt")));
 
         Assert.All(sections, section => Assert.NotEmpty(section.Lines));
         var all = string.Join('\n', sections.SelectMany(section => section.Lines));

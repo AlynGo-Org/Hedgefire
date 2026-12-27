@@ -18,7 +18,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const lib = require('./rgd-edit');
-const {hash} = require(path.join(lib.kit, 'tools/rgd-suite/bundled/rgd-tools/dist/hash'));
+const {hash} = require(path.join(lib.places.tools, 'rgd-suite/bundled/rgd-tools/dist/hash'));
 
 const config = lib.readConfig('tank-commander.json');
 const LAYERS = lib.readConfig('blitzkrieg-copies.json').layers.map(layer => path.join(lib.kit, layer));

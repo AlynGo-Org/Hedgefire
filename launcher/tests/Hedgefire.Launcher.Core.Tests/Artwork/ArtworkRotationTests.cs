@@ -129,7 +129,8 @@ public sealed class ArtworkRotationTests : IDisposable
     [Fact]
     public void Apply_RealCatalog_WritesTwentyFiveAliasesAndLocalizesTheTitle()
     {
-        var kit = Path.Combine(TestGame.Root, "_Modding", "workspace", "Hedgefire", "Branding");
+        Assert.SkipUnless(TestGame.IsInstalled, "needs the game's own English texts");
+        var kit = Path.Combine(TestKit.Root, "mod", "Hedgefire", "Branding");
         var branding = Path.Combine(ModRoot, "Branding");
         Directory.CreateDirectory(branding);
         foreach (var file in Directory.EnumerateFiles(kit))

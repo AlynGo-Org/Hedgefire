@@ -18,9 +18,9 @@ without ending the game, closes the game at once and fails the run.
     python scripts/run-runtime-test.py --lan plain --stonewall   the same in Stonewall, with a computer teammate
     python scripts/run-runtime-test.py --lan plain --stonewall leave   and the guest's game is closed in the middle of it
     python scripts/run-runtime-test.py --lan plain --stonewall lobby   only the lobby: the sides changed and changed back, pictures of both machines
-    python scripts/run-runtime-test.py smoke --game releases/1.1.0/game   any of these in a release's own game folder (release_game.py)
+    python scripts/run-runtime-test.py smoke --game local/releases/1.1.0/game   any of these in a release's own game folder (release_game.py)
 
-Documentation: docs/runtime-testing.md. Artifacts: reports/runtime/<run id>/ (not tracked).
+Documentation: docs/runtime-testing.md. Artifacts: local/runs/<run id>/ (not tracked).
 """
 from __future__ import annotations
 
@@ -38,21 +38,22 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import lan_match
-from branding import GAME, KIT, ended_games, game_running
+from branding import ended_games, game_running
 from lobby_layout import choose_point, read_layout
 from play_window import PlayWindow, centre, restore_size
 import release_game
 from window_capture import capture, changed_pixels, main_window
 from window_input import post_click, post_key
+from places import GAME, KIT, RUNS, SOURCE
 
 RUNTIME = KIT / 'tests' / 'runtime'
 CASES = RUNTIME / 'cases'
+PROBES = RUNTIME / 'probes'  # one-off questions to the engine, kept for how they were asked
 # Prepared scenes for a person to test by hand: same front end and bootstrap, the player's own
 # settings but never full screen (play_window.py), and nothing quits on its own. -forceactive: the
 # engine draws nothing in a window without the focus, so a scene opened behind another one stays black.
 SCENES = RUNTIME / 'play'
 PLAY_ARGS = ['-mod', 'Hedgefire', '-dev', '-window', '-nomovies', '-forceactive']
-RUNS = KIT / 'reports' / 'runtime'
 # The player's own window size while a scene runs in its window (play_window.py).
 DISPLAY_RECORD = RUNS / 'display-settings.json'
 # The signature of the files manage.py check last found right (deployment_ok).
@@ -166,7 +167,7 @@ def session_logs(prefix: str, since: datetime) -> list[Path]:
 def checked_files() -> tuple[list[Path], list[Path]]:
     """The folders and the single files manage.py check reads."""
     baseline = json.loads((KIT / 'reports' / 'original-baseline.json').read_text(encoding='utf-8'))
-    return ([KIT / 'workspace', GAME / 'Hedgefire'],
+    return ([SOURCE, GAME / 'Hedgefire'],
             [*sorted(GAME.glob('Hedgefire*.module')), EXECUTABLE, STOCK_EXECUTABLE, KIT / 'reports' / 'executable.json',
              *(GAME / item['path'] for item in baseline)])
 
@@ -180,7 +181,8 @@ def deployment_signature() -> str:
         with os.scandir(folders.pop()) as entries:
             for entry in sorted(entries, key=lambda one: one.name):
                 if entry.is_dir():
-                    folders.append(Path(entry.path))
+                    if entry.path != str(KIT):  # the repository lies in the mod's folder and is no part of it
+                        folders.append(Path(entry.path))
                 else:
                     digest.update(f'{entry.path}|{entry.stat().st_size}|{entry.stat().st_mtime_ns}\n'.encode())
     for path in files:
@@ -568,9 +570,9 @@ def run(case: str, map_name: str, race: str, enemy_race: str, timeout: int, chec
         speed: int = DEFAULT_SPEED, ally_race: str | None = None, game_options: list[tuple[str, int]] | None = None,
         win_condition: str | None = None, executable: Path = EXECUTABLE, record: str | None = None,
         playback: str | None = None, sound: bool = False, part: str | None = None, allies: int = 1) -> dict:
-    case_file = CASES / f'{case}.scar'
-    if not case_file.is_file():
-        raise RuntimeError(f'No such case: {case_file.relative_to(KIT)}')
+    case_file = next((file for file in (CASES / f'{case}.scar', PROBES / f'{case}.scar') if file.is_file()), None)
+    if case_file is None:
+        raise RuntimeError(f'No such case: {case}.scar is neither in tests/runtime/cases nor in tests/runtime/probes')
     if game_running():
         raise RuntimeError('Company of Heroes is running. Runtime tests never start a second copy; close it first.')
     if check_deployment:
@@ -996,7 +998,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument('--no-deployment-check', action='store_true',
                         help='only for bisection experiments that change the deployed mod on purpose; never for a verdict')
     parser.add_argument('--game', type=game_folder, metavar='DIR',
-                        help='run in this game folder, a release\'s own (release_game.py makes releases/<version>/game), instead of the one with the deployed mod')
+                        help='run in this game folder, a release\'s own (release_game.py makes local/releases/<version>/game), instead of the one with the deployed mod')
     parser.add_argument('--stock-executable', action='store_true',
                         help=f'start {STOCK_EXECUTABLE.name} instead of {EXECUTABLE.name}, to compare the two')
     parser.add_argument('--record', type=recording_name, metavar='NAME',

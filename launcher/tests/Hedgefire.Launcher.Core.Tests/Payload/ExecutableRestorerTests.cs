@@ -99,7 +99,7 @@ public sealed class ExecutableRestorerTests : IDisposable
     public void ADevelopmentInstallIsNeverTouched()
     {
         Install();
-        Directory.CreateDirectory(Path.Combine(_game.Path, "_Modding", ".git"));
+        Directory.CreateDirectory(Path.Combine(_game.Path, "Hedgefire", "Source", ".git"));
         Assert.Equal(RestoreOutcome.LeftAlone, ExecutableRestorer.Restore(_game.Path).Outcome);
         Assert.True(File.Exists(Original));
     }

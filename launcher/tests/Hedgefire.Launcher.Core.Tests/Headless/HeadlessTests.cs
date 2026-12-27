@@ -79,13 +79,13 @@ public sealed class HeadlessTests : IDisposable
         fixture.Add("Hedgefire/Data/a.rgd", "a");
         fixture.WriteManifest();
         var game = FakeGame.Create(_temp.Path);
-        Directory.CreateDirectory(Path.Combine(game, "_Modding", ".git"));
+        Directory.CreateDirectory(Path.Combine(game, "Hedgefire", "Source", ".git"));
         var runner = new HeadlessRunner(fixture.PayloadRoot, Path.Combine(_temp.Path, "cache.json"), NoUpdatesExpected);
 
         var outcome = await runner.RunAsync(new HeadlessArgs(HeadlessCommand.Sync, game, Path.Combine(_temp.Path, "result.json")), TestContext.Current.CancellationToken);
 
         Assert.Equal(2, outcome.ExitCode);
-        Assert.False(Directory.Exists(Path.Combine(game, "Hedgefire")));
+        Assert.Equal(["Source"], Directory.EnumerateFileSystemEntries(Path.Combine(game, "Hedgefire")).Select(Path.GetFileName));
     }
 
     [Fact]

@@ -11,13 +11,14 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 
-const kit = path.resolve(__dirname, '..');
-const {SgaArchive} = require(path.join(kit, 'tools/rgd-suite/bundled/rgd-tools/dist/sga'));
+const places = require('./lib/places');
+const {kit} = places;
+const {SgaArchive} = require(path.join(places.tools, 'rgd-suite/bundled/rgd-tools/dist/sga'));
 const args = process.argv.slice(2);
 assert(args.length === 1 && ['--write', '--check'].includes(args[0]), 'Use --write or --check');
 const config = JSON.parse(fs.readFileSync(path.join(kit, 'config/camera.json'), 'utf8'));
 
-const original = new SgaArchive(path.join(kit, '..', config.source_archive)).extractFile(config.source_path).toString('latin1');
+const original = new SgaArchive(path.join(places.game, config.source_archive)).extractFile(config.source_path).toString('latin1');
 let text = original;
 const changes = [];
 for (const [key, {vanilla, multiplier}] of Object.entries(config.settings)) {

@@ -17,7 +17,7 @@ Map rules (vanilla base, no scripts except the generated `_id.scar`) are in
    `[preview:common]` at `CoH\DataPreview`, which no install ships. WorldBuilder
    started with `-attrpreview` reads blueprints from there and crashes with
    "No races found" when it is missing. It was filled with the 5,268 vanilla RGD
-   files from `reference/vanilla/Data/attrib/`. It is tool-only (134 MB); deleting it
+   files from `local/reference/vanilla/Data/attrib/`. It is tool-only (134 MB); deleting it
    only stops `-attrpreview` from working. Do not put Hedgefire overrides there.
 
 Start WorldBuilder from the game root: `WorldBuilder.exe -attrpreview`.

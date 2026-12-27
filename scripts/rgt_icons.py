@@ -6,7 +6,7 @@ template, so the size, the DXT format and the chunk layout stay stock and only t
 DXT5 blocks are compressed with Pillow's encoder or a direct one, whichever is closer.
 `fitted()` and `badge_layer()` build an icon from a Codex master and a stock badge (moved from
 export-upgrade-icons.py). `stock_texture()` copies a stock texture out of WW2Art.sga into
-reference/ui-originals the first time an export needs it (moved from export-weapon-icons.py).
+local/reference/ui-originals the first time an export needs it (moved from export-weapon-icons.py).
 `encode_plain()` writes an uncompressed one of any size.
 """
 from __future__ import annotations
@@ -21,10 +21,9 @@ from PIL import Image
 
 import relic_chunky
 from sga import Sga
+from places import GAME, KIT, REFERENCE
 
-KIT = Path(__file__).resolve().parents[1]
-GAME = KIT.parent
-STOCK = KIT / 'reference/ui-originals/WW2Art/art/ui/ingame'
+STOCK = REFERENCE / 'ui-originals/WW2Art/art/ui/ingame'
 reader = runpy.run_path(str(KIT / 'scripts/preview-rgt.py'))
 
 

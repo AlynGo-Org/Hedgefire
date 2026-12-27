@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Hedgefire.Launcher.Core.Artwork;
 using Hedgefire.Launcher.Core.Flow;
+using Hedgefire.Launcher.Core.Game;
 using Hedgefire.Launcher.Core.Headless;
 using Hedgefire.Launcher.Core.Settings;
 using Hedgefire.Launcher.Core.Tests.Payload;
@@ -68,7 +69,7 @@ internal sealed class FlowFixture : IDisposable
         return flow;
     }
 
-    public void MakeDevInstall() => Directory.CreateDirectory(Path.Combine(Game, "_Modding", ".git"));
+    public void MakeDevInstall() => Directory.CreateDirectory(Path.Combine(DevInstall.KitOf(Game), ".git"));
 
     public string Install(string relative, string content)
     {

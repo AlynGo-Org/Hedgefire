@@ -3,14 +3,14 @@
 A 15-second film of the hedgerow fighting in Normandy, cut from generated shots
 (scripts/film_intro.py), opens on the AlynGame mark and ends on the game title.
 The game plays the film as its optional intro, and the four stock intros
-play a one-frame blank clip. Needs Pillow and tools/ffmpeg:
+play a one-frame blank clip. Needs Pillow and local/tools/ffmpeg:
 
-    tools\\art-venv\\Scripts\\python.exe scripts\\build-intro.py mark
-    tools\\art-venv\\Scripts\\python.exe scripts\\build-intro.py build
+    local\\tools\\art-venv\\Scripts\\python.exe scripts\\build-intro.py mark
+    local\\tools\\art-venv\\Scripts\\python.exe scripts\\build-intro.py build
 
 `mark` combines the AlynGame emblem and lettering in design/hedgefire/alyngame/ into
 alyngame-mark.png and alyngame-mark-frame.png.
-`build` reads design/hedgefire/intro/intro.json and writes workspace/Hedgefire/Movies/:
+`build` reads design/hedgefire/intro/intro.json and writes mod/Hedgefire/Movies/:
 alyngame_intro.avi (1280x720 MPEG-4 ASP with FourCC DXGM and MP3, as the stock intros; no
 metadata), blank.avi and the five *Intro.lua overrides.
 """
@@ -29,20 +29,20 @@ from PIL import Image
 
 import film_intro
 from sga import Sga
+from places import GAME, KIT, REFERENCE, SOURCE, TOOLS
 
-KIT = Path(__file__).resolve().parents[1]
-FFMPEG = KIT / 'tools' / 'ffmpeg' / 'ffmpeg.exe'
-FFPROBE = KIT / 'tools' / 'ffmpeg' / 'ffprobe.exe'
+FFMPEG = TOOLS / 'ffmpeg' / 'ffmpeg.exe'
+FFPROBE = TOOLS / 'ffmpeg' / 'ffprobe.exe'
 DESIGN = KIT / 'design' / 'hedgefire'
 INTRO_SPEC = DESIGN / 'intro' / 'intro.json'
-MOVIES = KIT / 'workspace' / 'Hedgefire' / 'Movies'
+MOVIES = SOURCE / 'Hedgefire' / 'Movies'
 
-SOUND_DATA = KIT / 'workspace' / 'Hedgefire' / 'Data' / 'sound'
+SOUND_DATA = SOURCE / 'Hedgefire' / 'Data' / 'sound'
 # The stock Relic intro's sound definition: extracted from the installed game's
 # Engine\Archives\Engine.sga into the git-ignored reference/ folder the first time it is needed.
-ENGINE_ARCHIVE = KIT.parent / 'Engine' / 'Archives' / 'Engine.sga'
+ENGINE_ARCHIVE = GAME / 'Engine' / 'Archives' / 'Engine.sga'
 SOUND_TEMPLATE_ENTRY = 'sound/intromovies/relic.bsc'
-SOUND_TEMPLATE = KIT / 'reference' / 'Engine' / 'sound' / 'intromovies' / 'relic.bsc'
+SOUND_TEMPLATE = REFERENCE / 'Engine' / 'sound' / 'intromovies' / 'relic.bsc'
 
 SIZE = film_intro.SIZE
 FPS = film_intro.FPS

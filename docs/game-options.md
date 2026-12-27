@@ -5,7 +5,7 @@ Points: a population cap, low or double income, infantry only, a limited reserve
 game without Company Commanders; the victory point option gains more values. Requests 2 and 7 of the
 owner's batch of 2026-12-05 ([roadmap](roadmap.md#batch-of-2026-12-05)).
 
-Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). Built on 2026-12-06: the engine module, the executable, the lobby and the options' effects, each tested in game (below), and every launcher starts the copy; verified with the batch's whole set of cases on 2026-12-07 ([roadmap.md](roadmap.md#verified-together)). Two copies of the game played a LAN match with every option set on 2026-12-27, and its recording back ([Verification](#verification)). Left for the owner's hands: saving and loading, the campaign menu. The plan: [plans/2026-12-05-request-batch.md](plans/2026-12-05-request-batch.md).
+Status: **designed and approved by the owner on 2026-12-05** (after the agent's review and the owner's). Built on 2026-12-06: the engine module, the executable, the lobby and the options' effects, each tested in game (below), and every launcher starts the copy; verified with the batch's whole set of cases on 2026-12-07 ([roadmap.md](roadmap.md#verified-together)). Two copies of the game played a LAN match with every option set on 2026-12-27, and its recording back ([Verification](#verification)). Left for the owner's hands: saving and loading, the campaign menu. The plan: plans/2026-12-05-request-batch.md.
 
 ## Decisions (owner, 2026-12-05)
 
@@ -238,7 +238,7 @@ names. Sites and routines: [`config/engine-patch.json`](../config/engine-patch.j
 The game's own `RelicCOH.exe` carries Hedgefire's patch (the owner's decision of 2026-12-07,
 [above](#decisions-owner-2026-12-07-after-testing-from-the-desktop-shortcut)); the untouched
 original stays beside it as `RelicCOH.exe.original`. `scripts/build-executable.py` builds
-`workspace/RelicCOH.exe` from that original (sites, routines and the version in
+`mod/RelicCOH.exe` from that original (sites, routines and the version in
 `config/executable-patch.json`), as `HedgefireMod.dll` is built from `WW2Mod.dll`. It carries:
 
 - the disconnect-timeout patch, so Hedgefire games keep the 180 s grace (`_DisconnectTimeout`'s
@@ -276,7 +276,7 @@ writes `RelicCOH.exe` and judges the installed game by that kept file
 disconnect patch, so `RelicCOH.exe` keeps the 180 s grace the `_DisconnectTimeout` tool gave it.
 
 **As built (2026-12-06, executable version 1).** `scripts/build-executable.py` wrote
-`workspace/HedgefireCOH.exe` (since 2026-12-07 `workspace/RelicCOH.exe`) from `RelicCOH.exe.original` (or from `RelicCOH.exe` where that is the
+`mod/HedgefireCOH.exe` (since 2026-12-07 `mod/RelicCOH.exe`) from `RelicCOH.exe.original` (or from `RelicCOH.exe` where that is the
 stock file), with the helpers it shares with the engine module's build (`scripts/pe_patch.py`).
 The disconnect grace (180 s) and the version (13 bytes, 604) are written in place as
 `_DisconnectTimeout` writes its own; the lobby's 39 value sites and 4 branches are listed in
@@ -287,7 +287,7 @@ the copy in the game root, and `manage.py check` refuses a copy whose hash is no
 report's (`reports/executable.json`). The runtime runner starts the copy; `--stock-executable`
 starts `RelicCOH.exe` for comparisons.
 
-- Unit tests (`scripts/test-build-executable.py`, 25): the copy differs from the stock file only at
+- Unit tests (`tests/scripts/test_build_executable.py`, 25): the copy differs from the stock file only at
   the listed sites, the headers and the new section; the version resource reads 2.604.0.199; the
   disconnect bytes are the tool's at 180 s; every row access reaches the new rows; no code reads
   the stock list and `0x837183` still reads the table after it. With the row mapping broken on
@@ -332,9 +332,9 @@ start the copy too.
   and the campaign menu (outside the posted-click permission).
 
 **In the game's own executable (2026-12-07, patch version 3).** The build is written to
-`workspace/RelicCOH.exe` and deployed over the game's `RelicCOH.exe`; the deploy retires the
+`mod/RelicCOH.exe` and deployed over the game's `RelicCOH.exe`; the deploy retires the
 `HedgefireCOH.exe` left in the game root (`FORMER_ROOT_FILES`) and its backup
-(`backups/before-deploy-<time>`) holds that file and the `RelicCOH.exe` the `_DisconnectTimeout` tool
+(`local/backups/before-deploy-<time>`) holds that file and the `RelicCOH.exe` the `_DisconnectTimeout` tool
 had made. The launcher starts `RelicCOH.exe` and counts only that process as the game; its payload's
 manifest names `RelicCOH.exe`; its sync keeps the player's file before writing it, once, and leaves
 an executable that is not an accepted game build alone with an error naming its version; it judges
@@ -362,7 +362,7 @@ nothing overlapping. Written by `scripts/build-lobby-screens.js` from the stock 
 screen (it has no `lblOption` labels; the unreferenced binder at 0x926050 matches it) and stays stock.
 
 **As built (2026-12-06).** The stock file is extracted from `RelicOnline.sga` into
-`reference/ui-originals/RelicOnline/` (git-ignored); the mod's `Data` folder comes first in the
+`local/reference/ui-originals/RelicOnline/` (git-ignored); the mod's `Data` folder comes first in the
 descriptor, so its copy wins. Rows 3 to 7 are copies of row 1 (the lowest stock row), renamed and with
 art ids of their own, under rows 2, 0 and 1 at the stock spacing. The rules panel sits on the bottom
 bar, so it grows upward by them, and the map information above makes the room: the map image at

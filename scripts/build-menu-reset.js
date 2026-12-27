@@ -26,7 +26,7 @@ const config = lib.readConfig('menu-reset.json');
 const optional = (table, name) => table?.entries?.find(entry => entry.name === name)?.value;
 const luaPath = relative => relative.replace(/\.rgd$/, '.lua');
 const toRelative = reference => reference.replaceAll('\\', '/').replace(/\.lua$/, '.rgd');
-const dataPath = relative => path.join(lib.kit, 'workspace/Hedgefire', relative);
+const dataPath = relative => path.join(lib.places.source, 'Hedgefire', relative);
 
 function strings(table, found = []) {
   for (const {value} of table?.entries ?? []) {

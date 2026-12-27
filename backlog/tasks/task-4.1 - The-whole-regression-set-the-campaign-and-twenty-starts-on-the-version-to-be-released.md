@@ -11,7 +11,7 @@ labels:
   - tooling
 dependencies: []
 documentation:
-  - _Modding/docs/runtime-testing.md
+  - Hedgefire/Source/docs/runtime-testing.md
 parent_task_id: TASK-4
 priority: high
 type: chore

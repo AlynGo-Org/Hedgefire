@@ -52,7 +52,7 @@ Goals:
    (required for LAN play).
 4. Hedgefire identity everywhere players look: launcher, desktop shortcut, loading screens, main
    menu, icons, intro, mod name.
-5. One command in `_Modding` builds a release; publishing it needs the owner's go-ahead.
+5. One command in `Hedgefire/Source` builds a release; publishing it needs the owner's go-ahead.
 
 Non-goals: Steam builds; distributing the base game or any original game file; matchmaking; other
 operating systems; code signing (friends accept the SmartScreen prompt once); a Persian UI for now.
@@ -85,15 +85,15 @@ Anti-goals (failure even if everything else works):
   `DXGM`; `relic_intro.divx` also carries an embedded audio stream. The module lists movie folders
   in `[movies:common]` sections.
 - ffmpeg is not installed. The .NET 10 SDK, Node, Python 3.14 and the GitHub CLI are.
-- `_Modding` keeps a single `main` branch (owner decision of 2026-11-07).
+- `Hedgefire/Source` keeps a single `main` branch (owner decision of 2026-11-07).
 - AGENTS.md rules apply: originals stay intact, project text is English, every gameplay change
   passes an in-game harness case, and the harness may start the game windowed without input.
 
 ## 5. Architecture
 
 ```text
-_Modding (private repo AlynGo-Org/Hedgefire)
-├─ workspace/Hedgefire/ + Hedgefire*.module   mod source (renamed from the old mod name)
+Hedgefire/Source (private repo AlynGo-Org/Hedgefire)
+├─ mod/Hedgefire/ + Hedgefire*.module   mod source (renamed from the old mod name)
 ├─ launcher/                                  C# solution (section 10)
 ├─ scripts/release.py                         builds and (gated) publishes a release
 └─ config/release.json                        what a release excludes, version rules
@@ -160,15 +160,15 @@ covers both.
 - **Renames.** The mod becomes `Hedgefire`: `Hedgefire.module` and the companions
   `HedgefireDLC1..3.module`, `HedgefireOps.module` (with `Parent = Hedgefire`); `Name`, `UIName`,
   `Description` (`Hedgefire by AlynGame. © 2026 AlynGo Ltd. · alyngo.com`), `ModFolder`,
-  `LocFolder`, the UCS file, `workspace/Hedgefire/`. Every data identifier
+  `LocFolder`, the UCS file, `mod/Hedgefire/`. Every data identifier
   with the old prefix takes `hedgefire_` (abilities, upgrades, slot items, entities, squads,
   weapons, SCAR files and functions, the texture folder used by the patched menu screen, the river
   map and its files, harness files). Scripts, configs, tests, docs and reports follow. The UCS
   file name is free: Blitzkrieg and Improved name theirs unlike their modules
   (`Blitzkrieg_SP.English.ucs`, `BacktoBasics.English.ucs`).
 - **The unfinished river map** exists only in the deployed mod folder (WorldBuilder saves there),
-  not in `workspace/` or Git, and its files and internal references carry the old name. Renaming
-  binary map files by hand is unsafe, so its files are moved to `backups/river-map/`
+  not in `mod/` or Git, and its files and internal references carry the old name. Renaming
+  binary map files by hand is unsafe, so its files are moved to `local/backups/river-map/`
   (git-ignored) and the map's build plan records that, when map work resumes, the map is opened
   from there in WorldBuilder and saved as `8p_hedgefire_river_crossing`, which rewrites every file
   under the new name. It is excluded from releases until finished.
@@ -180,13 +180,13 @@ covers both.
   check passes, and the unit, data and toolchain checks are green. The renamed module is
   engine-visible, so this is a gameplay change in the sense of AGENTS.md.
 - **History.** After the purge commit: `git bundle create` of all refs to a backup file outside
-  the tracked tree (git-ignored `backups/`), verify the bundle, then make `main` an orphan branch
+  the tracked tree (git-ignored `local/backups/`), verify the bundle, then make `main` an orphan branch
   holding the clean tree, and prune the old objects from `.git`. Authorised by the owner on
   2026-11-14.
 - **Outside the repository:** the WorldBuilder recent-file entries under
   `HKCU\SOFTWARE\THQ\Company of Heroes\World Builder` that hold the old map path are exported to
   the backup folder, then updated to the new path. Untracked runtime reports under
-  `reports/runtime/` contain old screenshots; they are local only and are left for the owner to
+  `local/runs/` contain old screenshots; they are local only and are left for the owner to
   delete (bulk deletion needs the owner's go-ahead).
 
 ## 8. Intro
@@ -204,7 +204,7 @@ covers both.
   stock movie folders; it overrides `OptionalIntro.lua` with the AlynGame intro and the four stock
   intro descriptors with a silent one-frame clip, which mirrors Blitzkrieg's choice to skip the
   stock intros. The intro is encoded as 1280×720 AVI, MPEG-4 ASP video with FourCC `DXGM`, audio
-  embedded, with a portable ffmpeg added under `tools/` (git-ignored, checksum-verified).
+  embedded, with a portable ffmpeg added under `local/tools/` (git-ignored, checksum-verified).
 - An in-game probe must show, through screenshots taken during start-up, that the AlynGame intro
   plays and the stock intros do not, and the start-up check must stay crash-free.
 - Fallback if the engine refuses the override or the codec: launch with `-nomovies` (no stock
@@ -289,7 +289,7 @@ exists (the player's file, kept before Hedgefire's build, version 2.604.0.199, r
 
 ### 10.4 Development PC
 
-If the game folder contains `_Modding\.git`, the launcher runs in developer mode: it never writes
+If the game folder contains `Hedgefire\Source\.git`, the launcher runs in developer mode: it never writes
 to the game folder, shows `Developer install`, reports whether the deployed files match its own
 payload manifest (`matches 1.0.0` or `differs: N files`). There Play has the kit prepare the mod
 without a window (`python scripts\launch-mod.py --prepare-only`: a staged artwork update, the
@@ -382,7 +382,7 @@ formatting enforced, per `~/.claude/docs/tooling/tooling-baseline.md`.
 
 ## 12. GitHub
 
-- `AlynGo-Org/Hedgefire` (private): the `_Modding` repository after the purge. The repository's
+- `AlynGo-Org/Hedgefire` (private): the `Hedgefire/Source` repository after the purge. The repository's
   local Git configuration sets `user.name = AlynGame` and `user.email = noreply@alyngo.com`
   before the orphan commit, so no commit on `main` carries a personal identity.
 - `AlynGo-Org/Hedgefire-Releases` (public): a README (what Hedgefire is, that the base game must

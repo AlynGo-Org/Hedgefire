@@ -1,8 +1,9 @@
 'use strict';
 // Read installed vanilla RGD fields without changing game data.
 const path = require('node:path');
-const kit = path.resolve(__dirname, '..');
-const suite = path.join(kit, 'tools/rgd-suite');
+const places = require('./lib/places');
+const {kit} = places;
+const suite = path.join(places.tools, 'rgd-suite');
 const dist = path.join(suite, 'bundled/rgd-tools/dist');
 const {createAndLoadDictionaries} = require(path.join(dist, 'dictionary'));
 const {readRgdFile} = require(path.join(dist, 'reader'));
@@ -13,7 +14,7 @@ function unpack(table) {
 }
 const [relative, ...fields] = process.argv.slice(2);
 if (!relative) throw new Error('Usage: node inspect-attrib.js <vanilla relative RGD> [field.path ...]');
-const data = unpack(readRgdFile(path.join(kit, 'reference/vanilla/Data/attrib', relative), dict).gameData);
+const data = unpack(readRgdFile(path.join(places.reference, 'vanilla/Data/attrib', relative), dict).gameData);
 if (fields[0] === '--keys') {
   let result = data;
   for (const key of (fields[1] || '').split('.').filter(Boolean)) result = result?.[key];

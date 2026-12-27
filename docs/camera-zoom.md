@@ -13,7 +13,7 @@ angles and far clipping (3600) keep their vanilla values.
 
 The original file is in `Engine\Archives\Engine.sga`. `Hedgefire.module` searches
 `Hedgefire\Data` (`data:common:01`) before `Engine\Archives\Engine`
-(`data:common:04`), so `workspace/Hedgefire/Data/camera.lua` overrides it for this
+(`data:common:04`), so `mod/Hedgefire/Data/camera.lua` overrides it for this
 mod only. The plain game and other mods keep the original camera. This is engine
 configuration, not a SCAR script.
 

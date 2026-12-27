@@ -2,7 +2,7 @@
 // Blitzkrieg's hand-held weapons in Hedgefire (docs/blitzkrieg-weapons.md, "Copies"): for every shop
 // weapon of config/weapon-production.json that names a weapon of the inventory (`blitzkrieg`,
 // config/blitzkrieg-weapons.json), this build copies Blitzkrieg's attribute files from
-// reference/blitzkrieg (patch layer first) into the mod source, self-contained and on the stock scale.
+// local/reference/blitzkrieg (patch layer first) into the mod source, self-contained and on the stock scale.
 // Settings: config/blitzkrieg-copies.json. The art they name comes from scripts/copy-blitzkrieg-art.py;
 // scripts/check-blitzkrieg-references.js fails when any reference of the mod resolves only to Blitzkrieg.
 //

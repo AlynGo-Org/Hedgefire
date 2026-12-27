@@ -1,7 +1,7 @@
 """Export the approved Hedgefire artwork into lossless CoH texture variants and title logos.
 
-Run with the art environment: tools\\art-venv\\Scripts\\python.exe scripts\\export-branding.py
-Masters live in design/hedgefire/ (see its README); outputs go to workspace/Hedgefire/.
+Run with the art environment: local\\tools\\art-venv\\Scripts\\python.exe scripts\\export-branding.py
+Masters live in design/hedgefire/ (see its README); outputs go to mod/Hedgefire/.
 """
 import hashlib
 import json
@@ -11,13 +11,13 @@ import struct
 from PIL import Image, ImageFilter, ImageOps
 
 from branding import TITLE_LOGOS
+from places import KIT, REFERENCE, SOURCE
 
-KIT = Path(__file__).resolve().parents[1]
-ROOT = KIT / 'workspace' / 'Hedgefire'
+ROOT = SOURCE / 'Hedgefire'
 DESIGN = KIT / 'design' / 'hedgefire'
 TITLE_DIR = DESIGN / 'wordmark'
 STUDIO_MARK = DESIGN / 'alyngame' / 'alyngame-mark.png'
-TEMPLATES = KIT / 'reference' / 'ui-originals' / 'Engine' / 'art' / 'ui' / 'textures' / 'textures_fe'
+TEMPLATES = REFERENCE / 'ui-originals' / 'Engine' / 'art' / 'ui' / 'textures' / 'textures_fe'
 LAYOUT_REVISION = 6
 # Centre the two marks below the faces. Tuples are (top, max width, max height) fractions.
 LOADING_TITLE = (0.423, 0.57, 0.214)

@@ -11,9 +11,9 @@ labels:
   - lobby
 dependencies: []
 documentation:
-  - _Modding/docs/game-options.md
-  - _Modding/docs/menu-reset.md
-  - _Modding/docs/sniper-population.md
+  - Hedgefire/Source/docs/game-options.md
+  - Hedgefire/Source/docs/menu-reset.md
+  - Hedgefire/Source/docs/sniper-population.md
 priority: medium
 type: chore
 ordinal: 18000
@@ -36,7 +36,7 @@ Three things were left for a second PC when they were built: the ordinary lobby'
 <!-- DOD:BEGIN -->
 - [x] #1 Its own case was seen failing before the change and passing after it, in the game where the game can show it (docs/runtime-testing.md)
 - [x] #2 Looked at in the running game, or in the picture it makes, and not only in the code
-- [x] #3 The matching page under _Modding/docs and the line in docs/changes.md are part of the same commit
+- [x] #3 The matching page under Hedgefire/Source/docs and the line in CHANGELOG.md are part of the same commit
 - [x] #4 Computer players use it too, where it is something a player can use (docs/ai-usage.md)
 <!-- DOD:END -->
 
@@ -49,7 +49,7 @@ Approved by the owner on 2026-12-27, together with TASK-9.
 
 **Result:** 20261226T230507Z-lan-plain-lobby-options-match, 19 checks in each copy and the same 22 lines, no sync error; its playback 20261226T231323Z-lobby_options_match told the same 22 lines without a sync error. 750 points, 150 men, double income (9.0 manpower a second), infantry only, 100 soldiers and no Company Commanders for both; the guest's lobby shows what the host chose (picture). A page stays open while its owner is there and closes when he leaves it, on both machines; another person's look at it, and the viewer's in the playback, closes nothing. Two snipers each: population 9 to 11 and 7 to 9, reserve 94 to 92 and 95 to 93.
 
-**Before it:** two matches failed by the case's own faults (20261226T224756Z: a building placed in the river outside its player's territory; 20261226T225615Z: 150 s are too short for two snipers). Nothing in the mod had to change, so docs/changes.md has no line. Left on the pages: the campaign's snipers, saving and loading with the options.
+**Before it:** two matches failed by the case's own faults (20261226T224756Z: a building placed in the river outside its player's territory; 20261226T225615Z: 150 s are too short for two snipers). Nothing in the mod had to change, so CHANGELOG.md has no line. Left on the pages: the campaign's snipers, saving and loading with the options.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

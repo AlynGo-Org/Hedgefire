@@ -11,10 +11,11 @@ import sys
 import tempfile
 from pathlib import Path
 
-from zig_build import KIT, VERSION, compile_c, source_hashes
+from places import KIT, SOURCE
+from zig_build import VERSION, compile_c, source_hashes
 
 SOURCES = KIT / 'net'
-LIBRARY = KIT / 'workspace' / 'Hedgefire' / 'HedgefireNet.dll'
+LIBRARY = SOURCE / 'Hedgefire' / 'HedgefireNet.dll'
 REPORT = KIT / 'reports' / 'net-dll.json'
 
 

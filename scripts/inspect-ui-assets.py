@@ -5,14 +5,13 @@ from pathlib import Path, PurePosixPath
 import re
 
 from sga import Sga
+from places import GAME, KIT, REFERENCE
 
-KIT = Path(__file__).resolve().parents[1]
-GAME = KIT.parent
-OUT = KIT / 'reference' / 'ui-originals'
+OUT = REFERENCE / 'ui-originals'
 
 
 def extract(archive: Sga, entry: dict) -> Path:
-    """One file of an archive, written under reference/ui-originals."""
+    """One file of an archive, written under local/reference/ui-originals."""
     relative = PurePosixPath(entry['path'])
     assert not relative.is_absolute() and '..' not in relative.parts
     target = OUT / archive.path.stem / relative

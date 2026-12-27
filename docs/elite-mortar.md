@@ -118,11 +118,11 @@ left to a person.
 `scripts/build-elite-mortar.js` creates 13 RGD files and 17 English UCS strings.
 It checks for independently modified outputs before overwriting them and keeps
 the native RGD header/chunk metadata while rebuilding the attribute payload.
-Keep a snapshot before rebuilding. Run from `_Modding`:
+Keep a snapshot before rebuilding. Run from `Hedgefire/Source`:
 
 ```powershell
 node .\scripts\build-elite-mortar.js
-.\tools\art-venv\Scripts\python.exe .\scripts\export-unit-icons.py --check
+.\local\tools\art-venv\Scripts\python.exe .\scripts\export-unit-icons.py --check
 node .\scripts\verify-elite-mortar.js
 python .\scripts\verify-elite-mortar-art.py
 node .\scripts\set-sniper-population.js --check

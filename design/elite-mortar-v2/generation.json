@@ -11,7 +11,7 @@
   "transparency": true,
   "master_sha256": "bc98f714e7b0b2486f8654968c16550fdd1e64f482ce043330f8e79ff7f64b3c",
   "texture_sha256": "e473ea2033fe9672177efc8d6ceba702cb6ca94e7339fa87472a727d23255029",
-  "exported_texture": "workspace/Hedgefire/Data/art/ui/ingame/units/unit_hedgefire_elite_mortar.rgt",
+  "exported_texture": "mod/Hedgefire/Data/art/ui/ingame/units/unit_hedgefire_elite_mortar.rgt",
   "native_preview": "icon-export-preview.png",
   "export_format": "64x64 DXT5 RGBA; native RGT container"
 }

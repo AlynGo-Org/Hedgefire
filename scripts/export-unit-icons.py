@@ -7,8 +7,8 @@ comes from the Codex master in design/hedgefire/unit-icons; the white badge from
 symbol, with the weapon's calibre written into it. Every texture is written on its stock template, so
 size, format and chunk layout stay stock (scripts/rgt_icons.py).
 
-    tools\\art-venv\\Scripts\\python.exe scripts\\export-unit-icons.py            export and verify
-    tools\\art-venv\\Scripts\\python.exe scripts\\export-unit-icons.py --check    verify only
+    local\\tools\\art-venv\\Scripts\\python.exe scripts\\export-unit-icons.py            export and verify
+    local\\tools\\art-venv\\Scripts\\python.exe scripts\\export-unit-icons.py --check    verify only
 """
 from __future__ import annotations
 
@@ -20,11 +20,11 @@ import sys
 from PIL import Image, ImageFilter
 
 from rgt_icons import encode, fitted, reader, stock_texture
+from places import KIT, SOURCE
 
-KIT = Path(__file__).resolve().parents[1]
 CONFIG = KIT / 'config/unit-icons.json'
 MASTERS = KIT / 'design/hedgefire/unit-icons'
-TARGET = KIT / 'workspace/Hedgefire/Data/art/ui/ingame'
+TARGET = SOURCE / 'Hedgefire/Data/art/ui/ingame'
 
 # The calibre's characters, five pixels high, as Blitzkrieg's 120.
 GLYPHS = {

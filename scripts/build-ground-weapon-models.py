@@ -7,8 +7,8 @@ does not have into a point, lays it flat (its longest side along z and its thinn
 prop lies; one on a tripod stays upright) with its lowest vertex on the ground and its middle over the
 origin, and writes art/models/gameplay/props/hedgefire_<id>.rgm and .sua.
 
-    tools\\art-venv\\Scripts\\python.exe scripts\\build-ground-weapon-models.py --write
-    tools\\art-venv\\Scripts\\python.exe scripts\\build-ground-weapon-models.py --check
+    local\\tools\\art-venv\\Scripts\\python.exe scripts\\build-ground-weapon-models.py --write
+    local\\tools\\art-venv\\Scripts\\python.exe scripts\\build-ground-weapon-models.py --check
 """
 from __future__ import annotations
 
@@ -21,10 +21,10 @@ import sys
 
 import relic_chunky
 from relic_chunky import Frame
+from places import KIT, SOURCE
 
-KIT = Path(__file__).resolve().parents[1]
 CONFIG = KIT / 'config/ground-weapon-models.json'
-MODELS = KIT / 'workspace/Hedgefire/Data/art/models'
+MODELS = SOURCE / 'Hedgefire/Data/art/models'
 Archive = runpy.run_path(str(KIT / 'scripts/build-held-weapon-models.py'))['Archive']
 POSITION, DIRECTIONS = 0, (3, 4, 5)  # vertex usages: position; normal, tangent, binormal (bytes z, y, x, 0)
 SIZES = {2: 4, 4: 12}  # bytes of a vertex attribute by its format; every weapon model read has these two

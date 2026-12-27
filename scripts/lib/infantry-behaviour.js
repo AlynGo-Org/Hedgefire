@@ -95,8 +95,8 @@ function planTable(plan) {
 }
 // The mod's copies of the stock plans.
 function plans() {
-  const {SgaArchive} = require(path.join(lib.kit, 'tools/rgd-suite/bundled/rgd-tools/dist/sga'));
-  const archive = new SgaArchive(path.resolve(lib.kit, '..', config.stock_archive));
+  const {SgaArchive} = require(path.join(lib.places.tools, 'rgd-suite/bundled/rgd-tools/dist/sga'));
+  const archive = new SgaArchive(path.resolve(lib.places.game, config.stock_archive));
   return config.plans.map(plan => {
     const stock = archive.extractFile(plan.stock_path).toString('latin1');
     const eol = stock.includes('\r\n') ? '\r\n' : '\n';

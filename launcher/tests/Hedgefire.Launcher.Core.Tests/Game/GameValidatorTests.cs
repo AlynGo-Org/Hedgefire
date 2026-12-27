@@ -119,7 +119,7 @@ public sealed class GameValidatorTests : IDisposable
         var root = FakeGame.Create(_temp.Path);
         Assert.False(DevInstall.IsDevInstall(root));
 
-        Directory.CreateDirectory(Path.Combine(root, "_Modding", ".git"));
+        Directory.CreateDirectory(Path.Combine(root, "Hedgefire", "Source", ".git"));
 
         Assert.True(DevInstall.IsDevInstall(root));
     }

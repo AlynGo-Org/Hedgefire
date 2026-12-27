@@ -44,18 +44,18 @@ is a source; game textures, the launcher's assets and the app icon are exported 
   without metadata, with a sidecar of prompts, model, seed and settings.
 - Run `scripts/build-intro.py mark` to combine the two AlynGame PNGs into the lockup.
   The intro and loading export share the composed lockup and the Hedgefire wordmark.
-- The AlynGo mark is rendered from its SVG with resvg (`tools/resvg/`, provenance in
+- The AlynGo mark is rendered from its SVG with resvg (`local/tools/resvg/`, provenance in
   `reports/resvg-provenance.json`), never redrawn by an image model:
-  `tools\resvg\resvg.exe -w 2048 -h 2048 design\hedgefire\alyngame\alyngo-mark-1.svg OUT.png`.
+  `local\tools\resvg\resvg.exe -w 2048 -h 2048 design\hedgefire\alyngame\alyngo-mark-1.svg OUT.png`.
 - Run `scripts/export-branding.py` before rebuilding the intro and launcher art so both use the
   same title composition as the game.
 - The launcher window's art is exported with
-  `tools\art-venv\Scripts\python.exe scripts\export-launcher-assets.py` into
+  `local\tools\art-venv\Scripts\python.exe scripts\export-launcher-assets.py` into
   `launcher/src/Hedgefire.Launcher/Assets/`: every `launcher/NAME.png` cover-cropped to 2200×1240 (twice the
   1100×620 window) as `background-NAME.jpg`, the wordmark trimmed to 880 px as PNG, all without metadata. The
   launcher uses `icon/hedgefire.ico` from here directly. A new picture needs its name in
   `launcher/src/Hedgefire.Launcher.Core/Artwork/WindowArtwork.cs` too; the window's tests draw each one.
 - The app icon is built with
-  `tools\art-venv\Scripts\python.exe scripts\export-app-icon.py design\hedgefire\emblem\emblem.png design\hedgefire\icon\hedgefire.ico`
+  `local\tools\art-venv\Scripts\python.exe scripts\export-app-icon.py design\hedgefire\emblem\emblem.png design\hedgefire\icon\hedgefire.ico`
   (seven frames from 16 to 256 px). The helmet silhouette carries the icon at the smallest sizes.
 - `python scripts/check-identity.py --tracked` must stay clean after every import.

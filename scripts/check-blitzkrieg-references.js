@@ -8,7 +8,7 @@
 // What it reads:
 // - Attribute references: every string value of every RGD file of the mod's attribute source that names
 //   an attribute file (*.lua), and every blueprint path in the mod's SCAR and AI scripts. Each must be in
-//   the mod source or in the stock attributes (reference/vanilla: the AttribArchive the module mounts).
+//   the mod source or in the stock attributes (local/reference/vanilla: the AttribArchive the module mounts).
 // - Art and sound names: every other string value of those RGD files, and every printable string of the
 //   mod's blueprints (.abp, their model lists resolved from their own folder), models (.rgo, .rgm, whose
 //   textures, effects and sounds they name), sounds (.bsc, whose samples they name) and actions (.action,
@@ -18,8 +18,8 @@
 //   vehicle icon also stands for the world symbol and the portrait the game derives from it
 //   (symbols/<name>_symbol, portraits/<name>_portrait).
 // A name is a reference when one of those paths exists somewhere. It passes when one exists in the mod
-// (workspace/Hedgefire) or in what Hedgefire.module mounts from the stock game (its data folders and
-// archives, maps aside); it fails when its paths exist only in Blitzkrieg (reference/blitzkrieg for
+// (mod/Hedgefire) or in what Hedgefire.module mounts from the stock game (its data folders and
+// archives, maps aside); it fails when its paths exist only in Blitzkrieg (local/reference/blitzkrieg for
 // attributes, Blitzkrieg's archives for art), also when the stock file of the same path names it too: the
 // stock game's own missing file, which Blitzkrieg happens to add (the US command platoon's icon), is
 // listed as stock_own and copied like the others. Names that exist nowhere are not references (plan names, engine names, state
@@ -40,8 +40,8 @@ const lib = require('./lib/rgd-edit');
 const {readUcs} = require('./lib/blitzkrieg-copy');
 const {GAME, norm, stem, archiveFiles, filesUnder, Place, stockFiles} = require('./lib/game-files');
 
-const MOD_DATA = path.join(lib.kit, 'workspace/Hedgefire/Data');
-const BLITZKRIEG_ATTRIB = ['reference/blitzkrieg/patch/Data/attrib', 'reference/blitzkrieg/base/Data/attrib'].map(p => path.join(lib.kit, p));
+const MOD_DATA = path.join(lib.places.source, 'Hedgefire/Data');
+const BLITZKRIEG_ATTRIB = ['local/reference/blitzkrieg/patch/Data/attrib', 'local/reference/blitzkrieg/base/Data/attrib'].map(p => path.join(lib.kit, p));
 const BLITZKRIEG_ARCHIVES = path.join(GAME, 'Blitzkrieg/Archives');
 const ROOTS = ['', 'art/', 'art/ui/', 'art/ui/ingame/', 'art/models/', 'art/fx/', 'art/actions/', 'art/decals/', 'art/textures/', 'sound/', 'sound/wav/'];
 const ATTRIBUTE_FOLDERS = /^(abilities|ebps|sbps|slot_item|upgrade|weapon|critical|commander_tree|tuning|racebps|stance|ability_type|camouflage_stance_type|critical_type|damage|bags)\//;
@@ -49,7 +49,7 @@ const ATTRIBUTE_FOLDERS = /^(abilities|ebps|sbps|slot_item|upgrade|weapon|critic
 
 // --- Where art may come from: the mod, what the module mounts from the stock game, Blitzkrieg ----------
 const mod = new Place('mod');
-mod.add('workspace/Hedgefire/Data', filesUnder(MOD_DATA));
+mod.add('mod/Hedgefire/Data', filesUnder(MOD_DATA));
 const stock = stockFiles();
 const blitzkrieg = new Place('blitzkrieg');
 const blitzkriegInstalled = fs.existsSync(BLITZKRIEG_ARCHIVES);
@@ -139,7 +139,7 @@ function registeredNames(from, table) {
 }
 
 const textsOf = folder => new Map((fs.existsSync(folder) ? fs.readdirSync(folder) : []).filter(name => /\.ucs$/i.test(name)).flatMap(name => [...readUcs(path.join(folder, name))]));
-const TEXTS = {mod: textsOf(path.join(lib.kit, 'workspace/Hedgefire/Locale/English')), stock: textsOf(path.join(GAME, 'CoH/Engine/Locale/English')), blitzkrieg: textsOf(path.join(GAME, 'Blitzkrieg/Locale/English'))};
+const TEXTS = {mod: textsOf(path.join(lib.places.source, 'Hedgefire/Locale/English')), stock: textsOf(path.join(GAME, 'CoH/Engine/Locale/English')), blitzkrieg: textsOf(path.join(GAME, 'Blitzkrieg/Locale/English'))};
 const TEXT_FIELD = /(screen_name|ui_name|_txt|_text)$/;
 counts.texts = {mod: 0, stock: 0, blitzkrieg_only: 0, nowhere: 0};
 function textNumbers(from, table) {
@@ -285,10 +285,10 @@ const result = {
   ok: failures.length === 0,
   design: 'docs/blitzkrieg-architecture.md (Copying from Blitzkrieg, step 6)',
   sources: {
-    mod: `workspace/Hedgefire (${mod.paths.size} art files, ${modAttrib.size} attribute files)`,
-    stock: `${stock.sources.length} mounted archives and folders (${stock.paths.size} files), reference/vanilla (${stockAttrib.size} attribute files)`,
-    blitzkrieg: blitzkriegInstalled ? `${blitzkrieg.sources.length} archives (${blitzkrieg.paths.size} files), reference/blitzkrieg (${blitzkriegAttrib.size} attribute files)`
-      : 'archives not installed: an art name only they hold counts as nowhere; reference/blitzkrieg attributes checked',
+    mod: `mod/Hedgefire (${mod.paths.size} art files, ${modAttrib.size} attribute files)`,
+    stock: `${stock.sources.length} mounted archives and folders (${stock.paths.size} files), local/reference/vanilla (${stockAttrib.size} attribute files)`,
+    blitzkrieg: blitzkriegInstalled ? `${blitzkrieg.sources.length} archives (${blitzkrieg.paths.size} files), local/reference/blitzkrieg (${blitzkriegAttrib.size} attribute files)`
+      : 'archives not installed: an art name only they hold counts as nowhere; local/reference/blitzkrieg attributes checked',
   },
   references: counts,
   attribute_nowhere: [...nowhere.attribute].sort().slice(0, 20),

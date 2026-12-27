@@ -9,8 +9,8 @@ labels:
   - release
 dependencies: []
 documentation:
-  - _Modding/docs/release.md
-  - _Modding/docs/changes.md
+  - Hedgefire/Source/docs/release.md
+  - Hedgefire/Source/CHANGELOG.md
 priority: high
 type: chore
 ordinal: 14000

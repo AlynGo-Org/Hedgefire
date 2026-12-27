@@ -14,16 +14,16 @@
 // row, as far from it as mark 2 is from mark 1, so level 5 shows two marks over three. A new art
 // object is a copy of mark 3 (indicator 3) with its own name, position and ID; a new animation is a
 // copy of the level-3 one bound to the new indicator. Nothing else in the files changes, which
-// `files()` verifies by parsing its output. Stock sources: reference/ui-originals/WW2Art (from
+// `files()` verifies by parsing its output. Stock sources: local/reference/ui-originals/WW2Art (from
 // WW2\Archives\WW2Art.sga, extracted with the Sga reader of scripts/inspect-ui-assets.py).
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const lib = require('./rgd-edit');
-const lua = require(path.join(lib.kit, 'tools/ui-validation/node_modules/luaparse'));
+const lua = require(path.join(lib.places.tools, 'ui-validation/node_modules/luaparse'));
 
-const STOCK = path.join(lib.kit, 'reference/ui-originals/WW2Art');
-const TARGET = path.join(lib.kit, 'workspace/Hedgefire/Data');
+const STOCK = path.join(lib.places.reference, 'ui-originals/WW2Art');
+const TARGET = path.join(lib.places.source, 'Hedgefire/Data');
 const SCREENS = ['art/ui/screens/decorators.screen', 'art/ui/screens/decorators_widescreen.screen'];
 const ANIMATIONS = 'art/ui/animations/decorators.lua';
 const DECORATORS = {squad_decorator_ui: 'squad', vehicle_decorator_ui: 'vehicle'};

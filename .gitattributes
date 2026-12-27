@@ -1,18 +1,11 @@
-# Files that a build writes and then checks byte for byte, and the templates it reads: keep their
-# line endings exactly as committed (no CRLF conversion on checkout), or the build's check fails.
-workspace/Hedgefire/Data/scar/*.scar -text
-scripts/templates/*.scar -text
-# The AI scripts too (docs/weapon-production.md, section 8): the copies of stock AI scripts keep the
-# stock CRLF, the module and its template LF.
-workspace/Hedgefire/Data/ai/*.ai -text
-scripts/templates/*.ai -text
-# Patches to the bundled tools must keep the tools' own (LF) line endings to apply.
+# Texts are stored with LF; what follows is stored as it is.
+* text=auto
+
+# Every file of the mod is stored as it lies on disk: the game reads some of them with Windows line ends only, builds compare them byte for byte, and a release made
+# from any checkout must be the one that was tested.
+mod/** -text
+# The templates a build reads and the texts it writes and compares as written.
+scripts/templates/** -text
 patches/*.patch -text
-# The soldier blueprints and held models a build writes and checks byte for byte (docs/held-weapon-models.md):
-# the stock blueprints mix CRLF and LF, so keep each as written.
-workspace/Hedgefire/Data/art/models/**/*.abp -text
-workspace/Hedgefire/Data/art/models/**/*.sua -text
-workspace/Hedgefire/Data/art/models/**/*.rgm binary
-workspace/Hedgefire/Data/art/models/**/*.rgo binary
-# The lobby layout report, which scripts/build-lobby-screens.js --check compares as written (LF).
 reports/lobby-screens.json -text
+tests/data/** -text

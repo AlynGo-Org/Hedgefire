@@ -18,11 +18,11 @@
 - A check that every sold item's squad-panel icon (listed by build-weapon-production.js in its report)
   exists in what skirmish mounts (config `mounted_archives`) or in the mod; a missing one shows as
   the engine's BAD UI texture.
-Stock textures come from the game's WW2Art.sga; copies land in reference/ui-originals as the other
+Stock textures come from the game's WW2Art.sga; copies land in local/reference/ui-originals as the other
 exports keep them.
 
-    tools\\art-venv\\Scripts\\python.exe scripts\\export-weapon-icons.py            export and verify
-    tools\\art-venv\\Scripts\\python.exe scripts\\export-weapon-icons.py --check    verify only
+    local\\tools\\art-venv\\Scripts\\python.exe scripts\\export-weapon-icons.py            export and verify
+    local\\tools\\art-venv\\Scripts\\python.exe scripts\\export-weapon-icons.py --check    verify only
 """
 from __future__ import annotations
 
@@ -37,11 +37,10 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageStat
 import relic_chunky
 from rgt_icons import STOCK, archive_file, badge_layer, encode, fitted, reader, stock_texture
 from sga import Sga
+from places import GAME, KIT, SOURCE
 
-KIT = Path(__file__).resolve().parents[1]
-GAME = KIT.parent
 CONFIG = KIT / 'config/weapon-production.json'
-TARGET = KIT / 'workspace/Hedgefire/Data/art/ui/ingame'
+TARGET = SOURCE / 'Hedgefire/Data/art/ui/ingame'
 REPORT = KIT / 'reports/weapon-production-icons.json'
 
 
@@ -50,7 +49,7 @@ def sha(data: bytes) -> str:
 
 
 ITEM_REPORT = KIT / 'reports/weapon-production-verification.json'
-MOD_DATA = KIT / 'workspace/Hedgefire/Data'
+MOD_DATA = SOURCE / 'Hedgefire/Data'
 HELD = KIT / 'config/held-weapon-models.json'
 BADGE = KIT / 'config/base-reinforcement.json'
 # Where the badge's disc lies in a 64 x 64 icon, and the mean difference (of 255) under which two icons look alike.

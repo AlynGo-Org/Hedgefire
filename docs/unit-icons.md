@@ -79,7 +79,7 @@ export, and the builds that write the squad.
   texture is missing, or when a unit an army can make has no sign (`symbols/<icon>_symbol`) in the mod or the stock
   archives. With the M2HB team's squad as it was before, it fails naming the .30 cal team and the M2HB team; before
   the two signs came it named the Jagdtiger and the Wirbelwind.
-- `tools\art-venv\Scripts\python.exe scripts\export-unit-icons.py --check`: every texture is the export of its
+- `local\tools\art-venv\Scripts\python.exe scripts\export-unit-icons.py --check`: every texture is the export of its
   master, byte for byte, and decodes to the same pixels.
 - In game, 2026-12-16: the Weapons Support Center's six teams show six different buttons (a capture of the
   `blitzkrieg_weapons` scene).

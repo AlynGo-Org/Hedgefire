@@ -25,9 +25,9 @@ and 11. That repository holds only releases and its README, whose source is
    `release.py` refuses to start unless the tree is clean and on `main`, the identity check over
    tracked files and history is clean, `manage.py check` passes, the notes have content, and the
    version is greater than the newest release in the feed. It then:
-   1. downloads the newest release into `releases/feed/`, so that `vpk` can make a delta;
+   1. downloads the newest release into `local/releases/feed/`, so that `vpk` can make a delta;
    2. runs the launcher's tests;
-   3. publishes the launcher self-contained for win-x64 into `releases/<version>/publish/`, with the licences of
+   3. publishes the launcher self-contained for win-x64 into `local/releases/<version>/publish/`, with the licences of
       everything it is built with (`licenses/third-party.txt`, `scripts/licences.py`; a package under a licence nobody has looked at stops the release);
    4. adds the payload: the files `manage.py deploy` installs, minus `config/release.json`'s
       `exclude` globs: the mod folder with `Hedgefire\HedgefireMod.dll` and `Hedgefire\HedgefireNet.dll`
@@ -42,9 +42,9 @@ and 11. That repository holds only releases and its README, whose source is
       `skip_movies: false`) and `release-notes.md`;
    6. runs the identity check over the published folder;
    7. packs it with `vpk pack` (package id `AlynGame.Hedgefire`, channel `win`) into
-      `releases/feed/`.
+      `local/releases/feed/`.
 
-   `releases/` is git-ignored.
+   `local/releases/` is git-ignored.
 5. Publish, **only with the owner's go-ahead for this release**:
 
    ```powershell
@@ -86,7 +86,7 @@ over them. The development copy stays loose, for a changed file must be playable
 
 ## The names
 
-`workspace/Hedgefire/Credits.txt` names everyone whose work is in the mod: Relic, the Blitzkrieg team as its own page lists it (`Blitzkrieg_license.rtf`, without its translators, map makers, installer and forum, whose work is not here),
+`mod/Hedgefire/Credits.txt` names everyone whose work is in the mod: Relic, the Blitzkrieg team as its own page lists it (`Blitzkrieg_license.rtf`, without its translators, map makers, installer and forum, whose work is not here),
 the makers of the four Stonewall maps, and the fonts and packages of the launcher. It is the only copy: the mod folder carries it, and the launcher holds the same file and shows it (Settings, Credits). Groups stand between
 empty lines, each under its heading. A copy of somebody's work that comes into the mod brings their name into this file with it.
 
@@ -148,7 +148,7 @@ fingerprint takes the game a tenth of a second at its start. The development cop
 
 `python -m unittest test-release` (from `scripts`) checks the script with every command faked.
 
-`python .\scripts\test-release-e2e.py` checks the whole update path on this PC, without a window.
+`python .\tests\scripts\release_e2e.py` checks the whole update path on this PC, without a window.
 It takes about a quarter of an hour and needs a clean, committed tree. The test packs three test releases
 (`0.0.1-e2e` to `0.0.3-e2e`, package id `AlynGame.Hedgefire.E2E`) into a local feed and serves
 only the newest release's files over a local HTTP server, as GitHub's `releases/latest/download/`
@@ -161,7 +161,7 @@ does. It then:
 - updates from two versions behind, which must fall back to the full package;
 - uninstalls, after which the game's own executable is back.
 
-The result goes to `releases/e2e-<stamp>/result.json`, in a folder of about 9 GB; delete it afterwards. The first run,
+The result goes to `local/releases/e2e-<stamp>/result.json`, in a folder of about 9 GB; delete it afterwards. The first run,
 `e2e-20261114T191717Z`, passed all 21 checks, the one of the archives, `e2e-20261227T023638Z`, all 24, in 14 minutes. With the intermediate delta missing (404), Velopack fetched the newest full
 package.
 

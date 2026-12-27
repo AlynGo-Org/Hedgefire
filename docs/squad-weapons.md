@@ -12,8 +12,8 @@ Two changes to the special weapons that infantry carry, for all four armies:
 
 Status: **approved by the user on 2026-12-01, corrected the same day by measurement and the user's
 capacity decision** (below), **built and verified in Skirmish on 2026-12-01** by
-[`plans/2026-12-01-squad-weapons.md`](plans/2026-12-01-squad-weapons.md) (results:
-[Verified](#verified-2026-12-01)). Not released ([`changes.md`](changes.md)); LAN and the campaign are
+`plans/2026-12-01-squad-weapons.md` (results:
+[Verified](#verified-2026-12-01)). Not released ([`changes.md`](../CHANGELOG.md)); LAN and the campaign are
 checked by hand.
 
 ## Decisions (user, 2026-12-01)
@@ -118,7 +118,7 @@ The owner's answers (2026-12-09) to the questions that came with it:
 
 Built in the squad layer, `scripts/lib/squad-weapons.js`, which every build that writes a squad file
 applies, with `config/squad-weapons.json` `pick_up`; plan:
-[plans/2026-12-09-pick-up-for-every-squad.md](plans/2026-12-09-pick-up-for-every-squad.md), whose Run
+plans/2026-12-09-pick-up-for-every-squad.md, whose Run
 record holds the rulings.
 
 - **Who:** every squad of `sbps/races/<army>` whose loadout names soldiers (entities of a soldiers
@@ -501,7 +501,7 @@ The removal and the mark were measured (above). The feature's own cases of the
 ## Verified (2026-12-01)
 
 Every case ran against the deployed mod, Skirmish on `2p_argentan_crossroads`, the opponent's AI
-off unless stated; run ids are folders under `reports/runtime/`.
+off unless stated; run ids are folders under `local/runs/`.
 
 - **Drop** (`squad_weapons_drop`, 64 checks each, no failure): US `20261201T144921Z`, Wehrmacht
   `20261201T145316Z`, Panzer Elite `20261201T145722Z`, British `20261201T150135Z`. For every one of

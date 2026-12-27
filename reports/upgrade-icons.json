@@ -8,8 +8,8 @@
    "icon": "upgrades/icon_upgrade_allied_replacement_depot",
    "master": "design/hedgefire/base-reinforcement/icon_upgrade_allied_replacement_depot.png",
    "master_sha256": "5755b6415c2a42130c56062ec8dee65c4c903a3a0de5ab53251c93a592fa4eea",
-   "template": "reference/ui-originals/WW2Art/art/ui/ingame/upgrades/icon_upgrade_allied_med_kit.rgt",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/upgrades/icon_upgrade_allied_replacement_depot.rgt",
+   "template": "local/reference/ui-originals/WW2Art/art/ui/ingame/upgrades/icon_upgrade_allied_med_kit.rgt",
+   "texture": "mod/Hedgefire/Data/art/ui/ingame/upgrades/icon_upgrade_allied_replacement_depot.rgt",
    "texture_sha256": "a0c8e39f75dd7a304c12731d6b5722f8defce82d0082ab0dea0747307093c9b5"
   },
   {
@@ -17,8 +17,8 @@
    "icon": "upgrades/icon_upgrade_axis_replacement_depot",
    "master": "design/hedgefire/base-reinforcement/icon_upgrade_axis_replacement_depot.png",
    "master_sha256": "ee15404ad6323797e748f4045dab089f99660dab1c8b1515d78822b0b226359e",
-   "template": "reference/ui-originals/WW2Art/art/ui/ingame/upgrades/icon_upgrade_axis_mg42.rgt",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/upgrades/icon_upgrade_axis_replacement_depot.rgt",
+   "template": "local/reference/ui-originals/WW2Art/art/ui/ingame/upgrades/icon_upgrade_axis_mg42.rgt",
+   "texture": "mod/Hedgefire/Data/art/ui/ingame/upgrades/icon_upgrade_axis_replacement_depot.rgt",
    "texture_sha256": "611d1ee82877ed208ef8f85a8c8000f09135ba58d6cc814771a4fa005f8bbda2"
   },
   {
@@ -26,8 +26,8 @@
    "icon": "upgrades/icon_upgrade_pnze_replacement_depot",
    "master": "design/hedgefire/base-reinforcement/icon_upgrade_pnze_replacement_depot.png",
    "master_sha256": "3b426206887d0b60af0fc07d38b2668fde162677b20cea8e6114cfe05a1608f7",
-   "template": "reference/ui-originals/WW2Art/art/ui/ingame/upgrades/icon_upgrade_pnze_increase_squad_sizes.rgt",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/upgrades/icon_upgrade_pnze_replacement_depot.rgt",
+   "template": "local/reference/ui-originals/WW2Art/art/ui/ingame/upgrades/icon_upgrade_pnze_increase_squad_sizes.rgt",
+   "texture": "mod/Hedgefire/Data/art/ui/ingame/upgrades/icon_upgrade_pnze_replacement_depot.rgt",
    "texture_sha256": "6f3ef37c8b2b77457bddc94baf5dd3573380c0ac2849319a17c2c82a0e2089c2"
   },
   {
@@ -35,8 +35,8 @@
    "icon": "upgrades/icon_upgrade_cmnw_replacement_depot",
    "master": "design/hedgefire/base-reinforcement/icon_upgrade_cmnw_replacement_depot.png",
    "master_sha256": "440afde3f9599f91325bf629c0c96d7649f78f2ab650d63b5411ca4d75d862d1",
-   "template": "reference/ui-originals/WW2Art/art/ui/ingame/upgrades/icon_upgrade_cmnw_hq_speed.rgt",
-   "texture": "workspace/Hedgefire/Data/art/ui/ingame/upgrades/icon_upgrade_cmnw_replacement_depot.rgt",
+   "template": "local/reference/ui-originals/WW2Art/art/ui/ingame/upgrades/icon_upgrade_cmnw_hq_speed.rgt",
+   "texture": "mod/Hedgefire/Data/art/ui/ingame/upgrades/icon_upgrade_cmnw_replacement_depot.rgt",
    "texture_sha256": "31eb7157ee9b3217ca3e12088cc0f01e85e83cf4b6331e5b37478cb577a19675"
   }
  ],

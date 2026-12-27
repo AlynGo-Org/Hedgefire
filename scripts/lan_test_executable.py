@@ -2,7 +2,7 @@
 tests, so that Windows loads that one before the game runs its first line. No byte of the code changes. More pairs of a library
 and a symbol are imported after it: NVIDIA's own there makes a notebook give the copy its fast graphics card, as it does the game.
 
-    tools\\engine-venv\\Scripts\\python scripts\\lan_test_executable.py SOURCE TARGET DLL SYMBOL [DLL SYMBOL...]
+    local\\tools\\engine-venv\\Scripts\\python scripts\\lan_test_executable.py SOURCE TARGET DLL SYMBOL [DLL SYMBOL...]
 """
 from __future__ import annotations
 

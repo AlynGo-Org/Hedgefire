@@ -3,14 +3,15 @@ import argparse
 import json
 import subprocess
 import sys
-from branding import GAME, MOD, STATE, KIT, digest, apply_selection, choose_variant, game_running, preparation_lock, verify_active
+from branding import STATE, digest, apply_selection, choose_variant, game_running, preparation_lock, verify_active
+from places import GAME, KIT, MOD, SOURCE
 
 
 def install_pending_update():
     pending = KIT / 'reports' / 'branding-update-pending.json'
     if pending.exists():
         update = json.loads(pending.read_text(encoding='utf-8'))
-        if digest(KIT / 'workspace/Hedgefire/Branding/catalog.json') != update['source_catalog_sha256']:
+        if digest(SOURCE / 'Hedgefire/Branding/catalog.json') != update['source_catalog_sha256']:
             raise ValueError('The staged branding update does not match its source catalog.')
         from manage import deploy
         deploy()

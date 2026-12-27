@@ -6,8 +6,8 @@ while on, the stock back button (config/blitzkrieg-vehicles.json `submenu_icons.
 off, the same stock plaque mirrored into a right arrow (`submenu_icons.off`), exported here on the stock
 icon's own RGT template. Stock textures come from the game's WW2Art.sga.
 
-    tools\\art-venv\\Scripts\\python.exe scripts\\export-vehicle-icons.py            export and verify
-    tools\\art-venv\\Scripts\\python.exe scripts\\export-vehicle-icons.py --check    verify only
+    local\\tools\\art-venv\\Scripts\\python.exe scripts\\export-vehicle-icons.py            export and verify
+    local\\tools\\art-venv\\Scripts\\python.exe scripts\\export-vehicle-icons.py --check    verify only
 """
 from __future__ import annotations
 
@@ -20,10 +20,10 @@ import sys
 from PIL import Image
 
 from rgt_icons import encode, reader, stock_texture
+from places import KIT, SOURCE
 
-KIT = Path(__file__).resolve().parents[1]
 CONFIG = KIT / 'config/blitzkrieg-vehicles.json'
-TARGET = KIT / 'workspace/Hedgefire/Data/art/ui/ingame'
+TARGET = SOURCE / 'Hedgefire/Data/art/ui/ingame'
 REPORT = KIT / 'reports/blitzkrieg-vehicle-icons.json'
 
 

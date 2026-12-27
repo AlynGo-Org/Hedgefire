@@ -6,8 +6,8 @@ the master's subject is fitted into `icons.subject_box` (scripts/rgt_icons.py `f
 badge (`icons.badge`, the tan badge on its dark plate of the stock drop icon) is laid over it pixel for
 pixel, and the stock drop icon is the RGT template, so size, DXT form and chunks stay stock.
 
-    tools\\art-venv\\Scripts\\python.exe scripts\\export-drop-icons.py            export and verify
-    tools\\art-venv\\Scripts\\python.exe scripts\\export-drop-icons.py --check    verify only
+    local\\tools\\art-venv\\Scripts\\python.exe scripts\\export-drop-icons.py            export and verify
+    local\\tools\\art-venv\\Scripts\\python.exe scripts\\export-drop-icons.py --check    verify only
 """
 from __future__ import annotations
 
@@ -20,11 +20,11 @@ import sys
 from PIL import Image
 
 from rgt_icons import badge_layer, encode, fitted, reader
+from places import KIT, REFERENCE, SOURCE
 
-KIT = Path(__file__).resolve().parents[1]
 CONFIG = KIT / 'config/squad-weapons.json'
-STOCK = KIT / 'reference/ui-originals/WW2Art/art/ui/ingame'
-TARGET = KIT / 'workspace/Hedgefire/Data/art/ui/ingame/abilities'
+STOCK = REFERENCE / 'ui-originals/WW2Art/art/ui/ingame'
+TARGET = SOURCE / 'Hedgefire/Data/art/ui/ingame/abilities'
 REPORT = KIT / 'reports/drop-icons.json'
 
 

@@ -32,16 +32,17 @@ from collections.abc import Callable
 from itertools import zip_longest
 from pathlib import Path
 
-from branding import GAME, KIT, LAN_TEST_EXECUTABLE
+from branding import LAN_TEST_EXECUTABLE
 from lobby_layout import choose_point, read_layout
 from play_window import write_size
 from tunnel_standin import Tunnel
 from window_input import post_click, post_key, post_text
 from zig_build import compile_c
+from places import GAME, KIT, TOOLS
 
 SHIM_SOURCE = KIT / 'tests' / 'net' / 'shim.c'
 SHIM, SHIM_SYMBOL = 'HedgefireLanShim.dll', 'HedgefireLanShim'
-ENGINE_PYTHON = KIT / 'tools' / 'engine-venv' / 'Scripts' / 'python.exe'
+ENGINE_PYTHON = TOOLS / 'engine-venv' / 'Scripts' / 'python.exe'
 # A notebook gives the game its NVIDIA card by the executable's name and a renamed copy the processor's graphics, whose window stayed black on
 # 2026-12-26; a copy that imports NVIDIA's own library gets the card too.
 NVIDIA = Path(os.environ.get('SystemRoot', r'C:\Windows')) / 'SysWOW64' / 'nvapi.dll'

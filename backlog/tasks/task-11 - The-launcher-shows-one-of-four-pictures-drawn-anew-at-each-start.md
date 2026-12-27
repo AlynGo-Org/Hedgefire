@@ -11,7 +11,7 @@ labels:
   - art
 dependencies: []
 documentation:
-  - _Modding/docs/hedgefire-design.md
+  - Hedgefire/Source/docs/hedgefire-design.md
 priority: medium
 type: enhancement
 ordinal: 26000
@@ -36,7 +36,7 @@ The owner, 2026-12-26, on the new picture: "make the launcher's picture random; 
 <!-- DOD:BEGIN -->
 - [x] #1 Its own case was seen failing before the change and passing after it, in the game where the game can show it (docs/runtime-testing.md)
 - [x] #2 Looked at in the running game, or in the picture it makes, and not only in the code
-- [x] #3 The matching page under _Modding/docs and the line in docs/changes.md are part of the same commit
+- [x] #3 The matching page under Hedgefire/Source/docs and the line in CHANGELOG.md are part of the same commit
 - [x] #4 Computer players use it too, where it is something a player can use (docs/ai-usage.md)
 <!-- DOD:END -->
 

@@ -3,7 +3,7 @@
 # On this PC the game starts through the launcher, as it does for players (owner's decision,
 # 2026-11-27). The launcher is published from launcher/ into a folder outside the game and the kit,
 # %LocalAppData%\AlynGame\Hedgefire\dev-launcher, so it always shows the current source (artwork and
-# all) without a release. The game folder holds _Modding\.git, so the launcher runs in developer
+# all) without a release. The game folder holds Hedgefire\Source\.git, so the launcher runs in developer
 # mode: it never writes to the game folder, and Play has the kit prepare the mod without a window
 # (scripts\launch-mod.py --prepare-only: a staged artwork update, the artwork rotation) and then
 # starts RelicCOH.exe -mod Hedgefire -dev itself (docs/hedgefire-design.md, section 10.4).
@@ -13,7 +13,7 @@
 # The new launcher is built beside the old one and put in its place when it is whole, so that there is one to
 # open at any time. While the old one is open the script stops, or with -Wait waits until it is closed.
 #
-# Usage, from _Modding:  pwsh -File .\scripts\create-desktop-shortcut.ps1 [-Wait] [-SkipBuild]
+# Usage, from Hedgefire\Source:  pwsh -File .\scripts\create-desktop-shortcut.ps1 [-Wait] [-SkipBuild]
 [CmdletBinding()]
 param(
     [string]$Name = 'Company of Heroes - Hedgefire (Dev)',

@@ -12,8 +12,8 @@ const config = JSON.parse(fs.readFileSync(path.join(lib.kit, 'config/ai-scripts.
 
 // The stock text of `file` (an entry of config.files), from the game's data archive.
 function stock(file) {
-  const {SgaArchive} = require(path.join(lib.kit, 'tools/rgd-suite/bundled/rgd-tools/dist/sga'));
-  return new SgaArchive(path.resolve(lib.kit, '..', config.stock_archive)).extractFile(file.stock_path).toString('latin1');
+  const {SgaArchive} = require(path.join(lib.places.tools, 'rgd-suite/bundled/rgd-tools/dist/sga'));
+  return new SgaArchive(path.resolve(lib.places.game, config.stock_archive)).extractFile(file.stock_path).toString('latin1');
 }
 
 // `text` with one edit, its lines ending in `eol`: `lines` inserted after the whole line `after`, or
