@@ -66,7 +66,7 @@ local SQUADS = {
 		{squad = WM .. "volksgrenadier_squad", always = {"infmoving_penalties", "infantry_antispam", "stormtrooper_zeal_weaker"}, page = "hedgefire_card_squad_submenue_7", orders = {
 			{SPRINT}, {"axis_throw_grenade39", 15, at = "men"}, {"axis_throw_brandflasche", 20, at = "tank"}, {"axis_fire_panzerfaust", 35, at = "tank"},
 			{"axis_suppression_ability_volksgrenadier_squad", 20, at = "men", page = 2, buys = IW .. "axis_squad_item_mg34"}}},
-		{squad = WM .. "pioneer_squad", always = WALK, page = "hedgefire_card_squad_submenue_10", orders = {{"panzer_elite_sprint_ability_wh"}, {"hold_ground", toggles = true}, {"hedgefire_card_medical_kit_8_p2", 30, page = 2}}},
+		{squad = WM .. "pioneer_squad", always = WALK, page = "hedgefire_card_squad_submenue_11", orders = {{"panzer_elite_sprint_ability_wh"}, {"hold_ground", toggles = true}, {"hedgefire_card_medical_kit_8_p2", 30, page = 2}}},
 		{squad = WM .. "knights_cross_holder", always = {"infmoving_penalties", "infantry_antispam", "axis_leadership_kch"}, page = "hedgefire_card_squad_submenue_7", orders = {
 			{SPRINT}, {"axis_throw_grenade", 25, at = "men", needs = {"upgrade/axis/research/phase_2"}}, {"axis_fire_panzerfaust_kch", 35, at = "tank", needs = {"upgrade/axis/veteran_infantry_1"}},
 			{"axis_stg44_scoped_shot", 25, at = "men", page = 2, buys = IW .. "axis_squad_item_mp44_scope"}}},

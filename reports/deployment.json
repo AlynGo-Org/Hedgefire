@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261227T151348830869Z",
+  "deployed_at_utc": "20261227T212130837342Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -13130,6 +13130,10 @@
       "sha256": "f9dea92fd739e2060fc9e500288e52e91ac4ec3f21fa983a342395e238244e5d"
     },
     {
+      "path": "Hedgefire/DataAttrib/attrib/ebps/props/mg42_hmg_bunker.rgd",
+      "sha256": "c53db2e8cc64310f40f86ca0bebd17bfb7a5d735e4fe07e81a7911c8195ebb40"
+    },
+    {
       "path": "Hedgefire/DataAttrib/attrib/ebps/props/mg42_hmg_nest.rgd",
       "sha256": "bc383fba2c4e891466c279b228899442fac5535f5f1a39261f2e88c2ce5a548a"
     },
@@ -23986,6 +23990,26 @@
       "sha256": "a5c1c14d7eecfa47b766c6c16e6bbeb63836ded5baef04086585cd8bd1cebec6"
     },
     {
+      "path": "Hedgefire/Data/art/models/races/german/weapons/mg42/mg42_lafette.abp",
+      "sha256": "9534df2bedfb067752522c601e3023a272fbdad73694975cf4a2158f0d1175f1"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/german/weapons/mg42/mg42_lafette.muax",
+      "sha256": "462a4ad286b7e3c048fd176ec1334d1810d381d1f29c268b60f87c89b3aaca3d"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/german/weapons/mg42/mg42_lafette.rgm",
+      "sha256": "e21c523e4ef2a31bda25195b5bcdae6c0455994f4d69804361472fd525f6b58a"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/german/weapons/mg42/mg42_lafette.rgo",
+      "sha256": "c3e704c2f5ceaf5fbf775c99bc4ef136cff518a48e59f414057340bfd2ed8732"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/races/german/weapons/mg42/mg42_lafette.sua",
+      "sha256": "01103811c6381bd8feee08e3d5c485744e82c72fc07de3f8431c9b0a74008c07"
+    },
+    {
       "path": "Hedgefire/Data/art/models/races/german/weapons/mg_smg/mg34/mg34_pintle.muax",
       "sha256": "7fabb946109296799022bbfb8f1912493575afc986c756185fa8d8b22854c2c0"
     },
@@ -34002,6 +34026,14 @@
       "sha256": "0415808100da66eddf9f20db622518b9cbc181962e5bf67c94b61cef008e6f34"
     },
     {
+      "path": "Hedgefire/Data/art/models/environment/fx/coho_smokebox.rgm",
+      "sha256": "e04687b532cc702cb7b63cd1060b29516b43a938893c245a8f996a9a8b17c38d"
+    },
+    {
+      "path": "Hedgefire/Data/art/models/environment/fx/coho_smokebox.rgo",
+      "sha256": "3a8f5f6962e64f931ec9c4b413b7b7a7001fb0e409c5155fde2e83e4772a93d4"
+    },
+    {
       "path": "Hedgefire/Data/art/models/environment/fx/smokeboxfiring.rgm",
       "sha256": "0fa270821d7b7c6b3eb8f75fe627351ed7c9c80497a3bd7a0f49e3bce9cfaf70"
     },
@@ -36299,7 +36331,7 @@
     },
     {
       "path": "Hedgefire/Archives/Maps/4p_drekplaats.sga",
-      "sha256": "a73bc69702b9b02bd59b53af83281ce632f8e96f1e515dd2b27d450323079899"
+      "sha256": "def72b26b0512f2702e7d9dee1da6c1d3273551434171e7c1d9a2d20516ac7f6"
     },
     {
       "path": "Hedgefire/Archives/Maps/4p_d_day_plus_seven.sga",
@@ -36355,7 +36387,7 @@
     },
     {
       "path": "Hedgefire/Archives/Maps/6p_anapa.sga",
-      "sha256": "7da481b7e7f3a3aa378e769d475ed23ca9f6585caf18ab285497c889060b1cac"
+      "sha256": "01314b657245a201409b324cf01db0aab0b0b6cd469d3a3d4b24b6c23eb12722"
     },
     {
       "path": "Hedgefire/Archives/Maps/6p_blazing_lowland.sga",
@@ -36375,7 +36407,7 @@
     },
     {
       "path": "Hedgefire/Archives/Maps/6p_dubna.sga",
-      "sha256": "ab0d173db8da6f8aa41ce501a678291455827344d39c06acd87968501603ec14"
+      "sha256": "1b70954d562fc03ebf32c2755d6ef7b056764556cb3da108d7984facd7076c4c"
     },
     {
       "path": "Hedgefire/Archives/Maps/6p_gazala_beta1_45.sga",
@@ -36403,7 +36435,7 @@
     },
     {
       "path": "Hedgefire/Archives/Maps/6p_kiev.sga",
-      "sha256": "b74245551389d0b5cb99d229743eb69fa8d2daded88608fad9b554ece5a37ee9"
+      "sha256": "3e839cd8d91ea978032a55f02594e947f34fb7dff70218dea5c2f3e3706385f5"
     },
     {
       "path": "Hedgefire/Archives/Maps/6p_lafiere.sga",
@@ -36431,7 +36463,7 @@
     },
     {
       "path": "Hedgefire/Archives/Maps/6p_prokhorovka.sga",
-      "sha256": "cc543da6314317dbdbfab1ced6f1557b126330c48f946fdd34c26ac44ee6974c"
+      "sha256": "66e3aa7a83cc8672e2fcfe65a63af962ee45e731bd125a37db7fb7cf38b451c8"
     },
     {
       "path": "Hedgefire/Archives/Maps/6p_refinery_conversion.sga",
@@ -36455,7 +36487,7 @@
     },
     {
       "path": "Hedgefire/Archives/Maps/6p_tali_ihantala.sga",
-      "sha256": "e06b210434e3b163bde80f307f5060ae17d730c745bf8132b655866bc5a948b1"
+      "sha256": "bfebf77dcc845a39ccedb69c5a419b1577489f62f2628f02acad0b2e9aca785e"
     },
     {
       "path": "Hedgefire/Archives/Maps/6p_trainz_of.sga",
@@ -36491,7 +36523,7 @@
     },
     {
       "path": "Hedgefire/Archives/Maps/6p_voronezh.sga",
-      "sha256": "8dab563567cdfb154153680242b75f3e8b4e6b34235d3c33b2e12b65942499c8"
+      "sha256": "548c447d2a9cc3b97aa3a6d1517392b82788aea3b7950c714ea121f526db3ad9"
     },
     {
       "path": "Hedgefire/Archives/Maps/6p_wolfheze_conversion.sga",

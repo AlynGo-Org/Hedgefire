@@ -4,8 +4,8 @@
     python scripts/import-maps.py --write       make the archives from the installed Blitzkrieg, and name them in Hedgefire.module
     python scripts/import-maps.py --check       the archives are there, are those of the list, and the module names them
 
-A map is its scenario file and what lies beside it under its name; an archive's other files (ground textures, moods) go along with each of its maps. Only the .info
-file changes: the mod's name in it, without which the map is not listed, and its title. The archives are not tracked: they come from the release `maps-1`
+A map is its scenario file and what lies beside it under its name. The .info gets the mod's name and a title. Selected maps also need existing scenery in
+place of dependencies absent from both supplied mods. The archives are not tracked: they come from the release `maps-1`
 (scripts/content.py) or from here.
 """
 from __future__ import annotations
@@ -20,6 +20,7 @@ import zlib
 
 from archives import FILE_TIME, name_in_module
 from places import GAME, KIT, LOCAL, SOURCE
+import relic_chunky as chunky
 import sga
 
 CONFIG = KIT / 'config' / 'maps.json'
@@ -128,6 +129,47 @@ def overview_files(scenario: str, archive: sga.Sga, entry: dict, config: dict, g
             if own + suffix in entry['damaged'] and pair + suffix in source.index}
 
 
+def scenery(data: bytes, paths: dict[str, str]) -> bytes:
+    """Redirect exact missing names in the scenario's model, scenery, grass and ground tables."""
+    if not paths:
+        return data
+
+    def kinds(name: str) -> tuple[bytes, ...]:
+        if name.startswith('art/models/'):
+            return b'\0VIZ', b'ANIM'
+        if name.startswith('ebps/'):
+            return (b'EBPT',)
+        if name.startswith('snow/'):
+            return b'LAYR', b'INFO'
+        if name == 'snow':
+            return (b'MATS',)
+        if name.startswith('winter_'):
+            return (b'TYPE',)
+        raise ValueError(f'Unexpected scenery name: {name}')
+
+    def encoded(path: str) -> bytes:
+        return chunky.pack(path.replace('/', '\\'))
+
+    tables: dict[bytes, dict[bytes, bytes]] = {}
+    for before, after in paths.items():
+        for cid in kinds(before):
+            tables.setdefault(cid, {})[encoded(before)] = encoded(after)
+    patterns = {cid: re.compile(b'|'.join(map(re.escape, changes))) for cid, changes in tables.items()}
+    active = set()
+    scene = chunky.read(data)
+    for chunk, _ in chunky.walk(scene.chunks):
+        if chunk.kind != b'DATA' or chunk.cid not in tables:
+            continue
+        def redirect(match: re.Match) -> bytes:
+            active.add(match[0])
+            return tables[chunk.cid][match[0]]
+        chunk.data = patterns[chunk.cid].sub(redirect, chunk.data)
+    missing = [key for key in paths if encoded(key) not in active]
+    if missing:
+        raise ValueError(f'No scenery reference to {missing}')
+    return chunky.write(scene)
+
+
 def make(scenario: str, entry: dict, config: dict, game: Path, target: Path, texts: dict[int, str]) -> None:
     archive = sga.Sga(game / entry['from'])
     recovered = overview_files(scenario, archive, entry, config, game)
@@ -141,6 +183,8 @@ def make(scenario: str, entry: dict, config: dict, game: Path, target: Path, tex
                 continue
             else:
                 data = archive.read(file)
+            if file['path'].lower().endswith('.sgb'):
+                data = scenery(data, config.get('scenery', {}).get(scenario, {}))
             if file['path'].lower().endswith('.info'):
                 info = data.decode(ENCODING)
                 description = title_of(field(info, 'scenariodescription'), texts, [])

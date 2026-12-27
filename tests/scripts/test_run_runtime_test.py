@@ -588,6 +588,17 @@ class FatalErrorWatchTests(unittest.TestCase):
         click.assert_called_once_with(4242, 0.5, 0.25)
         self.assertEqual(self.watcher.screens, [])
 
+    def test_shop_actions_press_only_the_requested_buttons_in_order(self):
+        lines = ['info|ACTION ui: click cell 3 (2230,1197), then click cell 1 (2026,1197), then click cell 1 (2026,1197)',
+                 'info|ACTION|click|1392,1400|the second in the queue, cancelled',
+                 'info|ACTION 2: hover cell 1 (2026,1197) for 2 s and capture the window, then click cell 1 (2026,1197)',
+                 'info|ACTION ui: click cell 9 (0,0)', 'info|click cell 1 (2026,1197)']
+        with patch.object(runner, 'post_click') as click, patch.object(runner.time, 'sleep'):
+            for line in lines:
+                self.watcher.case_line('Hedgefire-TEST|T120000|' + line, 15, 4242)
+        expected = [(4242, x / 2560, y / 1421) for x, y in [(2230, 1197), (2026, 1197), (2026, 1197), (1392, 1400), (2026, 1197)]]
+        self.assertEqual([call.args for call in click.call_args_list], expected)
+
     def test_the_text_inside_a_case_line_is_no_error(self):
         self.write('scarlog.2026-12-10.00-40-54.txt', 'Hedgefire-TEST|T120000|info|FATAL SCAR ERROR quoted by a case\n')
         self.watcher.poll(4242)
@@ -660,6 +671,16 @@ class FatalErrorLaunchTests(unittest.TestCase):
 
 class MissingArtCheckTests(unittest.TestCase):
     """Every case run has the runner's check that the engine drew no default for a model or an interface picture."""
+
+    def test_scenery_boxes_and_missing_ground_are_reported_even_with_working_models(self):
+        with tempfile.TemporaryDirectory() as temp:
+            design = Path(temp) / 'designmessages.1.txt'
+            art = Path(temp) / 'artmessages.1.txt'
+            design.write_text('WARNING: Creating empty PropertyBagGroup(ebps\\props\\tree). Generating defaults.\n'
+                              'WARNING: Creating empty PropertyBagGroup(hit_material\\empty_hit_material). Generating defaults.')
+            art.write_text(r'Using default terrain texture material for art\scenarios\textures\tiles\snow\snow_base')
+            self.assertEqual(runner.missing_art([design, art]), [
+                ('runner', 'fail', r'no model or picture missing|art\scenarios\textures\tiles\snow\snow_base; ebps\props\tree')])
 
     def test_a_missing_model_or_picture_fails_and_the_stock_gaps_pass(self):
         stock = ['05:12:01.10   Using default RenderModel (rgm/rgo) for art\\models\\environment\\fx\\coho_smokebox',

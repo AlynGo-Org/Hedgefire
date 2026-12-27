@@ -358,9 +358,15 @@ def missing_art(logs: list[Path]) -> list[tuple[str, str, str]]:
     default for a model or an interface picture that is none of the stock game's own gaps (MISSING_ART)."""
     found = set()
     for log in logs:
+        if log.name.startswith('designmessages.'):
+            found.update(name.lower() for name in re.findall(r'Creating empty PropertyBagGroup\((ebps\\[^)]+)\)',
+                                                             log.read_text(encoding='utf-8', errors='replace'), re.IGNORECASE))
+            continue
         if log.name.split('.', 1)[0] != 'artmessages':
             continue
         for row in log.read_text(encoding='utf-8', errors='replace').splitlines():
+            if 'Using default terrain texture material for ' in row:
+                found.add(row.split('Using default terrain texture material for ', 1)[1].strip().lower())
             match = MISSING_ART.search(row.strip())
             name = match and (match['model'] or match['picture']).lower()
             if name and name not in STOCK_MISSING_ART:
@@ -385,6 +391,20 @@ class LogTail:
         complete = data.rfind(b'\n') + 1  # a line still being written is read next time
         self.offset += complete
         return data[:complete].decode('utf-8', errors='replace').splitlines()
+
+
+def shop_buttons(line: str) -> list[tuple[int, int]]:
+    """Only the fixed panel cells and the second queue slot of the legacy real-time cases."""
+    if line == 'info|ACTION|click|1392,1400|the second in the queue, cancelled':
+        return [(1392, 1400)]
+    buttons = []
+    if line.startswith('info|ACTION '):
+        for cell, x, y in re.findall(r'\bclick cell (\d{1,2}) \((\d{1,4}),(\d{1,4})\)', line):
+            row, column = divmod(int(cell) - 1, 4)
+            if not 0 <= row < 3 or (int(x), int(y)) != ((2026, 2128, 2230, 2332)[column], (1197, 1298, 1395)[row]):
+                return []
+            buttons.append((int(x), int(y)))
+    return buttons
 
 
 class SessionWatcher:
@@ -455,6 +475,17 @@ class SessionWatcher:
         if not match:
             return
         self.timeline.append([seen, match[1]])
+        if match[1].startswith('info|ACTION'):
+            for index, (x, y) in enumerate(shop_buttons(match[1])):
+                if index:
+                    time.sleep(0.8)  # let the game change pages before pressing a newly visible button
+                try:
+                    post_click(pid, x / 2560, y / 1421)
+                except (OSError, RuntimeError) as error:
+                    self.timeline.append([seen, f'info|click not posted: {error}'])
+                    break
+                self.timeline.append([round(time.monotonic() - self.clock, 1), f'info|posted shop press at {x},{y}'])
+            return
         if match[1].startswith('click|'):
             fx, fy = (float(part) for part in match[1].split('|')[1].split(','))
             try:

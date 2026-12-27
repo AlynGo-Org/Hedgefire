@@ -92,3 +92,23 @@ The helpers were ported from the tested 2026-11-08 session code; the ported file
 itself has only been load-tested.
 
 Not yet tried: terrain texture painting, splats, territory painting, decoration.
+
+## Maps by others
+
+The importer reads the 86 scenarios listed in [maps.json](../config/maps.json) from Blitzkrieg.
+Use `python scripts/import-maps.py --check` to verify the archives. Rebuilding with `--write` needs
+the four source folders in that file. A fresh checkout can use `python scripts/content.py fetch`
+once the corresponding content pack is available.
+
+The art and prop for the MG42 mount on Lyon and the smoke object come from the supplied Blitzkrieg archives.
+The map copies also refer to scenery missing from both supplied installations. The `scenery` table lists
+each replacement. The importer changes only whole length-prefixed names in the matching scenario tables.
+It leaves heights, positions, paths, starting places, resource points and game scripts alone.
+
+- Dubna and Kiev use grass and temperate trees, bushes and reeds. The original winter art was unavailable.
+- Dubna, Prokhorovka and Voronezh use stock wrecks and props where Soviet scenery was missing.
+- Drekplaats, Anapa and Tali-Ihantala use the available windmill, flagpole and civilian vehicles.
+
+On a stock installation check the starting picture, terrain warnings in the art log and empty entity
+definitions in the design log. A valid model can still show a yellow box if its object definition is missing.
+The original winter assets and wrecks would be needed for a closer visual match.

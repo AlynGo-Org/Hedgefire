@@ -258,7 +258,7 @@
   {"line": "stonewall_signs --map stonewall_boucamps_town --race axis --enemy-race allies --speed 2", "seconds": 86},
   {"line": "stonewall_signs --map stonewall_boucamps_town --speed 2", "seconds": 62},
   {"line": "stonewall_signs --map stonewall_castle_war --race axis --enemy-race allies --speed 2", "seconds": 76},
-  {"line": "stonewall_units --map stonewall_boucamps", "seconds": 142},
+  {"line": "stonewall_units --map stonewall_boucamps_town", "seconds": 142},
   {"line": "stonewall_units --map stonewall_boucamps_town --speed 4", "seconds": 81},
   {"line": "stonewall_units --map stonewall_castle_war --speed 4", "seconds": 96},
   {"line": "stonewall_units --map stonewall_central_island --race axis --enemy-race allies --speed 4", "seconds": 81},

@@ -421,8 +421,8 @@ elseif part == "royal_canadian_artillery" then
 		order("the 25-pounder's supercharge", "commonwealth_25pounder_supercharge", function() return gun end, at, nil),
 		order("the Priest's airburst", "commonwealth_priest_barrage_ability_airburst", function() return priest end, at, 50),
 		order("the Captain's barrage", "commonwealth_foo_artillery", function() return captain end, at, 100),
-		order("the Captain's Victor Target", "victor_target_ability", function() return captain end, at, nil),
-		order("the Captain's Victor Target for mortars", "victor_target_ability_mortar", function() return captain end, at, nil),
+		order("the Captain's Victor Target", "hedgefire_card_victor_target_ability_12_p2", function() return captain end, at, nil, {open = A .. "squad_submenue_cw_captain.lua"}),
+		order("the Captain's Victor Target for mortars", "victor_target_ability_mortar", function() return captain end, at, nil, {open = A .. "squad_submenue_cw_captain.lua"}),
 		order("the 25-pounder's overwatch", "overwatch_barrage_25_pounder", function() return gun end, at, nil),
 	}
 	-- The gun's panel without and with the nodes: the creeping barrage's button among them, which no script call carries out, neither

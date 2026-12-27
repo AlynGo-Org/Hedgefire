@@ -2775,6 +2775,16 @@
    "bytes": 408364
   },
   {
+   "file": "art/models/environment/fx/coho_smokebox.rgm",
+   "sha256": "e04687b532cc702cb7b63cd1060b29516b43a938893c245a8f996a9a8b17c38d",
+   "bytes": 576
+  },
+  {
+   "file": "art/models/environment/fx/coho_smokebox.rgo",
+   "sha256": "3a8f5f6962e64f931ec9c4b413b7b7a7001fb0e409c5155fde2e83e4772a93d4",
+   "bytes": 3144
+  },
+  {
    "file": "art/models/environment/fx/smokeboxfiring.rgm",
    "sha256": "0fa270821d7b7c6b3eb8f75fe627351ed7c9c80497a3bd7a0f49e3bce9cfaf70",
    "bytes": 828
@@ -14850,6 +14860,31 @@
    "bytes": 25545
   },
   {
+   "file": "art/models/races/german/weapons/mg42/mg42_lafette.abp",
+   "sha256": "9534df2bedfb067752522c601e3023a272fbdad73694975cf4a2158f0d1175f1",
+   "bytes": 85
+  },
+  {
+   "file": "art/models/races/german/weapons/mg42/mg42_lafette.muax",
+   "sha256": "462a4ad286b7e3c048fd176ec1334d1810d381d1f29c268b60f87c89b3aaca3d",
+   "bytes": 396
+  },
+  {
+   "file": "art/models/races/german/weapons/mg42/mg42_lafette.rgm",
+   "sha256": "e21c523e4ef2a31bda25195b5bcdae6c0455994f4d69804361472fd525f6b58a",
+   "bytes": 84257
+  },
+  {
+   "file": "art/models/races/german/weapons/mg42/mg42_lafette.rgo",
+   "sha256": "c3e704c2f5ceaf5fbf775c99bc4ef136cff518a48e59f414057340bfd2ed8732",
+   "bytes": 11904
+  },
+  {
+   "file": "art/models/races/german/weapons/mg42/mg42_lafette.sua",
+   "sha256": "01103811c6381bd8feee08e3d5c485744e82c72fc07de3f8431c9b0a74008c07",
+   "bytes": 159
+  },
+  {
    "file": "art/models/races/german/weapons/mg_smg/mg34/mg34_pintle.muax",
    "sha256": "7fabb946109296799022bbfb8f1912493575afc986c756185fa8d8b22854c2c0",
    "bytes": 388
@@ -21400,7 +21435,7 @@
    "bytes": 16685
   }
  ],
- "bytes": 572916312,
+ "bytes": 573016833,
  "missing": [
   {
    "texture": "art/models/environment/art_ambient/objects/defenses/pantherturm_new/model/tex_pantherturm_ocl.rgt",

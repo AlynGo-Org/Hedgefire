@@ -662,10 +662,14 @@ and the shops' new pages) and go only to the test game's window.
   further click (the capture showed one in the queue, so the case's next press was skipped). Whether the
   interface keeps the refused order or the simulation does was not separated; the US lock test's .30 cal
   team may have been queued twice so.
-- A case that needs a press at a given moment logs it as an info line starting with `ACTION`, with
-  the cells' window coordinates (`weapon_production_locks`); the agent watches the newest SCAR log for
-  those lines and presses them in order. A posted mouse move (`move_mouse_in_window`) shows a
-  button's tooltip after about 2 s, so a requirement's text is read from a capture of the hover.
+- The legacy shop cases send `ACTION` lines. The runner accepts a cell only with its matching panel
+  coordinates, and a queue cancellation only in slot two. It posts presses in order to the test process
+  and records them on the timeline. Tooltip hints in the text require separate visual inspection.
+- The release set uses the playable `stonewall_boucamps_town` operation. The old `stonewall_boucamps`
+  starts the unmodified stock script and leaves the test with no Hedgefire data. For the warning case
+  the two tanks are ordered to attack the target squad. The Pioneer kit and both of the Captain's
+  Victor Targets use their current command pages. The two butterfly bomb orders share a 120-second
+  timer, so the case allows it to finish between orders.
 - A building a case places outside the tester's territory makes nothing: every button of its panel
   shows greyed, "Requires: Must be in territory" (the US Motor Pool placed 75 m out along x,
   `blitzkrieg_teams`, run `20261209T083716Z`). `World_IsInSupply(player, position)` tells a spot in

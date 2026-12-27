@@ -3,10 +3,10 @@ id: TASK-4.1
 title: >-
   The whole regression set, the campaign and twenty starts on the version to be
   released
-status: Blocked
+status: In Progress
 assignee: []
 created_date: '2026-12-26T10:19:51Z'
-updated_date: '2026-12-27T16:11:56Z'
+updated_date: '2026-12-27T21:21:48Z'
 labels:
   - release
   - tooling
@@ -42,4 +42,10 @@ All 20 launches passed on the launcher-installed raw game, 20261227T153143Z-boot
 All four skirmishes on stock Angoville Farms passed, including Commonwealth 20261227T154740Z-smoke and Panzer Elite 20261227T154924Z-smoke. AI and map tests continue separately. The twenty boots were on the same payload.
 
 Campaign run 20261227T160222Z-campaign used a fresh launcher install, a temporary profile, and the real Tiger Ace menu. Villers-Bocage began with one player and three computers. The first objective became active, the Tiger moved on command and the convoy count went from 13 to 10. The window was closed by its test with no fatal SCAR or AI error. This was an opening engagement test, not a complete playthrough.
+
+Batch run 20261227T160959Z finished all 12 phases with 206 squads, 1024.375 simulation seconds in 1384 real seconds in parallel. The old Boucamps test points to the replaced stock operation. Five shop cases still request manual ACTION presses while the release runner listens only for click lines. Correct the test inputs and rerun. First results remain in local/runs.
+
+The game loaded the wrong Boucamps file in the obsolete stock test and case.scar stopped. With stonewall_boucamps_town the same case passed (20261227T205049Z). The automatic shop button sequence passed the US queue, cancellation and delivery checks in 20261227T205520Z. Pioneer first aid passed on its current page in 20261227T205248Z. A different grenadier check needs a repeat. Several simultaneous games logged DXGI_ERROR_DEVICE_REMOVED. All affected cases must be checked again, independently of any clean retries.
+
+American weapons 20261227T205741Z passed 85 checks. Infantry orders 20261227T210616Z, Stonewall warning events T210843Z, British artillery T211254Z and the Panzer Elite support test T211659Z passed using the current command pages, real shared timers and an explicit squad target. No unit rules changed. The warning test checks events, not the recorded speech.
 <!-- SECTION:NOTES:END -->

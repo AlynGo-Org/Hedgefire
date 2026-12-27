@@ -126,7 +126,7 @@
     "4p_drekplaats": {
       "from": "Blitzkrieg/Archives/Maps3/BK_4p_drekplaats.sga",
       "title": "Drekplaats (4)",
-      "sha256": "a73bc69702b9b02bd59b53af83281ce632f8e96f1e515dd2b27d450323079899"
+      "sha256": "def72b26b0512f2702e7d9dee1da6c1d3273551434171e7c1d9a2d20516ac7f6"
     },
     "4p_highvalley": {
       "from": "Blitzkrieg/Archives/Maps2/4p_HighValley.sga",
@@ -191,7 +191,7 @@
     "6p_anapa": {
       "from": "Blitzkrieg/Archives/Maps4/6p_anapa.sga",
       "title": "Anapa (6)",
-      "sha256": "7da481b7e7f3a3aa378e769d475ed23ca9f6585caf18ab285497c889060b1cac"
+      "sha256": "01314b657245a201409b324cf01db0aab0b0b6cd469d3a3d4b24b6c23eb12722"
     },
     "6p_blazing_lowland": {
       "from": "Blitzkrieg/Archives/Maps/6p_Blazing_Lowlands.sga",
@@ -216,7 +216,7 @@
     "6p_dubna": {
       "from": "Blitzkrieg/Archives/Maps4/6p_dubna.sga",
       "title": "Dubna (6)",
-      "sha256": "ab0d173db8da6f8aa41ce501a678291455827344d39c06acd87968501603ec14"
+      "sha256": "1b70954d562fc03ebf32c2755d6ef7b056764556cb3da108d7984facd7076c4c"
     },
     "6p_gazala_beta1_45": {
       "from": "Blitzkrieg/Archives/Maps/6P_Gazala.sga",
@@ -258,7 +258,7 @@
     "6p_kiev": {
       "from": "Blitzkrieg/Archives/Maps4/6p_Kiev.sga",
       "title": "Kiev (6)",
-      "sha256": "b74245551389d0b5cb99d229743eb69fa8d2daded88608fad9b554ece5a37ee9"
+      "sha256": "3e839cd8d91ea978032a55f02594e947f34fb7dff70218dea5c2f3e3706385f5"
     },
     "6p_la_chaudiere": {
       "from": "Blitzkrieg/Archives/Maps/6p_la_chaudiere.sga",
@@ -293,7 +293,7 @@
     "6p_prokhorovka": {
       "from": "Blitzkrieg/Archives/Maps4/6p_prokhorovka.sga",
       "title": "Prokhorovka (6)",
-      "sha256": "cc543da6314317dbdbfab1ced6f1557b126330c48f946fdd34c26ac44ee6974c"
+      "sha256": "66e3aa7a83cc8672e2fcfe65a63af962ee45e731bd125a37db7fb7cf38b451c8"
     },
     "6p_refinery_conversion": {
       "from": "Blitzkrieg/Archives/Maps/6p_refinery.sga",
@@ -323,7 +323,7 @@
     "6p_tali_ihantala": {
       "from": "Blitzkrieg/Archives/Maps4/6p_tali_ihantala.sga",
       "title": "Tali Ihantala (6)",
-      "sha256": "e06b210434e3b163bde80f307f5060ae17d730c745bf8132b655866bc5a948b1"
+      "sha256": "bfebf77dcc845a39ccedb69c5a419b1577489f62f2628f02acad0b2e9aca785e"
     },
     "6p_trainz_of": {
       "from": "Blitzkrieg/Archives/Maps/6p_Trainz.sga",
@@ -368,7 +368,7 @@
     "6p_voronezh": {
       "from": "Blitzkrieg/Archives/Maps4/6p_voronezh.sga",
       "title": "Voronezh (6)",
-      "sha256": "8dab563567cdfb154153680242b75f3e8b4e6b34235d3c33b2e12b65942499c8"
+      "sha256": "548c447d2a9cc3b97aa3a6d1517392b82788aea3b7950c714ea121f526db3ad9"
     },
     "6p_wolfheze_conversion": {
       "from": "Blitzkrieg/Archives/Maps/6p_Wolfheze.sga",
@@ -469,6 +469,120 @@
       "from": "Blitzkrieg/Archives/Maps/8p_Vire_River_extended.sga",
       "title": "Vire River Extended (8)",
       "sha256": "6c26ef1a183e142d15134016c09ee33e7878a01443739582f4f198a0eab5ba29"
+    }
+  },
+  "scenery": {
+    "4p_drekplaats": {
+      "art/models/environment/art_ambient/buildings/holland/buildings/brick_2x2_windmill_01/brick_2x2_windmill_01": "art/models/environment/art_ambient/objects/buildings/windmill_01"
+    },
+    "6p_anapa": {
+      "art/models/environment/art_ambient/objects/base_perimeter/team_flagpole_alt": "art/models/environment/art_ambient/objects/base_perimeter/team_flagpole",
+      "art/models/environment/art_ambient/objects/vehicles/civilian/passcar": "art/models/environment/art_ambient/objects/vehicles/civilian/passcar_01",
+      "ebps/environment/art_ambient/objects/vehicles/civilian/passcar": "ebps/environment/art_ambient/objects/vehicles/civilian/passcar_01"
+    },
+    "6p_voronezh": {
+      "art/models/environment/art_ambient/objects/vehicles/civilian/passcar": "art/models/environment/art_ambient/objects/vehicles/civilian/passcar_01",
+      "art/models/environment/art_ambient/objects/vehicles/civilian/delivery_truck_01": "art/models/environment/art_ambient/objects/vehicles/civilian/deliverytruck_02",
+      "art/models/races/russians/vehicles/katyusha/katyusha": "art/models/environment/art_ambient/objects/vehicles/civilian/service_truck_01",
+      "art/models/races/russians/vehicles/su-85/su-85": "art/models/races/allies/vehicles/wolverine/wolverine",
+      "art/models/races/russians/vehicles/t-34_tankrider/t3476_tankrider": "art/models/races/allies/vehicles/sherman/sherman",
+      "art/models/races/russians/vehicles/t-70/t-70": "art/models/races/commonwealth/vehicles/m5a1_stuart/m5a1_stuart",
+      "ebps/environment/art_ambient/objects/vehicles/civilian/passcar": "ebps/environment/art_ambient/objects/vehicles/civilian/passcar_01",
+      "ebps/environment/art_ambient/objects/vehicles/wrecked_vehicles/wrecked_t34_map_object": "ebps/environment/art_ambient/objects/vehicles/wrecked_vehicles/wrecked_sherman_map_object",
+      "ebps/environment/art_ambient/objects/vehicles/wrecked_vehicles/wrecked_t70_map_object": "ebps/environment/art_ambient/objects/vehicles/wrecked_vehicles/wrecked_greyhound",
+      "ebps/environment/art_ambient/objects/vehicles/wrecked_vehicles/wrecked_t34": "ebps/environment/art_ambient/objects/vehicles/wrecked_vehicles/wrecked_sherman",
+      "ebps/environment/art_ambient/objects/vehicles/wrecked_vehicles/wrecked_su-85": "ebps/environment/art_ambient/objects/vehicles/wrecked_vehicles/wrecked_stugiv",
+      "ebps/environment/art_ambient/objects/vehicles/wrecked_vehicles/wrecked_panzer_elite_250_map_object": "ebps/environment/art_ambient/objects/vehicles/wrecked_vehicles/wrecked_panzer_elite_250_mortar",
+      "ebps/environment/art_ambient/objects/vehicles/wrecked_vehicles/wrecked_kat": "ebps/environment/art_ambient/objects/vehicles/wrecked_vehicles/wrecked_sdkfz_sdkfz_251_halftrack"
+    },
+    "6p_dubna": {
+      "art/models/environment/art_ambient/objects/vehicles/civilian/delivery_truck_01": "art/models/environment/art_ambient/objects/vehicles/civilian/deliverytruck_02",
+      "art/models/environment/art_nature/bushes/winter_bush_row_08": "art/models/environment/art_nature/bushes/bush_row_08",
+      "art/models/environment/art_nature/hedgerow/winter_wild_hedge_02": "art/models/environment/art_nature/hedgerow/wild_hedge_02",
+      "art/models/environment/art_nature/scrub/winter_scrub_bush_s_01": "art/models/environment/art_nature/scrub/scrub_bush_s_01",
+      "art/models/environment/art_nature/trees_s/winter_maple_young_01": "art/models/environment/art_nature/trees_s/maple_young_01",
+      "art/models/environment/art_nature/trees_s/winter_orchard_apple_01": "art/models/environment/art_nature/trees_s/orchard_apple_01",
+      "art/models/environment/art_nature/trees_s/winter_pine_02": "art/models/environment/art_nature/trees_s/pine_02",
+      "art/models/races/russians/soldiers/weapons/sg43_carried/sg43_carried": "art/models/races/allies/soldiers/weapons/30cal_m1919a4_tripod",
+      "art/models/races/russians/vehicles/t34_variants/t34": "art/models/races/allies/vehicles/sherman/sherman",
+      "art/models/races/russians/vehicles/zis_5_6_variants/zis44/zis44": "art/models/environment/art_ambient/objects/vehicles/civilian/deliverytruck_02",
+      "snow/snow_base": "grass/grass_base",
+      "snow/snow_grass_mixed_05": "grass/grass_mixed_05",
+      "snow/snow_grass_yellow": "grass/grass_yellow",
+      "winter_reeds_03": "reeds_03",
+      "ebps/props/sg43_hmg": "ebps/gameplay/props/m1917_30cal_hmg",
+      "ebps/environment/art_nature/trees_s/winter_pine_02": "ebps/environment/art_nature/trees_s/pine_02",
+      "ebps/environment/art_nature/trees_s/winter_orchard_apple_01": "ebps/environment/art_nature/trees_s/orchard_apple_01",
+      "ebps/environment/art_nature/trees_s/winter_maple_young_01": "ebps/environment/art_nature/trees_s/maple_young_01",
+      "ebps/environment/art_nature/scrub/winter_scrub_bush_s_01": "ebps/environment/art_nature/scrub/scrub_bush_s_01",
+      "ebps/environment/art_nature/bushes/winter_bush_row_08": "ebps/environment/art_nature/bushes/bush_row_08",
+      "ebps/environment/art_ambient/objects/vehicles/wrecked_vehicles/wrecked_zis_44": "ebps/environment/art_ambient/objects/vehicles/civilian/burnt_delivery_truck_01",
+      "ebps/environment/art_ambient/objects/vehicles/wrecked_vehicles/wrecked_t34_map_object": "ebps/environment/art_ambient/objects/vehicles/wrecked_vehicles/wrecked_sherman_map_object",
+      "snow": "grass"
+    },
+    "6p_kiev": {
+      "art/models/environment/art_ambient/objects/vehicles/civilian/delivery_truck_01": "art/models/environment/art_ambient/objects/vehicles/civilian/deliverytruck_02",
+      "art/models/environment/art_nature/hedgerow/winter_wild_hedge_02": "art/models/environment/art_nature/hedgerow/wild_hedge_02",
+      "art/models/environment/art_nature/scrub/winter_scrub_bush_s_01": "art/models/environment/art_nature/scrub/scrub_bush_s_01",
+      "art/models/environment/art_nature/trees_s/winter_maple_young_01": "art/models/environment/art_nature/trees_s/maple_young_01",
+      "art/models/environment/art_nature/trees_s/winter_orchard_apple_01": "art/models/environment/art_nature/trees_s/orchard_apple_01",
+      "art/models/environment/art_nature/trees_s/winter_pine_02": "art/models/environment/art_nature/trees_s/pine_02",
+      "snow/snow_base": "grass/grass_base",
+      "snow/snow_grass_yellow": "grass/grass_yellow",
+      "art/models/environment/art_nature/bushes/winter_bush_row_01": "art/models/environment/art_nature/bushes/bush_row_01",
+      "art/models/environment/art_nature/bushes/winter_bush_row_02": "art/models/environment/art_nature/bushes/bush_row_02",
+      "art/models/environment/art_nature/bushes/winter_bush_row_03": "art/models/environment/art_nature/bushes/bush_row_03",
+      "art/models/environment/art_nature/bushes/winter_bush_row_04": "art/models/environment/art_nature/bushes/bush_row_04",
+      "art/models/environment/art_nature/bushes/winter_bush_row_06": "art/models/environment/art_nature/bushes/bush_row_06",
+      "art/models/environment/art_nature/hedgerow/winter_wild_hedge_01": "art/models/environment/art_nature/hedgerow/wild_hedge_01",
+      "art/models/environment/art_nature/hedgerow/winter_wild_hedge_03": "art/models/environment/art_nature/hedgerow/wild_hedge_03",
+      "art/models/environment/art_nature/hedgerow/winter_wild_hedge_04": "art/models/environment/art_nature/hedgerow/wild_hedge_04",
+      "art/models/environment/art_nature/hedgerow/winter_wild_hedge_05": "art/models/environment/art_nature/hedgerow/wild_hedge_05",
+      "art/models/environment/art_nature/scrub/winter_scrub_bush_m_01": "art/models/environment/art_nature/scrub/scrub_bush_m_01",
+      "art/models/environment/art_nature/scrub/winter_scrub_bush_s_02": "art/models/environment/art_nature/scrub/scrub_bush_s_02",
+      "art/models/environment/art_nature/trees_l/winter_grove_pine_l_01": "art/models/environment/art_nature/trees_l/grove_pine_l_01",
+      "art/models/environment/art_nature/trees_l/winter_grove_pine_simple": "art/models/environment/art_nature/trees_l/grove_pine_l_01",
+      "art/models/environment/art_nature/trees_l/winter_pine_l_01": "art/models/environment/art_nature/trees_l/pine_l_01",
+      "art/models/environment/art_nature/trees_s/winter_maple_01": "art/models/environment/art_nature/trees_s/maple_01",
+      "art/models/environment/art_nature/trees_s/winter_maple_02": "art/models/environment/art_nature/trees_s/maple_02",
+      "art/models/environment/art_nature/trees_s/winter_pine_01": "art/models/environment/art_nature/trees_s/pine_01",
+      "art/models/environment/art_nature/trees_s/winter_pine_03": "art/models/environment/art_nature/trees_s/pine_03",
+      "snow/snow_pine_forest": "grass/pine_forrest",
+      "winter_dark_shrubs_01": "dark_shrubs_01",
+      "winter_sticks_01": "sticks_01",
+      "winter_bramble_01": "bramble_01",
+      "ebps/environment/art_nature/trees_s/winter_pine_02": "ebps/environment/art_nature/trees_s/pine_02",
+      "ebps/environment/art_nature/trees_s/winter_orchard_apple_01": "ebps/environment/art_nature/trees_s/orchard_apple_01",
+      "ebps/environment/art_nature/trees_s/winter_maple_young_01": "ebps/environment/art_nature/trees_s/maple_young_01",
+      "ebps/environment/art_nature/scrub/winter_scrub_bush_s_01": "ebps/environment/art_nature/scrub/scrub_bush_s_01",
+      "snow": "grass",
+      "ebps/environment/art_nature/trees_s/winter_pine_03": "ebps/environment/art_nature/trees_s/pine_03",
+      "ebps/environment/art_nature/trees_s/winter_pine_01": "ebps/environment/art_nature/trees_s/pine_01",
+      "ebps/environment/art_nature/trees_s/winter_maple_02": "ebps/environment/art_nature/trees_s/maple_02",
+      "ebps/environment/art_nature/trees_s/winter_maple_01": "ebps/environment/art_nature/trees_s/maple_01",
+      "ebps/environment/art_nature/trees_l/winter_pine_l_01": "ebps/environment/art_nature/trees_l/pine_l_01",
+      "ebps/environment/art_nature/trees_l/winter_grove_pine_l_01": "ebps/environment/art_nature/trees_l/grove_pine_l_01",
+      "ebps/environment/art_nature/scrub/winter_scrub_bush_s_02": "ebps/environment/art_nature/scrub/scrub_bush_s_02",
+      "ebps/environment/art_nature/scrub/winter_scrub_bush_m_01": "ebps/environment/art_nature/scrub/scrub_bush_m_01",
+      "ebps/environment/art_nature/hedgerow/winter_wild_hedge_05": "ebps/environment/art_nature/hedgerow/wild_hedge_05",
+      "ebps/environment/art_nature/hedgerow/winter_wild_hedge_04": "ebps/environment/art_nature/hedgerow/wild_hedge_04",
+      "ebps/environment/art_nature/hedgerow/winter_wild_hedge_03": "ebps/environment/art_nature/hedgerow/wild_hedge_03",
+      "ebps/environment/art_nature/hedgerow/winter_wild_hedge_02": "ebps/environment/art_nature/hedgerow/wild_hedge_02",
+      "ebps/environment/art_nature/hedgerow/winter_wild_hedge_01": "ebps/environment/art_nature/hedgerow/wild_hedge_01",
+      "ebps/environment/art_nature/bushes/winter_bush_row_06": "ebps/environment/art_nature/bushes/bush_row_06",
+      "ebps/environment/art_nature/bushes/winter_bush_row_04": "ebps/environment/art_nature/bushes/bush_row_04",
+      "ebps/environment/art_nature/bushes/winter_bush_row_03": "ebps/environment/art_nature/bushes/bush_row_03",
+      "ebps/environment/art_nature/bushes/winter_bush_row_02": "ebps/environment/art_nature/bushes/bush_row_02",
+      "ebps/environment/art_nature/bushes/winter_bush_row_01": "ebps/environment/art_nature/bushes/bush_row_01"
+    },
+    "6p_tali_ihantala": {
+      "art/models/environment/art_ambient/objects/vehicles/civilian/delivery_truck_01": "art/models/environment/art_ambient/objects/vehicles/civilian/deliverytruck_02",
+      "art/models/environment/art_ambient/objects/farm_features/blue_tractor": "art/models/environment/art_ambient/objects/farm_features/tractor_01",
+      "ebps/environment/art_ambient/objects/farm_features/blue_tractor": "ebps/environment/art_ambient/objects/farm_features/tractor_01"
+    },
+    "6p_prokhorovka": {
+      "art/models/races/russians/vehicles/t-34/t-34": "art/models/races/allies/vehicles/sherman/sherman",
+      "ebps/environment/art_ambient/objects/vehicles/wrecked_vehicles/wrecked_t34_map_object": "ebps/environment/art_ambient/objects/vehicles/wrecked_vehicles/wrecked_sherman_map_object"
     }
   }
 }

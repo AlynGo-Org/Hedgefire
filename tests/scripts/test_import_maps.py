@@ -1,9 +1,11 @@
 """The importer of Blitzkrieg's maps, on small archives of its kind."""
 from pathlib import Path
+import struct
 import tempfile
 import unittest
 
 import kit
+import relic_chunky as chunky
 import sga
 from sga import Sga
 
@@ -16,6 +18,18 @@ MODULE = '[global]\r\nName = Hedgefire\r\n\r\n[data:common:01]\r\nfolder = Hedge
 
 
 class MapTests(unittest.TestCase):
+    def test_exact_scenery_names_change_only_in_the_correct_chunk(self):
+        before, after = r'ebps\winter_tree', r'ebps\tree'
+        pair = chunky.pack(before) + chunky.pack(before + '_01')
+        head = chunky.SIGNATURE + struct.pack('<5I', 3, 1, 36, 28, 1)
+        chunks = [chunky.Chunk(b'DATA', cid, 1, bytes(8), b'', pair) for cid in (b'EBPT', b'ANIM', b'INFO', b'POSN')]
+        original = chunky.write(chunky.Chunky(head, chunks))
+        changed = maps.scenery(original, {'ebps/winter_tree': 'ebps/tree'})
+        self.assertEqual([c.data for c in chunky.read(changed).chunks], [chunky.pack(after) + chunky.pack(before + '_01'), pair, pair, pair])
+        self.assertEqual(maps.scenery(original, {}), original)
+        with self.assertRaises(ValueError):
+            maps.scenery(original, {'ebps/missing': 'ebps/tree'})
+
     def setUp(self):
         temporary = tempfile.TemporaryDirectory(prefix='maps-test-')
         self.addCleanup(temporary.cleanup)

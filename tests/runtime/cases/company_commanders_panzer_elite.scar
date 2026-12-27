@@ -332,7 +332,11 @@ if part == "pe_luftwaffe_support" then
 	for _, test in ipairs(ORDERS) do TZ_OrderRefused(steps, test) end
 	TZ_Append(steps, {buyNodes()})
 	buildsAgain(BUILDS)
-	for _, test in ipairs(ORDERS) do TZ_OrderDone(steps, test) end
+	for index, test in ipairs(ORDERS) do
+		-- The HQ and the Pioneers share the player's 120-second pe_mines timer.
+		if index == 2 then TZ_Append(steps, {{name = "butterfly bombs recharged", wait = 125, run = function() end}}) end
+		TZ_OrderDone(steps, test)
+	end
 elseif part == "pe_scorched_earth" then
 	local BUILDS = {
 		{B .. "defense_bunker.lua", nil, false, by = "grenadiers"}, {M .. "pe_teller_mine.lua", nil, false, by = "grenadiers"},

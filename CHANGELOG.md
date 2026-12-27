@@ -22,6 +22,10 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Added
 
+- The setup includes the missing Blitzkrieg gun mount and smoke object. Seven maps use stock scenery where the originals were unavailable, including grass in place of snow on Dubna and Kiev (2026-12-27, [map imports](docs/map-making.md#maps-by-others)).
+
+- The release tests now press the shop buttons in the game window, exercise the current command pages and check for missing scenery and ground textures (2026-12-27, [runtime testing](docs/runtime-testing.md)).
+
 - The raw-game campaign check now covers the opening of Villers-Bocage, the first objective and a moving Tiger (2026-12-27, [runtime testing](docs/runtime-testing.md#campaign-check)).
 
 - The release checks now keep crash reports separate from reviewed map warnings, carry known issues into the release notes and require proof of update and removal (2026-12-27, [release](docs/release.md)).

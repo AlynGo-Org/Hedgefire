@@ -61,7 +61,8 @@ over them. The development copy stays loose, for a changed file must be playable
 - **Kept alike.** Both forms come from one source: the payload is what `manage.py deploy` installs. Every archive is read back by the kit's own reader (`scripts/sga.py`) and must hold every file of its kind byte for byte
   and no other, or there is no release. A file that no kind takes stops it too. The module file's archives are named behind their loose folder, which has the first word, as in `Blitzkrieg.module`.
 - **Built with [sga.py](../scripts/sga.py)**. Packing needs no game installation. Imported maps are kept as individual archives. Gazala RR originally lacked its overview files.
-  Its four previews come from the supplied Gazala variant with identical terrain. The import checks the terrain before adding them. The scenario itself is unchanged.
+  Its four previews come from the supplied Gazala variant with identical terrain. The import checks the terrain before adding them. The Gazala scenario itself is unchanged.
+  The [map import notes](map-making.md#maps-by-others) list the scenery substitutions on other maps.
 - **The same files make the same archive**, bit for bit: every file goes in with one fixed time, 2026-01-01. So an update carries only the archives that changed: on the test releases of 2026-12-27 the whole package is
   608 MB and its installer 616 MB, and the update to a release with one changed script is 242 KB. From 1.0.1 it is the whole package. The time must lie after the stock files' own, the last of which is of 2011-04:
   an older one leaves houses their stock health ([crashes](runtime-testing.md#overrides-of-buildings-with-panel-data-2026-11-09-to-2026-11-12)).
