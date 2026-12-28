@@ -314,8 +314,10 @@ for _, call in ipairs(CALLS[tostring(TZ_PART)] or {}) do
 	local name = string.gsub(string.gsub(call[1], "abilities/", ""), ".lua", "")
 	local before, state = {}, {}
 	local where = nil
+	-- All four levels of sector_propaganda share one 240 s timer for the player.
+	local delay = string.find(name, "^sector_propaganda_lvl") and 240 or 2
 	TZ_Append(steps, {
-		{name = name .. ": before", wait = 2, run = function()
+		{name = name .. ": before", wait = delay, run = function()
 			for _, squad in ipairs(call[3] or {}) do before[squad] = countOf(squad) end
 			if call.first then Player_CompleteUpgrade(me, bp(call.first)) end
 			if race == "axis" and has(LOCKED) then Player_RemoveUpgrade(me, bp(LOCKED)) end

@@ -692,6 +692,9 @@ and the shops' new pages) and go only to the test game's window.
   Keep the tank on its original lane and request a truck 68 m away. All four games placed it at
   66 m. The commander extended sight to 70 m and the truck came into view only when he boarded
   (`20261228T114605Z`, `T114730Z`, `T114849Z`, `T115126Z`).
+- The four Sector Propaganda abilities share one 240-second timer per player. Buying the
+  next phase leaves that timer running. After allowing it to expire each level charged
+  90 munitions and all 52 checks passed (`20261228T121202Z`).
 - A building a case places outside the tester's territory makes nothing: every button of its panel
   shows greyed, "Requires: Must be in territory" (the US Motor Pool placed 75 m out along x,
   `blitzkrieg_teams`, run `20261209T083716Z`). `World_IsInSupply(player, position)` tells a spot in

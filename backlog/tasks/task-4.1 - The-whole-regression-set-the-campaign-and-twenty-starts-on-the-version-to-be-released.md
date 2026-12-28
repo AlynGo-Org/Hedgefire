@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-26T10:19:51Z'
-updated_date: '2026-12-28T11:55:15Z'
+updated_date: '2026-12-28T12:18:34Z'
 labels:
   - release
   - tooling
@@ -70,4 +70,6 @@ Task 18 and task 19 have two complete, clean-exit logs each. The two gameplay fi
 The owner wants a first build for friends. As of 264 results, TASK-20 to TASK-22 record the British AI reserve and gun limits, US sniper sight and Stonewall ally timing. Both complete logs for each are retained with their original failed checks. T103018Z exposed the absent British tank in ai_weapon_production. The US airborne package in T110933Z requires its second page. In all four tank_commander cases the current tankmoving_penalties adds 20 m to a stationary stock tank. Measure the commander at 62 m between the observed 55 m and 70 m. Recheck these eight affected cases on the same payload.
 
 Eight corrected cases passed on the same d5ee1f8436b9 payload. T113622Z grenade paid 15 munitions and T113627Z weapon drops all came. T113951Z the AI answered the Cromwell with a Pak 36. T114510Z six men held six weapons. The first 62 m tank target remained visible to the Cromwell alone. On the original lane the truck placed 66 m away was hidden until the commander boarded for all four races, with 35 to 38 successful checks per case (T114605Z, T114730Z, T114849Z, T115126Z). The logs and first outcomes remain under local/runs and local/map-art/final.
+
+Sector Propaganda levels two to four were ordered too soon in T120121Z and T120412Z. Each of the four abilities has the same 240-second player timer. In 20261228T121202Z all four cost 90 munitions after waiting and all 52 checks passed. Another display-device removal in a simultaneous build menu case T120648Z is queued for a solo check.
 <!-- SECTION:NOTES:END -->
