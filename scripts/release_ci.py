@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -65,14 +66,34 @@ def build() -> None:
         print(f'version={version}\ndigest={expected}', file=output)
 
 
+def wait_installed(client: Path) -> None:
+    """On the English Windows runner the client can restart while its service is registering."""
+    stable = 0
+    for _ in range(90):
+        service = subprocess.run(['sc.exe', 'query', 'RustDesk'], capture_output=True, timeout=15, check=False)
+        if client.is_file() and service.returncode == 0 and re.search(rb'\bSTATE\s*:\s*4\s+RUNNING\b', service.stdout):
+            stable += 1
+            if stable == 16:
+                return
+        else:
+            stable = 0
+        time.sleep(1)
+    raise ValueError('RustDesk did not finish installing its program and running service.')
+
+
 def verify_removal(client: Path, code: int) -> None:
     """RustDesk 1.5.5 starts a cleanup script which also terminates the uninstalling client."""
     if code not in (0, 1):
         raise ValueError(f'Unexpected RustDesk uninstaller exit code {code}.')
+    absent = 0
     for attempt in range(30):
         service = subprocess.run(['sc.exe', 'query', 'RustDesk'], capture_output=True, timeout=15, check=False)
         if not client.exists() and service.returncode == 1060:  # ERROR_SERVICE_DOES_NOT_EXIST
-            return
+            absent += 1
+            if absent == 8:  # 21 seconds between first and last samples
+                return
+        else:
+            absent = 0
         if attempt in (0, 5, 15, 29):
             print(f'Removal after {attempt * 3}s: file present={client.exists()}, service query={service.returncode}, exit={code}', flush=True)
         time.sleep(3)
@@ -89,16 +110,11 @@ def check_prerequisite(payload: Path) -> None:
     if client.exists() or subprocess.run(['sc.exe', 'query', 'RustDesk'], capture_output=True, timeout=15).returncode != 1060:
         raise ValueError('Need a clean runner with no RustDesk installation.')
     subprocess.run([str(installers[0]), '--silent-install'], timeout=300, check=True)
-    for _ in range(60):
-        if client.is_file() and subprocess.run(['sc.exe', 'query', 'RustDesk'], capture_output=True, timeout=15).returncode == 0:
-            break
-        time.sleep(1)
-    else:
-        raise ValueError('RustDesk did not finish installing its program and service.')
-    print('RustDesk executable and service installed.', flush=True)
+    wait_installed(client)
+    print('RustDesk executable present and service running for 15 seconds.', flush=True)
     removed = subprocess.run([str(client), '--uninstall'], timeout=180, check=False)
     verify_removal(client, removed.returncode)
-    print('RustDesk executable and service were both removed.')
+    print('RustDesk executable and service both absent for 21 seconds.')
 
 
 def exercise(version: str, expected: str) -> None:

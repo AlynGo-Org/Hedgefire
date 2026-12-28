@@ -126,8 +126,9 @@ Attribution does not establish permission. A [draft request](permission-request.
 - A second disposable Windows runner installs the setup, checks every payload file, captures the launcher, exercises the optional prerequisite and uninstalls. Only the draft
   job has write access. Local identity terms stay off the runner. The outgoing objects and the downloaded installation are checked on the development PC.
 - On the disposable runner, [RustDesk 1.5.5 for Windows](https://github.com/rustdesk/rustdesk/blob/1.5.5/src/platform/windows.rs#L1780-L1871)
-  runs a cleanup script which can terminate its own caller. After exit 0 or 1, the check waits for
-  the installed executable to disappear and for Windows to report that the service does not exist.
+  runs a cleanup script which can terminate its own caller. The check waits for a running service
+  for 15 seconds before calling the uninstaller. After exit 0 or 1, it requires both the executable
+  and the service to stay absent for 21 seconds. A single missing service can be transient.
   Any other exit status or either remaining component fails the rehearsal.
 - Publication needs a public destination at the expected address. The local tool waits for the workflow, checks the draft files against their SHA-256 values, installs the setup,
   runs a stock-map skirmish and compares the files again. The release stays a draft on failure. After publication the tool downloads and compares the public files and prepares `local/play`.

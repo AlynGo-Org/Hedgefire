@@ -21,6 +21,8 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ## 1.1.0 - 2026-12-29
 
+The [hosted installation check](docs/release.md#hosted-build) now waits for RustDesk startup and confirms sustained removal on a disposable Windows machine. The tagged installer remains unchanged.
+
 ### Highlights
 
 - Stonewall anew: five maps, 66 units a side
