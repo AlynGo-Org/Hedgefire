@@ -476,6 +476,18 @@ class SessionWatcher:
             return
         self.timeline.append([seen, match[1]])
         if match[1].startswith('info|ACTION'):
+            spotter = re.match(r'info\|ACTION\|(hover|hover-then-click)\|1929,1279\|the Spotter in the purchase box, ', match[1])
+            if spotter:
+                # This old case logs window coordinates including its 8 x 31 frame.
+                point = (1921 / 2560, 1248 / 1421)
+                try:
+                    post_click(pid, *point, hover=True)
+                    time.sleep(2)
+                    self.take_picture('spotter-' + spotter[1], pid)
+                    post_click(pid, *point)
+                except (OSError, RuntimeError) as error:
+                    self.timeline.append([seen, f'info|spotter press failed: {error}'])
+                return
             for index, (x, y) in enumerate(shop_buttons(match[1])):
                 if index:
                     time.sleep(0.8)  # let the game change pages before pressing a newly visible button
@@ -520,15 +532,19 @@ def launch(command: list[str], timeout: int, watcher: SessionWatcher | None = No
     for _ in range(ATTEMPTS):
         started = datetime.now(timezone.utc)
         process = subprocess.Popen(command, cwd=GAME)
+        closed_by_case = False
         try:
             status = follow(process, started, timeout, watcher)
         finally:
             if process.poll() is None:  # its time is over, it asked for it, or this script fails: no game stays behind
+                closed_by_case = bool(watcher and watcher.close_at is not None and not watcher.fatal)
                 stop(process)
         seconds = (datetime.now(timezone.utc) - started).total_seconds()
         crashed = status == 'exited' and process.returncode == STARTUP_CRASH_CODE and seconds < STARTUP_SECONDS
         attempts.append({'seconds': round(seconds, 1), 'exit_code': process.returncode,
                          'startup_crash': crashed, 'crash_reporters_closed': close_crash_reporters(started) if crashed else 0})
+        if closed_by_case and status == 'exited':
+            attempts[-1]['closed_by_case'] = True
         if not crashed:
             return status, process.returncode, attempts
         time.sleep(2)

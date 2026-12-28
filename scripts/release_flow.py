@@ -54,8 +54,14 @@ def verify_payload(payload: Path, version: str) -> str:
 
 
 def unsafe(result: dict) -> bool:
+    # Stonewall ends its simulation at the result screen. Only the test runner can close it from there.
+    attempts, lines = result.get('attempts', []), result.get('lines', [])
+    requested = (result.get('exit_code') == 1 and result.get('case') == 'stonewall_end' and result.get('passed') is True
+                 and result.get('status') == 'exited' and len(attempts) == 1 and attempts[0].get('closed_by_case') is True
+                 and attempts[0].get('exit_code') == 1 and 'close|8' in lines
+                 and any(re.fullmatch(r'done\|checks=3\|failures=0\|time=[\d.]+', line) for line in lines))
     return bool(result.get('startup_crashes') or result.get('fatal_error') or result.get('status') in ('timeout', 'crashed')
-                or result.get('exit_code') not in (0, None))
+                or result.get('exit_code') not in (0, None) and not requested)
 
 
 def nonfatal_map(run: tests.Run, outcome: dict, detail: dict, issue: dict) -> bool:
@@ -89,10 +95,38 @@ def record_of(result: dict) -> dict:
     return read(path) if path.is_file() else {}
 
 
+def reviewed_assertions(run: tests.Run, issue: dict) -> bool:
+    """Keep exceptions for specific gameplay observations separate from test or engine errors."""
+    failures = [*issue.get('first_failures', []), *issue.get('failures', [])]
+    if run.line == 'company_commanders_ai --enemy-race axis_panzer_elite --part pe_tank_destroyer':
+        return issue['card'] == 'TASK-18' and set(failures) == {'the AI calls in what a node opens|0 squads, 0 fires'}
+    if run.line == 'defences --race axis --enemy-race allies':
+        known = {f'Defensive Doctrine: {gun}_gun_nest by halftrack_squad_pzb41{observation}'
+                 for gun in ('pak38', 'pak40')
+                 for observation in (', its fire|timed out after 100 s', ": hurts an enemy|the enemy's health 1.00, attacking nil")}
+        return issue['card'] == 'TASK-19' and set(failures) <= known
+    if run.line == ('game_options --race axis_panzer_elite --enemy-race allies_commonwealth --game-option HFCM=1 '
+                    '--game-option HFIN=2 --game-option HFIO=1 --game-option HFPC=5 --game-option HFRS=3 '
+                    '--game-option SLOC=1 --win-condition zannihilate'):
+        return issue['card'] == 'TASK-20' and set(failures) <= {
+            'the AI makes no infantry beyond what it had queued|3 made, 0 queued',
+            'the AI makes no infantry beyond what it had queued|1 made, 0 queued',
+            r'the AI made no vehicle or towed gun|1 made: sbps\races\allies_commonwealth\vehicles\bofors_aa_gun_squad_single'}
+    if run.line == 'sniper_spotter --game-option SLOC=1':
+        return issue['card'] == 'TASK-21' and set(failures) <= {
+            'F: the sniper sees 110 m with his spotter|127.0 m; the control 127.0 m',
+            'H: the bonus gone (sight 70 m)|127.0 m'}
+    if run.line == 'stonewall_allies --map stonewall_urban_battle --ally-race allies --speed 4':
+        return issue['card'] == 'TASK-22' and set(failures) <= {
+            'everyone at his post|timed out after 70 s', 'mended|timed out after 120 s',
+            'both return|timed out after 60 s', 'back at the posts|timed out after 100 s'}
+    return shlex.split(run.line)[0] == 'ai_orders'
+
+
 def nonfatal_gameplay(run: tests.Run, outcome: dict, detail: dict, issue: dict) -> bool:
-    """A reviewed assertion in a completed AI case. Both attempts remain failures in the report."""
+    """A reviewed assertion in a completed case. Both attempts remain failures in the report."""
     case = shlex.split(run.line)[0]
-    if case != 'ai_orders' or run.alone or not issue.get('note', '').strip() or not issue.get('card'):
+    if run.alone or not issue.get('note', '').strip() or not issue.get('card') or not reviewed_assertions(run, issue):
         return False
 
     def completed(result: dict, report: dict, identifier: str, failures: list) -> bool:

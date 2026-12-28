@@ -42,10 +42,19 @@ point and script checks before adding those notes to the draft. A crash or failu
 the update, fallback and removal checks and must be newer than the launcher sources.
 
 For a nonfatal `ai_orders` failure inspect both completed runs and track each defect on the board.
+The same review applies to the Tank Hunter AI call-in (TASK-18), two Wehrmacht Pak emplacements
+(TASK-19), British AI purchases under combined restrictions (TASK-20), the US sniper's sight
+(TASK-21) and the timing of the computer ally on Urban Battle (TASK-22).
+Only the named assertions in those exact cases qualify.
 The same ledger entry needs `first_id`, `first_failures` and `failures` in addition to the current
 run ID, card numbers and public note. These lists must match the assertion lines in the saved game
 logs exactly. Both games must finish normally with clean script and art checks. The results stay
 failed. A timeout of the process, crash, incomplete run or network failure still stops publication.
+
+The Stonewall end screen stops the simulation. The runner records whether it closed the test process
+after the case's eight-second wait. Only this recorded stop with three successful ending checks can
+explain exit code 1. The draft's Angoville skirmish requires exit code zero in the original game log,
+including when its last assertion passed before a graphics failure.
 
 The payload digest covers the sorted lower-case path and SHA-256 of every installed file and launcher extra. The local verification reads every file again and rejects
 missing, additional and changed files. `python scripts/content.py check` verifies the 111 separately stored inputs for the imported maps and Stonewall. A fresh checkout

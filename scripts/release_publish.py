@@ -12,7 +12,7 @@ import time
 import changelog
 from places import KIT, PLAY, RELEASES
 import release
-from release_flow import read, sha, verify_payload, write
+from release_flow import read, record_of, sha, unsafe, verify_payload, write
 import release_game
 import release_tests
 
@@ -84,6 +84,16 @@ def draft_files(tag: str, folder: Path) -> dict[str, str]:
     return expected
 
 
+def require_draft_smoke(smoke: dict) -> None:
+    """A completed skirmish can still have a fatal graphics error on the way out."""
+    detail = record_of(smoke)
+    if (not smoke.get('run_id') or detail.get('run_id') != smoke['run_id']
+            or detail.get('case') != 'smoke' or detail.get('map') != '2p_angoville farms'
+            or detail.get('status') != 'exited' or detail.get('exit_code') != 0
+            or any(item.get('passed') is not True or item.get('failures') or unsafe(item) for item in (smoke, detail))):
+        raise ValueError('Draft game did not complete its skirmish with a clean exit.')
+
+
 def prove_setup(root: Path, version: str, fingerprint: str) -> Path:
     install = root / 'draft-install'
     if install.exists():
@@ -99,8 +109,7 @@ def prove_setup(root: Path, version: str, fingerprint: str) -> Path:
     release_game.from_launcher(raw, payload, fingerprint)
     smoke = release_tests.once(release_tests.Run('smoke --map "2p_angoville farms"', 100), raw, 1)
     write(root / 'draft-smoke.json', smoke)
-    if not smoke['passed']:
-        raise ValueError('Draft game did not pass its skirmish.')
+    require_draft_smoke(smoke)
     return payload
 
 

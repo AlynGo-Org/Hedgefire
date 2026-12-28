@@ -599,6 +599,15 @@ class FatalErrorWatchTests(unittest.TestCase):
         expected = [(4242, x / 2560, y / 1421) for x, y in [(2230, 1197), (2026, 1197), (2026, 1197), (1392, 1400), (2026, 1197)]]
         self.assertEqual([call.args for call in click.call_args_list], expected)
 
+    def test_spotter_inspects_and_presses_only_the_documented_package(self):
+        with patch.object(runner, 'post_click') as click, patch.object(runner.time, 'sleep'), \
+                patch.object(self.watcher, 'take_picture') as capture:
+            for action in ('hover|1929,1279', 'hover-then-click|1929,1279', 'hover|100,100', 'other|1929,1279'):
+                self.watcher.case_line('Hedgefire-TEST|T120000|info|ACTION|' + action + '|the Spotter in the purchase box, test', 15, 4242)
+        point = (4242, 1921 / 2560, 1248 / 1421)
+        self.assertEqual([(call.args, call.kwargs) for call in click.call_args_list], [(point, {'hover': True}), (point, {})] * 2)
+        self.assertEqual(capture.call_count, 2)
+
     def test_the_text_inside_a_case_line_is_no_error(self):
         self.write('scarlog.2026-12-10.00-40-54.txt', 'Hedgefire-TEST|T120000|info|FATAL SCAR ERROR quoted by a case\n')
         self.watcher.poll(4242)
@@ -657,8 +666,9 @@ class FatalErrorLaunchTests(unittest.TestCase):
         watcher = StubWatcher(self.now, None)
         watcher.close_at, watcher.pictures = 20, []
         watcher.take_picture = lambda name, _pid: watcher.pictures.append((name, self.game.killed))
-        status, _, _ = runner.launch(['RelicCOH.exe'], 600, watcher)
+        status, _, attempts = runner.launch(['RelicCOH.exe'], 600, watcher)
         self.assertEqual(status, 'exited')
+        self.assertTrue(attempts[0]['closed_by_case'])
         self.assertTrue(self.game.killed)
         self.assertLess(self.now[0], 22)
         self.assertEqual(watcher.pictures, [('at the close', False)], 'the last picture comes before the close')

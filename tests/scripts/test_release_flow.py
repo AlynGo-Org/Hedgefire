@@ -113,6 +113,42 @@ class ReleaseFlowTests(unittest.TestCase):
         with patch.object(flow, 'record_of', return_value={**first, 'exit_code': 1}):
             self.assertFalse(flow.nonfatal_gameplay(run, outcome, last, review))
 
+    def test_only_reviewed_findings_match_their_cards(self):
+        for line, card, failure in (
+                ('sniper_spotter --game-option SLOC=1', 'TASK-21', 'H: the bonus gone (sight 70 m)|127.0 m'),
+                ('stonewall_allies --map stonewall_urban_battle --ally-race allies --speed 4', 'TASK-22',
+                 'back at the posts|timed out after 100 s'),
+                ('game_options --race axis_panzer_elite --enemy-race allies_commonwealth --game-option HFCM=1 '
+                 '--game-option HFIN=2 --game-option HFIO=1 --game-option HFPC=5 --game-option HFRS=3 '
+                 '--game-option SLOC=1 --win-condition zannihilate', 'TASK-20',
+                 'the AI makes no infantry beyond what it had queued|3 made, 0 queued'),
+                ('company_commanders_ai --enemy-race axis_panzer_elite --part pe_tank_destroyer', 'TASK-18',
+                 'the AI calls in what a node opens|0 squads, 0 fires'),
+                ('defences --race axis --enemy-race allies', 'TASK-19',
+                 'Defensive Doctrine: pak38_gun_nest by halftrack_squad_pzb41, its fire|timed out after 100 s')):
+            run = Run(line, 100)
+            for why in (failure, 'another check|failed'):
+                evidence = {'case': line.split()[0], 'status': 'exited', 'exit_code': 0, 'passed': False, 'failures': [why],
+                            'lines': ['fail|' + why, 'done|checks=4|failures=1|time=60', 'pass|no fatal SCAR or AI error|none',
+                                      'pass|no model or picture missing|none']}
+                first = {**evidence, 'run_id': 'a'}
+                last = {**evidence, 'run_id': 'b', 'first_try': first}
+                review = {'note': 'On the board.', 'card': card, 'run_id': 'b', 'first_id': 'a',
+                          'first_failures': [why], 'failures': [why]}
+                with patch.object(flow, 'record_of', return_value=first):
+                    self.assertEqual(flow.nonfatal_gameplay(run, last, last, review), why == failure)
+                    self.assertFalse(flow.nonfatal_gameplay(run, last, last, {**review, 'card': 'TASK-42'}))
+                    self.assertFalse(flow.nonfatal_gameplay(Run(line + ' --speed 1', 100), last, last, review))
+
+    def test_only_the_runner_closing_the_finished_stonewall_game_is_expected(self):
+        record = {'case': 'stonewall_end', 'status': 'exited', 'exit_code': 1, 'passed': True,
+                  'lines': ['done|checks=3|failures=0|time=11.875', 'close|8'],
+                  'attempts': [{'closed_by_case': True, 'exit_code': 1}]}
+        self.assertFalse(flow.unsafe(record))
+        for edit in ({'case': 'smoke'}, {'status': 'timeout'}, {'fatal_error': 'error'}, {'startup_crashes': 1},
+                     {'attempts': []}, {'lines': []}, {'lines': ['close|8']}, {'passed': False}, {'exit_code': 4294967293}):
+            self.assertTrue(flow.unsafe({**record, **edit}))
+
     def test_a_retried_crash_is_not_a_clean_pass(self):
         results = Results(self.root / 'tests.json', 'one')
         run = Run('smoke', 2)

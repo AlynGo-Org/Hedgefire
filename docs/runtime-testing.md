@@ -634,6 +634,11 @@ do and nothing in the case depends on the moment, such as opening a squad's buil
 
 ### Interactive cases: buttons pressed by posted clicks
 
+The runner handles the Spotter case's two recorded requests at client position 1921,1248. It sends a
+hover to the test process, captures the tooltip, then posts one click. On 2026-12-28 the button took
+nothing away from the base. Beside HQ it took 200 manpower once and the second man joined in
+10.75 seconds (run `20261228T102054Z`, pictures 2, 4 and 5).
+
 What only a button can do (making a unit or a weapon: no script call makes a building produce) is
 checked by an interactive case that runs at real time (`TZ_MAX_SPEED = 1`), sets the scene, and
 watches every 0.25 s while the agent presses the buttons with posted clicks in the test game's window

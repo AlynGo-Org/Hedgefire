@@ -33,9 +33,9 @@ def client_point(width: int, height: int, fx: float, fy: float) -> tuple[int, in
     return min(round(fx * width), width - 1), min(round(fy * height), height - 1)
 
 
-def post_click(pid: int, fx: float, fy: float) -> tuple[int, int]:
+def post_click(pid: int, fx: float, fy: float, *, hover: bool = False) -> tuple[int, int]:
     """Post a left click at (fx, fy), fractions of the client area of the window of `pid`: a move,
-    a press and a release. Returns the client point clicked."""
+    a press and a release. With hover=True only the move is posted. Returns the client point."""
     hwnd = main_window(pid)
     if hwnd is None:
         raise RuntimeError(f'No visible window for process {pid}')
@@ -43,7 +43,8 @@ def post_click(pid: int, fx: float, fy: float) -> tuple[int, int]:
     user32.GetClientRect(hwnd, ctypes.byref(rect))
     x, y = client_point(rect.right, rect.bottom, fx, fy)
     point = (y << 16) | x
-    for message, keys in ((WM_MOUSEMOVE, 0), (WM_LBUTTONDOWN, MK_LBUTTON), (WM_LBUTTONUP, 0)):
+    messages = ((WM_MOUSEMOVE, 0), (WM_LBUTTONDOWN, MK_LBUTTON), (WM_LBUTTONUP, 0))
+    for message, keys in messages[:1] if hover else messages:
         if not user32.PostMessageW(hwnd, message, keys, point):
             raise ctypes.WinError(ctypes.get_last_error())
     return x, y

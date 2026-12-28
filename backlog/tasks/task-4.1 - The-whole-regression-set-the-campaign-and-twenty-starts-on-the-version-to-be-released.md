@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-26T10:19:51Z'
-updated_date: '2026-12-28T08:39:56Z'
+updated_date: '2026-12-28T11:37:17Z'
 labels:
   - release
   - tooling
@@ -60,4 +60,12 @@ Campaign recheck 20261228T074254Z-campaign on the newly prepared candidate d5ee1
 20261228T081255Z-blitzkrieg_teams shows the British 4.2-inch mortar absent from cell five. The case granted the weapon steps but omitted the required Royal Canadian Artillery company and first node, which the commander test checks separately. Supply those prerequisites in the team fixture and verify production at the real price.
 
 20261228T082550Z-blitzkrieg_teams passed after selecting Royal Canadian Artillery and its first node. The team cost 440 manpower and was produced after 61.5 seconds. The earlier failed test remains recorded. The final candidate booted cleanly 20 times (20261228T074833Z) and passed six smoke runs including the four armies on stock Angoville Farms.
+
+Two pe_scorched_earth runs 20261228T093731Z and T094036Z asked for an incendiary grenade from the wrong page. The current ability checks for the submenu mark and costs 15 munitions. Test on its actual second page. The tank destroyer call-in and the German gun nest checks need separate investigation. A parallel Panzer Elite shop run reported another display-device removal, so a single-copy rerun is required.
+
+The Spotter driver ignored the legacy hover lines during 20261228T101341Z. The corrected test in T102054Z showed both tooltips, no purchase away from base, one charge of 200 manpower near HQ and a second man after 10.75 s. All seven checks passed. The driver now records when the case asks it to close a completed Stonewall game. Verify both endings again with this evidence. The draft smoke check also reads the actual exit code.
+
+Task 18 and task 19 have two complete, clean-exit logs each. The two gameplay findings are tied to the exact failed assertions, cards and notes. In the Airborne case T100339Z and T100625Z the next 76 mm gun and mortar orders preceded expiry of the shared 20 or 40 second weapon-drop timer. The US AI defence test T100332Z outlasted the runner budget but was still simulating. Allow time for all four phases and rerun separately.
+
+The owner wants a first build for friends. As of 264 results, TASK-20 to TASK-22 record the British AI reserve and gun limits, US sniper sight and Stonewall ally timing. Both complete logs for each are retained with their original failed checks. T103018Z exposed the absent British tank in ai_weapon_production. The US airborne package in T110933Z requires its second page. In all four tank_commander cases the current tankmoving_penalties adds 20 m to a stationary stock tank. Measure the commander at 62 m between the observed 55 m and 70 m. Recheck these eight affected cases on the same payload.
 <!-- SECTION:NOTES:END -->

@@ -11,6 +11,20 @@ from release_flow import read, write
 
 
 class PublishTests(unittest.TestCase):
+    def test_draft_requires_a_clean_exit_even_after_the_last_assertion(self):
+        run = {'run_id': '20261228T095556Z-smoke', 'passed': True, 'failures': []}
+        detail = {**run, 'case': 'smoke', 'status': 'exited', 'exit_code': 0, 'map': '2p_angoville farms'}
+        for edit in ({'exit_code': 1}, {'startup_crashes': 1}, {'fatal_error': 'error'}, {'case': 'other'},
+                     {'status': 'timeout'}, {'map': 'other'}, {'run_id': 'older'}, {'failures': ['unexpected']}, {'passed': False}):
+            with self.subTest(edit=edit), patch.object(publishing, 'record_of', return_value={**detail, **edit}):
+                with self.assertRaises(ValueError):
+                    publishing.require_draft_smoke(run)
+        with patch.object(publishing, 'record_of', return_value=detail):
+            publishing.require_draft_smoke(run)
+            for change in ({'passed': False}, {'failures': ['startup']}, {'run_id': None}):
+                with self.assertRaises(ValueError):
+                    publishing.require_draft_smoke({**run, **change})
+
     def test_only_the_new_files_and_feed_entries_go_to_the_draft(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp)
