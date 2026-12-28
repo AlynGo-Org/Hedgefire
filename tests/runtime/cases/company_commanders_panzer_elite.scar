@@ -361,7 +361,8 @@ elseif part == "pe_scorched_earth" then
 			return {}
 		end}),
 		-- Back beside the prey from the point the booby trap took them to.
-		order("the incendiary grenade", "panzer_elite_throw_incendiary_grenade", function() return grenadiers end, function() return prey end, 10, {before = function()
+		order("the incendiary grenade", "panzer_elite_throw_incendiary_grenade", function() return grenadiers end, function() return prey end, 15, {
+			open = A .. "hedgefire_card_squad_submenue_pe_se_9_panzergrenadier.lua", before = function()
 			SGroup_WarpToPos(grenadiers, TZ_NearStart(40, 20))
 			return {munition = Player_GetResource(me, RT_Munition)}
 		end}),

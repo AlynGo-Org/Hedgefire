@@ -347,7 +347,15 @@ elseif part == "allied_airborne" then
 		end},
 		{name = "captured: the observers", wait = 2, run = function() TZ_Capture("observers_page") end},
 	})
-	for _, test in ipairs(CALLS) do doneStep(steps, test) end
+	-- The five weapon drops share allied_paradrop_weapons. A squad lands in about five seconds,
+	-- before the 20 s gun timer or the 40 s mortar timer has expired.
+	local recharge = {20, 20, 20, 40}
+	for i, test in ipairs(CALLS) do
+		doneStep(steps, test)
+		if recharge[i] then
+			TZ_Append(steps, {{name = test.name .. ": weapon drop recharges", wait = recharge[i], run = function() end}})
+		end
+	end
 	doneStep(steps, PHOSPHORUS)
 	for _, call in ipairs({
 		brings("the HQ squad's sniper", "ally_paradrop_hq_airborne_sniper.lua", S .. "airborne_sniper_squad.lua", function() return hq end, drop(70, 45)),

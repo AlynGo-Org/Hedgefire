@@ -47,7 +47,8 @@ TZ_CASE_LOADED = true
 TZ_WATCHDOG_SECONDS = 1400
 local MINUTES, FIRST_STEP, TANK_MINUTE, SECOND_STEP = 20, 3, 9, 7
 -- The tester's tank, by the tester's army (the runs use the US or the Wehrmacht as the tester).
-local TANK = {allies = "sbps/races/allies/vehicles/m4_sherman_squad.lua", axis = "sbps/races/axis/vehicles/panzer_iv_squad.lua"}
+local TANK = {allies = "sbps/races/allies/vehicles/m4_sherman_squad.lua", axis = "sbps/races/axis/vehicles/panzer_iv_squad.lua",
+	allies_commonwealth = "sbps/races/allies_commonwealth/vehicles/cromwell_squad.lua"}
 -- The anti-tank guns among each army's teams (config/weapon-production.json teams).
 local AT_TEAMS = {m3_37mm_at_gun = true, m5_76mm_towed_at_gun = true, ["1897_75mm_atg"] = true, wh_37mm_pak36 = true,
 	wh_75mm_pak40 = true, ["88mm_pak43"] = true, pe_37mm_pak36 = true, pe_75mm_pak40 = true}

@@ -140,6 +140,10 @@ local buyer = SGroup_Create("tz_swc_buyer")
 local bought = {}
 TZ_Append(steps, {
 	{name = "buy: squad", wait = 1, run = function() spawn(buyer, plan.buy.squad, TZ_NearStart(30, 12)) end},
+	-- The airborne recoilless rifle package requires ability_lock_out_submenue.
+	{name = "buy: weapon page", wait = 2, run = function()
+		if race == "allies" then Cmd_Ability(buyer, BP_GetAbilityBlueprint("abilities/squad_submenue.lua")) end
+	end},
 	buyUntilRefused("buy: until refused", buyer, UP(plan.buy.package), bought, 8),
 	{name = "buy: result", wait = 1, run = function()
 		local held = Squad_GetNumSlotItem(squadOf(buyer), SI(plan.buy.item))

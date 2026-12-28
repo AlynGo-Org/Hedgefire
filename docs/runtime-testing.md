@@ -679,6 +679,19 @@ and the shops' new pages) and go only to the test game's window.
   Without those prerequisites the Field Support Truck has an empty cell five. On 2026-12-28 the
   corrected case charged 440 manpower and produced the crew in 61.5 seconds (`20261228T082550Z`).
   The British commander case also checks that the company alone cannot buy the team.
+- The US weapon capacity case opens the paratroopers' second command page before buying recoilless
+  rifles. In `20261228T114510Z` six men carried six rifles after three purchases. The British side
+  in the AI weapon production case supplies a Cromwell as the opposing tank. In `20261228T113951Z`
+  the Panzer Elite AI responded with a Pak 36.
+- The five US airborne weapon drops share `allied_paradrop_weapons`. A landing in five seconds
+  leaves the 20-second gun or 40-second mortar timer running. Waiting between calls left all 36
+  checks green in `20261228T113627Z`. The Panzer Elite incendiary grenade uses the second
+  command page and 15 munitions (31 checks in `20261228T113622Z`).
+- The stationary stock tanks now have 55 m of sight (35 m plus 20 m from `tankmoving_penalties`).
+  The original 42 m target and the first 62 m probe were already visible without a commander.
+  Keep the tank on its original lane and request a truck 68 m away. All four games placed it at
+  66 m. The commander extended sight to 70 m and the truck came into view only when he boarded
+  (`20261228T114605Z`, `T114730Z`, `T114849Z`, `T115126Z`).
 - A building a case places outside the tester's territory makes nothing: every button of its panel
   shows greyed, "Requires: Must be in territory" (the US Motor Pool placed 75 m out along x,
   `blitzkrieg_teams`, run `20261209T083716Z`). `World_IsInSupply(player, position)` tells a spot in

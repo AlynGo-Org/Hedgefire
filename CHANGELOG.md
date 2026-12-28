@@ -22,6 +22,7 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Added
 
+- Release cases now use the airborne weapon timer, the current grenade and rifle pages, a British tank in the AI production test and a target beyond the stationary tank's sight in all four commander tests (2026-12-28, [runtime testing](docs/runtime-testing.md)).
 - The Spotter test now checks the purchase next to HQ and away from it. The release checks distinguish the requested Stonewall stop from a crash and verify the exit of the draft game (2026-12-28, [runtime testing](docs/runtime-testing.md), [release](docs/release.md)).
 - The release review links the observed AI, gun crew and sight issues to the two original match reports for each case and to player-facing notes (2026-12-28, [release](docs/release.md)).
 - The British team test now selects the required artillery doctrine before buying the 4.2-inch mortar (2026-12-28, [runtime testing](docs/runtime-testing.md)).

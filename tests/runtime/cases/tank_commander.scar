@@ -9,7 +9,7 @@
 --    alive, the Wehrmacht Sturm Armory, the Panzer Elite Kampfgruppe Kompanie with a Panzer Artillerie Kommand), and
 --    makes no third while two live;
 -- 2. he boards a stock tank, one of Blitzkrieg's and a transport, each holding him alone or beside its own soldiers;
--- 3. a tank sees 15 m farther with him: its sight radius, and an enemy truck 7 m beyond a stock tank's sight comes into
+-- 3. a tank sees 15 m farther with him: its sight radius, and an enemy truck beyond a stock tank's sight comes into
 --    view once he is in (Blitzkrieg's Panther D, Comet and M4A3 saw one 47 m away at a radius of 40 m: not asked of them);
 -- 4. he learns from what his tank kills (the stock tank's share and the copy's);
 -- 5. his ranks reach the tank from inside: with him at rank 3 its gun fires faster (rank 1: reload x0.85; a Panther's
@@ -24,23 +24,23 @@ local REFUSED_SECONDS = 60
 local CW = "sbps/races/allies_commonwealth/"
 -- Per army: his squad; his building (placed for the AI and the tester, with what it requires, or a truck to set up);
 -- the stock tank, the copied one and the transport he boards, the tanks each with an enemy truck's distance in metres
--- (beyond a stock tank's sight of 35 m, within it and his 15 m); an unarmed truck for a target; a light squad to kill.
+-- (the stationary stock tank has 35 m plus 20 m from tankmoving_penalties, then 15 m from him).
 local ARMIES = {
 	allies = {squad = "sbps/races/allies/soldiers/tank_commander.lua", buildings = {"ebps/races/allies/buildings/barracks.lua", "ebps/races/allies/buildings/2nd_motorpool.lua"},
-		tanks = {stock = {"sbps/races/allies/vehicles/m4_sherman_squad.lua", 42}, copied = {"sbps/races/allies/vehicles/m4a3_sherman_squad.lua", 47}},
+		tanks = {stock = {"sbps/races/allies/vehicles/m4_sherman_squad.lua", 68}, copied = {"sbps/races/allies/vehicles/m4a3_sherman_squad.lua", 47}},
 		transport = "sbps/races/allies/vehicles/deuce_and_a_half_cckw_squad.lua",
 		prey = "sbps/races/allies/vehicles/jeep_squad.lua", item = "slot_item/tank_commander_barrage.lua"},
 	allies_commonwealth = {squad = CW .. "soldiers/tank_commander.lua", truck = CW .. "vehicles/soldiers_hq_squad.lua",
 		officers = {CW .. "vehicles/command_tank_squad.lua"},
-		tanks = {stock = {CW .. "vehicles/cromwell_squad.lua", 42}, copied = {CW .. "vehicles/comet_squad.lua", 47}},
+		tanks = {stock = {CW .. "vehicles/cromwell_squad.lua", 68}, copied = {CW .. "vehicles/comet_squad.lua", 47}},
 		prey = "sbps/races/allies/vehicles/jeep_squad.lua"},
 	axis = {squad = "sbps/races/axis/soldiers/panzerkommandant_squad_def.lua", buildings = {"ebps/races/axis/buildings/company_support_building.lua"},
-		tanks = {stock = {"sbps/races/axis/vehicles/panther_squad.lua", 42}, copied = {"sbps/races/axis/vehicles/panther_squad_d.lua", 47}},
+		tanks = {stock = {"sbps/races/axis/vehicles/panther_squad.lua", 68}, copied = {"sbps/races/axis/vehicles/panther_squad_d.lua", 47}},
 		transport = "sbps/races/axis/vehicles/halftrack_squad.lua", hatch = "sbps/races/axis/vehicles/tiger_squad.lua",
 		prey = "sbps/races/axis/vehicles/motorcycle_squad.lua"},
 	axis_panzer_elite = {squad = "sbps/races/axis_panzer_elite/soldiers/panzerkommandant_squad.lua",
 		buildings = {"ebps/races/axis_panzer_elite/buildings/kampfgruppe_kompanie.lua", "ebps/races/axis_panzer_elite/buildings/panzer_artillerie_kommand.lua"},
-		tanks = {stock = {"sbps/races/axis_panzer_elite/vehicles/marderiii_squad.lua", 42}, copied = {"sbps/races/axis_panzer_elite/vehicles/panther_ausfd_squad.lua", 47}},
+		tanks = {stock = {"sbps/races/axis_panzer_elite/vehicles/marderiii_squad.lua", 68}, copied = {"sbps/races/axis_panzer_elite/vehicles/panther_ausfd_squad.lua", 47}},
 		transport = "sbps/races/axis_panzer_elite/vehicles/250_light_halftrack_squad.lua",
 		prey = "sbps/races/axis/vehicles/motorcycle_squad.lua"},
 }
@@ -147,12 +147,14 @@ for i, kind in ipairs({"copied", "stock"}) do
 	local path, distance = nil, nil
 	if army ~= nil then path, distance = army.tanks[kind][1], army.tanks[kind][2] end
 	local across = 100
+	-- Keep the stock tank at 20 m on its lane. Use a fresh target position for the stock test.
+	local target = kind == "stock" and 88 or 62
 	local seen = {}
 	local experience = {}
 	TZ_Append(steps, {
 		{name = kind .. ": placed", run = function()
-			tank = spawn(me, kind .. "_tank", path, TZ_NearStart(62 - distance, across))
-			far = spawn(enemy, kind .. "_far", "sbps/races/axis/vehicles/opel_blitz_squad.lua", TZ_NearStart(62, across))
+			tank = spawn(me, kind .. "_tank", path, TZ_NearStart(target - distance, across))
+			far = spawn(enemy, kind .. "_far", "sbps/races/axis/vehicles/opel_blitz_squad.lua", TZ_NearStart(target, across))
 			calm(squadOf(far))
 			SGroup_SetInvulnerable(far, true)
 		end},
@@ -160,7 +162,7 @@ for i, kind in ipairs({"copied", "stock"}) do
 			seen.distance = World_DistancePointToPoint(Squad_GetPosition(squadOf(tank)), Squad_GetPosition(squadOf(far)))
 			seen.alone = Player_CanSeeSquad(me, squadOf(far), false)
 			seen.sight = Entity_GetSightOuterRadius(Squad_EntityAt(squadOf(tank), 0))
-			man = spawn(me, kind .. "_man", army.squad, TZ_NearStart(52 - distance, across))
+			man = spawn(me, kind .. "_man", army.squad, TZ_NearStart(target - distance - 10, across))
 			him = squadOf(man)
 			TZ_Check(kind .. ": he stands beside it", SGroup_CountSpawned(man) == 1 and Squad_Count(him) == 1, "")
 		end},
