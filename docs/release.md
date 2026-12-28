@@ -44,7 +44,8 @@ the update, fallback and removal checks and must be newer than the launcher sour
 For a nonfatal `ai_orders` failure inspect both completed runs and track each defect on the board.
 The same review applies to the Tank Hunter AI call-in (TASK-18), two Wehrmacht Pak emplacements
 (TASK-19), British AI purchases under combined restrictions (TASK-20), the US sniper's sight
-(TASK-21) and the timing of the computer ally on Urban Battle (TASK-22).
+(TASK-21), the timing of the computer ally on Urban Battle (TASK-22), the US AI defence list
+(TASK-23), British rally orders (TASK-24), garrison sight (TASK-25) and rank-five sight (TASK-26).
 Only the named assertions in those exact cases qualify.
 The same ledger entry needs `first_id`, `first_failures` and `failures` in addition to the current
 run ID, card numbers and public note. These lists must match the assertion lines in the saved game
@@ -55,6 +56,17 @@ The Stonewall end screen stops the simulation. The runner records whether it clo
 after the case's eight-second wait. Only this recorded stop with three successful ending checks can
 explain exit code 1. The draft's Angoville skirmish requires exit code zero in the original game log,
 including when its last assertion passed before a graphics failure.
+
+### Results for 1.1.0
+
+The local candidate has digest `d5ee1f8436b9f4a2b3d8ecf30c2e72cab5ce44c8b12488ad34bbfc29a3954dbc`.
+All 429 cases have results. 418 passed and 11 finished with the reviewed gameplay failures above.
+142 results retain evidence from an earlier payload after comparing the affected files.
+The test command reports the failures even when the status command says the next step is publication.
+The game started 20 times and loaded all 86 maps. Four stock skirmishes, the opening engagement
+in Villers-Bocage and the six network cases passed. The network cases used two copies on one PC.
+Several simultaneous runs reported DXGI device removal. The affected cases were repeated
+one at a time without this error. Keep their earlier logs when investigating parallel testing.
 
 The payload digest covers the sorted lower-case path and SHA-256 of every installed file and launcher extra. The local verification reads every file again and rejects
 missing, additional and changed files. `python scripts/content.py check` verifies the 111 separately stored inputs for the imported maps and Stonewall. A fresh checkout

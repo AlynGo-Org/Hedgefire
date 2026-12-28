@@ -4,7 +4,7 @@ title: Releases are proved on a raw game and made by one tool
 status: In Progress
 assignee: []
 created_date: '2026-12-27T10:27:34Z'
-updated_date: '2026-12-28T07:08:26Z'
+updated_date: '2026-12-28T17:41:30Z'
 labels:
   - release
   - tooling
@@ -54,4 +54,6 @@ The local setup embeds the verified full package. The real launcher installed 13
 A clean clone of 8577e12b, with 111 inputs read back from maps-1, delivered the same 9,143 source files and an identical manifest. SHA-256 over the payload was 30ce6ae91fbfc21a7abf4bf9b452ada370201797001f55e62d9b4abdd0e9923e. A retried crash cannot qualify. Documented art or AI warnings stay visible and need the actual run log and card before the notes can mention them.
 
 Local prepare at 43dc4b40 with a fresh raw copy. The 1,685,376,222-byte setup SHA-256 is 4e660fc785d04619bbbb3ea5f9ba913479ca93bb34b076793e0a9361ff07f092. It contains the byte-identical full package. All payload files matched. An independent clean checkout and maps-1 gave digest d5ee1f8436b9f4a2b3d8ecf30c2e72cab5ce44c8b12488ad34bbfc29a3954dbc. The public build and comparison remain pending.
+
+The verified candidate is now under local/releases/1.1.0, digest d5ee1f8436b9f4a2b3d8ecf30c2e72cab5ce44c8b12488ad34bbfc29a3954dbc. All 429 reports are present. 418 passed and 11 are reviewed nonfatal failures. Both the installer gate and the release report gate passed.
 <!-- SECTION:NOTES:END -->

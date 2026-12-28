@@ -403,9 +403,10 @@ elseif part == "pe_tank_destroyer" then
 	end}})
 	fresh("before", false)
 	price("a Panzergrenadier squad before", S .. "panzer_grenadier_squad.lua")
+	local page = A .. "hedgefire_card_squad_submenue_pe_se_9_panzergrenadier.lua"
 	local ORDERS = {
-		order("the Panzergrenadiers' marked target", "mark_target_pzgr", function() return grenadiers end, function() return prey end, nil),
-		order("the Panzergrenadiers' two anti-tank grenades", "panzer_elite_fire_panzerfaust_improved_elite", function() return grenadiers end, function() return prey end, 10),
+		order("the Panzergrenadiers' marked target", "mark_target_pzgr", function() return grenadiers end, function() return prey end, nil, {open = page}),
+		order("the Panzergrenadiers' two anti-tank grenades", "panzer_elite_fire_panzerfaust_improved_elite", function() return grenadiers end, function() return prey end, 20, {closed = true, page = page}),
 		order("the Schwimmwagen's mines", "schwimmwagen_mine_drop", function() return schwimmwagen end, function() return TZ_NearStart(45, -24) end, 15),
 	}
 	for _, test in ipairs(ORDERS) do TZ_OrderRefused(steps, test) end

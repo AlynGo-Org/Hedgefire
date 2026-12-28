@@ -3,10 +3,10 @@ id: TASK-4.1
 title: >-
   The whole regression set, the campaign and twenty starts on the version to be
   released
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-26T10:19:51Z'
-updated_date: '2026-12-28T12:18:34Z'
+updated_date: '2026-12-28T17:41:30Z'
 labels:
   - release
   - tooling
@@ -27,7 +27,7 @@ Between releases a change runs only its own case (the owner's decision of 2026-1
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every case that is no probe has run for each army it takes, and each failure is mended or explained
+- [x] #1 Every case that is no probe has run for each army it takes, and each failure is mended or explained
 - [x] #2 Twenty starts without a crash, a mission of the campaign and an ordinary skirmish are played by the tests
 - [x] #3 The load of all rules together is measured again (batch_load) and stays playable
 <!-- AC:END -->
@@ -72,4 +72,6 @@ The owner wants a first build for friends. As of 264 results, TASK-20 to TASK-22
 Eight corrected cases passed on the same d5ee1f8436b9 payload. T113622Z grenade paid 15 munitions and T113627Z weapon drops all came. T113951Z the AI answered the Cromwell with a Pak 36. T114510Z six men held six weapons. The first 62 m tank target remained visible to the Cromwell alone. On the original lane the truck placed 66 m away was hidden until the commander boarded for all four races, with 35 to 38 successful checks per case (T114605Z, T114730Z, T114849Z, T115126Z). The logs and first outcomes remain under local/runs and local/map-art/final.
 
 Sector Propaganda levels two to four were ordered too soon in T120121Z and T120412Z. Each of the four abilities has the same 240-second player timer. In 20261228T121202Z all four cost 90 munitions after waiting and all 52 checks passed. Another display-device removal in a simultaneous build menu case T120648Z is queued for a solo check.
+
+Final local suite on 2026-12-28: 429 recorded, 418 passed, 11 completed with gameplay findings linked to TASK-15, TASK-16 and TASK-18 through TASK-26. No missing case. The 142 retained passes include comparison reasons. The last Tank Hunter case T173758Z passed all 26 after opening the correct page for Mark Target and returning for the grenades. The full US defence case completed at T144922Z and T145907Z. No repeat graphics failures when testing one copy. T151809Z confirmed the intentional process close at the end screen. release.py test still lists all 11 failures. The separate evidence review accepts only those precise findings for publication.
 <!-- SECTION:NOTES:END -->

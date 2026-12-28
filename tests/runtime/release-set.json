@@ -3,7 +3,7 @@
  "runs": [
   {"line": "ai_crew_pickup --enemy-race allies --game-option SLOC=1", "seconds": 63},
   {"line": "ai_defences --enemy-race axis_panzer_elite", "seconds": 148},
-  {"line": "ai_defences --race axis --enemy-race allies", "seconds": 151},
+  {"line": "ai_defences --race axis --enemy-race allies", "seconds": 420},
   {"line": "ai_drops --race axis --enemy-race allies --win-condition zannihilate", "seconds": 152},
   {"line": "ai_infantry_orders --enemy-race axis_panzer_elite --win-condition zannihilate", "seconds": 79},
   {"line": "ai_infantry_orders --race axis --enemy-race allies_commonwealth --win-condition zannihilate", "seconds": 85},

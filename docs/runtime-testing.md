@@ -695,6 +695,12 @@ and the shops' new pages) and go only to the test game's window.
 - The four Sector Propaganda abilities share one 240-second timer per player. Buying the
   next phase leaves that timer running. After allowing it to expire each level charged
   90 munitions and all 52 checks passed (`20261228T121202Z`).
+- For Tank Hunter, Mark Target uses the Panzergrenadiers' second page. The two anti-tank
+  grenades are on the first. Use the squad's actual page button to return. All 26 checks
+  passed in `20261228T173758Z`, including refusal before unlocking both orders.
+- In the US AI defence test four phases can last 1,500 simulation seconds each. The watchdog
+  now covers every phase plus the transitions. The wall-clock allowance is 2,100 seconds.
+  Two runs reached the end and recorded the remaining gameplay failures (TASK-23).
 - A building a case places outside the tester's territory makes nothing: every button of its panel
   shows greyed, "Requires: Must be in territory" (the US Motor Pool placed 75 m out along x,
   `blitzkrieg_teams`, run `20261209T083716Z`). `World_IsInSupply(player, position)` tells a spot in

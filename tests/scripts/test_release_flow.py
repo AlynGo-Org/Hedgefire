@@ -115,6 +115,13 @@ class ReleaseFlowTests(unittest.TestCase):
 
     def test_only_reviewed_findings_match_their_cards(self):
         for line, card, failure in (
+                ('ai_defences --race axis --enemy-race allies', 'TASK-23', 'allied_armor: the AI puts up heavy_mine|never'),
+                ('ai_orders --race axis --enemy-race allies_commonwealth --part officers --win-condition zannihilate',
+                 'TASK-24', 'gathering: runs|timed out after 90 s'),
+                ('garrison_occupants --game-option SLOC=1', 'TASK-25',
+                 "D: aboard a half-track a rifleman's sight stays his ground sight|35.0 m aboard, 55.0 m on the ground"),
+                ('veterancy_five_ranks', 'TASK-26', 'Sherman rank 5 sight 52.5|82.5'),
+                ('veterancy_five_ranks --race axis', 'TASK-26', 'Panzer IV rank 5 sight 52.5|82.5'),
                 ('sniper_spotter --game-option SLOC=1', 'TASK-21', 'H: the bonus gone (sight 70 m)|127.0 m'),
                 ('stonewall_allies --map stonewall_urban_battle --ally-race allies --speed 4', 'TASK-22',
                  'back at the posts|timed out after 100 s'),

@@ -9,7 +9,6 @@
 -- Checks: each thing of the phase is finished within PHASE_SECONDS.
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
-TZ_WATCHDOG_SECONDS = 4000
 
 local PHASE_SECONDS, INFANTRY = 1500, 8
 local US, UV, UB = "allies/soldiers/", "allies/vehicles/", "allies/buildings/"
@@ -51,6 +50,8 @@ local me, ai = Game_GetLocalPlayer(), nil
 for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then ai = World_GetPlayerAt(i) end end
 local army = ARMIES[Player_GetRaceName(ai)]
 local only = tonumber(TZ_PART or "")
+-- Four US phases may each take the full allowance, plus the time between them.
+TZ_WATCHDOG_SECONDS = 120 + (only and 1 or table.getn(army and army.phases or {})) * (PHASE_SECONDS + 90)
 local groups = 0
 local function short(path) return (string.gsub(path, "^.*/", "")) end
 local function upgrade(path)

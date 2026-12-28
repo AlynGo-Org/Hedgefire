@@ -120,7 +120,34 @@ def reviewed_assertions(run: tests.Run, issue: dict) -> bool:
         return issue['card'] == 'TASK-22' and set(failures) <= {
             'everyone at his post|timed out after 70 s', 'mended|timed out after 120 s',
             'both return|timed out after 60 s', 'back at the posts|timed out after 100 s'}
-    return shlex.split(run.line)[0] == 'ai_orders'
+    if run.line == 'ai_defences --race axis --enemy-race allies':
+        structures = {'allied_infantry': ('machine_gun_nest_50cal', 'allies_slit_trench', 'secure_structure_nest'),
+                      'allied_airborne': ('machine_gun_nest_airborne', 'quad_trailer_gun_nest_airborne', 'm55_maxson'),
+                      'allied_armor': ('heavy_mine',)}
+        return issue['card'] == 'TASK-23' and set(failures) <= {
+            f'{phase}: the AI puts up {name}|never' for phase, names in structures.items() for name in names}
+    if run.line == 'ai_orders --race axis --enemy-race allies_commonwealth --part officers --win-condition zannihilate':
+        return issue['card'] == 'TASK-24' and set(failures) <= {
+            'gathering: runs|timed out after 90 s',
+            "the AI's hurt squad gathers at the point|tommy_squad; 2 orders; 58 m from it",
+            "the AI's hurt squad gathers at the point|tommy_squad; 2 orders; 59 m from it"}
+    if run.line == 'garrison_occupants --game-option SLOC=1':
+        return issue['card'] == 'TASK-25' and set(failures) <= {
+            "A: in a house the sniper's sight is 110 percent of his ground sight|127.0 m inside, 127.0 m on the ground",
+            "D: aboard a half-track a rifleman's sight stays his ground sight|35.0 m aboard, 55.0 m on the ground"}
+    if run.line == 'veterancy_five_ranks':
+        return issue['card'] == 'TASK-26' and set(failures) <= {
+            'Sherman rank 5 sight 52.5|82.5', 'Sniper rank 5 (stock 35, x2) sight 70|127',
+            'Machine gun rank 5 (stock 35, x1.5) sight 52.5|82.5'}
+    if run.line == 'veterancy_five_ranks --race axis':
+        return issue['card'] == 'TASK-26' and set(failures) <= {
+            'Panzer IV rank 5 sight 52.5|82.5', 'Sniper rank 5 (stock 40, x2) sight 80|127',
+            'MG42 rank 5 (stock 35 + 15, to x1.5) sight 52.5|72.5'}
+    if run.line in ('ai_orders --enemy-race axis_panzer_elite', 'ai_orders --enemy-race axis_panzer_elite --win-condition zannihilate'):
+        tasks = {'a trap: set|timed out after 150 s': 'TASK-16',
+                 'hedgefire_bk_flak38_quad20mm_aagun_squad: leaves it and goes when sent|0 m; moving false, attacking true, doing it false, command 0': 'TASK-15'}
+        return {tasks.get(failure) for failure in failures} == set(issue['card'].split(','))
+    return False
 
 
 def nonfatal_gameplay(run: tests.Run, outcome: dict, detail: dict, issue: dict) -> bool:
