@@ -69,13 +69,36 @@ def verify_removal(client: Path, code: int) -> None:
     """RustDesk 1.5.5 starts a cleanup script which also terminates the uninstalling client."""
     if code not in (0, 1):
         raise ValueError(f'Unexpected RustDesk uninstaller exit code {code}.')
-    for _ in range(90):
-        if not client.exists():
-            service = subprocess.run(['sc.exe', 'query', 'RustDesk'], capture_output=True, timeout=15, check=False)
-            if service.returncode == 1060:  # ERROR_SERVICE_DOES_NOT_EXIST
-                return
-        time.sleep(1)
+    for attempt in range(30):
+        service = subprocess.run(['sc.exe', 'query', 'RustDesk'], capture_output=True, timeout=15, check=False)
+        if not client.exists() and service.returncode == 1060:  # ERROR_SERVICE_DOES_NOT_EXIST
+            return
+        if attempt in (0, 5, 15, 29):
+            print(f'Removal after {attempt * 3}s: file present={client.exists()}, service query={service.returncode}, exit={code}', flush=True)
+        time.sleep(3)
     raise ValueError('RustDesk executable or Windows service remained after uninstall.')
+
+
+def check_prerequisite(payload: Path) -> None:
+    if os.environ.get('GITHUB_ACTIONS') != 'true' or os.environ.get('RUNNER_ENVIRONMENT') != 'github-hosted':
+        raise ValueError('This test requires a hosted Windows runner.')
+    installers = list((payload / 'prerequisites').glob('rustdesk-*.exe'))
+    if len(installers) != 1:
+        raise ValueError('Expected one RustDesk installer.')
+    client = Path(os.environ['ProgramFiles']) / 'RustDesk/RustDesk.exe'
+    if client.exists() or subprocess.run(['sc.exe', 'query', 'RustDesk'], capture_output=True, timeout=15).returncode != 1060:
+        raise ValueError('Need a clean runner with no RustDesk installation.')
+    subprocess.run([str(installers[0]), '--silent-install'], timeout=300, check=True)
+    for _ in range(60):
+        if client.is_file() and subprocess.run(['sc.exe', 'query', 'RustDesk'], capture_output=True, timeout=15).returncode == 0:
+            break
+        time.sleep(1)
+    else:
+        raise ValueError('RustDesk did not finish installing its program and service.')
+    print('RustDesk executable and service installed.', flush=True)
+    removed = subprocess.run([str(client), '--uninstall'], timeout=180, check=False)
+    verify_removal(client, removed.returncode)
+    print('RustDesk executable and service were both removed.')
 
 
 def exercise(version: str, expected: str) -> None:
@@ -105,20 +128,7 @@ def exercise(version: str, expected: str) -> None:
                 if launcher.poll() is None:
                     launcher.terminate()
                     launcher.wait(timeout=30)
-        installers = list((payload / 'prerequisites').glob('rustdesk-*.exe'))
-        if len(installers) != 1:
-            raise ValueError('Expected one RustDesk installer.')
-        subprocess.run([str(installers[0]), '--silent-install'], timeout=300, check=True)
-        client = Path(os.environ['ProgramFiles']) / 'RustDesk/RustDesk.exe'
-        for _ in range(60):
-            if client.is_file():
-                break
-            time.sleep(1)
-        if not client.is_file():
-            raise ValueError('RustDesk was not installed.')
-        removed = subprocess.run([str(client), '--uninstall'], timeout=180, check=False)
-        verify_removal(client, removed.returncode)
-        print('RustDesk executable and service were both removed.')
+        check_prerequisite(payload)
     finally:
         subprocess.run([str(base / 'Update.exe'), '--silent', 'uninstall'], timeout=300, check=True)
     for _ in range(60):
@@ -135,8 +145,13 @@ def main() -> None:
         build()
     elif sys.argv[1:] == ['exercise']:
         exercise(os.environ['RELEASE_VERSION'], os.environ['TESTED_DIGEST'])
+    elif sys.argv[1:] == ['prerequisite']:
+        import prerequisites
+        payload = RELEASES / 'prerequisite-check' / 'payload'
+        prerequisites.stage(release.load_config()['prerequisites'], payload)
+        check_prerequisite(payload)
     else:
-        raise ValueError('Use build or exercise.')
+        raise ValueError('Use build, exercise or prerequisite.')
 
 
 if __name__ == '__main__':

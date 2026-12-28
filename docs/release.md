@@ -116,6 +116,10 @@ Attribution does not establish permission. A [draft request](permission-request.
 
 ## Hosted build
 
+- The manual [optional installer check](../.github/workflows/prerequisite.yml) runs the pinned
+  setup alone on a clean Windows runner. Confirm both the executable and the service before
+  testing removal. The regular rehearsal repeats this with the file inside Hedgefire.
+
 - The [push checks](../.github/workflows/ci.yml) parse the scripts and configuration, run the game-independent tests and build and test the launcher.
 - The [release workflow](../.github/workflows/release.yml) accepts a local payload digest for a manual rehearsal. A rehearsal cannot make a release. A tag must match the
   tested version and SHA-256 in `config/release.json`. Both build from a fresh checkout with the map files verified against `config/content.json`.

@@ -1,0 +1,25 @@
+name: Check the optional Windows installer
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            config
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python scripts/release_ci.py prerequisite
+      - if: failure()
+        shell: pwsh
+        run: |
+          Get-Process -Name RustDesk -ErrorAction SilentlyContinue | Select-Object Name, StartTime
+          Get-Service -Name RustDesk -ErrorAction SilentlyContinue | Select-Object Name, Status
+          Get-ChildItem -LiteralPath "$env:ProgramFiles\RustDesk" -File -ErrorAction SilentlyContinue | Select-Object Name, Length

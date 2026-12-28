@@ -88,6 +88,8 @@ class PublishTests(unittest.TestCase):
                 patch('subprocess.run') as run:
             with self.assertRaises(ValueError):
                 release_ci.main()
+            with self.assertRaisesRegex(ValueError, 'hosted Windows runner'):
+                release_ci.check_prerequisite(Path('payload'))
             run.assert_not_called()
 
     def test_only_the_expected_repository_is_eligible(self):
