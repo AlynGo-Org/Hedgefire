@@ -65,6 +65,19 @@ def build() -> None:
         print(f'version={version}\ndigest={expected}', file=output)
 
 
+def verify_removal(client: Path, code: int) -> None:
+    """RustDesk 1.5.5 starts a cleanup script which also terminates the uninstalling client."""
+    if code not in (0, 1):
+        raise ValueError(f'Unexpected RustDesk uninstaller exit code {code}.')
+    for _ in range(90):
+        if not client.exists():
+            service = subprocess.run(['sc.exe', 'query', 'RustDesk'], capture_output=True, timeout=15, check=False)
+            if service.returncode == 1060:  # ERROR_SERVICE_DOES_NOT_EXIST
+                return
+        time.sleep(1)
+    raise ValueError('RustDesk executable or Windows service remained after uninstall.')
+
+
 def exercise(version: str, expected: str) -> None:
     """This step is restricted to the disposable runner, never a developer's Windows account."""
     from window_capture import capture, main_window
@@ -103,7 +116,9 @@ def exercise(version: str, expected: str) -> None:
             time.sleep(1)
         if not client.is_file():
             raise ValueError('RustDesk was not installed.')
-        subprocess.run([str(client), '--uninstall'], timeout=180, check=True)
+        removed = subprocess.run([str(client), '--uninstall'], timeout=180, check=False)
+        verify_removal(client, removed.returncode)
+        print('RustDesk executable and service were both removed.')
     finally:
         subprocess.run([str(base / 'Update.exe'), '--silent', 'uninstall'], timeout=300, check=True)
     for _ in range(60):

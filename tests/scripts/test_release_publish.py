@@ -11,6 +11,24 @@ from release_flow import read, write
 
 
 class PublishTests(unittest.TestCase):
+    def test_self_terminating_uninstaller_requires_confirmed_removal(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(release_ci.time, 'sleep'), \
+                patch.object(release_ci.subprocess, 'run') as check_service:
+            path = Path(temp) / 'RustDesk.exe'
+            check_service.return_value.returncode = 1060
+            for code in (0, 1):
+                release_ci.verify_removal(path, code)
+            with self.assertRaises(ValueError):
+                release_ci.verify_removal(path, 2)
+            path.write_bytes(b'present')
+            with self.assertRaises(ValueError):
+                release_ci.verify_removal(path, 1)
+            path.unlink()
+            for status in (0, 5):
+                check_service.return_value.returncode = status
+                with self.assertRaises(ValueError):
+                    release_ci.verify_removal(path, 0)
+
     def test_draft_recheck_verifies_the_remote_hashes_without_downloading_again(self):
         names = [publishing.SETUP, 'releases.win.json', 'test-1.1.0-full.nupkg']
         data = {'tagName': 'v1.1.0', 'isDraft': True, 'assets': [

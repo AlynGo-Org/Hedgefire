@@ -4,7 +4,7 @@ title: One public repository on GitHub with its page and workflows
 status: In Progress
 assignee: []
 created_date: '2026-12-27T10:27:35Z'
-updated_date: '2026-12-28T17:48:25Z'
+updated_date: '2026-12-28T18:05:05Z'
 labels:
   - release
   - documents
@@ -50,4 +50,6 @@ Prepare the public page, privacy gate and Windows workflows locally. Hold all ch
 Full outgoing object scan passed, including historic blobs, commit and tag records. Installed the pre-push check. The IP check excludes only raw TGA pixel bytes and keeps the metadata. Both workflow files passed actionlint. Local simulation of the sparse CI checkout passed all 14 script suites after fixing the missing temporary directory. No repository was renamed, pushed or deleted.
 
 Repositories renamed after checking both backups and remote identities. Main and the original source tags transferred with exact leases, rules 30724438 and 30724444 protect the new main and version tags. The legacy 1.0.0 launcher found 1.0.1 via the old address. Windows CI 52350954578 compared short and long temporary folder names. Resolve the fixture roots. The six affected local test suites passed, then repeat on GitHub.
+
+CI 52351325143 and 52351723021 passed on main. The maps-1 tag points at the earlier commit with the short-name fixture failure. The archive itself matches its SHA-256. Manual build 52351753603 reproduced the digest, installed Hedgefire and showed version 1.1.0 and all eight highlights. RustDesk ran its own uninstaller and terminated the calling process with status 1. Check both the program file and the Windows service on the disposable runner before accepting removal. Local tests reject either remaining component.
 <!-- SECTION:NOTES:END -->

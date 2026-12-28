@@ -22,6 +22,7 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Added
 
+- The fresh Windows check verifies removal of the optional RustDesk executable and service after its own uninstaller exits (2026-12-28, [release](docs/release.md#hosted-build)).
 - The publisher checks the update feed against the draft packages and rechecks the local and remote hashes after the skirmish (2026-12-28, [release](docs/release.md)).
 - Packaging and cleanup tests now compare resolved Windows temporary paths on the hosted runner (2026-12-28, [release](docs/release.md)).
 - The release checks now exercise both Panzergrenadier pages, give the US AI time for all four defence phases and record the outstanding gameplay findings from 429 cases (2026-12-28, [runtime testing](docs/runtime-testing.md), [release](docs/release.md#results-for-110)).
