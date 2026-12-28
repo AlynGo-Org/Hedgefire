@@ -71,5 +71,22 @@
       "folder": "scenarios/mp/ops/stonewall",
       "archives": "Maps"
     }
+  },
+  "tested": {
+    "version": "1.1.0",
+    "payload_digest": "d5ee1f8436b9f4a2b3d8ecf30c2e72cab5ce44c8b12488ad34bbfc29a3954dbc",
+    "known_issues": [
+      "In testing the US AI sometimes left machine-gun nests, trenches, protected posts, airborne anti-aircraft defences and mines unbuilt. (TASK-23)",
+      "In testing, a Panzer Elite AI Flak 38 stayed in place under fire and the AI did not place a booby trap on a captured point. (TASK-15,TASK-16)",
+      "A depleted British AI infantry squad did not return to the rally point in two tests. (TASK-24)",
+      "In two ten-minute tests the Panzer Elite Tank Hunter AI unlocked all its upgrades but called in no reinforcements. (TASK-18)",
+      "In testing, crewed Wehrmacht Pak 38 and Pak 40 emplacements built by a halftrack did not fire at a nearby Sherman. (TASK-19)",
+      "With several match options enabled, the British AI acquired infantry after exhausting its reserve. A Bofors gun also appeared with Infantry Only enabled. (TASK-20)",
+      "A US sniper gained no extra sight in a house and a rifleman saw less from a halftrack than on foot. (TASK-25)",
+      "Five-star US snipers showed a sight radius of 127 m both with and without a Spotter in testing. The sight bonus described by the tooltip did not appear. (TASK-21)",
+      "In Stonewall on Urban Battle, computer allies sometimes took too long to reach posts, repair a tank or return after an alarm. (TASK-22)",
+      "At rank five the US Sherman, sniper and machine gun saw farther than the documented ranges. (TASK-26)",
+      "At rank five the Panzer IV, sniper and MG42 saw farther than the documented ranges. (TASK-26)"
+    ]
   }
 }

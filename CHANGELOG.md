@@ -11,6 +11,18 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Highlights
 
+### Added
+
+### Changed
+
+### Fixed
+
+### Removed
+
+## 1.1.0 - 2026-12-29
+
+### Highlights
+
 - Stonewall anew: five maps, 66 units a side
 - Tanks, guns and squads of Blitzkrieg
 - New commander trees for all four armies
