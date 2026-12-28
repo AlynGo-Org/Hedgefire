@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-26T10:19:51Z'
-updated_date: '2026-12-28T07:20:28Z'
+updated_date: '2026-12-28T08:39:56Z'
 labels:
   - release
   - tooling
@@ -29,7 +29,7 @@ Between releases a change runs only its own case (the owner's decision of 2026-1
 <!-- AC:BEGIN -->
 - [ ] #1 Every case that is no probe has run for each army it takes, and each failure is mended or explained
 - [x] #2 Twenty starts without a crash, a mission of the campaign and an ordinary skirmish are played by the tests
-- [ ] #3 The load of all rules together is measured again (batch_load) and stays playable
+- [x] #3 The load of all rules together is measured again (batch_load) and stays playable
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -52,4 +52,12 @@ American weapons 20261227T205741Z passed 85 checks. Infantry orders 20261227T210
 All six network scenarios passed on two isolated copies of d5ee1f8436b9 on 2026-12-28. Logs 20261228T061335Z (Stonewall), T062739Z (lobby and replay), T064238Z (Stonewall leave), T065027Z (tunnel interruption), T065556Z (plain) and T070000Z (different release). All 34 checks passed with zero crash reporters. This was loopback testing on one machine.
 
 Reviewed 20261228T070304Z and T071038Z on final payload d5ee1f8436b9. Both Panzer Elite AI runs exited 0 with the same two gameplay failures. TASK-15 and TASK-16 track them, with a player-facing note linked to both runs. The test stays failed. Sleep-interrupted attempts are retained separately in local/runs.
+
+Solo load check 20261228T072544Z on the rebuilt raw game finished all twelve phases with no failures in 982.7 s including startup. Under activity, 38.73 wall seconds per game minute with rules on versus 47.39 off. After activity, 61.66 versus 60.20, a 2.43 percent difference with 206 squads. The early phases vary considerably. This is a single run, not a speedup claim. All six earlier graphics-device exit cases completed without another such exit under single-copy play.
+
+Campaign recheck 20261228T074254Z-campaign on the newly prepared candidate d5ee1f8436b9, using a fresh stock copy installed by the launcher. Screens 18, 19, 26, 31 and 33 show Stop Vehicle Convoy, two separate moves of the Tiger and the engagement at the road. No fatal script errors. This verifies the opening engagement only.
+
+20261228T081255Z-blitzkrieg_teams shows the British 4.2-inch mortar absent from cell five. The case granted the weapon steps but omitted the required Royal Canadian Artillery company and first node, which the commander test checks separately. Supply those prerequisites in the team fixture and verify production at the real price.
+
+20261228T082550Z-blitzkrieg_teams passed after selecting Royal Canadian Artillery and its first node. The team cost 440 manpower and was produced after 61.5 seconds. The earlier failed test remains recorded. The final candidate booted cleanly 20 times (20261228T074833Z) and passed six smoke runs including the four armies on stock Angoville Farms.
 <!-- SECTION:NOTES:END -->

@@ -233,6 +233,11 @@ local function teamSteps(spec)
 				(weapon and (weapon.building .. " cell " .. weapon.cell .. ", standing " .. tostring(buildings[weapon.building] ~= nil)) or "made nowhere")
 				.. ", weapon blueprint " .. tostring(gun ~= nil)) then weapon = nil return end
 			if refused then TZ_Check(id .. ": in infantry only's locks", lockedByOption(weapon), "") end
+			-- The 4.2-inch mortar also needs its artillery doctrine. The commander case tests the locked state.
+			if id == "cw_4_2_inch_mortar" then
+				Player_CompleteUpgrade(me, BP_GetUpgradeBlueprint("upgrade/royal_canadian_artillery.lua"))
+				Player_CompleteUpgrade(me, BP_GetUpgradeBlueprint("upgrade/hedgefire_bk_royal_canadian_artillery_01.lua"))
+			end
 			state.before = resources()
 		end},
 		-- The building alone is selected and its panel captured before the press, so that a press that

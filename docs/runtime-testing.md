@@ -670,6 +670,10 @@ and the shops' new pages) and go only to the test game's window.
   the two tanks are ordered to attack the target squad. The Pioneer kit and both of the Captain's
   Victor Targets use their current command pages. The two butterfly bomb orders share a 120-second
   timer, so the case allows it to finish between orders.
+- The British team case grants Royal Canadian Artillery and its first node for the 4.2-inch mortar.
+  Without those prerequisites the Field Support Truck has an empty cell five. On 2026-12-28 the
+  corrected case charged 440 manpower and produced the crew in 61.5 seconds (`20261228T082550Z`).
+  The British commander case also checks that the company alone cannot buy the team.
 - A building a case places outside the tester's territory makes nothing: every button of its panel
   shows greyed, "Requires: Must be in territory" (the US Motor Pool placed 75 m out along x,
   `blitzkrieg_teams`, run `20261209T083716Z`). `World_IsInSupply(player, position)` tells a spot in
