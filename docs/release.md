@@ -7,6 +7,10 @@ The development checkout is protected from takeover and removal. A folder under 
 
 ## Making a release
 
+On hosted Windows the temporary folder can use a short DOS name. Resolve the temporary
+directory before comparing cleanup or packaging paths. A short name and its long spelling
+refer to the same folder but compare as different path strings.
+
 From `Hedgefire/Source` use the following commands in order.
 
 1. `python scripts/release.py status` reads [the changelog](../CHANGELOG.md) and the results for the current payload. Fixes alone increment the patch number. New features

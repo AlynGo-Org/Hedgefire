@@ -4,7 +4,7 @@ title: One public repository on GitHub with its page and workflows
 status: In Progress
 assignee: []
 created_date: '2026-12-27T10:27:35Z'
-updated_date: '2026-12-27T15:48:17Z'
+updated_date: '2026-12-28T17:48:25Z'
 labels:
   - release
   - documents
@@ -48,4 +48,6 @@ Prepare the public page, privacy gate and Windows workflows locally. Hold all ch
 
 <!-- SECTION:NOTES:BEGIN -->
 Full outgoing object scan passed, including historic blobs, commit and tag records. Installed the pre-push check. The IP check excludes only raw TGA pixel bytes and keeps the metadata. Both workflow files passed actionlint. Local simulation of the sparse CI checkout passed all 14 script suites after fixing the missing temporary directory. No repository was renamed, pushed or deleted.
+
+Repositories renamed after checking both backups and remote identities. Main and the original source tags transferred with exact leases, rules 30724438 and 30724444 protect the new main and version tags. The legacy 1.0.0 launcher found 1.0.1 via the old address. Windows CI 52350954578 compared short and long temporary folder names. Resolve the fixture roots. The six affected local test suites passed, then repeat on GitHub.
 <!-- SECTION:NOTES:END -->

@@ -22,6 +22,7 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Added
 
+- Packaging and cleanup tests now compare resolved Windows temporary paths on the hosted runner (2026-12-28, [release](docs/release.md)).
 - The release checks now exercise both Panzergrenadier pages, give the US AI time for all four defence phases and record the outstanding gameplay findings from 429 cases (2026-12-28, [runtime testing](docs/runtime-testing.md), [release](docs/release.md#results-for-110)).
 - The Sector Propaganda case now waits for the shared cooldown before calling the next level (2026-12-28, [runtime testing](docs/runtime-testing.md)).
 - Release cases now use the airborne weapon timer, the current grenade and rifle pages, a British tank in the AI production test and a target beyond the stationary tank's sight in all four commander tests (2026-12-28, [runtime testing](docs/runtime-testing.md)).

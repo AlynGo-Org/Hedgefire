@@ -11,7 +11,7 @@ import clean
 class CleanTests(unittest.TestCase):
     def test_only_stale_pictures_copied_logs_and_old_deployments_are_removed(self):
         with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
+            root = Path(folder).resolve()
             now = datetime.now(timezone.utc)
 
             def write(name, age=0, content='data'):

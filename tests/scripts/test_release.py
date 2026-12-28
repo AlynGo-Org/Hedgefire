@@ -52,7 +52,7 @@ class FakeRunner:
 class ReleaseTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix='release-test-')
-        self.root = Path(self.temporary.name)
+        self.root = Path(self.temporary.name).resolve()
         self.workspace = self.root / 'workspace'
         for name in release.MODULES:
             self.write(self.workspace / name, '[global]\n')
