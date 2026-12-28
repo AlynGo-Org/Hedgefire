@@ -11,6 +11,32 @@ from release_flow import read, write
 
 
 class PublishTests(unittest.TestCase):
+    def test_draft_recheck_verifies_the_remote_hashes_without_downloading_again(self):
+        names = [publishing.SETUP, 'releases.win.json', 'test-1.1.0-full.nupkg']
+        data = {'tagName': 'v1.1.0', 'isDraft': True, 'assets': [
+            {'name': name, 'digest': 'sha256:' + 'b' * 64} for name in names]}
+        with patch.object(publishing, 'gh_json', return_value=data), patch.object(publishing, 'command') as cmd:
+            expected = publishing.draft_hashes('v1.1.0')
+            self.assertEqual(expected, {name: 'b' * 64 for name in names})
+            data['assets'][1]['digest'] = 'sha256:' + 'a' * 64
+            self.assertNotEqual(expected, publishing.draft_hashes('v1.1.0'))
+            with self.assertRaises(ValueError):
+                publishing.draft_hashes('v1.1.1')
+            data['assets'][1]['digest'] = None
+            with self.assertRaises(ValueError):
+                publishing.draft_hashes('v1.1.0')
+            cmd.assert_not_called()
+
+    def test_feed_must_match_the_actual_package_contents(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            item = {'FileName': 'test-full.nupkg', 'Type': 'Full', 'Version': '1.1.0', 'SHA256': 'A' * 64}
+            write(folder / 'releases.win.json', {'Assets': [item]})
+            with patch.object(publishing, 'draft_hashes', return_value={item['FileName']: 'b' * 64}), \
+                    patch.object(publishing, 'command'), patch.object(publishing, 'compare'):
+                with self.assertRaisesRegex(ValueError, 'feed'):
+                    publishing.draft_files('v1.1.0', folder)
+
     def test_draft_requires_a_clean_exit_even_after_the_last_assertion(self):
         run = {'run_id': '20261228T095556Z-smoke', 'passed': True, 'failures': []}
         detail = {**run, 'case': 'smoke', 'status': 'exited', 'exit_code': 0, 'map': '2p_angoville farms'}

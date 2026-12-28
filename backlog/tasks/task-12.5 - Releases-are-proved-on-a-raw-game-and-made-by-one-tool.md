@@ -4,7 +4,7 @@ title: Releases are proved on a raw game and made by one tool
 status: In Progress
 assignee: []
 created_date: '2026-12-27T10:27:34Z'
-updated_date: '2026-12-28T17:41:30Z'
+updated_date: '2026-12-28T17:50:42Z'
 labels:
   - release
   - tooling
@@ -56,4 +56,6 @@ A clean clone of 8577e12b, with 111 inputs read back from maps-1, delivered the 
 Local prepare at 43dc4b40 with a fresh raw copy. The 1,685,376,222-byte setup SHA-256 is 4e660fc785d04619bbbb3ea5f9ba913479ca93bb34b076793e0a9361ff07f092. It contains the byte-identical full package. All payload files matched. An independent clean checkout and maps-1 gave digest d5ee1f8436b9f4a2b3d8ecf30c2e72cab5ce44c8b12488ad34bbfc29a3954dbc. The public build and comparison remain pending.
 
 The verified candidate is now under local/releases/1.1.0, digest d5ee1f8436b9f4a2b3d8ecf30c2e72cab5ce44c8b12488ad34bbfc29a3954dbc. All 429 reports are present. 418 passed and 11 are reviewed nonfatal failures. Both the installer gate and the release report gate passed.
+
+Compare the full and delta SHA-256 values in the update feed with the actual draft. Recheck local hashes and request fresh GitHub metadata after the game, then download again from the published release. Both new tests failed before the change and all 59 release checks passed afterwards.
 <!-- SECTION:NOTES:END -->

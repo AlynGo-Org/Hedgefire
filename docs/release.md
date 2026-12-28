@@ -61,6 +61,11 @@ after the case's eight-second wait. Only this recorded stop with three successfu
 explain exit code 1. The draft's Angoville skirmish requires exit code zero in the original game log,
 including when its last assertion passed before a graphics failure.
 
+The publisher downloads the draft and compares every file against GitHub's SHA-256 values.
+The package checksums in the update feed must match too. After the skirmish it hashes the
+local files again and requests the draft's current names and hashes from GitHub. Any change
+stops publication. A separate public download then verifies the files that players receive.
+
 ### Results for 1.1.0
 
 The local candidate has digest `d5ee1f8436b9f4a2b3d8ecf30c2e72cab5ce44c8b12488ad34bbfc29a3954dbc`.

@@ -61,25 +61,33 @@ def wait_for_workflow(commit: str, tag: str) -> None:
     raise ValueError('No release workflow was found for this tag.')
 
 
-def draft_files(tag: str, folder: Path) -> dict[str, str]:
+def draft_hashes(tag: str) -> dict[str, str]:
     info = gh_json('release', 'view', tag, '-R', REPO, '--json', 'tagName,isDraft,assets')
     if not info['isDraft'] or info['tagName'] != tag:
         raise ValueError('Expected a draft of this tag.')
     names = {asset['name'] for asset in info['assets']}
     if not {SETUP, 'releases.win.json'} <= names or not any(name.endswith('-full.nupkg') for name in names):
         raise ValueError('Missing draft files.')
-    folder.mkdir(exist_ok=True, parents=True)
-    command('gh', 'release', 'download', tag, '-R', REPO, '--dir', str(folder), '--clobber')
     expected = {}
     for entry in info['assets']:
         name = entry['name']
-        if not re.fullmatch(r'[a-zA-Z0-9._-]+', name) or not re.fullmatch(r'sha256:[a-f0-9]{64}', entry.get('digest') or ''):
+        if (not re.fullmatch(r'[a-zA-Z0-9._-]+', name) or name in ('.', '..') or name in expected
+                or not re.fullmatch(r'sha256:[a-f0-9]{64}', entry.get('digest') or '')):
             raise ValueError('Unexpected asset name or missing SHA-256.')
         expected[name] = entry['digest'][7:]
+    return expected
+
+
+def draft_files(tag: str, folder: Path) -> dict[str, str]:
+    expected = draft_hashes(tag)
+    folder.mkdir(exist_ok=True, parents=True)
+    command('gh', 'release', 'download', tag, '-R', REPO, '--dir', str(folder), '--clobber')
     compare(folder, expected)
     feed = read(folder / 'releases.win.json')['Assets']
     current = [asset for asset in feed if asset['Version'] == tag[1:]]
-    if not any(asset['Type'] == 'Full' for asset in current) or not all(asset['FileName'] in expected for asset in current):
+    if not any(asset['Type'] == 'Full' for asset in current) or not all(
+            asset['FileName'] in expected and (asset.get('SHA256') or '').lower() == expected[asset['FileName']]
+            for asset in current):
         raise ValueError('Draft feed and assets do not match.')
     return expected
 
@@ -149,7 +157,8 @@ def publish_verified(version: str, fingerprint: str, notes: list[str] | None = N
     wait_for_workflow(commit, tag)
     expected = draft_files(tag, root / 'draft')
     payload = prove_setup(root, version, fingerprint)
-    if expected != draft_files(tag, root / 'recheck'):
+    compare(root / 'draft', expected)
+    if expected != draft_hashes(tag):
         raise ValueError('Draft files changed during the game test.')
     command('gh', 'release', 'edit', tag, '-R', REPO, '--draft=false', '--latest')
     public = root / 'public'
