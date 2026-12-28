@@ -88,6 +88,31 @@ class ReleaseFlowTests(unittest.TestCase):
         self.assertFalse(flow.nonfatal_map(run, outcome, detail, {}))
         self.assertFalse(flow.nonfatal_map(Run('--lan plain', 3), outcome, detail, issue))
 
+    def test_only_reviewed_completed_gameplay_assertions_can_go_into_the_notes(self):
+        run = Run('ai_orders --enemy-race axis_panzer_elite', 12)
+        errors = ['a trap: set|timed out after 150 s']
+        previous = {'run_id': 'a', 'failures': errors, 'passed': False}
+        outcome = {'run_id': 'b', 'failures': errors, 'passed': False, 'first_try': previous}
+        lines = ['fail|' + errors[0], 'done|checks=184|failures=1|time=2550', 'pass|no fatal SCAR or AI error|none',
+                 'pass|no model or picture missing|none']
+        detail = {'case': 'ai_orders', 'status': 'exited', 'exit_code': 0, 'lines': lines}
+        first = {**detail, **previous}
+        last = {**detail, **outcome}
+        review = {'note': 'The AI can miss a trap.', 'card': 'TASK-16', 'run_id': 'b', 'failures': errors,
+                  'first_id': 'a', 'first_failures': errors}
+        with patch.object(flow, 'record_of', return_value=first):
+            self.assertTrue(flow.nonfatal_gameplay(run, outcome, last, review))
+            for change in ({'case': 'smoke'}, {'lines': []}, {'fatal_error': 'error'}, {'exit_code': 1},
+                           {'status': 'timeout'}, {'lines': lines[:-1]}, {'startup_crashes': 1},
+                           {'lines': ['fail|something else', *lines]}, {'run_id': 'other'}):
+                self.assertFalse(flow.nonfatal_gameplay(run, outcome, {**last, **change}, review))
+            for change in ({'first_id': 'other'}, {'first_failures': []}, {'note': ''}, {'failures': ['another']}):
+                self.assertFalse(flow.nonfatal_gameplay(run, outcome, last, {**review, **change}))
+            for name in ('--boots 20', '--lan plain', 'smoke', 'map_loads --map test'):
+                self.assertFalse(flow.nonfatal_gameplay(Run(name, 1), outcome, last, review))
+        with patch.object(flow, 'record_of', return_value={**first, 'exit_code': 1}):
+            self.assertFalse(flow.nonfatal_gameplay(run, outcome, last, review))
+
     def test_a_retried_crash_is_not_a_clean_pass(self):
         results = Results(self.root / 'tests.json', 'one')
         run = Run('smoke', 2)

@@ -22,6 +22,8 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Added
 
+- Release notes can report a reviewed AI order failure only after both matches finish normally and the saved checks and board entries agree (2026-12-28, [release](docs/release.md)).
+
 - The setup includes the missing Blitzkrieg gun mount and smoke object. Seven maps use stock scenery where the originals were unavailable, including grass in place of snow on Dubna and Kiev (2026-12-27, [map imports](docs/map-making.md#maps-by-others)).
 
 - The release tests now press the shop buttons in the game window, exercise the current command pages and check for missing scenery and ground textures (2026-12-27, [runtime testing](docs/runtime-testing.md)).

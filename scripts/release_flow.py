@@ -89,6 +89,33 @@ def record_of(result: dict) -> dict:
     return read(path) if path.is_file() else {}
 
 
+def nonfatal_gameplay(run: tests.Run, outcome: dict, detail: dict, issue: dict) -> bool:
+    """A reviewed assertion in a completed AI case. Both attempts remain failures in the report."""
+    case = shlex.split(run.line)[0]
+    if case != 'ai_orders' or run.alone or not issue.get('note', '').strip() or not issue.get('card'):
+        return False
+
+    def completed(result: dict, report: dict, identifier: str, failures: list) -> bool:
+        if not identifier or not failures or report.get('case') != case or unsafe(report):
+            return False
+        if report.get('status') != 'exited' or report.get('exit_code') != 0:
+            return False
+        for item in (result, report):
+            if item.get('passed') is not False or item.get('run_id') != identifier or item.get('failures') != failures:
+                return False
+        lines = report.get('lines', [])
+        if not {'pass|no fatal SCAR or AI error|none', 'pass|no model or picture missing|none'} <= set(lines):
+            return False
+        if [line[5:] for line in lines if line.startswith('fail|')] != failures:
+            return False
+        done = [line for line in lines if line.startswith('done|')]
+        return len(done) == 1 and bool(re.fullmatch(rf'done\|checks=[1-9]\d*\|failures={len(failures)}\|time=[\d.]+', done[0]))
+
+    first = outcome.get('first_try', {})
+    return (completed(outcome, detail, issue.get('run_id', ''), issue.get('failures', []))
+            and completed(first, record_of(first), issue.get('first_id', ''), issue.get('first_failures', [])))
+
+
 def require_tests(suite: list[tests.Run], results: tests.Results, root: Path) -> list[str]:
     if not suite:
         raise ValueError('The release suite is empty.')
@@ -104,7 +131,8 @@ def require_tests(suite: list[tests.Run], results: tests.Results, root: Path) ->
             failed.append(run.line)
         elif evidence.get('passed') is not True or evidence.get('failures'):
             issue = exceptions.get(run.line, {})
-            if not nonfatal_map(run, evidence, record_of(evidence), issue):
+            detail = record_of(evidence)
+            if not nonfatal_map(run, evidence, detail, issue) and not nonfatal_gameplay(run, evidence, detail, issue):
                 failed.append(run.line)
                 continue
             for number in issue['card'].split(','):

@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-26T10:19:51Z'
-updated_date: '2026-12-27T21:21:48Z'
+updated_date: '2026-12-28T07:20:28Z'
 labels:
   - release
   - tooling
@@ -48,4 +48,8 @@ Batch run 20261227T160959Z finished all 12 phases with 206 squads, 1024.375 simu
 The game loaded the wrong Boucamps file in the obsolete stock test and case.scar stopped. With stonewall_boucamps_town the same case passed (20261227T205049Z). The automatic shop button sequence passed the US queue, cancellation and delivery checks in 20261227T205520Z. Pioneer first aid passed on its current page in 20261227T205248Z. A different grenadier check needs a repeat. Several simultaneous games logged DXGI_ERROR_DEVICE_REMOVED. All affected cases must be checked again, independently of any clean retries.
 
 American weapons 20261227T205741Z passed 85 checks. Infantry orders 20261227T210616Z, Stonewall warning events T210843Z, British artillery T211254Z and the Panzer Elite support test T211659Z passed using the current command pages, real shared timers and an explicit squad target. No unit rules changed. The warning test checks events, not the recorded speech.
+
+All six network scenarios passed on two isolated copies of d5ee1f8436b9 on 2026-12-28. Logs 20261228T061335Z (Stonewall), T062739Z (lobby and replay), T064238Z (Stonewall leave), T065027Z (tunnel interruption), T065556Z (plain) and T070000Z (different release). All 34 checks passed with zero crash reporters. This was loopback testing on one machine.
+
+Reviewed 20261228T070304Z and T071038Z on final payload d5ee1f8436b9. Both Panzer Elite AI runs exited 0 with the same two gameplay failures. TASK-15 and TASK-16 track them, with a player-facing note linked to both runs. The test stays failed. Sleep-interrupted attempts are retained separately in local/runs.
 <!-- SECTION:NOTES:END -->
