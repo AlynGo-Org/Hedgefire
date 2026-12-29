@@ -4,12 +4,12 @@ title: Stale data is gone and the history holds no program of the game
 status: Done
 assignee: []
 created_date: '2026-12-27T10:27:31Z'
-updated_date: '2026-12-27T15:48:14Z'
+updated_date: '2026-12-29T00:00:46Z'
 labels:
   - tooling
 dependencies: []
 documentation:
-  - Hedgefire/Source/docs/plans/2026-12-27-one-repository-and-setup.md
+  - Hedgefire/Source/docs/release.md
 parent_task_id: TASK-12
 priority: critical
 type: chore

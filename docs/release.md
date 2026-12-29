@@ -5,6 +5,18 @@ The launcher looks for Tales of Valor 2.602.0.199, asks when it needs a choice o
 RustDesk is optional. Its pinned upstream installer runs only on request from Friends. Declining an update leaves Play available.
 The development checkout is protected from takeover and removal. A folder under `local/play` is reserved for playing the released build.
 
+The launcher checks the saved folder, Windows records, shortcuts and common installation folders.
+Its last search on fixed drives is limited to four levels and 20 seconds. Folders marked
+`release-game.json` are excluded from discovery. The installed 1.1.0 launcher library found
+the development game as 2.602.0.199 without a saved folder and identified the checkout correctly.
+For the development launcher's second Play button, the version and folder come from
+`local/play/release-game.json`. Keep that copy separate from the source deployment.
+
+An offline start or a declined update keeps the installed game available. An unsuccessful update
+requires a retry by the player. The Friends page offers the included RustDesk installer on request.
+Share the RustDesk configuration privately, then import it in RustDesk. Removing Hedgefire leaves
+an independently installed RustDesk client under the player's control.
+
 ## Making a release
 
 On hosted Windows the temporary folder can use a short DOS name. Resolve the temporary
@@ -68,6 +80,11 @@ stops publication. A separate public download then verifies the files that playe
 
 ### Results for 1.1.0
 
+The [public installer](https://github.com/AlynGo-Org/Hedgefire/releases/download/v1.1.0/Hedgefire-Setup.exe) is 1,685,376,232 bytes.
+Its SHA-256 is `235204ec11760304415a8556821fac5ad9b808ac4bf364335e1e0e734c2cb493`.
+The 1,677,713,640-byte full package embedded in it is byte-for-byte identical to the separate full update.
+The early local candidate has a different installer hash. Use the public file above for distribution.
+
 The local candidate has digest `d5ee1f8436b9f4a2b3d8ecf30c2e72cab5ce44c8b12488ad34bbfc29a3954dbc`.
 All 429 cases have results. 418 passed and 11 finished with the reviewed gameplay failures above.
 142 results retain evidence from an earlier payload after comparing the affected files.
@@ -76,6 +93,29 @@ The game started 20 times and loaded all 86 maps. Four stock skirmishes, the ope
 in Villers-Bocage and the six network cases passed. The network cases used two copies on one PC.
 Several simultaneous runs reported DXGI device removal. The affected cases were repeated
 one at a time without this error. Keep their earlier logs when investigating parallel testing.
+
+The [manual rehearsal](https://github.com/AlynGo-Org/Hedgefire/actions/runs/52402872309) and the
+[tag checks](https://github.com/AlynGo-Org/Hedgefire/actions/runs/52404332806) passed.
+The [tag build](https://github.com/AlynGo-Org/Hedgefire/actions/runs/52404332775) reproduced the payload. Its Windows exercise failed
+three times during immediate removal of the optional RustDesk client. On the second attempt the service reappeared within 15 seconds.
+The original tag, the release files and the notes were retained. TASK-27 strengthened the Windows checks.
+The [standalone test](https://github.com/AlynGo-Org/Hedgefire/actions/runs/52408422758) and the
+[archived installer test](https://github.com/AlynGo-Org/Hedgefire/actions/runs/52408442156) both passed.
+The latter verified the original tag and artifact digests, captured the installed launcher, observed sustained service removal
+and checked that Hedgefire uninstalled. A separate job compared all four hashes before it created the draft.
+
+The installer test changed after the tag. The normal publisher requires HEAD at the tag, so publication resumed locally at the draft
+step after checking both commits, the hosted runs, the release evidence, the source and the destination again.
+The draft installed 130 files and made both patched programs from a raw game. Run `20261228T235713Z-smoke`
+on Angoville lasted 86.3 seconds and exited with code 0. The draft hashes still matched after the game.
+The 1.0.0 and 1.0.1 launchers each offered 1.1.0 through the former release address. Both feed addresses returned
+the same file without authentication. The published installer responded to range requests through both the versioned and latest links.
+
+The public download of the installer, full and delta packages and update feed matched all four draft SHA-256 values.
+The installed launcher prepared `local/play` with 130 files and two locally patched programs. Its development
+release selector identified that folder as 1.1.0. The private predecessor was removed only after verifying the
+complete bundle, its original main and both tags, and checking the public release. The migration plan and
+design remain in the source tag under `docs/plans`.
 
 The payload digest covers the sorted lower-case path and SHA-256 of every installed file and launcher extra. The local verification reads every file again and rejects
 missing, additional and changed files. `python scripts/content.py check` verifies the 111 separately stored inputs for the imported maps and Stonewall. A fresh checkout
@@ -133,7 +173,8 @@ Attribution does not establish permission. A [draft request](permission-request.
 - Publication needs a public destination at the expected address. The local tool waits for the workflow, checks the draft files against their SHA-256 values, installs the setup,
   runs a stock-map skirmish and compares the files again. The release stays a draft on failure. After publication the tool downloads and compares the public files and prepares `local/play`.
 
-The migration and release rehearsals require the real GitHub repositories. The Windows test and publication have no successful local substitute.
+The release rehearsal runs on GitHub. Keep the two original repository bundles under `local/backups/history`.
+The former public download address redirects to the unified repository. Leave that address free for older launchers.
 
 ## Other languages
 
@@ -148,6 +189,7 @@ stay. Between 2026-11-22 and 2026-12-27 it needed that file and could not have s
 | --- | --- | --- | --- |
 | 1.0.0 | 2026-11-14 20:04 | `v1.0.0` (`07ff62f`) | The feed, `Setup.exe` and the full package were downloaded from `releases/latest/download/` (HTTP 200) and matched the packed files byte for byte; the identity check over them was clean; the public `Setup.exe` was installed silently, `--headless check` against the live feed reported 1.0.0 with no update offered, and it uninstalled cleanly. |
 | 1.0.1 | 2026-11-21 21:46 | `v1.0.1` (`ce6ade9`) | `Setup.exe` and the 4.8 MB delta from `releases/latest/download/` (HTTP 200) matched the packed files byte for byte. The public `releases.win.json` lists the same two 1.0.1 entries as the local feed, which also keeps 1.0.0. The identity check over the downloads was clean. The installed 1.0.0 launcher's `--headless check` against the live feed offered 1.0.1. |
+| 1.1.0 | 2026-12-28 23:58 | [`v1.1.0`](https://github.com/AlynGo-Org/Hedgefire/releases/tag/v1.1.0) (`4ff9eb9d`) | [All four downloads matched](#results-for-110). The raw game ran and both earlier launchers offered the update. |
 
 ## Historical comparison before preparation (2026-12-27)
 

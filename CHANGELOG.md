@@ -21,7 +21,8 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ## 1.1.0 - 2026-12-29
 
-The [hosted installation check](docs/release.md#hosted-build) now waits for RustDesk startup and confirms sustained removal on a disposable Windows machine. The tagged installer remains unchanged.
+Released on [GitHub](https://github.com/AlynGo-Org/Hedgefire/releases/tag/v1.1.0) with the [installer checksum and test results](docs/release.md#results-for-110).
+The Windows check now waits for RustDesk startup and confirms sustained removal. The tagged installer remains unchanged.
 
 ### Highlights
 

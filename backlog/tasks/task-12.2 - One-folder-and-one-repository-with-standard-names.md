@@ -4,13 +4,13 @@ title: One folder and one repository with standard names
 status: Done
 assignee: []
 created_date: '2026-12-27T10:27:32Z'
-updated_date: '2026-12-27T16:02:06Z'
+updated_date: '2026-12-29T00:00:46Z'
 labels:
   - tooling
   - documents
 dependencies: []
 documentation:
-  - Hedgefire/Source/docs/plans/2026-12-27-one-repository-and-setup.md
+  - Hedgefire/Source/docs/development.md
 parent_task_id: TASK-12
 priority: critical
 type: chore

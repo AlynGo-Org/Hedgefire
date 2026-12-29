@@ -1,10 +1,10 @@
 ---
 id: TASK-4
 title: The release after 1.0.1
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-26T10:19:50Z'
-updated_date: '2026-12-27T15:15:34Z'
+updated_date: '2026-12-29T00:10:37Z'
 labels:
   - release
 dependencies: []
@@ -27,8 +27,8 @@ Everything built since 2026-11-21 is unreleased. Friends can only play the new v
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 The owner has lifted the hold and named what goes in
-- [ ] #2 Every child of this card is done
-- [ ] #3 The release's notes are short lines, and the public address gives a package that installs and starts
+- [x] #2 Every child of this card is done
+- [x] #3 The release's notes are short lines, and the public address gives a package that installs and starts
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -37,4 +37,6 @@ Everything built since 2026-11-21 is unreleased. Friends can only play the new v
 The owner lifted the hold on 2026-12-27: 1.1.0 goes out after the release tests, without another question (TASK-12).
 
 The owner approved 1.1.0 in the Release session. Public changes wait for proof of the repaired Gazala package, the full release set and the setup.
+
+All eight children are done. Version 1.1.0 was published on 2026-12-28 at 23:58 UTC, tag 4ff9eb9d. The page has eight highlights and the known issues. The public setup matched the tested installer and the full package embedded in it matched the separate package. Raw-game run 20261228T235713Z-smoke passed. See TASK-12 and docs/release.md.
 <!-- SECTION:NOTES:END -->

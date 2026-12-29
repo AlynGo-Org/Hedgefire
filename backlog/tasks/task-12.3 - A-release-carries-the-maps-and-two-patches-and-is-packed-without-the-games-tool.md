@@ -6,14 +6,14 @@ title: >-
 status: Done
 assignee: []
 created_date: '2026-12-27T10:27:33Z'
-updated_date: '2026-12-27T21:21:48Z'
+updated_date: '2026-12-29T00:00:47Z'
 labels:
   - release
   - maps
   - engine
 dependencies: []
 documentation:
-  - Hedgefire/Source/docs/plans/2026-12-27-one-repository-and-setup.md
+  - Hedgefire/Source/docs/release.md
 parent_task_id: TASK-12
 priority: high
 type: feature
