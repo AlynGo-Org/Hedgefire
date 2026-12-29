@@ -17,6 +17,8 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Fixed
 
+- 2026-12-29: The Wehrmacht emplacement test gives the Pak 38 and Pak 40 a clear firing lane after the smaller nests. Both guns already hit tanks in range. [Runtime testing](docs/runtime-testing.md#emplacement-fire)
+
 ### Removed
 
 ## 1.1.0 - 2026-12-29

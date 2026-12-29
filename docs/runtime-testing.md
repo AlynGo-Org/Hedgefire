@@ -4,6 +4,12 @@ For the release procedure and evidence see [release.md](release.md#the-tests). F
 before the first frame. A launch reaching `Starting mission` is insufficient. The case must complete its simulation checks. On an inactive Windows desktop even a stock map
 could load and then stay at its first tick until timeout. Keep that result separate from a missing map or a script error.
 
+## Emplacement fire
+
+Run `defences --race axis --enemy-race allies --part pak` for the three Wehrmacht gun nests and their target pictures, then repeat without
+`--part` to cover the full building order. A site that fits a small nest can push a larger emplacement to a fallback behind a wall or hedge.
+Start each anti-tank gun on the large clear site. Keep the checks for the crew, actual fire and damage to the Sherman within the original time limit.
+
 ## Campaign check
 
 Use the real front end on a raw copy prepared by `release_game.from_launcher` with its own profile, as for the lobby. Keep the campaign's

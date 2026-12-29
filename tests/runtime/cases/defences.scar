@@ -3,6 +3,7 @@
 --   python scripts/run-runtime-test.py defences --race allies --enemy-race axis
 --   (and --race allies_commonwealth --enemy-race axis; --race axis --enemy-race allies; --race axis_panzer_elite --enemy-race allies)
 --   --part builds: only the building, --part guns: only the guns' orders, --part looks[-NAME]: only a picture of each thing once it stands (NAME alone)
+--   --part pak: the three Wehrmacht gun nests against tanks, with their firing lanes captured.
 -- 1. Builds: phase by phase (a company, its nodes, the buildings and research a thing waits for), each builder puts up what is new in his menus, on
 --    a spot in supply; what must wait is refused before. The crew comes and stands in its emplacement, and the gun or machine gun hurts an enemy in
 --    front of it.
@@ -102,6 +103,8 @@ for i = 1, World_GetPlayerCount() do if World_GetPlayerAt(i) ~= me then enemy = 
 local race = Player_GetRaceName(me)
 local army = ARMIES[race]
 local part = tostring(TZ_PART or "")
+local pak = part == "pak"
+if pak then part = "builds" end
 local only = nil
 if string.find(part, "looks", 1, true) == 1 then TZ_LOOKS, only, part = true, string.sub(part, 7), "builds" end
 local ALLIED = string.find(race, "allies", 1, true) ~= nil
@@ -158,8 +161,11 @@ local function findSpots()
 	end
 	TZ_Log("info", table.getn(SPOTS) .. " free spots in supply")
 end
-local function takeSpot(manned, tries)
-	if manned and proven ~= nil and tries < 3 then return proven end
+local function takeSpot(manned, tries, tank)
+	-- A spot proven against infantry can be too small for a gun nest. The next two spots
+	-- then put the target behind a wall and hedge on Argentan. Start a separate lane for tanks.
+	if tank and tries == 1 then return SPOTS[1] end
+	if manned and proven ~= nil and tries <= 3 then return proven end
 	nextSpot = nextSpot + 1
 	if nextSpot > table.getn(SPOTS) then nextSpot = 1 end
 	return SPOTS[nextSpot]
@@ -211,7 +217,8 @@ local function raise(phase, build)
 			local now = World_GetGameTime()
 			if state.at == nil or (state.entity == nil and now - state.asked > 20) then
 				if state.tries >= 8 then return true end
-				state.tries, state.at, state.asked, state.before = state.tries + 1, takeSpot(build[4] ~= nil, state.tries), now, crew()
+				state.tries = state.tries + 1
+				state.at, state.asked, state.before = takeSpot(build[4] ~= nil, state.tries, build[4] == "tank"), now, crew()
 				state.ok, state.problem = order(build, state.at)
 			end
 			-- An open gun is a building only while it is built: then its squad stands there.
@@ -231,6 +238,14 @@ local function raise(phase, build)
 				pcall(Camera_SetDeclination, 0.7)
 			elseif build[4] and state.at then
 				state.prey = spawn(enemy, PREY[build[4]], World_Pos(state.at.x + AHEAD * 24, state.at.y, state.at.z))
+				if build[4] == "tank" and state.entity then
+					local a, h = Entity_GetPosition(state.entity), Entity_GetHeading(state.entity)
+					TZ_Log("info", string.format("%s nest %.1f %.1f faces %.2f %.2f, target side %d", name, a.x, a.z, h.x, h.z, AHEAD))
+					if pak then
+						Camera_FocusOnPosition(a, false)
+						Camera_SetZoomDist(40)
+					end
+				end
 				pcall(Squad_SetRetaliationPlan, first(state.prey), "empty-plan")
 				pcall(Squad_SetReactionPlan, first(state.prey), "empty-plan")
 				-- The builders would shoot too.
@@ -254,6 +269,10 @@ local function raise(phase, build)
 			-- A hedge or a wreck may stand between: after 15 s without a shot the enemy stands elsewhere in front of it.
 			local now = World_GetGameTime()
 			state.moved, state.place = state.moved or now, state.place or 1
+			if pak and not state.seen and now - state.moved >= 3 then
+				state.seen = true
+				TZ_Capture(short(build[2]) .. "_target")
+			end
 			if not state.shot and now - state.moved > 15 then
 				state.moved, state.place = now, state.place + 1
 				local place = ({{24, 0}, {17, 17}, {17, -17}, {12, 0}, {20, 8}})[math.mod(state.place - 1, 5) + 1]
@@ -294,9 +313,9 @@ if army ~= nil and part ~= "guns" then
 				EGroup_SetInvulnerable(eg, true)
 			end
 		end}})
-		for _, build in ipairs(phase.refused or {}) do if not TZ_LOOKS then refuse(phase, build) end end
+		for _, build in ipairs(phase.refused or {}) do if not TZ_LOOKS and not pak then refuse(phase, build) end end
 		for _, build in ipairs(phase.builds) do
-			if not TZ_LOOKS or string.find(build[2], only, 1, true) then raise(phase, build) end
+			if (not pak or string.find(build[2], "/pak", 1, true)) and (not TZ_LOOKS or string.find(build[2], only, 1, true)) then raise(phase, build) end
 		end
 	end
 end
