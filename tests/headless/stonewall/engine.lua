@@ -317,6 +317,8 @@ checked("UI_FlashAbilityButton", {"blueprint", "boolean", "number"}, function() 
 shows("UI_StopFlashing", {"number"}) shows("UI_EnableResourceTypeKicker", {"number", "boolean"})
 shows("FOW_RevealArea", {"place", "number", "number"}) shows("Game_FadeToBlack", {"boolean", "number"}) shows("Game_LoadAtmosphere", {"string", "number"}, "weathers")
 shows("Util_MissionTitle", {{"number", "text"}}, "titles")
+shows("Sound_PreCacheSound", {"string"})
+shows("Sound_Play2D", {"string"}, "announcements")
 shows("EventCue_Create", {"table", {"number", "text"}, {"number", "text"}, "place", "nil", "nil", "number"}, "cues")
 checked("Loc_ConvertNumber", {"number"}, function(value) return {__kind = "text", value = value} end)
 Loc_FormatText = function(id, ...) need("Loc_FormatText", 1, id, "number") for i = 1, table.getn(arg) do need("Loc_FormatText", i + 1, arg[i], "number", "text") end return {__kind = "text", id = id} end

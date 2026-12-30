@@ -1,4 +1,4 @@
--- Stonewall between two machines (docs/stonewall.md, "Tests"; run-runtime-test.py --lan plain --stonewall): two people and a computer hold the
+-- Stonewall between two local clients (docs/stonewall.md, "Tests"; run-runtime-test.py --lan plain --stonewall): two people and a computer hold the
 -- town. Both copies run this same script, which brings every event, boss, reward and mission and the finale in some eight minutes, by the game's
 -- own clock and the players' seats, never by who sits at this machine: a copy that falls out of step does so by the mode, not by the test. What
 -- one person alone does goes through his own buttons, by clicks posted into his window ("click" lines), as orders travel in a real match.
@@ -42,7 +42,23 @@ local function click_cell(n) TZ_Log("click", CELL_X[math.mod(n - 1, 4) + 1] .. "
 local function click_bar(n) TZ_Log("click", (0.2445 + (n - 1) * 0.0333) .. ",0.7585") end
 local function select_home() Camera_FocusOnPosition(SW.At(mine().home), false) Misc_SelectEntity(EGroup_GetSpawnedEntityAt(mine().hq, 1)) end
 
-add("start", 0, function() TZ_Log("info", "start") hold() end)
+local announced, spoken = 0, 0
+add("start", 0, function()
+	TZ_Log("info", "start")
+	hold()
+	local play, announce = SW.PlayWaveSpeech, SW.Announce
+	SW.PlayWaveSpeech = function(path)
+		spoken = spoken + 1
+		TZ_Log("info", "narrator " .. announced .. " " .. path)
+		return play(path)
+	end
+	SW.Announce = function(wave)
+		announced = announced + 1
+		announce(wave)
+		TZ_Log(spoken == announced and "pass" or "fail", "one cue for wave " .. wave.number .. "|" .. spoken .. "/" .. announced)
+	end
+	SW.Announce(SW.plan)
+end)
 add("the players", 1, function()
 	TZ_Log(SW.count >= 2 and SW.players[1].human and SW.players[2].human and "pass" or "fail", "two people hold the town|" .. SW.count .. " defenders")
 	local roles, sg = {"engineer", "gunner", "armor", "medic"}, SGroup_CreateIfNotFound("sg_lan_defence")
@@ -151,6 +167,7 @@ add("the finale", 2, function()
 end)
 add("beaten", 25, function() TZ_Log("info", "finale: " .. state()) clear() end)
 add("won", 45, function()
+	TZ_Log(announced >= 3 and spoken == announced and "pass" or "fail", "first and later wave cues|" .. spoken .. "/" .. announced)
 	TZ_Log(SW.over and SW.result == true and "pass" or "fail", "the town is held|" .. tostring(SW.result) .. ", " .. state())
 	TZ_Log(SW.errors == 0 and "pass" or "fail", "no part of the scripts failed|" .. SW.errors .. " " .. tostring(SW.last_error))
 end)

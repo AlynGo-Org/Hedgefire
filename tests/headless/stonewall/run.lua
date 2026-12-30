@@ -145,4 +145,6 @@ for i = 1, players do local one = SW.players[i] if not one.fallen then people = 
 local miscounted = math.abs(SW.strength - math.max(1, people)) > 0.001
 if miscounted then out(string.format("  THE ENEMY COUNTS %.1f people, %.1f are left", SW.strength, people)) end
 if Engine.own_shells ~= nil then out("  SHELLS ON THEIR OWN MEN: " .. Engine.own_shells .. string.sub(Engine.own_shells_of, 1, 200)) end
-if SW.errors > 0 or table.getn(Engine.fatals) > 0 or left_alone or miscounted or Engine.own_shells ~= nil then os.exit(1) end
+local calls = Engine.announcements or 0
+if calls ~= SW.wave.number then out(string.format("  %d announcements for %d waves", calls, SW.wave.number)) end
+if SW.errors > 0 or table.getn(Engine.fatals) > 0 or left_alone or miscounted or Engine.own_shells ~= nil or calls ~= SW.wave.number then os.exit(1) end

@@ -20,7 +20,42 @@ local FOOT_EVENTS = {"night", "paratroopers", "saboteurs", "rockets", "encircled
 local CLASSES = {"infantry", "support", "light", "medium", "heavy", "artillery"}
 local ORDER = {assault = 1, sapper = 2, charge = 3, drive = 3, stand = 4, battery = 5}
 
+-- Operations supplies four cardinal warnings for each approach type and five
+-- boss calls. Choose from the first incoming group without consuming game RNG.
+-- Resolve the native call at playback time. The engine does not preserve a
+-- stored native function through the transition from load to play.
+function SW.PlayWaveSpeech(path) Sound_Play2D(path) end
+local function speech_prefix()
+	if SW.race == "axis" then return "Speech/MP/Axis/GAN/Operations/invasion/xb_gan_" end
+	return "Speech/MP/Allies/INT/Operations/invasion/lb_int_"
+end
+local function boss_call(index)
+	return speech_prefix() .. "bow_gen00" .. (6 - index) .. "_sc_l"
+end
+local function approach(kind, direction)
+	return speech_prefix() .. "ems_" .. kind .. direction .. "_sc_s"
+end
+local function prepare_speech()
+	for _, kind in ipairs({"inf", "veh", "arm"}) do
+		for _, direction in ipairs({"nor", "sot", "est", "wst"}) do Sound_PreCacheSound(approach(kind, direction)) end
+	end
+	for i = 1, 5 do Sound_PreCacheSound(boss_call(i)) end
+end
+local function wave_speech(plan, gate)
+	if plan.boss then
+		SW.PlayWaveSpeech(boss_call(math.min(5, math.ceil(plan.number / BOSS_EVERY))))
+		return
+	end
+	local x, z = gate[1] - SW.map.centre[1], gate[2] - SW.map.centre[2]
+	local direction = math.abs(x) > math.abs(z) and (x > 0 and "est" or "wst") or (z > 0 and "nor" or "sot")
+	local lead = plan.groups[1].squads[1]
+	local class = lead and lead.class
+	local kind = (class == "heavy" or class == "medium") and "arm" or (class == "light" and "veh" or "inf")
+	SW.PlayWaveSpeech(approach(kind, direction))
+end
+
 function SW.SetUpWaves()
+	SW.Guard("wave speech preparation", prepare_speech)
 	SW.wave = {number = 0, phase = "prepare"}
 	SW.last = SW.set.waves
 	SW.next_at = SW.set.preparation
@@ -268,6 +303,7 @@ function SW.Announce(plan)
 	SW.Tell(title, directions(plan), gate[1], 25)
 	if plan.boss ~= nil then SW.Tell(TEXT["boss_" .. plan.boss], TEXT["boss_" .. plan.boss .. "_hint"], gate[1], 35) end
 	for i = 1, table.getn(plan.ways) do UI_CreateMinimapBlip(SW.At(SW.map.ways[plan.ways[i]].points[1]), 15, BT_AttackHerePing) end
+	wave_speech(plan, gate[1])
 end
 
 function SW.Enlist(id, record)

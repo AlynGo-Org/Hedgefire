@@ -1,0 +1,46 @@
+-- Play on an Operations map with --speed 1 --sound. Compare the times with the
+-- process loopback recording. Keep text and actual sound checks independent.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_MAX_SPEED = 1
+TZ_WATCHDOG_SECONDS = 130
+HedgefireSW_Override = {stay = true}
+local SW = HedgefireSW
+local steps, calls = {}, {}
+local play
+local function add(name, wait, run) table.insert(steps, {name = name, wait = wait, run = run}) end
+add("set up", 4, function()
+	SW.next_at = SW.time + 100000
+	Sound_SetVolume("Music", 0, 0)
+	Sound_SetVolume("SFXMaster", 0, 0)
+	play = SW.PlayWaveSpeech
+	TZ_Check("wave speech ready", type(play) == "function", type(play))
+	if type(play) ~= "function" then return end
+	SW.PlayWaveSpeech = function(path)
+		table.insert(calls, path)
+		TZ_Log("info", string.format("wave speech %.2f %s", World_GetGameTime(), path))
+		return play(path)
+	end
+end)
+for _, spec in ipairs({{1, "inf"}, {7, "veh"}, {15, "arm"}, {16, "boss"}}) do
+	local number, kind = spec[1], spec[2]
+	add("incoming " .. number, 9, function()
+		local plan = SW.PlanWave(number)
+		plan.groups[1].squads = {{class = ({inf = "infantry", veh = "light", arm = "medium", boss = "heavy"})[kind]}}
+		if kind == "boss" then plan.boss = "ace" end
+		local before = table.getn(calls)
+		SW.Announce(plan)
+		local path = string.lower(calls[before + 1] or "")
+		local side = SW.race == "axis" and "xb_gan_" or "lb_int_"
+		local tag = kind == "boss" and "_bow_" or "_ems_" .. kind
+		TZ_Check("one warning for wave " .. number, table.getn(calls) == before + 1 and string.find(path, side, 1, true) ~= nil
+			and string.find(path, tag, 1, true) ~= nil, path)
+		if number == 1 or number == 16 then TZ_Capture("announced-" .. number) end
+	end)
+end
+add("end", 12, function()
+	SW.PlayWaveSpeech = play
+	TZ_Check("four announcements in total", table.getn(calls) == 4, table.getn(calls))
+	TZ_Check("no errors in the mode", SW.errors == 0, tostring(SW.last_error))
+end)
+TZ_Run(steps)

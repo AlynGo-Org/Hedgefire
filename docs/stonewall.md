@@ -210,6 +210,17 @@ A minute's income is a rate of the engine, so the panel shows it ("+60").
 
 ### The waves
 
+When a wave starts, the announcement plays one original Operations warning for the defending side. The first
+approach road gives the compass direction. Its lead squad selects infantry, light vehicles or armour. A boss
+wave uses one of the five boss warnings instead. Choosing a sound consumes no simulation random numbers.
+
+On Boucamps, `stonewall_announcer --sound --speed 1` requested no speech in `20261230T073241Z`. In `T142429Z`
+the controlled waves 1, 7, 15 and 16 each requested the matching event once. With effects and music off, the
+muted game's own meter showed four distinct speech intervals. The silent two-client scene `T143419Z` had
+eight matching announcements per client (the opening, six separate boss encounters and the finale), 20 checks
+per client, 54 identical log lines and no sync errors. These checks cover event selection and timing. They do
+not identify the words in every original voice variant.
+
 A wave is composed, not listed: a budget is spent on squads of both enemy armies. The budget starts at 4, grows by 1.25 a wave
 (0.9 after the sixteenth), with the number of players (a computer counts 0.6, one whose headquarters has fallen no more) to the power 0.92 and with the
 lobby's Enemies row. Each squad has a cost
@@ -340,7 +351,7 @@ After the owner's first match (backlog TASK-1), on the files as they are now:
 | All 66 units of a side answer, none without a voice | `stonewall_voices` | US on Boucamps `T171645Z`, Wehrmacht on Dawnville `T171934Z` ([unit-voices.md](unit-voices.md#proof)) |
 | **A whole match without a hand in it**, headquarters that can fall, four computers on Dawnville: held in wave 16 after 37 minutes, 295 enemies fallen, 42 squads lost before the last wave, 3 of 4 missions, one headquarters lost to the Spearhead, all four special buildings standing | `stonewall_match --part free` | `T164011Z` |
 | Four computers for six waves on the other maps, enemies fallen to squads lost, every building standing: Central Island 94 to 4, Boucamps 93 to 17, The Castle War 95 to 13 (all four buildings taken before the first wave; in the run before, `T170253Z`, a rush by a road nobody watched took the manor, and the church's guard sat in the tower beside it) | `stonewall_match --part 7t` | `T170757Z`, `T171133Z`, `T173151Z` |
-| Two machines and a computer | `--lan plain --stonewall` | whole `T161328Z` (in step, 8.0 of 8 frames a second, points spent by clicks on both), with the sound on `T175832Z`, with the shields `T215732Z`, a person leaving `T162623Z`, the sides changed in the lobby `T165449Z` |
+| Two local clients and one AI | `--lan plain --stonewall` | whole `T161328Z` (in step, 8.0 of 8 frames a second, points spent by clicks on both), with the sound on `T175832Z`, with the shields `T215732Z`, a person leaving `T162623Z`, the sides changed in the lobby `T165449Z` |
 
 `T163537Z` and `T164011Z` each had one fault besides: the game missed a small picture over a unit being helped (`mini_icons`), which the mod brings since; no later run misses any.
 
@@ -386,7 +397,7 @@ Before the owner's first match, on the first version:
 | Every headquarters' place gives its units, and they reach the middle; every road is driven to its end | `stonewall_seats` | Boucamps `T044152Z`, `T034515Z`; Urban Battle `T043604Z`, `T043859Z`; Dawnville `T044801Z`, `T030652Z`; Castle War `T044504Z`, `T033646Z`; Central Island `T045128Z`, `T031558Z` |
 | Events and missions, one by one | `stonewall_events` | `T024504Z`, `T024352Z` |
 | Repair from inside, reinforcement, the retreat, crates | `stonewall_normal_game` | `T034917Z` |
-| **Two machines and a computer**: the lobby, every event, boss, reward and mission and the finale, in step, at 7.9 of 8 frames a second | `--lan plain --stonewall` | `T054423Z`, on the final scripts `T090826Z` |
+| **Two local clients and one AI**: the lobby, every event, boss, reward and mission and the finale, in step, at 7.9 of 8 frames a second | `--lan plain --stonewall` | `T054423Z`, on the final scripts `T090826Z` |
 | **A person's game is closed** in the middle of the match: a computer has his place, his role stays, the mode buys for him, the enemy counts him as a computer | `--lan plain --stonewall leave` | `T081007Z`, red before it `T073930Z` |
 | The match's real end, held and fallen | `stonewall_end` | `T084805Z`, `T084957Z` |
 | Matches with computers | `stonewall_match` | Central Island `T064707Z`, five waves, recorded and played back without a sync error, every number the same (`T065512Z`); The Castle War `T060351Z`, five waves; Urban Battle `T071036Z`, four computers, fifteen waves in 36 minutes of the game without an error, closed by the run's time limit before the sixteenth |
