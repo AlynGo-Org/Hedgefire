@@ -742,7 +742,8 @@ def boot_check(count: int, timeout: int, check_deployment: bool = True, executab
     return result
 
 
-def frontend(seconds: list[float], movies: bool, check_deployment: bool = True, executable: Path = EXECUTABLE, mod: str = 'Hedgefire') -> dict:
+def frontend(seconds: list[float], movies: bool, check_deployment: bool = True, executable: Path = EXECUTABLE, mod: str = 'Hedgefire',
+             sound: bool = False) -> dict:
     """Start the game's real front end, capture its window at the given seconds after the start, then
     close the game this check started. With movies the intro movies play (no -nomovies). `mod` is another
     installed mod, or the original game: everything starts from the executable Hedgefire patches."""
@@ -760,13 +761,19 @@ def frontend(seconds: list[float], movies: bool, check_deployment: bool = True, 
     screens = []
     try:
         for second in sorted(seconds):
+    if sound:
+        arguments = [arg for arg in arguments if arg != '-nosound']
             while time.monotonic() - started < second and process.poll() is None:
                 time.sleep(0.2)
             if process.poll() is not None:
                 break
             file = run_dir / 'screens' / f'{second:05.1f}s.png'
             try:
-                screens.append({'second': second, 'file': file.relative_to(run_dir).as_posix(), 'method': capture(process.pid, file)})
+                before = time.monotonic() - started
+                # Black frames are part of the movie. Keep them instead of sampling the desktop.
+                method = capture(process.pid, file, window_only=movies)
+                screens.append({'second': second, 'file': file.relative_to(run_dir).as_posix(), 'method': method,
+                                'before': round(before, 3), 'after': round(time.monotonic() - started, 3)})
             except (OSError, RuntimeError) as error:
                 screens.append({'second': second, 'error': str(error)})
     finally:
@@ -778,7 +785,7 @@ def frontend(seconds: list[float], movies: bool, check_deployment: bool = True, 
     # What the link layer said (docs/rustdesk-play.md): nothing when the executable could not load it.
     links = [line for log in session_logs('warnings.', since) for line in log.read_text(encoding='utf-8', errors='replace').splitlines()
              if 'Hedgefire link - ' in line]
-    result = {'run_id': run_id, 'mod': mod, 'movies': movies, 'deployment_checked': check_deployment, 'passed': passed,
+    result = {'run_id': run_id, 'mod': mod, 'movies': movies, 'sound': sound, 'start_utc': since.isoformat(), 'deployment_checked': check_deployment, 'passed': passed,
               'exit_code_before_close': exit_code, 'screens': screens, 'links': links, 'command': [executable.name, *command[1:]]}
     (run_dir / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     return result
@@ -1109,7 +1116,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
                         help='with a case: play playback/NAME.rec back instead of a new game, running the same case; '
                              'a sync error in the logs fails the run')
     parser.add_argument('--sound', action='store_true',
-                        help="with a case: the game's sound on (a case runs silent, -nosound), for a case that forbids a "
+                        help="with a case or --frontend-screens: the game's sound on (silent by default), for a case that forbids a "
                              "sound the engine could not open (TZ_ForbidLog); with --lan: both games' sound on, and no unit without its voice")
     args = parser.parse_args(argv)
     if args.playback is not None and (args.game_option or args.win_condition or args.record or args.case is None):
@@ -1148,7 +1155,7 @@ def start(args: argparse.Namespace) -> dict:
     executable = STOCK_EXECUTABLE if args.stock_executable else EXECUTABLE
     check_deployment = not args.no_deployment_check and args.game is None
     if args.frontend_screens is not None:
-        return frontend(args.frontend_screens, args.movies, check_deployment, executable=executable, mod=args.mod)
+        return frontend(args.frontend_screens, args.movies, check_deployment, executable=executable, mod=args.mod, sound=args.sound)
     if args.lobby:
         return lobby(check_deployment, executable=executable)
     if args.lan is not None:

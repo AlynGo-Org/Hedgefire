@@ -108,9 +108,11 @@ carries stereo MP3 at 160 kbit/s and 48 kHz. The stock intros run at about 4 Mbi
   cut, the title, and no stock logo.
 - The start-up check (`--boots 20`) runs with `-nomovies`; the intro runs above count as movie
   starts.
-- **Sound is not checked by the probe**: the harness starts the game with `-nosound` and captures
-  carry no sound, so a change to the sound needs a person to listen in a normal start
-  (`Start-Mod.cmd`). On 2026-11-14 such a start (full screen, sound on) showed its window only
+- **Timing with sound.** The harness still starts silently by default. With `--frontend-screens`, `--movies` and `--sound`,
+  align a process-only recording with `start_utc` and the actual `before` and `after` times of each capture in `result.json`.
+  The requested time alone can be misleading while the engine is busy. A muted application can produce an entirely silent recording.
+  In that case the frames alone cannot establish synchronisation.
+  On 2026-11-14 a normal start (full screen, sound on) showed its window only
   after about 100 s, against 22 to 42 s for the harness's windowed start.
   The hedgerows film's mix was checked without listening: its spectrogram shows the riser into the
   first cut, the hit on it, the machine-gun bursts, the blast, the score's swell and the title hit

@@ -140,7 +140,7 @@ def changed_pixels(first: Path, second: Path, box: tuple[float, float, float, fl
     return count
 
 
-def capture(pid: int, path: Path, whole: bool = False) -> str:
+def capture(pid: int, path: Path, whole: bool = False, *, window_only: bool = False) -> str:
     """Save the window of `pid` to `path`; returns the method used, or raises RuntimeError.
 
     PrintWindow draws the window with its title bar and borders. `whole`: the picture keeps them. Otherwise it is cut to the
@@ -160,7 +160,7 @@ def capture(pid: int, path: Path, whole: bool = False) -> str:
     try:
         pixels = _pixels(window_dc, width, height, lambda dc: user32.PrintWindow(hwnd, dc, PW_RENDERFULLCONTENT))
         method = 'PrintWindow'
-        if not any(pixels[i] for i in range(0, len(pixels), 97)):
+        if not window_only and not any(pixels[i] for i in range(0, len(pixels), 97)):
             screen_dc = user32.GetDC(None)
             try:
                 pixels = _pixels(screen_dc, width, height,

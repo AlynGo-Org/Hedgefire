@@ -27,6 +27,8 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Fixed
 
+- 2026-12-30: The intro test now honors the sound option and records actual frame times while the game loads. [Intro](docs/intro.md)
+
 - 2026-12-30: Enemy batteries fire less often and avoid targeting the town centre and the four headquarters areas. [Stonewall](docs/stonewall.md)
 
 - 2026-12-30: The US defence test now checks each finished structure without letting unrelated purchases take up the available sites. [AI defences](docs/ai-usage.md)
