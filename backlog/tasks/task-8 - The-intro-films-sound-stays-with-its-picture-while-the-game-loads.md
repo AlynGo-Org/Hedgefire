@@ -1,10 +1,10 @@
 ---
 id: TASK-8
 title: The intro film's sound stays with its picture while the game loads
-status: In Progress
+status: Blocked
 assignee: []
 created_date: '2026-12-26T10:19:53Z'
-updated_date: '2026-12-30T13:56:44Z'
+updated_date: '2026-12-30T19:45:02Z'
 labels:
   - sound
 dependencies: []
@@ -43,4 +43,8 @@ Since 2026-12-26 the game's sound can be recorded without an ear (scripts/record
 The owner allows windowed tests with recording restricted to the test process. Compare behaviour with sound on and avoid inferring drift solely from a silent boot.
 
 T085640Z, timestamped in-game captures from PrintWindow show first picture at about 95 s since launch under heavy load. The first shot changed after about 2.8 seconds. Audio was muted by the Windows application mixer. This is inconclusive on drift. See TASK-34.5.
+
+Owner requested that game audio remain muted. No change justified by the original silent test. Do not mark the owner's listening criterion complete.
+
+20261230T194019Z-frontend. The isolated window had 90 early requests before it was visible, so the runner correctly marked the overall capture incomplete. 103 window frames were saved. 1168 numeric session meter samples gave a 0.84 correlation to the installed sound envelope at about 133 s. Twenty frame matches with grayscale RMS error below 25 and capture width no greater than 1 s gave -0.04 to +0.26 s estimated sound lead, median +0.10 s. All are within half their capture width. No 2 to 5 s drift observed. No timing change. The normal owner listening criterion is still open while muted.
 <!-- SECTION:NOTES:END -->

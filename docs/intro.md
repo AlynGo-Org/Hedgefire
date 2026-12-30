@@ -118,12 +118,14 @@ carries stereo MP3 at 160 kbit/s and 48 kHz. The stock intros run at about 4 Mbi
   first cut, the hit on it, the machine-gun bursts, the blast, the score's swell and the title hit
   where the edit puts them, at -14.9 LUFS with peaks at -1.6 dBFS. Whether the generated score
   sounds good needs the owner's ears.
-- **Open: sound and picture during the load.** Without sound (the probes), the film's first shot runs
-  slow while the game loads, so the picture falls 2 to 5 s behind the clock. The sound comes from the
-  sound bank, as the stock intros' does. If the player keeps the picture on the sound when sound is
-  on, as the stock narrated movies need, the two stay together; if not, the shots' sounds arrive
-  early. This needs a person listening in a normal start. If they drift, the remedy is a silent black
-  lead-in in a stock intro slot that plays before the film (which slot plays first is not measured
-  yet), long enough to take the load before the film starts.
+- **Sound and picture during load.** Earlier silent probes suggested a delay of 2 to 5 seconds. In the
+  windowed run `20261230T194019Z-frontend`, the game processed sound while its Windows session stayed muted.
+  The first 90 capture requests preceded the window, so the harness marked the run incomplete. It then
+  captured 103 frames. The session peak envelope aligned with the installed intro at about 133 s after
+  launch (correlation 0.84). Compare each matched movie frame with the midpoint of its actual capture.
+  Of the frames with a grayscale RMS error under 25 and capture duration at most 1 s, 20 matched the film.
+  The estimated sound lead ranged from −0.04 to +0.26 s with a median of +0.10 s. Zero was within
+  every capture interval. This run showed no multi-second drift. Keep the existing timing pending
+  the owner's listening check during a normal start.
 - If the engine ever refuses the intro, the fallback in design section 8 applies: start with
   `-nomovies` (the launcher's `skip_movies`) and keep the intro as a file.
