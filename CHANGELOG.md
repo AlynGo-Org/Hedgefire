@@ -19,6 +19,7 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Fixed
 
+- 2026-12-30: The Tank Hunter test now supplies a factory and checks that the AI buys an unlocked vehicle. [Company commanders](docs/company-commanders.md)
 - 2026-12-30: Stonewall engineers and tanks try another approach when they get stuck returning to their posts. [Computer teammates](docs/stonewall.md#computer-teammates)
 - 2026-12-30: Restored the local board after the restart and recorded missing release steps and test evidence. [Board workflow](docs/board.md#how-it-is-used-here)
 - 2026-12-29: The Wehrmacht emplacement test gives the Pak 38 and Pak 40 a clear firing lane after the smaller nests. Both guns already hit tanks in range. [Runtime testing](docs/runtime-testing.md#emplacement-fire)

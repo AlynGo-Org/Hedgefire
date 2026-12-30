@@ -1,5 +1,5 @@
 -- Case: the AI player with Blitzkrieg's Company Commander trees (docs/company-commanders.md): it chooses a company,
--- buys its nodes and calls in what they open.
+-- buys its nodes and uses what they open. Tank Hunters produce their unlocks in a factory.
 --   python scripts/run-runtime-test.py company_commanders_ai --race axis --enemy-race allies --timeout 900   (and --enemy-race allies_commonwealth, axis with --race allies;
 --   --race allies --enemy-race axis_panzer_elite; --part royal_commandos: that company instead of the AI's choice)
 -- The AI is given 30 command points and plenty of everything, and plays for SECONDS game seconds against an idle
@@ -74,7 +74,11 @@ local function look()
 					if BP_GetID(Squad_GetBlueprint(squad)) == BP_GetID(BP_GetSquadBlueprint(path)) and not seen.squads[Squad_GetGameID(squad)] then
 						seen.squads[Squad_GetGameID(squad)] = true
 						seen.calls = seen.calls + 1
-						TZ_Log("info", string.format("at %.0f s the AI called in ", World_GetGameTime()) .. path)
+						TZ_Log("info", string.format("at %.0f s the AI obtained ", World_GetGameTime()) .. path)
+						if TZ_PART == "pe_tank_destroyer" and seen.calls == 1 then
+							Camera_FocusOnPosition(Squad_GetPosition(squad), false)
+							TZ_Capture("tank-hunter-production")
+						end
 					end
 				end
 			end)
@@ -103,6 +107,16 @@ local steps = {
 		-- Something to fire at: a few of the tester's men stand within the AI's sight, out of reach of its base's guns.
 		local start = Player_GetStartingPosition(enemy)
 		local side = start.x > 0 and -1 or 1
+		if TZ_PART == "pe_tank_destroyer" then
+			-- A vehicle queue needs a production building and vehicle cap. Supply those,
+			-- leaving the node, order, cost and creation of the actual unit to the AI.
+			Player_SetMaxPopulation(enemy, CT_Vehicle, 30)
+			local factory = EGroup_Create("tz_cca_factory")
+			Util_CreateEntities(enemy, factory, BP_GetEntityBlueprint("ebps/races/axis_panzer_elite/buildings/panzerjager_kommand.lua"),
+				World_Pos(start.x + side * 25, start.y, start.z + 20), 1)
+			TZ_Check("Tank Hunter has a factory and vehicle capacity", not EGroup_IsEmpty(factory)
+				and Player_GetMaxPopulation(enemy, CT_Vehicle) > 0, tostring(Player_GetMaxPopulation(enemy, CT_Vehicle)))
+		end
 		local line = ({allies = "sbps/races/allies/soldiers/rifleman_squad.lua", allies_commonwealth = "sbps/races/allies_commonwealth/soldiers/tommy_squad.lua",
 			axis = "sbps/races/axis/soldiers/volksgrenadier_squad.lua", axis_panzer_elite = "sbps/races/axis_panzer_elite/soldiers/panzer_grenadier_squad.lua"})[Player_GetRaceName(me)]
 		local bait = SGroup_Create("tz_cca_bait")
@@ -129,6 +143,11 @@ TZ_Append(steps, {{name = "judged", run = function()
 	TZ_Log("info", "the AI has: " .. line)
 	TZ_Check("the AI chooses a company", seen.company ~= nil, seen.company and seen.company.lock or "")
 	TZ_Check("the AI buys its nodes", seen.nodes >= 10, seen.nodes .. " of 16")
-	TZ_Check("the AI calls in what a node opens", seen.calls + seen.spent > 0, seen.calls .. " squads, " .. seen.spent .. " fires")
+	if TZ_PART == "pe_tank_destroyer" then
+		TZ_Check("the AI obtains a Tank Hunter vehicle", seen.company ~= nil and seen.company.lock == "upgrade/pe_tank_destroyer.lua"
+			and seen.calls > 0, seen.calls .. " vehicles")
+	else
+		TZ_Check("the AI calls in what a node opens", seen.calls + seen.spent > 0, seen.calls .. " squads, " .. seen.spent .. " fires")
+	end
 end}})
 TZ_Run(steps)

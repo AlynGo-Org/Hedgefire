@@ -474,6 +474,10 @@ from `local/reference/blitzkrieg` (the patch layer first); each node's content i
 
 **Tank Hunter**: 30 points for all 16 (stock: 6 nodes, 15 points: Teller Mines, Tank Awareness, Hetzer Tank, APCR Rounds, Double Infantry AT Efforts, Jagdpanther Tank Destroyer).
 
+The vehicles in this test are factory purchases. A headquarters alone gave the computer no way to build one despite owning all the nodes.
+The Tank Hunter case now supplies a Panzer-Jaeger Kommand and vehicle capacity. The computer must buy the unlock and obtain an actual vehicle.
+Run `20261230T015744Z` recorded two Hetzers, at 93 and 336 game seconds, with all 16 nodes bought. Spending munitions cannot satisfy this check.
+
 | Node | Points | After | In Hedgefire now |
 | --- | --- | --- | --- |
 | Research: Jagdpanzer/ Panzer IV | 3 | - | its vehicle, with the doctrine alone |
