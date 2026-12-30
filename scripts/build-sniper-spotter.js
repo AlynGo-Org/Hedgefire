@@ -12,8 +12,8 @@
 //   own carbine, the five-star sniper's sight, no cost and no population, and the Spot ability);
 // - his carbine (the M1 carbine with its distances divided by the multipliers the squad's weapon
 //   modifiers give him once he has joined, so he fires as far as a stock carbine);
-// - four marker upgrades (copies of the stock marker ability_lock_out): the rank-5 mark, which the
-//   veterancy layer's rank 5 adds to the US sniper squads; the spotter's presence; the request (from
+// - four marker upgrades (copies of the stock marker ability_lock_out): fifth star for all snipers,
+//   the spotter's presence, the request (from
 //   a purchase until he joins); the near-point mark (while the squad stands at a reinforcement point);
 // - the Spotter upgrade (a squad upgrade in the purchase box for 200 manpower, shown at rank 5 while the
 //   squad has neither a spotter nor one on his way, bought only with the near-point mark; the SCAR rule

@@ -1,5 +1,14 @@
 # Sniper spotter
 
+## Sight and stationary bonuses
+
+The five-star marker stops both stationary sight additions on a sniper. The US rifle company also stops the extra sniper-only 10 m at
+the first star because its original first rank already multiplies sight by 1.2. The intended standing sequence is 65 m at rank 0,
+66 m at ranks 1–4 and 70 m at rank 5. The first three stock ranks stay intact. Other infantry still receive their own stationary sight.
+
+Run `20261229T170357Z` measured 70 m with no Spotter, 110 m after the purchase and join, and 70 m again after the Spotter fell.
+This matches the purchase text. The 63 checks included the control squad, purchase gates, price, Spot ability and the second purchase.
+
 A US sniper who reaches his fifth star can get a spotter: a second man with a carbine and binoculars
 who joins his squad and, while he lives, lets the sniper see and hit farther and more surely. Since
 Revision 2 the squad buys him in its purchase box while it stands at a reinforcement point, and he

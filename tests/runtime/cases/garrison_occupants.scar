@@ -14,7 +14,7 @@
 --    the sniper reaches, does not keep the riflemen from the near one.
 -- C. Capacity: a house of 6 soldiers holds 12: two 6-man rifle squads ordered in both enter (before, the second
 --    stayed out); inside, a rifleman's sight is 110 % of his ground sight too (every occupant, not only snipers).
--- D. Vehicles are no structures: a rifleman's sight aboard a US half-track stays his ground sight.
+-- D. Riding in a half-track gives neither the 20 m standing bonus nor a house's height bonus.
 -- Run: python scripts/run-runtime-test.py garrison_occupants --race allies --enemy-race axis --game-option SLOC=1 --timeout 900
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
@@ -115,6 +115,7 @@ local steps = {
 	-- A. Sight.
 	{name = "A: ground sight", wait = 2, run = function()
 		state.ground = sightOf("sniper")
+		TZ_Check("A: five-star sniper sees 70 m outdoors", math.abs(state.ground - SIGHT) < 0.6, f(state.ground))
 		TZ_Log("info", "A: the sniper's sight on the ground " .. f(state.ground) .. " m (veterancy: " .. SIGHT .. ")")
 		Cmd_Garrison(group("sniper"), houses.sniper, false, false, true)
 	end},
@@ -133,6 +134,10 @@ local steps = {
 	end, timeout = 20},
 	{name = "A: done", run = function()
 		TZ_Check("A: from the house the player sees a squad 4 percent beyond the sniper's ground sight", Player_CanSeeSquad(me, squad("seen"), false), "")
+		Camera_FocusOnPosition(sniperAt(), false)
+		TZ_Capture("sniper-in-house")
+	end},
+	{name = "A: leave", wait = 2, run = function()
 		SGroup_DestroyAllSquads(group("seen"))
 		Cmd_UngarrisonSquad(group("sniper"))
 	end},
@@ -209,13 +214,28 @@ TZ_Append(steps, {
 	end},
 	{name = "D: board", wait = 2, run = function()
 		state.trackGround = sightOf("r3")
+		TZ_Check("D: stationary rifleman sees 35 + 20 m", math.abs(state.trackGround - 55) < 0.6, f(state.trackGround))
+		state.trackSight = sightOf("track")
 		Cmd_Garrison(group("r3"), group("track"), false, false, true)
 	end},
 	{name = "D: aboard", poll = function() return Squad_IsInHoldSquad(squad("r3")) end, timeout = 20, required = true},
 	{name = "D: sight aboard", wait = 2, run = function()
 		local aboard = sightOf("r3")
-		TZ_Check("D: aboard a half-track a rifleman's sight stays his ground sight", math.abs(aboard - state.trackGround) < 0.6,
+		TZ_Check("D: a passenger has base sight without a standing or height bonus", math.abs(aboard - 35) < 0.6,
 			f(aboard) .. " m aboard, " .. f(state.trackGround) .. " m on the ground")
+		TZ_Check("D: transport sight unchanged by boarding", math.abs(sightOf("track") - state.trackSight) < 0.6, f(sightOf("track")))
+		Camera_FocusOnPosition(Squad_GetPosition(squad("track")), false)
+		TZ_Capture("riflemen-aboard")
+	end},
+	{name = "D: leave", wait = 2, run = function()
+		Cmd_UngarrisonSquad(group("r3"))
+	end},
+	{name = "D: disembark", poll = function() return not Squad_IsInHoldSquad(squad("r3")) end, timeout = 20, required = true},
+	{name = "D: stationary after leaving the half-track", poll = function()
+		return math.abs(sightOf("r3") - state.trackGround) < 0.6
+	end, timeout = 15},
+	{name = "D: standing sight restored", run = function()
+		TZ_Check("D: dismounted rifleman sees 55 m again", math.abs(sightOf("r3") - 55) < 0.6, f(sightOf("r3")))
 	end},
 	{name = "end", wait = 1, run = function() end},
 })

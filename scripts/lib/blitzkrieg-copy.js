@@ -170,6 +170,31 @@ function createCopier(context) {
       if (leaf.value >= BLITZKRIEG_IDS[0] && leaf.value <= BLITZKRIEG_IDS[1] && ucs.has(leaf.value)) leaf.value = stringId(leaf.value);
     });
     for (const named of queued) copy(named, relative);
+    // The rank marker belongs to Hedgefire. Add it after resolving the copied references.
+    // Ordinary infantry keep their standing bonus at every rank.
+    if (relative === 'abilities/infmoving_penalties.rgd' || relative === 'abilities/sniper_sight_bonus.rgd') {
+      const requirements = lib.fieldAt(data, ['ability_bag', 'requirements']).value;
+      assert.equal(lib.field(requirements, 'required_2').value.reference, REQUIRED_NONE);
+      const gate = lib.instance('requirements\\required_squad_upgrade.lua');
+      lib.setField(gate, 'reason', 'usage');
+      lib.setField(gate, 'is_present', false);
+      lib.setField(gate, 'upgrade_name', require('./sniper-spotter').rank5Marker);
+      lib.replaceNode(requirements, 'required_2', gate);
+      if (relative === 'abilities/sniper_sight_bonus.rgd') {
+        assert.equal(lib.field(requirements, 'required_3').value.reference, REQUIRED_NONE);
+        // Only the US first star grants x1.2 sight. Exclude its extra +10 m from then on,
+        // leaving (35 + 20) * 1.2 = 66 m without changing the first three stock ranks.
+        const exclude = never('usage');
+        const conditions = lib.field(exclude, 'requirement_table').value;
+        const race = lib.instance('requirements\\required_race.lua');
+        lib.setField(race, 'race', 'racebps\\allied_rifle_company.lua');
+        const first = lib.instance('requirements\\required_squad_veterancy.lua');
+        lib.setField(first, 'veterancy_rank', 1);
+        lib.replaceNode(conditions, 'required_1', race);
+        lib.replaceNode(conditions, 'required_2', first);
+        lib.replaceNode(requirements, 'required_3', exclude);
+      }
+    }
     return target;
   }
   const resolve = relative => files.get(relative)?.data ?? defaultResolve(relative);

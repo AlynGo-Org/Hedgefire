@@ -11,6 +11,8 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Highlights
 
+- Five-star sniper sight fixed
+- Tank and MG sight bonuses corrected
 - Injured squads rally at active points
 - Closed two reserve loopholes
 - Stonewall allies retry blocked routes
@@ -21,6 +23,9 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Fixed
 
+- 2026-12-30: Five-star tanks and machine guns keep a fixed 20 m bonus while stationary. Rank bonuses apply to base sight. [Veterancy](docs/veterancy.md)
+- 2026-12-30: US sniper sight now rises from 65 m to 66 m at the first star and 70 m at the fifth. A living Spotter extends it to 110 m. [Sniper spotter](docs/sniper-spotter.md)
+- 2026-12-30: Corrected the sight checks for troops in houses and half-tracks. Only buildings grant the garrison bonus. [Garrison occupants](docs/garrison-occupants.md)
 - 2026-12-30: Computer squads now skip the officer retreat order when a designated retreat point is active. [AI orders](docs/ai-usage.md)
 - 2026-12-30: Corrected Panzer Elite tests for the fixed Flakvierling, doctrine requirements for point traps and switching command pages. [AI orders](docs/ai-usage.md)
 - 2026-12-30: Infantry Only now blocks direct construction of restricted British guns. Exhausted reserves also stop newly ordered crewed defences and squad call-ins. Existing queue entries can finish. [Game options](docs/game-options.md)

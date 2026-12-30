@@ -348,23 +348,23 @@
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_machine_gun_section.rgd",
-   "sha256": "de4906a6aa1e92fb4fa12ec778dcf12967443ccacc9c25f5fbef185d41984f9b"
+   "sha256": "998bc05f811f8d662396d8ec920bf1de300ef7905dc50e82ebaaf8fececacdd6"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_airborne_sp.rgd",
-   "sha256": "1c689f69a57d36468f47f032b2f4b798646260236231672b403959a63471e12c"
+   "sha256": "c5d32fc17ce04a4a711672c2ed2bf7f2f365739a7248b90fba47703e69a54c63"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_reinforcement.rgd",
-   "sha256": "280a7059a03d30a50bdff990d2a6ae1f7f90cab3d25391a0498da04a0d37fbd7"
+   "sha256": "46ab23acdcffc6c75362700c638742d7576050ff43339afd0632a94049732fcb"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_sp_m07.rgd",
-   "sha256": "3e9bde155673712919b90627c4b4f496d309eaa7095577ffc95ddef1ef753430"
+   "sha256": "2b0d7ed7058b4d343c55eb7e1cff6d833144b821fadb9bb1b6d91d0ceb6e256e"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_sp_reinforcement.rgd",
-   "sha256": "803a60699e4f0ef8b87022e6a9ebd1dbdccac308714158d961e21dfb1e726f3b"
+   "sha256": "eadc2d910cd05ee751779e0db6374676ce0df8bc099cd98985c90d699007fd2b"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad.rgd",
@@ -400,7 +400,7 @@
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mg.rgd",
-   "sha256": "a5eac95ee93de9d8fe14e972a15c11f090bbcb4b31e3b732f9df158093ddd6aa"
+   "sha256": "9180510072fd64634bf8d824100d6df1897c84c4fcfa81690974ab24a98666ee"
   },
   {
    "file": "sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar.rgd",
@@ -416,7 +416,7 @@
   },
   {
    "file": "sbps/races/allies/soldiers/la_fiere_heavy_machine_gun_section_airborne.rgd",
-   "sha256": "2ba448500433d809cc1d315ada52efde6b795ad7a039427c6ec928f013043b64"
+   "sha256": "c7413139a519fbf16e2f3f9255026853a08e7cc447a96de4d189a8b62d679060"
   },
   {
    "file": "sbps/races/allies/soldiers/medic_squad.rgd",
@@ -516,19 +516,19 @@
   },
   {
    "file": "sbps/races/allies/vehicles/m10_tank_destroyer.rgd",
-   "sha256": "f920489877b872dad297af77e01b278f22333159c1f5ef8ec07839a10d02dfb2"
+   "sha256": "dc3325002e2244f95d5e539e232498fb5032566457efa7ad0ed93a84c0be70a0"
   },
   {
    "file": "sbps/races/allies/vehicles/m10_tank_destroyer_reinforcement.rgd",
-   "sha256": "2d9f48201336ee56e5842922d0b1ca571b9199714169641a4acccbbbbc3459c0"
+   "sha256": "c5d3065875d07f72516e40d694eca8ba9a2f862bb847a242003365e0f9aac437"
   },
   {
    "file": "sbps/races/allies/vehicles/m18_hellcat.rgd",
-   "sha256": "21a385d35ef0f9c2e6f31afa2d478d6735da52f3d8a7d47fc4a182cd81dda0de"
+   "sha256": "f1525d4822f7f2492483c1cb0aaa71d8c7d590fd0d50c72df8174fca5b6a357c"
   },
   {
    "file": "sbps/races/allies/vehicles/m18_hellcat_reinforcement.rgd",
-   "sha256": "8043ad000d57a6ca04f9a268f2bd713e323b0908987e384f30cead77c3a6618e"
+   "sha256": "00bcc5031ad246534124186f1b7d4cfb0f40ca06b1b60c0310e2005508cc5548"
   },
   {
    "file": "sbps/races/allies/vehicles/m1_57mm_at_squad.rgd",
@@ -544,11 +544,11 @@
   },
   {
    "file": "sbps/races/allies/vehicles/m26_pershing_heavy_tank.rgd",
-   "sha256": "a68fb41933338f61c55a173c4074a8df8716d06711d36b1e5ab0ee018e98c559"
+   "sha256": "8de50cb5d94bbb1c764b3b951a442149e33c3646a533e11050ef0984f5fef00b"
   },
   {
    "file": "sbps/races/allies/vehicles/m26_pershing_heavy_tank_capture.rgd",
-   "sha256": "008a371e59a0134adc95412563d22cee356bda00e553af54e8fdf61806621fc3"
+   "sha256": "9dd2b9e3da074c9444b4a045d90b48079cfd5e1613fdf2abed6f22be8c681ba5"
   },
   {
    "file": "sbps/races/allies/vehicles/m2a1_105mm_howitzer_squad.rgd",
@@ -564,7 +564,7 @@
   },
   {
    "file": "sbps/races/allies/vehicles/m4_sherman_squad.rgd",
-   "sha256": "5ba51fed2b821cc64310b578f069144872193576be212871b5972808226ae346"
+   "sha256": "b9e988a499e598e6f79f7db31c80a00e2844e72a9804c800fa48a74d1988b4d4"
   },
   {
    "file": "sbps/races/allies/vehicles/m4_sherman_squad_calliope.rgd",
@@ -572,11 +572,11 @@
   },
   {
    "file": "sbps/races/allies/vehicles/m4_sherman_squad_crocodile.rgd",
-   "sha256": "f053936ccfdc7d9ff211fb0c9bced0b27b276c52d04b701cdde876b3ab080d0e"
+   "sha256": "c395f3ae1b9b3b57b2a61dfafdbcab14fe56ccaa818bf86075fdd0a730b2a029"
   },
   {
    "file": "sbps/races/allies/vehicles/m4_sherman_squad_sp_m01.rgd",
-   "sha256": "29c7aaaad4e45627dec8b62168c8f3c0d86410024370f65f511c51ac309acb91"
+   "sha256": "7d4ad2e60108109c84db1803c388b431b56485cb89d10c2d1b6f3ed93bf88d74"
   },
   {
    "file": "sbps/races/allies/vehicles/m8_greyhound_squad.rgd",
@@ -736,15 +736,15 @@
   },
   {
    "file": "sbps/races/axis/soldiers/sniper.rgd",
-   "sha256": "40b5c77ea1d8533cd63aec90eee918bc7cac1a0436d235d2d3857eeb469451d3"
+   "sha256": "b011d3a4fecaf0d03dae1e921fbc69819924f9d3e4009b26591e23a3ecbbfe05"
   },
   {
    "file": "sbps/races/axis/soldiers/sniper_sp_m06.rgd",
-   "sha256": "f6f9501e7dfbf45046c5754cec63a03fdbe9157af9d73517b22d382995942564"
+   "sha256": "e56c8de09101a409bfd2ce711937fa08e7a0d6bceb119926e427376d01de51ff"
   },
   {
    "file": "sbps/races/axis/soldiers/sp/heavy_machine_gun_section_sp_suppression_only.rgd",
-   "sha256": "e06c0c75a489e336beccff5a50ba99d050dab3230c3a1e818485d52a855ddf38"
+   "sha256": "6059482355a470bb3e76d036fc7dc0c1adc46ac848adeb9a651318f38f9059ce"
   },
   {
    "file": "sbps/races/axis/soldiers/sp/pioneer_squad_sp.rgd",
@@ -780,7 +780,7 @@
   },
   {
    "file": "sbps/races/axis/soldiers/trun_sniper.rgd",
-   "sha256": "7beb6d962dd740b8888967c63dc7b5a881473f0899d2d4cf1c923e57f6ffc920"
+   "sha256": "5f72f59e5873e135943b93010ed041d81b390ea303f7fbceb3f79ee338aaf7a0"
   },
   {
    "file": "sbps/races/axis/soldiers/trun_stormtrooper_sabo_squad.rgd",
@@ -916,7 +916,7 @@
   },
   {
    "file": "sbps/races/axis/vehicles/hotchkiss_squad.rgd",
-   "sha256": "98b13497bd01c5407645ae45d6b4f08da9095945ffb3649b5c31fc44373e4300"
+   "sha256": "f0d00851b68cf238c6d09878b60f81082f5e79d9a49f5a8b98351b08ec5d7c22"
   },
   {
    "file": "sbps/races/axis/vehicles/howitzer_squad.rgd",
@@ -936,19 +936,19 @@
   },
   {
    "file": "sbps/races/axis/vehicles/ostwind_flak_panzer_squad.rgd",
-   "sha256": "8bc8d35c711046f676a1f51043405eda529ee17c601c7324ca8040e43cdea89a"
+   "sha256": "1561a920d0a3465a3bf7e99c15e817fdc85afa626753f84ba09954e0e9d2879b"
   },
   {
    "file": "sbps/races/axis/vehicles/panther_sp_m12_squad.rgd",
-   "sha256": "7225ec2c95a455ce9b34c75a27667ce419ff909030cac2ba87aedbaf808e6d55"
+   "sha256": "f4eafa7a45be4e434411008ea7fff310a7a93713ba3439a074f9ba21037bf541"
   },
   {
    "file": "sbps/races/axis/vehicles/panther_squad.rgd",
-   "sha256": "afbcd9f831c030c6ecb5233c2f4d480da5bfcf19a671e7424e15b2fe3449ea8b"
+   "sha256": "52c6cc6510e83b45718eb7349c92df2eca9083e92a32a55266b30ea464bc4625"
   },
   {
    "file": "sbps/races/axis/vehicles/panzer_iv_squad.rgd",
-   "sha256": "d9f1f4c80988f4d48bcd77517d26b54868a5200d22d50d4d5c7789281db47dc0"
+   "sha256": "4c4d47f3a553b5e5ee64d6c66c5918ad3e9392f109dc04bd85f4f25c6e960043"
   },
   {
    "file": "sbps/races/axis/vehicles/sdkfz_234_armoured_car_squad.rgd",
@@ -956,7 +956,7 @@
   },
   {
    "file": "sbps/races/axis/vehicles/sp_camo_panther_squad.rgd",
-   "sha256": "53b2a99be6da69bc3b450674b50b3abf2aca73a2e7cf2d2944d59662221c73f6"
+   "sha256": "9fe9bb3c51bd2e852bf6d723c4c9a2642865295de60f33e58f611580bff5f9ee"
   },
   {
    "file": "sbps/races/axis/vehicles/sp_m02_halftrack_convoy_squad.rgd",
@@ -976,43 +976,43 @@
   },
   {
    "file": "sbps/races/axis/vehicles/stug_iv_sp_m12_squad.rgd",
-   "sha256": "981de353fbe80a5d90637f0a8fc0db5a3877a9921f0c12528594ca6d8d7b8cd9"
+   "sha256": "c2dc4e186741f0251e0406699e900b08b3e60da3d651aff614cbc7caa56dc6b4"
   },
   {
    "file": "sbps/races/axis/vehicles/stug_iv_squad.rgd",
-   "sha256": "850d38425086639231074c5c922bdc04a4ade24cc29f4f7c5a7c99735c04b84a"
+   "sha256": "ee46a415be53904c8a97c7380449be1981a7fb3f8d64dcfd941eadd3aeadb27b"
   },
   {
    "file": "sbps/races/axis/vehicles/stug_iv_squad_sp_heavycrush.rgd",
-   "sha256": "65e30911ccc38f0cb38334ef2d5572b96d0011d23e0df0c38594b9ce2040b3da"
+   "sha256": "6d782a4f551d44de083205bf0b0d28bf1c468a62a9ca03d7b458a60217fd0613"
   },
   {
    "file": "sbps/races/axis/vehicles/stug_iv_squad_upgrade.rgd",
-   "sha256": "a15dbd7d5439a0351d3621e9e46ca0212177d383479897634ee6e4c16c641052"
+   "sha256": "914d36ad524c2571b08946654d0e9b28e9a432d3729735bbbd6f4725ea5a9e0b"
   },
   {
    "file": "sbps/races/axis/vehicles/tiger_ace_squad.rgd",
-   "sha256": "22335d91f8cf414e98907120dd0591dc5671ba6bfc8c7bd35969d2e863b73875"
+   "sha256": "404a458b3021731c623877071e1512a57f983a20de2e87f93e38eeb43609f1cf"
   },
   {
    "file": "sbps/races/axis/vehicles/tiger_ace_squad_campaign.rgd",
-   "sha256": "5fcab3431e80697bae2bd14aca2edd16faaccf182807479f301415e4dedf32d9"
+   "sha256": "56ac7a8851506f1d06e79e53bd9c3c4962a4e14a4285d6b8f126fe6dc0f1f225"
   },
   {
    "file": "sbps/races/axis/vehicles/tiger_squad.rgd",
-   "sha256": "898d04094656b37f718b575a3af40b8ab3177c0f48c8fd792146c86bdae74fe9"
+   "sha256": "390c9b0192f874f4364337d9ec9e6e3359aaea696fdd765779637483c4026bc9"
   },
   {
    "file": "sbps/races/axis/vehicles/tiger_squad_reinforcement.rgd",
-   "sha256": "f711684a742cee2f7de33d355c03786b3873fe23c8c0e27538451952f9304083"
+   "sha256": "e441511a7d01fa4687a85e585b7d1b0384b51533b137935b15d39d378da0c69d"
   },
   {
    "file": "sbps/races/axis/vehicles/tiger_squad_spg_ace.rgd",
-   "sha256": "3e12f4a836a4e9655985aa811b994941da029372c2433f8d9c0115db2902ebbf"
+   "sha256": "31e14aab18aa2379470bfbe844c5457daa570685bfb1f4f75ce2c214af9f3662"
   },
   {
    "file": "sbps/races/axis/vehicles/tiger_voss_squad.rgd",
-   "sha256": "17b4ca3303429c033ea7778d302cd6e3d78300fb5257ddad46d2c584f2470c20"
+   "sha256": "2be7fbdf223596cf9e18c6ff1e97509a6461dd49bf7bb9351b69f20935a56365"
   },
   {
    "file": "sbps/races/axis/vehicles/trun_50mm_pak38.rgd",
@@ -1032,15 +1032,15 @@
   },
   {
    "file": "sbps/races/axis/vehicles/trun_stug_iv_squad.rgd",
-   "sha256": "edcd51911a49da3a0e5421291e90b10ad29d55447993a013c7b26c8326e65949"
+   "sha256": "3a6e12a80e71f360b4586fd98410bca182b5a087b3f7a0d45c1755f9504f88cf"
   },
   {
    "file": "sbps/races/axis/vehicles/villers_bocage_panzer_iv_squad.rgd",
-   "sha256": "56d0206927b10f86821399c57d656d59aad9998045d5d4126ba66d354140243b"
+   "sha256": "1b7dc2d892c21bb4ab144b301e847d94fdb33dfa891f5b70db6f2ae83406ddc4"
   },
   {
    "file": "sbps/races/axis/vehicles/villers_bocage_regular_tiger_squad.rgd",
-   "sha256": "e2c295e6b62688b0f0147e5ce45eaacb9702bced2f70167976e103ecea03955c"
+   "sha256": "419d456b6bdcf5487d0015e25c6d17189bde31f3b0af98d81e4da5cdd266ed8f"
   },
   {
    "file": "sbps/races/axis/vehicles/villers_bocage_schwimmwagen.rgd",
@@ -1048,15 +1048,15 @@
   },
   {
    "file": "sbps/races/axis/vehicles/villers_bocage_tiger_squad.rgd",
-   "sha256": "30363f7ea7aee9739bdc59f93b5832cb823a94a04c51d6e48eaf866f846da661"
+   "sha256": "55f615f8efeb5a6fd442a777ac198be98ab454057cd6321a29ef244e9d645fb0"
   },
   {
    "file": "sbps/races/axis/vehicles/zug_tiger_piv_squad.rgd",
-   "sha256": "054ae891e881ff81e23e20fb38f3203ed6bb20b739432ad71e89ad44181fd5aa"
+   "sha256": "083d05a4f6eba16c5cf11f85f070b96c27971b6a6ebd17be298be818a276f067"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/heavy_machine_gun_section.rgd",
-   "sha256": "c0479a2979da6fa90f1f5c66d822d761fc28cea81513e46ca9c1dbd83ea31b86"
+   "sha256": "6e9a38e178eb14595757d81369400ec9d1d20dfedf8e0671c18ac3471365c3b5"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad.rgd",
@@ -1092,7 +1092,7 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mg_axis.rgd",
-   "sha256": "36469cf0d14e854add4cf179cfba727d7e1ca7c3ec23d554794def31fcdb993f"
+   "sha256": "ae17f771ece8251df6085babc1278ba8337dd01ea0478c60cf56df9d4686ede3"
   },
   {
    "file": "sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_axis.rgd",
@@ -1184,7 +1184,7 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/bergetiger_squad.rgd",
-   "sha256": "e0a618b2716c1103dcd199d5fffd8a55a2ff65adcfb804c2ed023275e42472f8"
+   "sha256": "85ba9ed5a7182c273a9055b139deff6792836ff56d4b279b4a2cee5188c0c81d"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/eselschreck_squad.rgd",
@@ -1208,11 +1208,11 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/hetzer_squad.rgd",
-   "sha256": "da5309087b85e9ea1daa78b6849b123b325c4afd26e42c11ed6473b3b2b7726d"
+   "sha256": "80ba300d1ffe74438cab866b4543e4162434e86f5d08f29f979629226c88be99"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/hotchkiss_squad.rgd",
-   "sha256": "e39081833b0a39526003d8da0cbedcd4b5654498218205393ff46690c7fbe860"
+   "sha256": "3ffbf815de7b0fef6a7729042160d45627700c8398627e872e6fbb66178e8246"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/hummel_squad.rgd",
@@ -1220,7 +1220,7 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/jagdpanther_squad.rgd",
-   "sha256": "da1fb688c1e1b73b0eed92568a894b50b4cd52a7eee71957acb9071c94f5f3bf"
+   "sha256": "525f2390489f9a20f8d2e360c98ade98faa63f1c088290a289b2c6461b37fab0"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/marderiii_squad.rgd",
@@ -1228,7 +1228,7 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/panther_squad.rgd",
-   "sha256": "1649934a18ba71254d209d777c8db2c2ba914202fc69444e04b52404269f522a"
+   "sha256": "63769e28de156711202ea14f64ed880545122e54be60cf516818567d0b336216"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/panzer_elite_schwimmwagen.rgd",
@@ -1236,11 +1236,11 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/panzer_iv_squad.rgd",
-   "sha256": "73db1e855279f4edeb432257d1a834ce78cb0f87ec7aca8630c6dcb81001a757"
+   "sha256": "f557c2c4d39f1d7d186496f9990048bededfdc301c37b53e5e20555d3635b566"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/panzer_iv_squad_stubby.rgd",
-   "sha256": "3574055453fad9d7ae7962801e0ca24078323d8972519330e2b4052b8d938720"
+   "sha256": "ee1aa63728bbe086e8800e4801bb842922afc9977f10e172cffd605ca1245eb3"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/recon_squad.rgd",
@@ -1248,7 +1248,7 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/sp_camo_panther_squad.rgd",
-   "sha256": "60cf2955b6606013821bb7d9e7930c5a47174808024ddfea3188b59e9493aa35"
+   "sha256": "5bc8f27e105c31588c473d855ba8a464f1c768931cdd0721d71f489c791a5103"
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/villers_bocage_flak38_aagun_squad.rgd",
@@ -1256,7 +1256,7 @@
   },
   {
    "file": "sbps/races/axis_panzer_elite/vehicles/wirblewind_flak_panzer_squad.rgd",
-   "sha256": "da39ce90e5e3aecfcf1b03b37bcd97edf628aa2d2566b4726ab82304bed069c5"
+   "sha256": "e87f612c5b66e54688879aca802b1d2865ef859203684c50684be1e044a20b39"
   },
   {
    "file": "upgrade/axis/hedgefire_veteran_infantry_4.rgd",
@@ -2371,7 +2371,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "received_suppression_squad_modifier x0.5 (received_suppression times 0.5)"
    ],
    "written_by": "build-veterancy.js"
@@ -2396,7 +2396,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "received_suppression_squad_modifier x0.5 (received_suppression times 0.5)"
    ],
    "written_by": "build-veterancy.js"
@@ -2421,7 +2421,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "received_suppression_squad_modifier x0.5 (received_suppression times 0.5)"
    ],
    "written_by": "build-veterancy.js"
@@ -2446,7 +2446,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "received_suppression_squad_modifier x0.5 (received_suppression times 0.5)"
    ],
    "written_by": "build-veterancy.js"
@@ -2471,7 +2471,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "received_suppression_squad_modifier x0.5 (received_suppression times 0.5)"
    ],
    "written_by": "build-veterancy.js"
@@ -2686,7 +2686,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "received_suppression_squad_modifier x0.5 (received_suppression times 0.5)",
     "note: no entity sees: crew sight 35 m"
    ],
@@ -2795,7 +2795,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "received_suppression_squad_modifier x0.5 (received_suppression times 0.5)"
    ],
    "written_by": "build-veterancy.js"
@@ -3460,7 +3460,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -3485,7 +3485,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -3510,7 +3510,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (46 m))",
+    "sight_radius_modifier +23 (sight x1.5 stock (46 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -3535,7 +3535,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (46 m))",
+    "sight_radius_modifier +23 (sight x1.5 stock (46 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -3629,7 +3629,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -3654,7 +3654,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -3759,7 +3759,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -3809,7 +3809,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -3834,7 +3834,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -4866,7 +4866,8 @@
    "rank5": [
     "range_weapon_modifier x2 @hardpoint_01 (range x2 stock (hardpoint_01))",
     "sight_radius_modifier x2 (sight x2 stock (40 m))",
-    "cooldown_weapon_modifier x0.8 @hardpoint_01 (fire_rate times 1.25)"
+    "cooldown_weapon_modifier x0.8 @hardpoint_01 (fire_rate times 1.25)",
+    "upgrade_add upgrade\\allies\\hedgefire_spotter_rank5.lua"
    ],
    "written_by": "build-veterancy.js"
   },
@@ -4891,7 +4892,8 @@
    "rank5": [
     "range_weapon_modifier x2 @hardpoint_01 (range x2 stock (hardpoint_01))",
     "sight_radius_modifier x2 (sight x2 stock (40 m))",
-    "cooldown_weapon_modifier x0.8 @hardpoint_01 (fire_rate times 1.25)"
+    "cooldown_weapon_modifier x0.8 @hardpoint_01 (fire_rate times 1.25)",
+    "upgrade_add upgrade\\allies\\hedgefire_spotter_rank5.lua"
    ],
    "written_by": "build-veterancy.js"
   },
@@ -4915,7 +4917,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "received_suppression_squad_modifier x0.5 (received_suppression times 0.5)"
    ],
    "written_by": "build-veterancy.js"
@@ -5172,7 +5174,8 @@
    "rank5": [
     "range_weapon_modifier x2 @hardpoint_01 (range x2 stock (hardpoint_01))",
     "sight_radius_modifier x2 (sight x2 stock (40 m))",
-    "cooldown_weapon_modifier x0.8 @hardpoint_01 (fire_rate times 1.25)"
+    "cooldown_weapon_modifier x0.8 @hardpoint_01 (fire_rate times 1.25)",
+    "upgrade_add upgrade\\allies\\hedgefire_spotter_rank5.lua"
    ],
    "written_by": "build-veterancy.js"
   },
@@ -6021,7 +6024,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -6142,7 +6145,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (40 m))",
+    "sight_radius_modifier +20 (sight x1.5 stock (40 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -6167,7 +6170,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -6192,7 +6195,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -6217,7 +6220,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -6266,7 +6269,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -6387,7 +6390,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -6412,7 +6415,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -6437,7 +6440,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -6462,7 +6465,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -6487,7 +6490,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -6512,7 +6515,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -6537,7 +6540,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -6562,7 +6565,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -6587,7 +6590,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (200 m))",
+    "sight_radius_modifier +100 (sight x1.5 stock (200 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -6612,7 +6615,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -6732,7 +6735,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -6757,7 +6760,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -6782,7 +6785,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -6831,7 +6834,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -6856,7 +6859,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "build-veterancy.js"
@@ -6882,7 +6885,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))"
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))"
    ],
    "written_by": "build-veterancy.js"
   },
@@ -7101,7 +7104,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "note: no entity sees: crew sight 35 m"
    ],
    "written_by": "build-veterancy.js"
@@ -7747,7 +7750,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "upgrade_add upgrade\\axis_pe\\hedgefire_vet_vehicle_defensive_5.lua"
    ],
    "written_by": "build-veterancy.js"
@@ -7891,7 +7894,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))"
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))"
    ],
    "written_by": "build-veterancy.js"
   },
@@ -7916,7 +7919,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))"
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))"
    ],
    "written_by": "build-veterancy.js"
   },
@@ -7968,7 +7971,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))"
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))"
    ],
    "written_by": "build-veterancy.js"
   },
@@ -8017,7 +8020,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))"
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))"
    ],
    "written_by": "build-veterancy.js"
   },
@@ -8064,7 +8067,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))"
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))"
    ],
    "written_by": "build-veterancy.js"
   },
@@ -8089,7 +8092,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))"
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))"
    ],
    "written_by": "build-veterancy.js"
   },
@@ -8136,7 +8139,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))"
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))"
    ],
    "written_by": "build-veterancy.js"
   },
@@ -8185,7 +8188,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))"
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))"
    ],
    "written_by": "build-veterancy.js"
   },
@@ -8363,7 +8366,8 @@
    "rank5": [
     "range_weapon_modifier x2 @hardpoint_01 (range x2 stock (hardpoint_01))",
     "sight_radius_modifier x2 (sight x2 stock (35 m))",
-    "cooldown_weapon_modifier x0.8 @hardpoint_01 (fire_rate times 1.25)"
+    "cooldown_weapon_modifier x0.8 @hardpoint_01 (fire_rate times 1.25)",
+    "upgrade_add upgrade\\allies\\hedgefire_spotter_rank5.lua"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -8437,7 +8441,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (30 m))",
+    "sight_radius_modifier +15 (sight x1.5 stock (30 m))",
     "received_suppression_squad_modifier x0.5 (received_suppression times 0.5)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -8462,7 +8466,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (30 m))",
+    "sight_radius_modifier +15 (sight x1.5 stock (30 m))",
     "received_suppression_squad_modifier x0.5 (received_suppression times 0.5)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -8487,7 +8491,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (30 m))",
+    "sight_radius_modifier +15 (sight x1.5 stock (30 m))",
     "received_suppression_squad_modifier x0.5 (received_suppression times 0.5)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -9704,7 +9708,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (46 m))",
+    "sight_radius_modifier +23 (sight x1.5 stock (46 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -9873,7 +9877,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -9898,7 +9902,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -10043,7 +10047,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -10068,7 +10072,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -10093,7 +10097,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -10118,7 +10122,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -10143,7 +10147,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -10366,7 +10370,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -12030,7 +12034,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (40 m))",
+    "sight_radius_modifier +20 (sight x1.5 stock (40 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -12055,7 +12059,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -12104,7 +12108,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -12129,7 +12133,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -12154,7 +12158,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))",
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -12179,7 +12183,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -12234,7 +12238,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -12259,7 +12263,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -12308,7 +12312,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -12333,7 +12337,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -12430,7 +12434,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -12455,7 +12459,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -12480,7 +12484,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -12505,7 +12509,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -12626,7 +12630,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -12651,7 +12655,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -12700,7 +12704,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -12725,7 +12729,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (40 m))",
+    "sight_radius_modifier +20 (sight x1.5 stock (40 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -12750,7 +12754,7 @@
    ],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))",
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))",
     "health_maximum_modifier x1.2 (health times 1.2)"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
@@ -12771,7 +12775,8 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x2 @hardpoint_01 (range x2 stock (hardpoint_01))",
-    "sight_radius_modifier x2 (sight x2 stock (30 m))"
+    "sight_radius_modifier x2 (sight x2 stock (30 m))",
+    "upgrade_add upgrade\\allies\\hedgefire_spotter_rank5.lua"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -12811,7 +12816,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (30 m))"
+    "sight_radius_modifier +15 (sight x1.5 stock (30 m))"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -13486,7 +13491,8 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x2 @hardpoint_01 (range x2 stock (hardpoint_01))",
-    "sight_radius_modifier x2 (sight x2 stock (30 m))"
+    "sight_radius_modifier x2 (sight x2 stock (30 m))",
+    "upgrade_add upgrade\\allies\\hedgefire_spotter_rank5.lua"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -13882,7 +13888,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))"
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -13902,7 +13908,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -13922,7 +13928,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))"
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -13942,7 +13948,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -13962,7 +13968,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (35 m))"
+    "sight_radius_modifier +17.5 (sight x1.5 stock (35 m))"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -13982,7 +13988,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -14002,7 +14008,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -14022,7 +14028,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -14042,7 +14048,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -14138,7 +14144,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -14158,7 +14164,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -14197,7 +14203,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -14217,7 +14223,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -14237,7 +14243,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -14257,7 +14263,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -14277,7 +14283,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -14316,7 +14322,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -14336,7 +14342,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -14356,7 +14362,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -14376,7 +14382,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -14396,7 +14402,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },
@@ -14416,7 +14422,7 @@
    "rank4": [],
    "rank5": [
     "range_weapon_modifier x1.5 @hardpoint_01 (range x1.5 stock (hardpoint_01))",
-    "sight_radius_modifier x1.5 (sight x1.5 stock (20 m))"
+    "sight_radius_modifier +10 (sight x1.5 stock (20 m))"
    ],
    "written_by": "another feature (its build applies scripts/lib/veterancy.js)"
   },

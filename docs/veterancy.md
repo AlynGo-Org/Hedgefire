@@ -73,6 +73,13 @@ capability that no other unit of its kind has. Values multiply the unit's value 
 - Range and sight targets count the stock ranks' own bonuses, so a rank-5 US sniper reaches exactly
   twice its stock range although its rank 3 already adds 15 % (`reports/veterancy-build.json` lists
   every squad's resulting modifiers).
+- Tank and machine-gun sight at rank 5 gains half the base radius, less any prior rank addition. This keeps the separate 20 m standing
+  bonus at 20 m (owner decision, 2026-12-29). A 35 m Sherman or Panzer IV sees 55 m at rest before promotion and 72.5 m at rest at rank 5.
+  The Sherman reads 52.5 m while driving. A 35 m machine gun sees 72.5 m at rest at rank 5, including the MG42 whose earlier ranks already add
+  15 m. Compare `veterancy_five_ranks` on both sides. The regular armoured car and jeep figures remain unchanged.
+- The engine applies sight additions before multipliers. The two stationary sniper abilities used to push both five-star snipers to the
+  engine limit of 127 m. A sniper's fifth star now disables both. Only the listed US sniper squads can recruit a Spotter. See
+  [Sniper spotter](sniper-spotter.md) for the measured control and the first-star interaction.
 - One more soldier needs a squad whose largest loadout row can grow by one without the others
   (ruling 2 below); squads of one soldier and a few campaign squads take health +25 % instead.
 - The Panzer Elite keep choosing a path at each rank: at ranks 4 and 5 their offensive and defensive

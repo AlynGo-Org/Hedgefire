@@ -1,6 +1,6 @@
 'use strict';
 // The sniper's spotter (docs/sniper-spotter.md): the squad layer of the US sniper squads, and the
-// rank-5 marker the veterancy layer adds to them. Settings: config/sniper-spotter.json.
+// rank-5 marker the veterancy layer adds to all snipers. Settings: config/sniper-spotter.json.
 //
 // `apply(relative, data)`: a listed US sniper squad gets a second loadout row (the spotter, num 0,
 // max 1; a building still makes the squad with both men, so the SCAR rule takes away a spotter it
@@ -9,8 +9,7 @@
 // purchase box; Revision 2). Every build that writes a squad file applies it after the other squad
 // layers (build-veterancy.js, build-squad-weapons.js, build-garrison-repair.js, build-elite-mortar.js);
 // build-sniper-spotter.js --check verifies the listed squads.
-// `rank5Marker(relative)`: the marker upgrade a listed squad's rank 5 adds (scripts/lib/veterancy.js),
-// or null.
+// The rank marker also ends the two standing bonuses on a sniper at five stars.
 const assert = require('node:assert/strict');
 const lib = require('./rgd-edit');
 
@@ -23,7 +22,7 @@ const SPOTTER_ROW = 'unit_02';
 const RETIRED_BUTTON = 'abilities\\hedgefire_call_spotter.lua';
 
 const listed = relative => SQUADS.has(lib.originOf(relative));
-const rank5Marker = relative => listed(relative) ? toRef(config.markers.rank5) : null;
+const rank5Marker = toRef(config.markers.rank5);
 const abilityRefs = () => [toRef(config.bonus.ability)];
 const upgradeRefs = () => [toRef(config.upgrade.file)];
 

@@ -1785,7 +1785,7 @@
     ],
     [
       19025160,
-      "+50 % range, -50 % suppression, +50 % sight"
+      "+50 % range, -50 % suppression, +17.5 sight"
     ],
     [
       19025162,
@@ -1805,382 +1805,406 @@
     ],
     [
       19025170,
-      "+5 % accuracy, -10 % time between shots, -5 % chance to be hit"
+      "+50 % range, -50 % suppression, +15 sight"
     ],
     [
       19025172,
-      "new: Creeping Barrage, +5 % accuracy, -10 % time between shots"
+      "+5 % accuracy, -10 % time between shots, -5 % chance to be hit"
     ],
     [
       19025174,
-      "+5 % health, +5 % accuracy, -10 % time between shots"
+      "new: Creeping Barrage, +5 % accuracy, -10 % time between shots"
     ],
     [
       19025176,
-      "+7 % health, +5 % accuracy, -10 % time between shots"
+      "+5 % health, +5 % accuracy, -10 % time between shots"
     ],
     [
       19025178,
-      "+15 % accuracy"
+      "+7 % health, +5 % accuracy, -10 % time between shots"
     ],
     [
       19025180,
-      "-15 % damage taken"
+      "+15 % accuracy"
     ],
     [
       19025182,
-      "+15 % damage"
+      "-15 % damage taken"
     ],
     [
       19025184,
-      "+20 % accuracy, +15 % speed"
+      "+15 % damage"
     ],
     [
       19025186,
-      "-15 % damage taken, -13 % time between shots, +50 % sight"
+      "+20 % accuracy, +15 % speed"
     ],
     [
       19025188,
-      "+50 % penetration"
+      "-15 % damage taken, -13 % time between shots, +50 % sight"
     ],
     [
       19025190,
-      "+25 % damage"
+      "+50 % penetration"
     ],
     [
       19025192,
-      "-15 % damage taken, +25 % penetration"
+      "+25 % damage"
     ],
     [
       19025194,
-      "+20 % accuracy, +50 % range"
+      "-15 % damage taken, +25 % penetration"
     ],
     [
       19025196,
-      "+15 % health"
+      "+20 % accuracy, +50 % range"
     ],
     [
       19025198,
-      "-15 % damage taken, -10 % reload time, -10 % scatter"
+      "+15 % health"
     ],
     [
       19025200,
-      "+15 % health, -10 % reload time, -10 % scatter"
+      "-15 % damage taken, -10 % reload time, -10 % scatter"
     ],
     [
       19025202,
-      "+15 % damage, -10 % reload time, -10 % scatter"
+      "+15 % health, -10 % reload time, -10 % scatter"
     ],
     [
       19025204,
-      "new: Heroic Charge, +5 % accuracy, -5 % chance to be hit"
+      "+15 % damage, -10 % reload time, -10 % scatter"
     ],
     [
       19025206,
-      "new: Typhoon Fighter-Bomber with Armor-Piercing rockets, +5 % health, +5 % accuracy"
+      "new: Heroic Charge, +5 % accuracy, -5 % chance to be hit"
     ],
     [
       19025208,
-      "+25 % speed"
+      "new: Typhoon Fighter-Bomber with Armor-Piercing rockets, +5 % health, +5 % accuracy"
     ],
     [
       19025210,
-      "+25 % accuracy"
+      "+25 % speed"
     ],
     [
       19025212,
-      "-25 % reload time"
+      "+25 % accuracy"
     ],
     [
       19025214,
-      "+10 % accuracy, -5 % reload time"
+      "-25 % reload time"
     ],
     [
       19025216,
-      "+10 % accuracy, -10 % reload time"
+      "+10 % accuracy, -5 % reload time"
     ],
     [
       19025218,
-      "-10 % reload time, faster abilities"
+      "+10 % accuracy, -10 % reload time"
     ],
     [
       19025220,
-      "-10 % damage taken, -10 % of shells get through, -13 % reload time"
+      "-10 % reload time, faster abilities"
     ],
     [
       19025222,
-      "+20 % health, +50 % range, +50 % sight"
+      "-10 % damage taken, -10 % of shells get through, -13 % reload time"
     ],
     [
       19025224,
-      "new: Field Repairs, +25 % speed"
+      "+20 % health, +50 % range, +17.5 sight"
     ],
     [
       19025226,
-      "new: Field Repairs, +10 % accuracy, -5 % reload time"
+      "+20 % health, +50 % range, +23 sight"
     ],
     [
       19025228,
-      "new: Medical Care, +10 % accuracy, -10 % reload time"
+      "new: Field Repairs, +25 % speed"
     ],
     [
       19025230,
-      "new: Accurate Long Range Shot, +10 % accuracy, -5 % reload time"
+      "+20 % health, +50 % range, +10 sight"
     ],
     [
       19025232,
-      "new: Rapid Shots, +10 % accuracy, -10 % reload time"
+      "new: Field Repairs, +10 % accuracy, -5 % reload time"
     ],
     [
       19025234,
-      "new: Field Repairs, -10 % reload time"
+      "new: Medical Care, +10 % accuracy, -10 % reload time"
     ],
     [
       19025236,
-      "-10 % reload time"
+      "new: Accurate Long Range Shot, +10 % accuracy, -5 % reload time"
     ],
     [
       19025238,
-      "+25 % speed, faster abilities"
+      "new: Rapid Shots, +10 % accuracy, -10 % reload time"
     ],
     [
       19025240,
-      "+50 % penetration, faster abilities"
+      "new: Field Repairs, -10 % reload time"
     ],
     [
       19025242,
-      "+25 % damage, faster abilities"
+      "-10 % reload time"
     ],
     [
       19025244,
-      "-10 % reload time, -10 % scatter"
+      "+25 % speed, faster abilities"
     ],
     [
       19025246,
-      "mends by itself"
+      "+50 % penetration, faster abilities"
     ],
     [
       19025248,
-      "+20 % health"
+      "+25 % damage, faster abilities"
     ],
     [
       19025250,
-      "-5 % damage taken, -25 % suppression, +10 sight"
+      "-10 % reload time, -10 % scatter"
     ],
     [
       19025252,
-      "choose an offensive or a defensive bonus"
+      "mends by itself"
     ],
     [
       19025254,
-      "choose an offensive or a defensive bonus, a larger squad"
+      "+20 % health"
     ],
     [
       19025256,
-      "+5 % accuracy, -10 % chance to be hit, -5 % suppression"
+      "-5 % damage taken, -25 % suppression, +10 sight"
     ],
     [
       19025258,
-      "+5 % accuracy, -10 % chance to be hit, -6 % suppression"
+      "choose an offensive or a defensive bonus"
     ],
     [
       19025260,
-      "+20 % health, -50 % suppression"
+      "choose an offensive or a defensive bonus, a larger squad"
     ],
     [
       19025262,
-      "-40 % time between shots"
+      "+5 % accuracy, -10 % chance to be hit, -5 % suppression"
     ],
     [
       19025264,
-      "+100 % range, -20 % time between shots, +100 % sight"
+      "+5 % accuracy, -10 % chance to be hit, -6 % suppression"
     ],
     [
       19025266,
-      "a larger squad"
+      "+20 % health, -50 % suppression"
     ],
     [
       19025268,
-      "-5 % damage taken, -25 % suppression"
+      "-40 % time between shots"
     ],
     [
       19025270,
-      "new: Determination, +20 % health"
+      "+100 % range, -20 % time between shots, +100 % sight"
     ],
     [
       19025272,
-      "+25 % accuracy, -25 % reload time"
+      "a larger squad"
     ],
     [
       19025274,
-      "+15 sight"
+      "-5 % damage taken, -25 % suppression"
     ],
     [
       19025276,
-      "+50 % range, -50 % suppression, +2.5 sight"
+      "new: Determination, +20 % health"
     ],
     [
       19025278,
-      "-25 % damage taken, -25 % time between shots"
+      "+25 % accuracy, -25 % reload time"
     ],
     [
       19025280,
-      "new: Creeping Barrage"
+      "+15 sight"
     ],
     [
       19025282,
-      "+50 % damage"
+      "+50 % range, -50 % suppression, +2.5 sight"
     ],
     [
       19025284,
-      "+50 % range, +50 % sight"
+      "-25 % damage taken, -25 % time between shots"
     ],
     [
       19025286,
-      "+50 % range, longer ability range"
+      "new: Creeping Barrage"
     ],
     [
       19025288,
-      "+5 % accuracy, -10 % time between shots, -5 % suppression"
+      "+50 % damage"
     ],
     [
       19025290,
-      "+5 % accuracy, -10 % time between shots, -6 % suppression"
+      "+50 % range, +15 sight"
     ],
     [
       19025292,
-      "+100 % range, +100 % sight"
+      "+50 % range, longer ability range"
     ],
     [
       19025294,
-      "+35 % speed, faster abilities"
+      "+5 % accuracy, -10 % time between shots, -5 % suppression"
     ],
     [
       19025296,
-      "+15 % health, faster abilities"
+      "+5 % accuracy, -10 % time between shots, -6 % suppression"
     ],
     [
       19025298,
-      "+15 % damage, faster abilities"
+      "+100 % range, +100 % sight"
     ],
     [
       19025300,
-      "+15 % health, +35 % speed, faster abilities"
+      "+35 % speed, faster abilities"
     ],
     [
       19025302,
-      "+25 % health"
+      "+15 % health, faster abilities"
     ],
     [
       19025304,
-      "-25 % of shells get through"
+      "+15 % damage, faster abilities"
     ],
     [
       19025306,
-      "choose an offensive or a defensive bonus, +50 % sight"
+      "+15 % health, +35 % speed, faster abilities"
     ],
     [
       19025308,
-      "-25 % damage taken, faster abilities"
+      "+25 % health"
     ],
     [
       19025310,
-      "+15 % health, +20 % damage, faster abilities"
+      "-25 % of shells get through"
     ],
     [
       19025312,
-      "-25 % of shells get through, faster abilities"
+      "choose an offensive or a defensive bonus, +50 % sight"
     ],
     [
       19025314,
-      "+10 sight"
+      "-25 % damage taken, faster abilities"
     ],
     [
       19025316,
-      "+30 % damage"
+      "+15 % health, +20 % damage, faster abilities"
     ],
     [
       19025318,
-      "-15 % damage taken, -13 % time between shots, +7.5 sight"
+      "-25 % of shells get through, faster abilities"
     ],
     [
       19025320,
-      "choose an offensive or a defensive bonus, +15 health"
+      "+10 sight"
     ],
     [
       19025322,
-      "choose an offensive or a defensive bonus, +20 health"
+      "+30 % damage"
     ],
     [
       19025324,
-      "choose an offensive or a defensive bonus, +50 % range, longer ability range"
+      "-15 % damage taken, -13 % time between shots, +7.5 sight"
     ],
     [
       19025326,
-      "choose an offensive or a defensive bonus, +50 % range, +50 % sight"
+      "choose an offensive or a defensive bonus, +15 health"
     ],
     [
       19025328,
-      "choose an offensive or a defensive bonus, +50 % range"
+      "choose an offensive or a defensive bonus, +20 health"
     ],
     [
       19025330,
-      "+13 % sight"
+      "choose an offensive or a defensive bonus, +50 % range, longer ability range"
     ],
     [
       19025332,
-      "-15 % damage taken, -13 % time between shots, +33 % sight"
+      "choose an offensive or a defensive bonus, +50 % range, +17.5 sight"
     ],
     [
       19025334,
-      "+50 % range"
+      "choose an offensive or a defensive bonus, +50 % range"
     ],
     [
       19025336,
-      "+40 % accuracy"
+      "+13 % sight"
     ],
     [
       19025338,
-      "faster abilities"
+      "-15 % damage taken, -13 % time between shots, +33 % sight"
     ],
     [
       19025340,
-      "new: Defensive Firing Position, +10 % accuracy, -10 % reload time"
+      "+50 % range"
     ],
     [
       19025342,
-      "-5 % reload time, faster abilities"
+      "+40 % accuracy"
     ],
     [
       19025344,
-      "-5 % reload time"
+      "+20 % health, +50 % range, +20 sight"
     ],
     [
       19025346,
-      "new: Rapid Shots"
+      "+50 % range, +17.5 sight"
     ],
     [
       19025348,
-      "new: Accurate Long Range Shot, new: Tank Shock, +15 % health"
+      "faster abilities"
     ],
     [
       19025350,
-      "+50 % sight"
+      "new: Defensive Firing Position, +10 % accuracy, -10 % reload time"
     ],
     [
       19025352,
-      "new: Veteran Shot, +10 % accuracy, -10 % reload time"
+      "+50 % range, +10 sight"
     ],
     [
       19025354,
-      "field recovery: it mends by itself"
+      "-5 % reload time, faster abilities"
     ],
     [
       19025356,
-      "nerves of steel: harder to hit and to pin down"
+      "-5 % reload time"
     ],
     [
       19025358,
+      "new: Rapid Shots"
+    ],
+    [
+      19025360,
+      "new: Accurate Long Range Shot, new: Tank Shock, +15 % health"
+    ],
+    [
+      19025362,
+      "+50 % sight"
+    ],
+    [
+      19025364,
+      "new: Veteran Shot, +10 % accuracy, -10 % reload time"
+    ],
+    [
+      19025366,
+      "field recovery: it mends by itself"
+    ],
+    [
+      19025368,
+      "nerves of steel: harder to hit and to pin down"
+    ],
+    [
+      19025370,
       "a legend of the town: 25 % more damage, 25 % less taken"
     ]
   ],
@@ -2435,7 +2459,7 @@
     },
     {
       "file": "sbps/races/allies/soldiers/hedgefire_sw_heavy_machine_gun_section.rgd",
-      "sha256": "021a5231dadb7692f9df197e370984b1935b5830c3895c6086a974da1d0c8086"
+      "sha256": "f14d55ab70446d15db84fa3b321790eb94bfea3c71fe564cd5a37a34f0d1e70a"
     },
     {
       "file": "sbps/races/allies/soldiers/hedgefire_sw_mortar_section.rgd",
@@ -2443,11 +2467,11 @@
     },
     {
       "file": "sbps/races/allies/soldiers/hedgefire_sw_heavy_machine_gun_section_82nd.rgd",
-      "sha256": "567cede54a4b49c73cd3a4cf97f2b5fd7059232fc940297c9ac12f9fa67206a1"
+      "sha256": "187e3adc02318f5b8f4dcfde9fe0a39aad0ae0d450f979e190ebd75fc386d882"
     },
     {
       "file": "sbps/races/allies/soldiers/hedgefire_sw_heavy_machine_gun_section_m2hb.rgd",
-      "sha256": "df60cfa6e137aabf558e7e0770ba2c835cc5462b6b9c119ed23bbe0c2f7d813e"
+      "sha256": "47dd36aa07be3aa85efe73cf966bbcabb91945beafe8b26f2826d2f7569305cf"
     },
     {
       "file": "sbps/races/allies/soldiers/hedgefire_sw_mortar_section_m1_81mm.rgd",
@@ -2551,11 +2575,11 @@
     },
     {
       "file": "sbps/races/allies/vehicles/hedgefire_sw_m10_tank_destroyer.rgd",
-      "sha256": "06fe535ca5ad4dab42c6fd5fe5feaf12db11e6ed11f185c08eb61de64d04c05d"
+      "sha256": "184e5d7668a0d064b79e23ba8041f34bb6447f31608607f233909c01d37c6e7b"
     },
     {
       "file": "sbps/races/allies/vehicles/hedgefire_sw_m18_hellcat_squad.rgd",
-      "sha256": "994b753f867a43f9d4547fa9b50ad0a1333761038d57b0003c3c52b74d29355c"
+      "sha256": "8a152bf658a34728d39b326aa6b3fbd3ef28190cdad95dd0e52d305e1876ba78"
     },
     {
       "file": "sbps/races/allies/vehicles/hedgefire_sw_m8_scott_squad.rgd",
@@ -2571,19 +2595,19 @@
     },
     {
       "file": "sbps/races/allies/vehicles/hedgefire_sw_m4_sherman_squad.rgd",
-      "sha256": "9c4c055def5c08808b473c8a5e50e8e3428141b3193a6cfe03ec66bd2d281b4b"
+      "sha256": "cc999f0ebf37b9ba8e0e84a02c81d60ae1917f8958860eb2e03cc07d135aee6a"
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_cromwell_squad.rgd",
-      "sha256": "33aa562dcf1b9b1f0c74061226062b8e3c15226049e5958727c2f21e7c3196fa"
+      "sha256": "6e9a298477519eaf16f491dcd0266689a8c37ffa0891392c3e15d4b972e64c0a"
     },
     {
       "file": "sbps/races/allies/vehicles/hedgefire_sw_m4a3_sherman_squad.rgd",
-      "sha256": "ad9d843867c9e1ab2c4ac5b5912d7b70830ef9e64c86c4af7b2ea3b674f92cf8"
+      "sha256": "0b026e3322cfb475bf3563d160c5dc5898f41983ad1d3a836966a062271aa04c"
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_churchill_build_squad.rgd",
-      "sha256": "ada54f82515c4f15b951285f639962abeecd1ccd6f2d7a7b9f6cdd3378aae9af"
+      "sha256": "8ba7a142dff6649bceb4f1304aac1a72203a30009d6048c1383aa0ab0660b28b"
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_sherman_firefly_squad.rgd",
@@ -2591,27 +2615,27 @@
     },
     {
       "file": "sbps/races/allies/vehicles/hedgefire_sw_m4a3e8_sherman_squad.rgd",
-      "sha256": "15c65ee8085b605e3c84a1c7cfeaced487546d12b4626b61b4b14f82d47a64a1"
+      "sha256": "7b6729c06cc50a91ad732c1861edd2e41bfb15742cdc366294c059af4dae79ec"
     },
     {
       "file": "sbps/races/allies/vehicles/hedgefire_sw_m4a3e2_jumbo_sherman_squad.rgd",
-      "sha256": "327e65656301bb592bf9df7454e572f9d9f258ff06156337bdf72c1abe8f8414"
+      "sha256": "8c3e8040106c5b4d62befb3995c5d7ada5c5858f77752fb09d6cc9f69bebd26f"
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_comet_squad.rgd",
-      "sha256": "03788cfaa7d5c92cb9d3c47247fe6404dee8a6dd65fe94f29132e9053c3851ab"
+      "sha256": "f0502a1e7af9a2987a8538aec23a02ba062423bdc90da4595f7436cff8433954"
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_churchill_mk_vii_qf_75mm_squad.rgd",
-      "sha256": "05b077d5e18ac9d04636564ba783df11a4c9673da5e09dcf72d386532dc8a9f0"
+      "sha256": "5df7224bc9e0ae31f2b63c890c566df1d5fa48082951ff64d8aec8394672b0a0"
     },
     {
       "file": "sbps/races/allies/vehicles/hedgefire_sw_m4_sherman105_armor_squad.rgd",
-      "sha256": "550a79d5d6bb1c52c132f319c2da3f420526ad5d12b6cc938effd99acf57b18c"
+      "sha256": "07b09e12ef3018769cd9044978751bc78f5e373e3dbbc8e47d8f91074c81ef36"
     },
     {
       "file": "sbps/races/allies_commonwealth/vehicles/hedgefire_sw_hedgefire_bk_churchill_avre_squad.rgd",
-      "sha256": "7f484a2b9b210bde1c189c1e2f237b69f219eefb69519bdc37f9ba68507f5f60"
+      "sha256": "bd72f306d44abda1b825c8ed8f42e7759758bafb990f45e115c75d4cda792b9e"
     },
     {
       "file": "sbps/races/allies/vehicles/hedgefire_sw_m4_sherman_squad_calliope.rgd",
@@ -2619,7 +2643,7 @@
     },
     {
       "file": "sbps/races/allies/vehicles/hedgefire_sw_m26_pershing_heavy_tank_build.rgd",
-      "sha256": "0f5efb75ef2acebb1e52487262302d6d95692044192302dfe7f8ea60b3d0c115"
+      "sha256": "1b6c8f3421ca50c2b26a979792c6d5b4bb0fbda3415daf1a486df7bdc35d03bf"
     },
     {
       "file": "sbps/races/allies/vehicles/hedgefire_sw_priest_infantry_squad.rgd",
@@ -2651,7 +2675,7 @@
     },
     {
       "file": "sbps/races/axis/soldiers/hedgefire_sw_sniper.rgd",
-      "sha256": "53e3f21912a98a847acc47d641a66e2c6f09258a90ca591b19db8704cc10e0b0"
+      "sha256": "517f41e9ddd7fe66dfb2ff6ee8115321e863e4c150ecb593b96b82c6cd078541"
     },
     {
       "file": "sbps/races/axis/soldiers/hedgefire_sw_feldarzt_squad_triage.rgd",
@@ -2707,7 +2731,7 @@
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_heavy_machine_gun_pe_section.rgd",
-      "sha256": "1ccb5954dcc1246c99a9925e3ee278fa80b4e9c72211a29f7181a25488530eff"
+      "sha256": "cc8e0fbcfc58dcf5f5845c342d654673693cd51d8568f9ead90687bbc5cec61c"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_hedgefire_bk_mortar_section.rgd",
@@ -2715,7 +2739,7 @@
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_sniper_pe_squad.rgd",
-      "sha256": "ad8b756a7009eb5a72b8b686f1ed9b7f2195375abeb9a4c55f709b9c274a56cd"
+      "sha256": "1af360909894f9e5ce559b3afad8be298b2d2fde969ce3d21714a0db482fca3d"
     },
     {
       "file": "sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_mortar_120mm_pe_section.rgd",
@@ -2803,7 +2827,7 @@
     },
     {
       "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_hotchkiss_squad.rgd",
-      "sha256": "887a3bd8220e969feb62f68f3bd6c208097d1f71a35b400fc9c65eb3c46f7837"
+      "sha256": "beda92f10f93c9fca93f64ef8a9c4ea88e69ab39ddd1bf65f2b5c35875bf87c8"
     },
     {
       "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_marderiii_squad.rgd",
@@ -2819,11 +2843,11 @@
     },
     {
       "file": "sbps/races/axis/vehicles/hedgefire_sw_ostwind_flak_panzer_squad.rgd",
-      "sha256": "b184055da56c17467a090c1e7c8f014f0f59860ff8e40b509294245c7149026a"
+      "sha256": "c157f131ad036abba66d4170205d7289f7940ea067e0fbec26fcbe94a347ddaa"
     },
     {
       "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_hetzer_squad_build_pe.rgd",
-      "sha256": "deea533e49a5aa4292f1a1fc5493b7f88a33f71bb83e33c3dc86c1564e7485f4"
+      "sha256": "ae645a5b74f8a3a887efc13b4231d48d3488a24c44ff5ebdd6b0919b22b7bea8"
     },
     {
       "file": "sbps/races/axis/vehicles/hedgefire_sw_hedgefire_bk_halftrack_squad_stuka.rgd",
@@ -2831,23 +2855,23 @@
     },
     {
       "file": "sbps/races/axis/vehicles/hedgefire_sw_stug_iv_squad.rgd",
-      "sha256": "8433503ea9353ec89e8a4836c3706969c60dff6124664fa5ec78723a2b3cd59f"
+      "sha256": "1e03d91264f7a39a279c2642198801cb63f1418c7f534326f25decdeb80906ae"
     },
     {
       "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_panzer_iv_squad_stubby.rgd",
-      "sha256": "86197bcdba5a8aacb055beeb7580b15e2bcbd48e0d8025eaf7b63a33e481e93e"
+      "sha256": "64caca28004ba3007365b40a4237c4289042cc0c3fde3248563285a1a9c7ec16"
     },
     {
       "file": "sbps/races/axis/vehicles/hedgefire_sw_panzer_iv_squad.rgd",
-      "sha256": "e3ef8d18f2c843c9e956ebeca3004e4b24932ec5cbe846071cc9d3bfe5e3796d"
+      "sha256": "0bb3ab0200b47715785f562f5855bc6481cd25a2acacd287d2f17f94541b34ac"
     },
     {
       "file": "sbps/races/axis/vehicles/hedgefire_sw_panzer_iv_ausf_h_squad.rgd",
-      "sha256": "187f2908d95192b8cd0593dc38bcc80e23afd11c57cdf7b7e8e163e49bb2c8ea"
+      "sha256": "38c349b6ba53fee373c0a6c0a71ddc06037b19c17087b469b068cec5e1835259"
     },
     {
       "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_jagdpanzer_iv_squad.rgd",
-      "sha256": "dc85570f2d7672f1a56be24299c203b35099661a3b13041cc6be770fb9f4f9c9"
+      "sha256": "c815408413cded02f59bfe7425bb2767bac53e9e16f84bc65ffefcab8b77fa7b"
     },
     {
       "file": "sbps/races/axis/vehicles/hedgefire_sw_stup_iv_blitz.rgd",
@@ -2855,15 +2879,15 @@
     },
     {
       "file": "sbps/races/axis/vehicles/hedgefire_sw_panther_squad.rgd",
-      "sha256": "6cd64205df4d5c2e184c6708eedab9a05ac34f67b4e7252bf9f2a10b8634c156"
+      "sha256": "b2c2786716e34d7a7358cd24a76d58dec1692448cacef196bb49516d9b963b67"
     },
     {
       "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_panther_ausfd_ts_squad.rgd",
-      "sha256": "fdfe3111ad418ecd2a78b13513c13ab01940f80dee5a4feb1c262acb2d992980"
+      "sha256": "e5b80c267fbe9ab9767b748994da30869c0b2d0c635904ac5909dd301bf50d06"
     },
     {
       "file": "sbps/races/axis/vehicles/hedgefire_sw_tiger_squad.rgd",
-      "sha256": "08527a8e882dc7e722a206da2802dd01088f635c3b54c83acdcdf651ba592557"
+      "sha256": "debd52ed97407f58751d3ed0a2e44b527dde864f0359b54534bcc66fab3a4624"
     },
     {
       "file": "sbps/races/axis/vehicles/hedgefire_sw_panzerwerfer42_squad.rgd",
@@ -2875,19 +2899,19 @@
     },
     {
       "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_jagdpanther_squad_build_pe.rgd",
-      "sha256": "51c3a2d40d6bc5ab9660fc0021e33acbe6a9832fa554d4970324983df8adc0b5"
+      "sha256": "6d9fb2198d5d178f8f2388fc858965bcffa59e948e77254b7a3666b22958260c"
     },
     {
       "file": "sbps/races/axis/vehicles/hedgefire_sw_sturmtiger_squad.rgd",
-      "sha256": "df8d7a86bc3d6a05a4edad2d7d09ac36458507f348b1154bfa1fff4cbb313907"
+      "sha256": "f1f2a7d999c5f4bcc9f33d4fac2d808e726da5ec776f26b73546b38dd10e3e0a"
     },
     {
       "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_jagdtiger_squad.rgd",
-      "sha256": "45ed37e32b348c5ef85aaeec1c306783393a7a42d156671557eb6c75ce1c4131"
+      "sha256": "31e46d30665c330c3fb8eb99225389bbb41db6f97bab9618892eae20a507293f"
     },
     {
       "file": "sbps/races/axis/vehicles/hedgefire_sw_hedgefire_bk_tiger_ace_squad.rgd",
-      "sha256": "00fcae0d691a1b1c5253dedaa0f0d2724c5ffcbfd0b0bfa00afb52ac08bf3bb2"
+      "sha256": "cab28b04e7fc00a1f0c7fe98e0ce2b09c84c82fd1070d607b605da0bc1d1329d"
     },
     {
       "file": "upgrade/hedgefire_sw_allies_weapon_package_bar.rgd",

@@ -251,7 +251,13 @@ function rankContent(relative, data, bonuses, resolve) {
         let sights = [...new Set(entities.map(e => optional(optional(optional(e.data, 'sight_ext'), 'sight_package'), 'outer_radius')).filter(v => v > 0))];
         if (!sights.length) { sights = [config.crew_sight.value]; notes.push(`no entity sees: crew sight ${config.crew_sight.value} m`); }
         assert(earlier.plus === 0 || sights.length === 1, `${relative}: an added earlier sight bonus needs one stock sight, found ${sights.join('/')}`);
-        const plan = towardStock(earlier, bonus.times_stock, sights[0], 'apply_to_entity', `${relative} sight`);
+        // A multiplier also scales standing sight and a tank commander's bonus. Add just the
+        // increase over stock on these crews. The MG42 already adds 15 m before rank five.
+        const fixed = ['tank', 'machine_gun'].includes(kindOf(relative)) && !earlier.plus && earlier.times === 1;
+        if (fixed) assert.equal(sights.length, 1, relative);
+        const plan = fixed
+          ? {usage: 'addition', value: (bonus.times_stock - 1) * sights[0], application: 'apply_to_entity'}
+          : towardStock(earlier, bonus.times_stock, sights[0], 'apply_to_entity', `${relative} sight`);
         modifiers.push({name: 'sight_radius_modifier', ...plan, target: '', why: `sight x${bonus.times_stock} stock (${sights.join('/')} m${earlier.plus ? ` +${earlier.plus} from ranks 1-3` : ''}${earlier.times !== 1 ? ` x${round(earlier.times)} from ranks 1-3` : ''})`});
         break;
       }
@@ -417,9 +423,9 @@ function plan(relative, data, resolve = defaultResolve) {
     rank4.upgrades = [pathUpgradeRef(auto.kind, auto.path, 4)];
     rank5.upgrades = [pathUpgradeRef(auto.kind, auto.path, 5)];
   }
-  // A US sniper's rank 5 marks the squad, which shows its Spotter button (docs/sniper-spotter.md).
-  const marker = spotter.rank5Marker(relative);
-  if (marker) rank5.upgrades = [...(rank5.upgrades ?? []), marker];
+  // All snipers replace stationary sight with double stock sight. Only the listed US squads
+  // have a Spotter purchase or take part in the Spotter rule.
+  if (kind === 'sniper') rank5.upgrades = [...(rank5.upgrades ?? []), spotter.rank5Marker];
   const paths = listed ? ['offensive', 'defensive'].flatMap(p => [4, 5].map(level => pathUpgradeRef(listed, p, level))) : [];
   return {relative, kind, earning: pathStyle ? 'panzer_elite_paths' : rule === 'purchase' ? 'purchase' : 'combat', thresholds: [...xp, ...values],
     auto_path: auto ? `${auto.kind}_${auto.path}` : null, path_upgrades_listed: paths, rank4, rank5};

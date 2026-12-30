@@ -4422,7 +4422,7 @@
     {
       "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.rgd",
       "from": "sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.rgd",
-      "sha256": "ea167f8fb99e7c57f9c5ac275f2b6a2a77c7818696809e3fac389689cd547fb2"
+      "sha256": "8e52687366e0cfde316058a020ea74a0c9c566b0e9e3fe9bc0b020f87d92bfff"
     },
     {
       "file": "abilities/hmg_camouflage_toggled.rgd",
@@ -4437,7 +4437,7 @@
     {
       "file": "abilities/infmoving_penalties.rgd",
       "from": "abilities/infmoving_penalties.rgd",
-      "sha256": "09eea6808cf6f437a0d859d621849f9a98001bdfb0322a2f4ea54fbe56be16f0"
+      "sha256": "9b1706210e958a0848f795d01af82dbf25fa7f81ed82a1af6cd0ed78dcaadea7"
     },
     {
       "file": "ebps/gameplay/props/m1919a4_30cal_hmg.rgd",
@@ -4467,7 +4467,7 @@
     {
       "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.rgd",
       "from": "sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.rgd",
-      "sha256": "5c41bae2165c9905d61f602e8d4a9695209b5e155f9090975d8b1b365a55a786"
+      "sha256": "b2ba8fdfc92a04ee2f33aa8015a32f068a892db6fc0f109ca59d5008afdda78b"
     },
     {
       "file": "ebps/races/allies/soldiers/machine_gun_crew_50cal.rgd",

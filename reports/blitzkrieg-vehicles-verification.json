@@ -28952,7 +28952,7 @@
       "file": "sbps/races/allies/vehicles/m26_pershing_heavy_tank_build.rgd",
       "from": "sbps/races/allies/vehicles/m26_pershing_heavy_tank_build.rgd",
       "gates": 0,
-      "sha256": "b77e876a6103707a2c84ab5ca74f521a892bda61e3c52e1a98460be133f8eb31"
+      "sha256": "47e930149ff648c7e30c888351d68df8815ae4293c1dd89ccd8b10cd1156815e"
     },
     {
       "file": "upgrade/allied_armor_03.rgd",
@@ -28976,7 +28976,7 @@
       "file": "sbps/races/allies/vehicles/m4a3_sherman_squad.rgd",
       "from": "sbps/races/allies/vehicles/m4a3_sherman_squad.rgd",
       "gates": 0,
-      "sha256": "cf99aea24e45e8cbe16a28c3370e23424ece21645ed519feeff358283781b093"
+      "sha256": "2380692f88846dcae69c9622a4d52c368a0d3303a68797f0a6ff1af79b6a132d"
     },
     {
       "file": "upgrade/hedgefire_bk_allied_armor_00.rgd",
@@ -29096,7 +29096,7 @@
       "file": "sbps/races/allies/vehicles/m4a3e8_sherman_squad.rgd",
       "from": "sbps/races/allies/vehicles/m4a3e8_sherman_squad.rgd",
       "gates": 0,
-      "sha256": "89e8d781a1b6116d3036c74d793ab2857b5f64880684ad4847de7aca52a84904"
+      "sha256": "d934ded421cf6bcbb55b0919d8f4a2a9620b8a45d207389db6a06f4728030227"
     },
     {
       "file": "upgrade/allies/armory_hvss.rgd",
@@ -29288,7 +29288,7 @@
       "file": "sbps/races/allies/vehicles/m4a3e2_jumbo_sherman_squad.rgd",
       "from": "sbps/races/allies/vehicles/m4a3e2_jumbo_sherman_squad.rgd",
       "gates": 0,
-      "sha256": "28f560b0d9ede05eecc8f4e33d8497702fce485638e8b7925e544b7a4bf26f1d"
+      "sha256": "eb9a3d03fc2dba4ccd6b11305c7e9769b3d81f8ef52e614603970f60b56fb2fc"
     },
     {
       "file": "upgrade/allies/items/allies_squad_item_75mm_he_mode.rgd",
@@ -29342,7 +29342,7 @@
       "file": "sbps/races/allies/vehicles/m4_sherman105_armor_squad.rgd",
       "from": "sbps/races/allies/vehicles/m4_sherman105_armor_squad.rgd",
       "gates": 0,
-      "sha256": "7e1382d4b0e75c7ef7d2251f19c753a05ce3eac1381000fe83c3130d8adf21a2"
+      "sha256": "50a3a6f3d1a01e96669e65b2a0142c655a4d9e32e978b9b90625d151464996cc"
     },
     {
       "file": "upgrade/allied_armor_22.rgd",
@@ -29396,7 +29396,7 @@
       "file": "sbps/races/allies/vehicles/m18_hellcat_squad.rgd",
       "from": "sbps/races/allies/vehicles/m18_hellcat_squad.rgd",
       "gates": 0,
-      "sha256": "f1ac4088d4f3253a51d148bb36fbe79da14dc16a76389a91d83af6c7b3fbd25d"
+      "sha256": "d7d1a9e7986a371303dbe6fd94af56153cc013f5bed087d23786d8589ff4ef4b"
     },
     {
       "file": "upgrade/hedgefire_bk_allied_airborne_10.rgd",
@@ -29408,7 +29408,7 @@
       "file": "sbps/races/allies/vehicles/m4a3e2_76mm_jumbo_sherman_squad.rgd",
       "from": "sbps/races/allies/vehicles/m4a3e2_76mm_jumbo_sherman_squad.rgd",
       "gates": 0,
-      "sha256": "b6f8fee851ea6d0b6053edf99eb89cd1ab8a072d58652529c8a483d678052a88"
+      "sha256": "1f9578dfa7fb51c2cae14cb9d74f08f8a70e2a319e5ee2089f2ed3ccbc879bf2"
     },
     {
       "file": "upgrade/allies/items/allies_squad_item_76mm_heat.rgd",
@@ -32288,7 +32288,7 @@
       "file": "sbps/races/axis/vehicles/jagdpanzer_iv_l48_squad.rgd",
       "from": "sbps/races/axis/vehicles/jagdpanzer_iv_l48_squad.rgd",
       "gates": 0,
-      "sha256": "6b8ba1cd373c2a3af8b2312a09fdca136aa6c8dda0c6299be9dc4f47a1a28b7a"
+      "sha256": "50da6955ce4202764c56a62722413ffc79e14277ef1089593836c13d069fbd72"
     },
     {
       "file": "upgrade/hedgefire_bk_axis_defense_00.rgd",
@@ -32384,7 +32384,7 @@
       "file": "sbps/races/axis/vehicles/panzer_iv_command_squad.rgd",
       "from": "sbps/races/axis/vehicles/panzer_iv_command_squad.rgd",
       "gates": 0,
-      "sha256": "3777f91400e8615469380675396d7614c95dc8cc64aeac909ae7ce938f21f9ab"
+      "sha256": "629fd34900e3b8e7613bae768ebd3fc90921934907924408518cd147207d61ca"
     },
     {
       "file": "upgrade/hedgefire_bk_axis_blitzkrieg_00.rgd",
@@ -32456,7 +32456,7 @@
       "file": "sbps/races/axis/vehicles/hedgefire_bk_ostwind_flak_panzer_squad.rgd",
       "from": "sbps/races/axis/vehicles/ostwind_flak_panzer_squad.rgd",
       "gates": 0,
-      "sha256": "362d595b689445dd917f24c3dc067ab54f8c00c1dda0a0cbe8d2bb37a6787d60"
+      "sha256": "8e4248f892af156eb836be7de90e79bde14e91e1b35f09b29917e26b1a0fca37"
     },
     {
       "file": "upgrade/axis/items/axis_squad_item_ostwind_he_mode.rgd",
@@ -32468,7 +32468,7 @@
       "file": "sbps/races/axis/vehicles/hedgefire_bk_panzer_iv_squad.rgd",
       "from": "sbps/races/axis/vehicles/panzer_iv_squad.rgd",
       "gates": 0,
-      "sha256": "60a827b71bc3b27d3ca2d3b93b7f8985157d5a1499fd957b31623b4cd2d4b000"
+      "sha256": "f8c2e0c138b590c8276f51e593738c61802e39907c695539a83326e3fcc6a3f9"
     },
     {
       "file": "upgrade/axis/items/axis_squad_item_pzspgr_75mm_slot2.rgd",
@@ -32582,7 +32582,7 @@
       "file": "sbps/races/axis/vehicles/stug_iii_squad.rgd",
       "from": "sbps/races/axis/vehicles/stug_iii_squad.rgd",
       "gates": 0,
-      "sha256": "e568907a7d7dc76372e3d2377a6c1706ebec6a92bfec0df9907fcc5d1aa3fe96"
+      "sha256": "93a7a8fe957965f2e416c13fcc06ce5b634ae252ef2e79da909d378806adaceb"
     },
     {
       "file": "upgrade/axis_blitzkrieg_31.rgd",
@@ -32672,7 +32672,7 @@
       "file": "sbps/races/axis/vehicles/panzer_iv_ausf_j_squad.rgd",
       "from": "sbps/races/axis/vehicles/panzer_iv_ausf_j_squad.rgd",
       "gates": 0,
-      "sha256": "a524c8cc8f3bf0f927517cae63fc396936c4d07ccae01c3e2893ad9b5e2dce21"
+      "sha256": "37bbda5caf091fa40320ba4757b554fa10caed4ad1c173312225c8bd946f7e5d"
     },
     {
       "file": "ebps/races/axis/vehicles/panzer_iv_ausf_j.rgd",
@@ -32726,7 +32726,7 @@
       "file": "sbps/races/axis/vehicles/jagdpanzer_iv_l70_a_squad.rgd",
       "from": "sbps/races/axis/vehicles/jagdpanzer_iv_l70_a_squad.rgd",
       "gates": 0,
-      "sha256": "226d878ee842d226aaa603a01c6092f49326b2f7d631781924e3f42d3bb2104c"
+      "sha256": "908e660bf2069855987e92f095731f8d8eb06d213041800a9125b596ea6ff286"
     },
     {
       "file": "ebps/races/axis/vehicles/jagdpanzer_iv_l70_a.rgd",
@@ -32756,7 +32756,7 @@
       "file": "sbps/races/axis/vehicles/stug_iv_late_version_squad.rgd",
       "from": "sbps/races/axis/vehicles/stug_iv_late_version_squad.rgd",
       "gates": 0,
-      "sha256": "63b14def6cd9ae5da736547867fac8e6f69618bffc329dcf0520947b1ed5c8ed"
+      "sha256": "fc2e90a4e59c592948d85dbbad95018b427c5aa2f8120b221f3c0022764c6c7d"
     },
     {
       "file": "upgrade/hedgefire_bk_axis_propaganda_00.rgd",
@@ -32810,7 +32810,7 @@
       "file": "sbps/races/axis/vehicles/panzer_iv_ausf_e_squad.rgd",
       "from": "sbps/races/axis/vehicles/panzer_iv_ausf_e_squad.rgd",
       "gates": 0,
-      "sha256": "146067efdcd71c959e7b4fa4283856e15cfc13834ca89e00d504b08db2fb9da7"
+      "sha256": "25b586a92f009f21b3cba937481a28b24c123ee86a72cf63b002612a45f5f59b"
     },
     {
       "file": "ebps/races/axis/vehicles/panzer_iv_ausf_e.rgd",
@@ -32894,7 +32894,7 @@
       "file": "sbps/races/axis/vehicles/hedgefire_bk_stug_iv_squad_upgrade.rgd",
       "from": "sbps/races/axis/vehicles/stug_iv_squad_upgrade.rgd",
       "gates": 0,
-      "sha256": "5b04353709bbd9e33fdb070f853d70398c375b088d6198d3f39a2b8ac925e34c"
+      "sha256": "70ce3e68c613b950f0980337bcfd06dc08c6ea0474ea13159e4f6ea35fd5059e"
     },
     {
       "file": "upgrade/upgrade_axis_sturmpanzer_4.rgd",
@@ -32936,7 +32936,7 @@
       "file": "sbps/races/axis/vehicles/panzer_iv_ausf_h_squad.rgd",
       "from": "sbps/races/axis/vehicles/panzer_iv_ausf_h_squad.rgd",
       "gates": 0,
-      "sha256": "751a7453a2fb61cdd366a6c62b48744522038d58d762e9f694f29496396402dc"
+      "sha256": "09b3b91c0e385dd5b22e861ae3fbe6a3c568745fd1f93964009192e7adab852b"
     },
     {
       "file": "ebps/races/axis/vehicles/panzer_iv_ausf_h.rgd",
@@ -32954,7 +32954,7 @@
       "file": "sbps/races/axis/vehicles/sturmtiger_squad.rgd",
       "from": "sbps/races/axis/vehicles/sturmtiger_squad.rgd",
       "gates": 0,
-      "sha256": "1a67f7d805da179d67a2ae7285c7d0939c8f293a3ecc4e428c3b271aa7bc3a9e"
+      "sha256": "11a16dc4b4f6c1921935ab264a74024f91021463f240d50db7cb2cb884b6e910"
     },
     {
       "file": "upgrade/hedgefire_bk_axis_propaganda_02.rgd",
@@ -33008,7 +33008,7 @@
       "file": "sbps/races/axis/vehicles/hedgefire_bk_tiger_squad.rgd",
       "from": "sbps/races/axis/vehicles/tiger_squad.rgd",
       "gates": 0,
-      "sha256": "f548b2df7361467c8d3eccbd33050aee5a5cecd24bfc096ac7d2d4b8bd3cdbcf"
+      "sha256": "a18a7e377472587446cf21a8e60fd2c01e7ccaff227871fe933dddaef590b58a"
     },
     {
       "file": "upgrade/upgrade_axis_tiger.rgd",
@@ -33080,7 +33080,7 @@
       "file": "sbps/races/axis/vehicles/tiger_ace_reward.rgd",
       "from": "sbps/races/axis/vehicles/tiger_ace_reward.rgd",
       "gates": 0,
-      "sha256": "c6b4fcff9892fc1c0b7e6751978299ccd130f76568ce2665169f581625564645"
+      "sha256": "fe678eda3560b49be3d3e8292fafd22b4b8e08107d54854e574298bd14596d3e"
     },
     {
       "file": "upgrade/axis_propaganda_30.rgd",
@@ -33188,7 +33188,7 @@
       "file": "sbps/races/axis/vehicles/tiger_squad_late.rgd",
       "from": "sbps/races/axis/vehicles/tiger_squad_late.rgd",
       "gates": 0,
-      "sha256": "184dc39ab1d8ad2b8e350495fc5faeedd7be6fc50311b4f290ef0d13c33e6e5b"
+      "sha256": "b0ccc7b423f34f2f8db7e2210a2ab642a31ddb25a2a4158e11a954f92823ef32"
     },
     {
       "file": "upgrade/hedgefire_bk_axis_blitzkrieg_10.rgd",
@@ -33206,7 +33206,7 @@
       "file": "sbps/races/axis/vehicles/panther_squad_g_ace.rgd",
       "from": "sbps/races/axis/vehicles/panther_squad_g_ace.rgd",
       "gates": 0,
-      "sha256": "b580fb82fc946ad68cf3a83da9055488200b3acc3f4bdf28dd10b5c9f7778edc"
+      "sha256": "a778fc64b135a23c2db29f783893313093071c579ddd31e03b42c2eaa3743340"
     },
     {
       "file": "upgrade/axis/items/axis_squad_item_panther_armour_skirts_build.rgd",
@@ -33320,7 +33320,7 @@
       "file": "sbps/races/axis/vehicles/panther_squad_d.rgd",
       "from": "sbps/races/axis/vehicles/panther_squad_d.rgd",
       "gates": 0,
-      "sha256": "b201015f5db61440c86a386f45f5f7eba5f07a044124cda61a0f3df15e6806b0"
+      "sha256": "fa0e42b0e5b655898f8c9cff87c62e88e4c6f9ec059df05a9168f24e0adc1f49"
     },
     {
       "file": "upgrade/axis_blitzkrieg_20.rgd",
@@ -33446,7 +33446,7 @@
       "file": "sbps/races/axis/vehicles/hedgefire_bk_tiger_ace_squad.rgd",
       "from": "sbps/races/axis/vehicles/tiger_ace_squad.rgd",
       "gates": 0,
-      "sha256": "83d3b8ed704d4d05e962a57bf6042294f75c2204789423ea68b3f7be96f93753"
+      "sha256": "2afa028c808d706f0fec14adc404b87e03c4bc6aaadc4914f9a6b955344d13af"
     },
     {
       "file": "medals/reward_ax_05_sturmpanzer_4.rgd",
@@ -33794,7 +33794,7 @@
       "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_hotchkiss_squad.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/hotchkiss_squad.rgd",
       "gates": 0,
-      "sha256": "61b31b1dc4b45bff9b6e9f9508b4d903200fa7716981d834081136fab273c0a8"
+      "sha256": "3378d79db201b7c070834b5411638f5ea679eea8631cb9cf9d843e41d717250b"
     },
     {
       "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_250_light_halftrack_squad.rgd",
@@ -33878,7 +33878,7 @@
       "file": "sbps/races/axis_panzer_elite/vehicles/panzer_iv_squad_stubby_th.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/panzer_iv_squad_stubby_th.rgd",
       "gates": 1,
-      "sha256": "6fc4e5db9503bf56a86cf16f9fcc0c234b879214fb502aaecc365d92775160b5"
+      "sha256": "4a9dd0cbd202117ba0bbf3cafa5886e43e3847bda8b9cdff195ff636fe35ad6f"
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/panzer_iv_stubby_th.rgd",
@@ -33890,7 +33890,7 @@
       "file": "sbps/races/axis_panzer_elite/vehicles/hetzer_flamm_squad.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/hetzer_flamm_squad.rgd",
       "gates": 0,
-      "sha256": "fe7d234f49a302af2a88dfce8a739e0af6e408e25d461cd6f2f35064ad0d45c8"
+      "sha256": "5405344c2cdd0e8f10c5030985e9f94fa6d4213b49042ff3cf151c850d1912c7"
     },
     {
       "file": "upgrade/pe_scorched_earth_22.rgd",
@@ -33956,7 +33956,7 @@
       "file": "sbps/races/axis_panzer_elite/vehicles/tiger_squad.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/tiger_squad.rgd",
       "gates": 0,
-      "sha256": "596ed2de43ffdc6f4e63ec391d9c2424d5daf5c59667ac276d25bc87048367d3"
+      "sha256": "08bdf3cb9404995081896e82d5b46b9763d79cb6dd5b296006a4376441a4ddaf"
     },
     {
       "file": "upgrade/upgrade_pe_tiger.rgd",
@@ -33992,7 +33992,7 @@
       "file": "sbps/races/axis_panzer_elite/vehicles/panzer_iv_ausf_g_squad.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/panzer_iv_ausf_g_squad.rgd",
       "gates": 0,
-      "sha256": "d5598bf67e426a36fb62bc8c499cee6e2a730ebc8dc4b756446d2eaa29ab07ed"
+      "sha256": "7e958c0db271fe8cb22ec5c27f946b6122ae4e562f6850b90229e569f295a32c"
     },
     {
       "file": "upgrade/upgrade_panzer_elite_panzer4_ausf_j.rgd",
@@ -34016,7 +34016,7 @@
       "file": "sbps/races/axis_panzer_elite/vehicles/panzer_iv_beobachtung_squad.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/panzer_iv_beobachtung_squad.rgd",
       "gates": 0,
-      "sha256": "1b8fa124ca49ee4fe4e2e0ff7c37b8247c2b013a3c0d43092b6dbf01a432e8d4"
+      "sha256": "12a9429fbc79cdc5c2c8b87854743bfee2a846a9feb53b6bc5c0de79c2d009f4"
     },
     {
       "file": "upgrade/hedgefire_bk_pe_tank_destroyer_12.rgd",
@@ -34046,7 +34046,7 @@
       "file": "sbps/races/axis_panzer_elite/vehicles/tiger_ace_reward.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/tiger_ace_reward.rgd",
       "gates": 0,
-      "sha256": "0cf598147df4f376a3dfea4f7536446ccef5b480b3407518f4b4f5ee5516a429"
+      "sha256": "6e9541203ff081c4a98a2efd0f94122f0a82c46414dd2ca6c1c2396ba188aaa4"
     },
     {
       "file": "upgrade/upgrade_pe_kingtiger.rgd",
@@ -34076,7 +34076,7 @@
       "file": "sbps/races/axis_panzer_elite/vehicles/tiger_ace_squad.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/tiger_ace_squad.rgd",
       "gates": 0,
-      "sha256": "70d5058fb03489c00a26d2726355a60cd134aa49a86b434bf012d717b0915cd7"
+      "sha256": "884f462fe55d9768e7ccb00788525d2d86d9f86c2b90694cd3d37eff1919c2f0"
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/tiger_ace.rgd",
@@ -34136,7 +34136,7 @@
       "file": "sbps/races/axis_panzer_elite/vehicles/tiger_squad_late.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/tiger_squad_late.rgd",
       "gates": 0,
-      "sha256": "90c86c47228d24142e7154b62742c8d4ae6be8031a2310ed8825e500a223fd24"
+      "sha256": "091e7233b6c144f41cac38e68140be45dae006b3c989712f1051bb899591dae0"
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/tiger_late.rgd",
@@ -34148,7 +34148,7 @@
       "file": "sbps/races/axis_panzer_elite/vehicles/panther_ausfd_squad.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/panther_ausfd_squad.rgd",
       "gates": 0,
-      "sha256": "b03ad8e6e021263e171e48a2c44c24238393cb19f9ceb26a5da427c2b669ca2b"
+      "sha256": "a55910ea199753f21afb49890f0c61845075b13deaa34c457002262258b3fe67"
     },
     {
       "file": "upgrade/pe_luftwaffe_support_30.rgd",
@@ -34172,7 +34172,7 @@
       "file": "sbps/races/axis_panzer_elite/vehicles/panzer_iv_squad_th.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/panzer_iv_squad_th.rgd",
       "gates": 0,
-      "sha256": "6716b6f165b8edc6d2be43f1f306e71df87bf104261e29dae82acf495de65407"
+      "sha256": "94a6b8f63a08669ca6a9f1086bc8682af305fe9a970739276c9c948df054ae04"
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/hedgefire_bk_panzer_iv.rgd",
@@ -34184,7 +34184,7 @@
       "file": "sbps/races/axis_panzer_elite/vehicles/panther_ausfd_ts_squad.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/panther_ausfd_ts_squad.rgd",
       "gates": 0,
-      "sha256": "4db01d94043aba0bc887c113b0354dc45c14e74db817bd79d208b2f901801584"
+      "sha256": "bc1b1052bdd93a6fd7a98cd8a33813c67ec33bc2c628a3205a4b258f46832899"
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/panther_ausf_g.rgd",
@@ -34214,7 +34214,7 @@
       "file": "sbps/races/axis_panzer_elite/vehicles/panzer_iv_ausf_j_squad.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/panzer_iv_ausf_j_squad.rgd",
       "gates": 0,
-      "sha256": "daa5dd944dc0e9752284e88557259e7e54c05f644fabdc70da6c7ccb7c5d40a9"
+      "sha256": "4829b2703f3b87a8c66532486b20d700967201f0674fafe89fee4774ff175928"
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/panzer_iv_ausf_j.rgd",
@@ -34226,7 +34226,7 @@
       "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_panzer_iv_squad.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/panzer_iv_squad.rgd",
       "gates": 0,
-      "sha256": "8270cf4450f56d7c2256dcd02c3c1bca3c57147a6bf22fd62649802712313073"
+      "sha256": "f298fdaf44d9170f45ea7fc24a6270bd2f3d179a9f59e5253866f03db2b647ad"
     },
     {
       "file": "upgrade/hedgefire_bk_pe_scorched_earth_10.rgd",
@@ -34244,7 +34244,7 @@
       "file": "sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_wirblewind_flak_panzer_squad.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/wirblewind_flak_panzer_squad.rgd",
       "gates": 0,
-      "sha256": "e8e9a712c6a240d6f73f433defe57a04aa795f9faffe2d5a2e2f8fd1530abbae"
+      "sha256": "9a4e73111c002b64e93055fb461bef53bcb0086cf23cd7ce1285f80c8e997db0"
     },
     {
       "file": "upgrade/axis_pe/items/panzer_elite_squad_item_wirblewind_he_mode.rgd",
@@ -34256,7 +34256,7 @@
       "file": "sbps/races/axis_panzer_elite/vehicles/jagdpanther_squad_build_pe.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/jagdpanther_squad_build_pe.rgd",
       "gates": 0,
-      "sha256": "ffbff6e63cd0ef67a65d347b76041174f21cc014142ba192d35b46298d11b332"
+      "sha256": "a0d60850ba5bb8f86d90c5f3a608bd27c102a2f750c1123afdc9a9837b571b74"
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/jagdpanther_build.rgd",
@@ -34310,7 +34310,7 @@
       "file": "sbps/races/axis_panzer_elite/vehicles/hetzer_squad_build_pe.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/hetzer_squad_build_pe.rgd",
       "gates": 0,
-      "sha256": "7b2954706241ffa2d1e2c08e4014354e858f33273905a0bbbc8f34bd0d691448"
+      "sha256": "7b73109eceb5f90142fc6167ab9396a85ad4d0db184c7030684c4b8cf5405416"
     },
     {
       "file": "upgrade/upgrade_panzer_elite_jpz4_l48.rgd",
@@ -34340,7 +34340,7 @@
       "file": "sbps/races/axis_panzer_elite/vehicles/jagdpanzer_iv_squad.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/jagdpanzer_iv_squad.rgd",
       "gates": 0,
-      "sha256": "6e5ea2e99c8e3c77b7621d78647221191c46a7956f6fedfa1eca61720ffc6991"
+      "sha256": "04b34614b63b2e32c91b63f42aa2c714d0d611ebabea6422f1655256eed70d00"
     },
     {
       "file": "upgrade/axis_pe/items/panzer_elite_jpz4_iv_armour_skirts.rgd",
@@ -34376,7 +34376,7 @@
       "file": "sbps/races/axis_panzer_elite/vehicles/jagdpanzer_iv_l48_squad.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/jagdpanzer_iv_l48_squad.rgd",
       "gates": 0,
-      "sha256": "d7ffc55fb5fb2d69dbcdf618cd312e46ac296e1d50c74dc13f478642c4c68760"
+      "sha256": "ebefb573caaba9ce881ae66db6e5cf244783274ea7a2e385797c37a0933cabd5"
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/jagdpanzer_iv_l48.rgd",
@@ -34394,7 +34394,7 @@
       "file": "sbps/races/axis_panzer_elite/vehicles/jagdtiger_squad.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/jagdtiger_squad.rgd",
       "gates": 0,
-      "sha256": "f1dc4bcc15cd1676396e2c2aa7f0c519a7bf0a698875a89cbfd4200004ad7239"
+      "sha256": "092f761eba270f3a6711d2990d330a4c852286fd2f2b5e3813c3b7e2b81355aa"
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/jagdtiger.rgd",
@@ -35552,7 +35552,7 @@
       "file": "abilities/sniper_sight_bonus.rgd",
       "from": "abilities/sniper_sight_bonus.rgd",
       "gates": 0,
-      "sha256": "76de0e5284f3588bb6889c8a698f6fc148ffa0cff5954efbc032d360f38d2e82"
+      "sha256": "a1bda95b1b0809c0581c50075dea69b5db38dff363599f622394d6ca6d35b81b"
     },
     {
       "file": "abilities/axis_g43_scoped_rapidfire.rgd",
@@ -36302,7 +36302,7 @@
       "file": "sbps/races/axis_panzer_elite/soldiers/heavy_machine_gun_pe_section.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/heavy_machine_gun_pe_section.rgd",
       "gates": 0,
-      "sha256": "65c296989e2a524933122aaa4c55e33da7fa5d99e223dc9017f495fda94c1289"
+      "sha256": "6ac1116d7155c70c6273a47f77ca4cb061c7620506ed3bb0de6caa93397cda68"
     },
     {
       "file": "ebps/races/axis_panzer_elite/soldiers/panzer_grenadier_mg.rgd",
@@ -36470,7 +36470,7 @@
       "file": "sbps/races/axis_panzer_elite/soldiers/sniper_pe_squad.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/sniper_pe_squad.rgd",
       "gates": 0,
-      "sha256": "826ccf2a17d8b25e45264148ba007f52ee38466255bad3ad03312f4d3b05f0ba"
+      "sha256": "50e241b4399f8e76c1e0bdebfe37a2bc7d871286dd4bf8bbe00a9465d1c759c0"
     },
     {
       "file": "abilities/axis_hide_ability_sniper.rgd",
@@ -36872,7 +36872,7 @@
       "file": "sbps/races/allies/soldiers/airborne_sniper_squad.rgd",
       "from": "sbps/races/allies/soldiers/airborne_sniper_squad.rgd",
       "gates": 0,
-      "sha256": "a31c4de436ea0ddd13208b020fd2af913ebc248ab827b69c39df16e32519b8e4"
+      "sha256": "6d7b74491763a9166fe8b8a82ad1d7f1b5e8ee7ce952669949fe48af7cd4638c"
     },
     {
       "file": "abilities/ally_hide_ability_sniper.rgd",
@@ -37520,7 +37520,7 @@
       "file": "sbps/races/allies/vehicles/m26_pershing_heavy_tank_ace_build.rgd",
       "from": "sbps/races/allies/vehicles/m26_pershing_heavy_tank_ace_build.rgd",
       "gates": 0,
-      "sha256": "d7078c2fe97bf86b54320035d1579c18a1c7598451fbfb45ca22f9150aca6c40"
+      "sha256": "ce8aa1a67ac3c00c19160ae0ce53dc069fd62faa77e87491a921a08496f3641c"
     },
     {
       "file": "ebps/races/allies/vehicles/m26_pershing_ace.rgd",
@@ -37604,7 +37604,7 @@
       "file": "sbps/races/allies/vehicles/t26_super_pershing_heavy_tank.rgd",
       "from": "sbps/races/allies/vehicles/t26_super_pershing_heavy_tank.rgd",
       "gates": 0,
-      "sha256": "7d287704a3843045167281aaf12eb2465df9a393d2e06c050a7eb849baa15ab2"
+      "sha256": "f8d3ce74d7db7e04b062fc9ba75d1d05c2497598c8aaf926e2299901d3225985"
     },
     {
       "file": "ebps/races/allies/vehicles/t26_super_pershing.rgd",
@@ -38030,7 +38030,7 @@
       "file": "sbps/races/allies/soldiers/heavy_machine_gun_section_30cal.rgd",
       "from": "sbps/races/allies/soldiers/heavy_machine_gun_section_30cal.rgd",
       "gates": 0,
-      "sha256": "988b024f846c4fae09269c36f39132bc19f216c8763259d4b03bd6563a669004"
+      "sha256": "77000e1465c876436b6eb4157e197588c9a109e3a1565943712b8a7b3aa60de1"
     },
     {
       "file": "ebps/races/allies/soldiers/machine_gun_crew_30cal.rgd",
@@ -39194,7 +39194,7 @@
       "file": "sbps/races/axis/vehicles/hedgefire_bk_tiger_squad_spg_ace.rgd",
       "from": "sbps/races/axis/vehicles/tiger_squad_spg_ace.rgd",
       "gates": 0,
-      "sha256": "12e7b23c77dd90ff805ee75d2e66083103e794a7fb2b40baab17ff70940f30ce"
+      "sha256": "69d024b1f9971cb2df4010b674aff26792b415c3dd29c3a9b1ec9264048303d2"
     },
     {
       "file": "ebps/races/axis/vehicles/hedgefire_bk_tiger_spg_ace.rgd",
@@ -40196,7 +40196,7 @@
       "file": "sbps/races/axis_panzer_elite/soldiers/fallshirmjager_sniper_squad.rgd",
       "from": "sbps/races/axis_panzer_elite/soldiers/fallshirmjager_sniper_squad.rgd",
       "gates": 0,
-      "sha256": "a9cb74967fa224632a09f108eab06904aedb9222de6c1765e55959a4255d7e1c"
+      "sha256": "ae2df94c659190ab1864b2156ce7ce85fd6c31579af5bbc73e87a4c3bb5c32c6"
     },
     {
       "file": "ebps/races/axis_panzer_elite/soldiers/fallshirmjager_sniper.rgd",
@@ -40490,7 +40490,7 @@
       "file": "sbps/races/axis_panzer_elite/vehicles/sherman_firefly_beutepanzer_squad.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/sherman_firefly_beutepanzer_squad.rgd",
       "gates": 0,
-      "sha256": "a0faac4f029d4930bb635b5fff6c7f8434c6fdc559524a3aca3d20680b4680a0"
+      "sha256": "c8275801bcd3b874bdc3a02e6e3ed190e70143da255582fddf4b61972a4281f6"
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/sherman_firefly_beutepanzer.rgd",
@@ -40514,7 +40514,7 @@
       "file": "sbps/races/axis_panzer_elite/vehicles/sherman_m4a3_beutepanzer_squad.rgd",
       "from": "sbps/races/axis_panzer_elite/vehicles/sherman_m4a3_beutepanzer_squad.rgd",
       "gates": 0,
-      "sha256": "c9ba75871a615c69c2bfd32ce239a5487fd9c8b25ec03597b79ac441f9585d02"
+      "sha256": "48e1ace144d2159beabebe9c82d2aa6f2fccb10dd6c9c114ec5500f9c34486fc"
     },
     {
       "file": "ebps/races/axis_panzer_elite/vehicles/sherman_m4a3_beutepanzer.rgd",

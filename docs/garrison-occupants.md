@@ -67,8 +67,11 @@ it in the [manual scene](#manual-scene) the same day and asked for the headquart
 | Sight | 70 m | 77 m (and 70 m again outside) |
 | Shoots within 10 s at | 95 m, not at 105 m | 70, 95 and 108 m, not at 116 m |
 
-Riflemen beside him still shoot at an enemy 30 m away while one stands 80 m away; a rifleman's sight goes from 35 to
-38.5 m; a house of 6 takes two 6-man squads; aboard a half-track nothing changes. Against the stock house put back
+With the standing bonus, a rifleman sees 55 m outdoors and 60.5 m inside a house. A passenger has neither the 20 m standing bonus
+nor a structure's 10 percent bonus. The half-track itself keeps its 35 m sight. On disembarking and coming to rest the rifleman again
+sees 55 m. Run `20261229T170643Z` measured the whole sequence and the sniper's 70 / 77 / 70 m in 39 passing checks.
+
+Riflemen beside him still shoot at an enemy 30 m away while one stands 80 m away. A house of 6 takes two 6-man squads. Against the stock house put back
 into the deployed mod the same case fails at 70, 95 and 108 m and on the capacity (run `20261216T081149Z`).
 
 Run again at the end with the regressions, all without a failure (2026-12-16): `garrison_occupants`
