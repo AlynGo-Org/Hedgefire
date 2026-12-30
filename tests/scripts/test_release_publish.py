@@ -1,7 +1,9 @@
 """Public release checks use temporary inputs and a fake GitHub runner."""
 from pathlib import Path
+import hashlib
 import tempfile
 import unittest
+import zipfile
 from unittest.mock import Mock, patch
 
 import kit
@@ -99,11 +101,16 @@ class PublishTests(unittest.TestCase):
                      {'FileName': 'current-delta.nupkg', 'Version': '1.1.0', 'Type': 'Delta'}]
             for name in [publishing.SETUP, *(item['FileName'] for item in items)]:
                 (path / name).write_bytes(b'test')
+            full = path / items[1]['FileName']
+            with zipfile.ZipFile(full, 'w') as archive:
+                archive.writestr('lib/app/test', b'test')
+            items[1].update(Size=full.stat().st_size, SHA256=hashlib.sha256(full.read_bytes()).hexdigest())
             write(path / 'releases.win.json', {'Assets': items})
             release_ci.select_assets(path, '1.1.0', path / 'out')
             self.assertEqual(read(path / 'out/releases.win.json')['Assets'], items[1:])
             self.assertEqual({f.name for f in (path / 'out').iterdir()},
-                             {publishing.SETUP, 'releases.win.json', 'current-full.nupkg', 'current-delta.nupkg'})
+                             {publishing.SETUP, 'releases.win.json', 'current-full.nupkg', 'current-delta.nupkg',
+                              'current-full.nupkg.parts.json'})
 
     def test_hosted_setup_never_runs_on_the_development_pc(self):
         with patch.dict('os.environ', {'GITHUB_ACTIONS': 'true', 'RUNNER_ENVIRONMENT': 'self-hosted'}), \

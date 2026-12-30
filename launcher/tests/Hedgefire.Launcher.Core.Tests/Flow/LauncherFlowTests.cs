@@ -270,6 +270,18 @@ public sealed class LauncherFlowTests : IDisposable
     }
 
     [Fact]
+    public async Task DecliningFullDownloadKeepsPlayAndTheOffer()
+    {
+        _fixture.Updates.Offer = new UpdateOffer("1.2.0", null, 1000, new object());
+        _fixture.Updates.DownloadFailure = new FullDownloadDeclinedException(new InvalidDataException());
+        var flow = _fixture.Create();
+        await flow.StartAsync();
+        Assert.Equal((UpdateStatus.Available, GameStatus.Ready), (flow.State.Update, flow.State.Game));
+        Assert.Equal(0, _fixture.Updates.RestartCalls);
+        Assert.Null(_fixture.Settings.Load().LastUpdateAttempt);
+    }
+
+    [Fact]
     public async Task Start_ABrokenDownloadLeavesPlayAndATryAgain()
     {
         _fixture.Updates.Offer = new UpdateOffer("1.1.0", null, 1000, new object());

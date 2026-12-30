@@ -1,4 +1,5 @@
 using Velopack;
+using Velopack.Locators;
 using Velopack.Sources;
 
 namespace Hedgefire.Launcher.Core.Updates;
@@ -10,13 +11,26 @@ namespace Hedgefire.Launcher.Core.Updates;
 public sealed class VelopackUpdateService : IUpdateService
 {
     private readonly UpdateManager _manager;
+    private readonly bool _indexed;
 
-    public VelopackUpdateService(LauncherConfig config)
+    public VelopackUpdateService(LauncherConfig config, Func<long, Task<bool>>? confirmFull = null)
     {
         ArgumentNullException.ThrowIfNull(config);
+        if (IsPublishedFeed(config.Feed))
+        {
+            _indexed = true;
+            _manager = new UpdateManager(new IndexedWebSource(new Uri(config.Feed), VelopackLocator.Current, confirmFull));
+            return;
+        }
         _manager = IsGithubRepository(config.Feed)
             ? new UpdateManager(new GithubSource(config.Feed, accessToken: null, prerelease: false))
             : new UpdateManager(config.Feed);
+    }
+
+    internal VelopackUpdateService(Uri feed, IVelopackLocator locator, Func<long, Task<bool>>? confirmFull)
+    {
+        _indexed = true;
+        _manager = new UpdateManager(new IndexedWebSource(feed, locator, confirmFull), null, locator);
     }
 
     public string? CurrentVersion => _manager.CurrentVersion?.ToString();
@@ -27,6 +41,12 @@ public sealed class VelopackUpdateService : IUpdateService
     {
         cancellationToken.ThrowIfCancellationRequested();
         var info = await _manager.CheckForUpdatesAsync().ConfigureAwait(false);
+        // The latest GitHub feed contains one delta, made against its immediate predecessor.
+        // Never apply that patch to a skipped base. Ask the indexed source for the target directly.
+        if (_indexed && info is not null && !IsNextPatch(CurrentVersion, info.TargetFullRelease.Version.ToString()))
+        {
+            info = new UpdateInfo(info.TargetFullRelease, info.IsDowngrade, null, null);
+        }
         return info is null ? null : new UpdateOffer(info.TargetFullRelease.Version.ToString(), info.TargetFullRelease.NotesMarkdown, info.TargetFullRelease.Size, info);
     }
 
@@ -49,6 +69,15 @@ public sealed class VelopackUpdateService : IUpdateService
         Uri.TryCreate(feed, UriKind.Absolute, out var uri)
         && uri.Host.Equals("github.com", StringComparison.OrdinalIgnoreCase)
         && uri.AbsolutePath.Trim('/').Split('/').Length == 2;
+
+    internal static bool IsPublishedFeed(string feed) =>
+        Uri.TryCreate(feed, UriKind.Absolute, out var uri) && uri.Scheme == Uri.UriSchemeHttps
+        && uri.Host.Equals("github.com", StringComparison.OrdinalIgnoreCase)
+        && uri.AbsolutePath.EndsWith("/releases/latest/download/", StringComparison.OrdinalIgnoreCase);
+
+    private static bool IsNextPatch(string? current, string target) =>
+        Version.TryParse(current, out var a) && Version.TryParse(target, out var b)
+        && b.Major == a.Major && b.Minor == a.Minor && b.Build == a.Build + 1;
 
     private static UpdateInfo Info(UpdateOffer offer)
     {

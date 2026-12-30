@@ -20,6 +20,9 @@
   <data name="Play" xml:space="preserve"><value>PLAY</value></data>
   <data name="ReleasePlayFormat" xml:space="preserve"><value>PLAY {0}</value></data>
   <data name="SkipUpdate" xml:space="preserve"><value>Not now</value></data>
+  <data name="FullDownloadTitle" xml:space="preserve"><value>FULL DOWNLOAD</value></data>
+  <data name="FullDownloadMessageFormat" xml:space="preserve"><value>The smaller update is unavailable. Download the full {0:N0} MB package now? You can cancel and keep playing your installed version.</value></data>
+  <data name="FullDownloadConfirm" xml:space="preserve"><value>Download full update</value></data>
   <data name="DownloadFailedFormat" xml:space="preserve"><value>Couldn’t download {0}</value></data>
   <data name="NotInstalledFormat" xml:space="preserve"><value>Couldn’t install {0}</value></data>
   <data name="UpdateRoomFormat" xml:space="preserve"><value>Update {0} needs {1:0.0} GB on {2}</value></data>

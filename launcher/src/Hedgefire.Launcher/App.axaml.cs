@@ -60,9 +60,10 @@ public partial class App : Application
             LauncherPaths.HashCacheFile,
             Path.Combine(LauncherPaths.AppDirectory, "release-notes.md"),
             SkipMovies: ReadConfig()?.SkipMovies ?? false);
+        var prompts = new AvaloniaPrompts(window);
         var ports = new LauncherPorts(
             new SystemProcesses(),
-            new AvaloniaPrompts(window),
+            prompts,
             new ElevatedHeadlessSync(Environment.ProcessPath ?? throw new InvalidOperationException("The launcher's own path is unknown.")),
             new CatalogArtworkRotator(new Random()),
             GameLocator.Discover,
@@ -71,7 +72,7 @@ public partial class App : Application
         return new LauncherFlow(
             options,
             settings,
-            () => new VelopackUpdateService(LauncherConfig.Load(LauncherPaths.AppDirectory)),
+            () => new VelopackUpdateService(LauncherConfig.Load(LauncherPaths.AppDirectory), prompts.ConfirmFullDownloadAsync),
             ports,
             Log.Logger);
     }

@@ -12,6 +12,7 @@ import time
 import changelog
 from places import KIT, RELEASES
 import release
+import update_index
 from release_flow import read, verify_payload, write
 from release_publish import SETUP, tested
 
@@ -38,6 +39,9 @@ def select_assets(feed: Path, version: str, target: Path) -> None:
         if not name or Path(name).name != name or name in ('.', '..'):
             raise ValueError('Invalid release asset name.')
         shutil.copyfile(feed / name, target / name)
+    for asset in assets:
+        if asset['Type'] == 'Full':
+            update_index.write_index(target / asset['FileName'], asset)
     write(target / feed_file.name, {'Assets': assets})
     release.check_sizes(target)
 

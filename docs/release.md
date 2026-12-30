@@ -17,6 +17,33 @@ requires a retry by the player. The Friends page offers the included RustDesk in
 Share the RustDesk configuration privately, then import it in RustDesk. Removing Hedgefire leaves
 an independently installed RustDesk client under the player's control.
 
+## Updating after missed releases
+
+The public feed describes the latest version. A player can go straight to it in one update. The installed launcher
+still checks automatically and a declined download leaves Play available. Free disk space is checked against the
+full package because the launcher assembles it locally even when the network transfer is small.
+
+- The hosted build writes `<full package>.parts.json` beside each current full package. `scripts/update_index.py` records
+  the ZIP headers and directory, the compressed length and SHA-256 of each file, and the full package hash. It checks the
+  full file against the feed. Keep this asset in the draft and public downloads. Earlier launchers ignore it.
+- The launcher on the published GitHub feed can use Velopack's normal delta for the next consecutive patch.
+  For a version gap or a major or minor change it requests the latest package directly. `IndexedWebSource`
+  assembles it from the cached full package and exact HTTP ranges from the latest one. A matching compressed entry
+  can be reused even under a different name. The client never extracts any paths from the index. It checks the result
+  against the feed before handing the package to Velopack for normal validation, installation and restart.
+- A missing cache, incompatible index, corrupt result or a host ignoring Range can require a full download.
+  The window asks first and states the size. Cancel keeps the current game and offer. A headless invocation has
+  no interactive consent for the full fallback on this feed. Folder and ordinary test feeds keep the native updater.
+- The unit of reuse is a file in the release package. If a map archive or a large art archive changes, a direct
+  update may need that entire compressed archive. There is no fixed 10 MB limit. A launcher already distributed
+  without this code must first use its original updater to get a version containing it.
+
+On 2026-12-30 a local HTTP server offered only the archived `0.0.3-e2e` release to the launcher's update service with
+the `0.0.1-e2e` package cached. One check and download used 3,315,704 bytes of response bodies (feed, index and nine
+ranges) for a 55,469,235-byte package. Its SHA-256 matched the original. A server ignoring ranges exercised cancellation
+and an approved full download. The existing 1.1.0 full package yielded a 119,310-byte index for 375 entries. These
+are local download checks. Installation and a live host still need the normal release proof.
+
 ## Making a release
 
 On hosted Windows the temporary folder can use a short DOS name. Resolve the temporary

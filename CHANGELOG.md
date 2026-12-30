@@ -18,10 +18,13 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 - Stonewall allies retry blocked routes
 - Infantry waves exclude enemy vehicles
 - Less artillery near Stonewall bases
+- Smaller updates across missed releases
 
 ### Added
 
 ### Changed
+
+- 2026-12-30: The launcher reuses cached files when skipping releases and asks before falling back to a full download. [Updates](docs/release.md#updating-after-missed-releases)
 
 - 2026-12-30: Infantry attacks use only foot soldiers and team weapons through the final wave, including events, missions and bosses. [Stonewall](docs/stonewall.md)
 

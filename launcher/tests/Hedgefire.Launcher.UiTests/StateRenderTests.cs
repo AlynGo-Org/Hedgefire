@@ -310,6 +310,21 @@ public sealed class StateRenderTests
     }
 
     [AvaloniaFact]
+    public async Task FullDownloadShowsSizeAndCanBeDeclined()
+    {
+        var owner = Screen.Render("full-download-owner", Ready);
+        var answer = new AvaloniaPrompts(owner.Window).ConfirmFullDownloadAsync(1_677_713_640);
+        Dispatcher.UIThread.RunJobs();
+        var dialog = Assert.Single(owner.Window.OwnedWindows.OfType<ConfirmDialog>());
+        dialog.CaptureRenderedFrame()!.Save(Path.Combine(Path.GetDirectoryName(owner.Png)!, "confirm-full.png"), PngBitmapEncoderOptions.Default);
+        Assert.Contains($"{1678:N0} MB", dialog.FindControl<TextBlock>("MessageText")!.Text, StringComparison.Ordinal);
+        dialog.FindControl<Button>("CancelButton")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Dispatcher.UIThread.RunJobs();
+        Assert.False(await answer);
+        owner.Window.Close();
+    }
+
+    [AvaloniaFact]
     public async Task ConfirmDialog_AsksAndAnswers()
     {
         var owner = Screen.Render("confirm-owner", Ready).Window;

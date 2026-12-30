@@ -196,7 +196,7 @@ public sealed class LauncherFlow : ILauncherActions
             updates.ApplyAndRestart(offer);
             return true;
         }
-        catch (Exception) when (download.IsCancellationRequested)
+        catch (Exception error) when (download.IsCancellationRequested || error is FullDownloadDeclinedException)
         {
             _log.Information("The player left release {Version} for this time", offer.Version);
             Publish(state => state with { Update = UpdateStatus.Available, Progress = null });
