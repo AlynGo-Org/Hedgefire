@@ -1,0 +1,15 @@
+{
+  "first_image": "wall.png",
+  "tool": "Happy Wan on Higgsfield (higgsfield CLI 1.2.5, happy_wan)",
+  "created": "2026-12-30",
+  "prompt": "One continuous shot, no cuts. The video opens exactly on the start frame. Live-action war film, real speed, no slow motion, natural motion blur.\n\nA Sherman tank forces its way through an old stone wall, from left to right.\n0-0.8s: the engine roars, the tracks grind in the mud and throw clods backward, the steel prongs press into the wall. The bulge in the wall grows and the cracks run up to its top.\n0.8-2s: only then does the wall give way. The stones above the prongs topple onto the bow, then the whole section in front of the tank breaks apart and falls away from the tank, to the right, in heavy single stones. A thick cloud of grey dust rolls out along the ground toward the camera.\n2-4s: the tank climbs onto the rubble, its bow rises, then it tips forward with its full weight and drives on to the right through the gap. The five soldiers run after it at a crouch, from the left toward the gap.\n\nCamera: low beside the tank, one track to the right at the tank's pace, jolted once by the impact.\nThe wall stays broken: the gap keeps its jagged edge, fallen stones stay on the ground, nothing closes or grows back. There is one tank with one straight rigid gun barrel and one white star on its side, and five soldiers. The hull, the turret and the tracks keep their shape. The broken church tower stays behind the wall on the right.\nThe light, the colours and the smoke stay as in the start frame: a dark overcast evening, muted khaki and charcoal, amber fire and one low amber sun behind the smoke. The picture stays clean and sharp, with hardly any grain.\nAudio: a straining tank engine, squealing tracks, a deep crash of stone, heavy stones thumping onto steel and earth, rubble trickling, running boots. No music, no voices.",
+  "duration_s": 4,
+  "resolution": "720p",
+  "aspect_ratio": "16:9",
+  "audio": true,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "tries": 1,
+  "sha256": "9157595a152e9b17b0816b339d606dd51b15da44430af958453c7d59abc1c4b6"
+}

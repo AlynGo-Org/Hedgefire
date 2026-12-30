@@ -1,0 +1,16 @@
+{
+  "first_image": "smoke.png",
+  "last_image": "town.png",
+  "tool": "Happy Wan on Higgsfield (higgsfield CLI 1.2.5, happy_wan)",
+  "created": "2026-12-30",
+  "prompt": "One continuous five-second shot, no cuts. The video opens exactly on the start frame and ends exactly on the end frame. Live-action war film, real speed, no slow motion, natural motion blur.\n\nA wall of thick black smoke, lit amber from behind, hides everything. A steady wind blows from the right edge of the frame toward the left edge.\n0-2s: the smoke rolls and folds heavily to the left, glowing embers rise through it. Nothing behind it can be seen yet.\n2-3.5s: the wind tears the smoke open from the right. First the low amber sun and the dark broken church tower show through the gap, then the burning town around it, and only after that the tank and the men on the crest in the foreground.\n3.5-5s: the view is clear, the last shreds of smoke leave through the left edge. Far behind the town two shells burst one after the other, each a short orange flash that lights a smoke column from inside. The smoke columns keep leaning to the left. The men stay in their places on the crest and watch the town, the tank commander slowly raises his head, the grass moves in the wind.\n\nCamera: one very slow, smooth push forward, horizon level, no shake.\nThere is one church tower, one tank and five soldiers besides the commander, all exactly as in the end frame. Once the smoke is gone nothing appears and nothing disappears. The tower is never hit.\nAudio: a deep wind, crackling embers, the low rumble of far artillery, two dull explosions in the distance. No music, no voices.",
+  "duration_s": 5,
+  "resolution": "720p",
+  "aspect_ratio": "16:9",
+  "audio": true,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "tries": 1,
+  "sha256": "1260b9e5faa47d0ebd01b7e592210774f1e1b93d21e2bdb6ef84e1d5e21fd473"
+}

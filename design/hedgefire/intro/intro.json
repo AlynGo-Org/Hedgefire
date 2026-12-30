@@ -1,15 +1,15 @@
 {
+  "studio_times": [0.15, 0.65, 1.55, 2.15],
   "shots": [
-    {"clip": "hedgerows/embers-shot.mp4", "start": 0.8, "seconds": 2.8, "gain_db": 0},
-    {"clip": "hedgerows/aerial-shot.mp4", "start": 0.25, "seconds": 2.2, "gain_db": -3},
-    {"clip": "hedgerows/squad-shot.mp4", "start": 0.5, "seconds": 2.2, "gain_db": -3},
-    {"clip": "hedgerows/sherman-shot.mp4", "start": 0.05, "seconds": 2.5, "gain_db": -1},
-    {"clip": "hedgerows/panzer-shot.mp4", "start": 0.15, "seconds": 2.0, "gain_db": -2},
-    {"clip": "hedgerows/advance-shot.mp4", "start": 0.95, "seconds": 3.3, "gain_db": 2}
+    {"clip": "siege/town-shot.mp4", "start": 0.0, "seconds": 3.6, "gain_db": 5},
+    {"clip": "siege/guns-shot.mp4", "start": 0.7, "seconds": 1.8, "gain_db": 1},
+    {"clip": "siege/wall-shot.mp4", "start": 0.48, "seconds": 2.4, "gain_db": 1},
+    {"clip": "siege/street-shot.mp4", "start": 1.55, "seconds": 1.8, "gain_db": 1},
+    {"clip": "siege/tiger-shot.mp4", "start": 1.58, "seconds": 2.4, "gain_db": 5, "to_white": 0.05, "sound_tail": 1.8},
+    {"clip": "siege/square-shot.mp4", "start": 0.4, "seconds": 3.0, "gain_db": -2, "from_white": 0.55}
   ],
-  "score": "hedgerows/score.m4a",
-  "score_gain_db": -10,
-  "score_at": 0.4,
+  "score": "siege/score.m4a",
+  "score_gain_db": -7,
   "studio": "../alyngame/alyngame-mark.png",
   "title": "../wordmark/title-lockup.png"
 }

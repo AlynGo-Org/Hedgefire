@@ -1,0 +1,15 @@
+{
+  "first_image": "guns.png",
+  "tool": "Happy Wan on Higgsfield (higgsfield CLI 1.2.5, happy_wan)",
+  "created": "2026-12-30",
+  "prompt": "One continuous shot, no cuts. The video opens exactly on the start frame. Live-action war film, real speed, no slow motion, natural motion blur.\n\nA battery of four howitzers on a hill fires at the burning town on the right, gun after gun, from the nearest to the farthest.\n0-0.6s: stillness. The crews kneel behind the shields with their heads down.\n0.6s: the nearest gun fires. A bright orange flash bursts from its muzzle to the right. Only after the flash does the barrel slam back in its cradle and slide forward again, and the wheels jump on the ground. The blast presses the grass flat around the gun and lifts a sheet of dust toward the camera.\n1.4s: the second gun fires in the same way. 2.2s: the third gun. 3s: the fourth gun. Grey powder smoke rolls out in front of the muzzles and drifts to the left across the battery.\nFar away in the town small orange bursts flash among the houses a moment after the first shots, never on the church tower.\nThe two fighters high in the sky fly on in a straight line toward the town and grow smaller.\n\nCamera: one slow, smooth track to the right, low over the grass. Each shot jolts it for an instant, then it settles again.\nThere are exactly four howitzers. Each has one short thick barrel with a recoil tube above and below it, all rigid and pointing to the right in every frame; only the barrel slides back when its own gun fires. The crews keep kneeling with their backs to the camera, nobody stands up. The broken church tower stays on the right of the horizon, unharmed.\nThe light, the colours and the smoke stay as in the start frame: a dark overcast evening, muted khaki and charcoal, amber fire and one low amber sun behind the smoke. The picture stays clean and sharp, with hardly any grain.\nAudio: four heavy, sharp cannon shots one after the other with a long echo over the valley, the clank of the recoil, dull bursts far away, aircraft engines high above. No music, no voices.",
+  "duration_s": 4,
+  "resolution": "720p",
+  "aspect_ratio": "16:9",
+  "audio": true,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "tries": 1,
+  "sha256": "57066cae500a1cbba68633c71236c1b0186e2b4cc69db03737162fb72c224119"
+}

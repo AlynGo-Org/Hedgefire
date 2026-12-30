@@ -1,13 +1,15 @@
-"""Tests for build-intro.py. Needs Pillow and local/tools/ffmpeg: run with
-local\\tools\\art-venv\\Scripts\\python.exe -m unittest test-build-intro (from scripts)."""
+"""Tests for build-intro.py. Needs Pillow and local/tools/ffmpeg: python tests/scripts/run.py build_intro"""
 import importlib.util
 import json
+import math
 from pathlib import Path
+import re
 import struct
 import subprocess
 import sys
 import tempfile
 import unittest
+import wave
 
 from PIL import Image
 
@@ -70,7 +72,7 @@ class BuildIntroTests(unittest.TestCase):
         self.assertEqual(info['format']['format_name'], 'avi')
         self.assertEqual((video['codec_name'], video['codec_tag_string']), ('mpeg4', 'DXGM'))
         self.assertEqual((video['width'], video['height'], video['pix_fmt']), (1280, 720, 'yuv420p'))
-        self.assertEqual(video['r_frame_rate'], '30000/1001')
+        self.assertEqual(video['r_frame_rate'], '24/1')
         self.assertEqual((audio['codec_name'], int(audio['sample_rate']), audio['channels']), ('mp3', 48000, 2))
 
     def test_sound_definition_renames_the_stock_sound(self):
@@ -146,7 +148,7 @@ class BuildIntroTests(unittest.TestCase):
                                'frame=pict_type', '-of', 'csv=p=0', str(target)],
                               check=True, capture_output=True, text=True).stdout.split()
         for cut in (0.7, 1.9):
-            self.assertEqual(rows[round(cut * 30000 / 1001)], 'I', f'no keyframe at {cut} s')
+            self.assertEqual(rows[round(cut * 24)], 'I', f'no keyframe at {cut} s')
 
     def solid_clip(self, name, colour, seconds=3, frequency=440):
         path = self.root / name
@@ -155,50 +157,142 @@ class BuildIntroTests(unittest.TestCase):
                '-shortest', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', str(path))
         return path
 
-    def test_cuts_the_shots_and_lays_the_studio_and_title_over_them(self):
-        def art(name, size, colour):
-            path = self.root / name
-            Image.new('RGBA', size, colour).save(path)
-            return path
+    def art(self, name, size, colour):
+        path = self.root / name
+        Image.new('RGBA', size, colour).save(path)
+        return path
 
+    def pixel(self, film, seconds, point):
+        frame = self.root / f'frame-{seconds}.png'
+        ffmpeg('-ss', str(seconds), '-i', str(film), '-frames:v', '1', str(frame))
+        with Image.open(frame) as image:
+            return image.convert('RGB').getpixel(point)
+
+    def test_cuts_the_shots_and_lays_the_studio_and_title_over_them(self):
         film_intro = build_intro.film_intro
         shots = (film_intro.Shot(self.solid_clip('one.mp4', 'red'), 0.5, 1.5),
                  film_intro.Shot(self.solid_clip('two.mp4', 'lime', frequency=550), 0.2, 1.2),
                  film_intro.Shot(self.solid_clip('three.mp4', 'blue', frequency=660), 0.0, 2.0))
-        studio = art('studio.png', (400, 100), (16, 185, 129, 255))
-        title = art('title.png', (800, 190), (230, 230, 230, 255))
-        film = film_intro.Film(shots=shots, studio=studio, title=title)
+        studio = self.art('studio.png', (400, 100), (16, 185, 129, 255))
+        title = self.art('title.png', (800, 190), (230, 230, 230, 255))
+        film = film_intro.Film(shots=shots, studio=studio, title=title, studio_times=(0.2, 0.5, 1.1, 1.4))
         target = self.root / 'master.mp4'
 
         cuts = film_intro.render(film, target, build_intro.FFMPEG)
 
         self.assertEqual(len(cuts), 2)
-        self.assertAlmostEqual(cuts[0], 1.5, delta=0.034)
-        self.assertAlmostEqual(cuts[1], 2.7, delta=0.034)
+        self.assertAlmostEqual(cuts[0], 1.5, delta=0.042)
+        self.assertAlmostEqual(cuts[1], 2.7, delta=0.042)
         info = probe(target)
         video, audio = info['streams']
-        self.assertEqual((video['width'], video['height'], video['r_frame_rate']), (1280, 720, '30000/1001'))
+        self.assertEqual((video['width'], video['height'], video['r_frame_rate']), (1280, 720, '24/1'))
         self.assertEqual((audio['codec_name'], audio['channels']), ('aac', 2))
         self.assertAlmostEqual(float(info['format']['duration']), 4.7, delta=0.05)
 
-        def pixel(seconds, point):
-            frame = self.root / f'frame-{seconds}.png'
-            ffmpeg('-ss', str(seconds), '-i', str(target), '-frames:v', '1', str(frame))
-            with Image.open(frame) as image:
-                return image.convert('RGB').getpixel(point)
-
-        mark = pixel(0.9, (380, 360))      # the first shot, the studio mark at full strength, off its glint
-        beside = pixel(0.9, (100, 360))    # the first shot beside the mark
-        second = pixel(2.1, (640, 360))    # the second shot, no overlay
-        titled = pixel(4.0, (640, 64 + 40))  # the last shot under the title
-        sky = pixel(4.0, (640, 600))       # the last shot below the title
-        last = pixel(4.66, (640, 600))     # the fade to black at the end
+        mark = self.pixel(target, 0.9, (380, 360))      # the first shot, the studio mark at full strength, off its glint
+        beside = self.pixel(target, 0.9, (100, 360))    # the first shot beside the mark
+        gone = self.pixel(target, 1.45, (380, 360))     # the first shot after the mark's time
+        second = self.pixel(target, 2.1, (640, 360))    # the second shot, no overlay
+        titled = self.pixel(target, 4.0, (640, 64 + 40))  # the last shot under the title
+        sky = self.pixel(target, 4.0, (640, 600))       # the last shot below the title
+        last = self.pixel(target, 4.66, (640, 600))     # the fade to black at the end
         self.assertGreater(mark[1], mark[0] + 60)
+        self.assertGreater(gone[0], gone[1] + 80)
         self.assertGreater(beside[0], beside[1] + 80)
         self.assertGreater(second[1], second[0] + 80)
         self.assertGreater(min(titled), 150)
         self.assertGreater(sky[2], sky[0] + 80)
         self.assertLess(max(last), 40)
+
+    def test_a_flash_joins_two_shots_in_white(self):
+        film_intro = build_intro.film_intro
+        shots = (film_intro.Shot(self.solid_clip('one.mp4', 'red'), 0.0, 1.0),
+                 film_intro.Shot(self.solid_clip('two.mp4', 'lime'), 0.0, 1.5, to_white=0.25),
+                 film_intro.Shot(self.solid_clip('three.mp4', 'blue'), 0.0, 2.0, from_white=0.5))
+        film = film_intro.Film(shots=shots, studio=self.art('studio.png', (400, 100), (16, 185, 129, 255)),
+                               title=self.art('title.png', (800, 190), (230, 230, 230, 255)))
+        target = self.root / 'flash.mp4'
+
+        film_intro.render(film, target, build_intro.FFMPEG)
+
+        before = self.pixel(target, 2.0, (640, 600))   # the second shot before its flash
+        end = self.pixel(target, 2.47, (640, 600))     # its last frame
+        begin = self.pixel(target, 2.51, (640, 600))   # the first frame of the third shot
+        after = self.pixel(target, 3.2, (640, 600))    # the third shot when its flash is over
+        self.assertGreater(before[1], before[0] + 80)
+        self.assertGreater(min(end), 225)
+        self.assertGreater(min(begin), 225)
+        self.assertGreater(after[2], after[0] + 80)
+        # The game's player stops renewing the lowest eight or nine rows some seconds into a film (run
+        # 20261230T221123Z-frontend): they are black from the first frame to the last, and so are the highest.
+        for seconds in (0.5, 2.0, 2.47, 3.2):
+            for row in (1, 13, 706, 718):
+                self.assertLess(max(self.pixel(target, seconds, (900, row))), 30, f'row {row} at {seconds} s')
+        self.assertGreater(min(self.pixel(target, 2.47, (900, 20))), 225)
+        self.assertGreater(min(self.pixel(target, 2.47, (900, 699))), 225)
+
+    def test_a_shots_sound_can_ring_on_into_the_next_shot(self):
+        film_intro = build_intro.film_intro
+        quiet = self.solid_clip('quiet.mp4', 'blue', frequency=100)
+
+        def level_after_the_cut(tail):
+            shots = (film_intro.Shot(quiet, 0.0, 1.0, gain_db=-80),
+                     film_intro.Shot(self.solid_clip('shot.mp4', 'lime', frequency=2000), 0.0, 1.0, **tail),
+                     film_intro.Shot(quiet, 0.0, 2.0, gain_db=-80))
+            film = film_intro.Film(shots=shots, studio=self.root / 'none.png', title=self.root / 'none.png')
+            target = self.root / 'sound.wav'
+            film_intro.write_sound(film, film_intro.frame_counts(film), target, build_intro.FFMPEG)
+            with wave.open(str(target)) as stream:
+                stream.setpos(round(2.2 * 48000))
+                samples = struct.unpack('<4800h', stream.readframes(2400))[::2]
+            # The strength of the shot's 2 kHz tone 0.2 s after its cut.
+            real = sum(value * math.cos(math.tau * 2000 * index / 48000) for index, value in enumerate(samples))
+            imaginary = sum(value * math.sin(math.tau * 2000 * index / 48000) for index, value in enumerate(samples))
+            return math.hypot(real, imaginary) / len(samples)
+
+        self.assertLess(level_after_the_cut({}), 20)
+        self.assertGreater(level_after_the_cut({'sound_tail': 1.0}), 200)
+
+    def test_levels_the_film_without_lifting_its_quiet_parts(self):
+        film_intro = build_intro.film_intro
+        clip = self.solid_clip('tone.mp4', 'blue', seconds=5)
+        shots = (film_intro.Shot(clip, 0.0, 4.0, gain_db=-30), film_intro.Shot(clip, 0.0, 2.0), film_intro.Shot(clip, 0.0, 2.0))
+        film = film_intro.Film(shots=shots, studio=self.art('studio.png', (400, 100), (16, 185, 129, 255)),
+                               title=self.art('title.png', (800, 190), (230, 230, 230, 255)))
+        target = self.root / 'levels.mp4'
+
+        film_intro.render(film, target, build_intro.FFMPEG)
+
+        def report(start, seconds, filters):
+            return subprocess.run([str(build_intro.FFMPEG), '-hide_banner', '-ss', str(start), '-t', str(seconds), '-i', str(target),
+                                   '-vn', '-af', filters, '-f', 'null', 'NUL'], check=True, capture_output=True, text=True).stderr
+
+        def mean(start, seconds):
+            return float(re.search(r'mean_volume: (-?[\d.]+) dB', report(start, seconds, 'volumedetect')).group(1))
+
+        # The first shot is 30 dB softer than the second: before the riser (2.9 s), and after the hit on the cut (4 s).
+        # A levelling that follows the sound lifted the soft opening of the siege film by 9 dB against the rest.
+        self.assertGreater(mean(5.4, 0.5) - mean(0.3, 1.0), 26)
+        whole = float(re.findall(r'I: +(-?[\d.]+) LUFS', report(0, 10, 'ebur128'))[-1])
+        self.assertAlmostEqual(whole, -16, delta=1.5)
+
+    def test_reads_the_film_from_its_file(self):
+        spec = self.root / 'intro.json'
+        spec.write_text(json.dumps({
+            'studio_times': [0.2, 0.7, 1.6, 2.2],
+            'shots': [{'clip': 'siege/town.mp4', 'start': 0.1, 'seconds': 3.5},
+                      {'clip': 'siege/tiger.mp4', 'start': 1.9, 'seconds': 2.1, 'gain_db': -2, 'to_white': 0.2, 'sound_tail': 1.2},
+                      {'clip': 'siege/square.mp4', 'start': 0.0, 'seconds': 3.0, 'from_white': 0.6}],
+            'score': 'siege/score.m4a', 'score_gain_db': -9, 'studio': 'mark.png', 'title': 'title.png',
+        }), encoding='utf-8')
+
+        film = build_intro.film_intro.load(spec)
+
+        self.assertEqual(film.studio_times, (0.2, 0.7, 1.6, 2.2))
+        self.assertEqual([shot.clip.name for shot in film.shots], ['town.mp4', 'tiger.mp4', 'square.mp4'])
+        self.assertEqual((film.shots[1].gain_db, film.shots[1].to_white, film.shots[1].sound_tail), (-2, 0.2, 1.2))
+        self.assertEqual((film.shots[0].to_white, film.shots[0].from_white, film.shots[2].from_white), (0, 0, 0.6))
+        self.assertEqual(film.shots[0].sound_tail, build_intro.film_intro.SOUND_TAIL)
 
 
 if __name__ == '__main__':

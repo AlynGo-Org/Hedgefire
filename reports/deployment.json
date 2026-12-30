@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261230T200451029276Z",
+  "deployed_at_utc": "20261230T230021417744Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -111,11 +111,11 @@
     },
     {
       "path": "Hedgefire/Movies/alyngame_intro.avi",
-      "sha256": "f1e9d0b18ce3b66b6f2578a13815b1dde6a7b6ed3664c54157c5497714cd93ad"
+      "sha256": "03abe93bda542197246a8a9f618b464a84f2e5afb77e5ef19d42edc85d24ac30"
     },
     {
       "path": "Hedgefire/Movies/blank.avi",
-      "sha256": "e9a81f34d975d175d13a9a249ac07dc8d04421d48b19cd17549a8e3005ad335b"
+      "sha256": "193cb960fc24fb33d6ba6a20a86b7a2abaf4ec23b93ac99288882960021b058c"
     },
     {
       "path": "Hedgefire/Movies/DivxIntro.lua",
@@ -17007,7 +17007,7 @@
     },
     {
       "path": "Hedgefire/Data/sound/wav/intromovies/alyngame.smf",
-      "sha256": "74dbc3a0d3d6ca14ff77e2ae45d6c01687e74657c08533e4c47672e2d17df4ea"
+      "sha256": "e53db762c515fa78310cd99e95746871b912b125fc20a74e230d81ad1a522924"
     },
     {
       "path": "Hedgefire/Data/sound/wav/weapons/churchil30mg/churchil30_cal_1.smf",

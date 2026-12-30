@@ -1,11 +1,12 @@
 """Hedgefire's start-up film: generated shots cut together under the studio mark and the game title.
 
-The film (docs/intro.md) is a run of hard cuts between shots that the house video server animated
-from Codex keyframes (design/hedgefire/intro/hedgerows/). Each shot plays a stretch of its clip at
-the game's 29.97 fps. The AlynGame mark rises over the first shot and the two-line title over the
-last, both from their exact PNGs (brands are never drawn by a model). The sound is each shot's own
-sound, a score under the whole film and three synthesized accents: a riser into the first cut, a low
-hit on it and a deeper one when the title lands. The encoder levels the mix to -16 LUFS.
+The film (docs/intro.md) is a run of cuts between generated clips, named with their stretches in
+design/hedgefire/intro/intro.json. It runs at the clips' own 24 fps, so no frame is shown twice. A
+cut is hard, or a flash: the one shot goes white and the next comes out of it. The AlynGame mark
+rises over the first shot and the two-line title over the last, both from their exact PNGs (brands
+are never drawn by a model). The sound is each shot's own sound, a score under the whole film and
+three synthesized accents: a riser into the first cut, a low hit on it and a deeper one when the
+title lands. One gain levels the whole mix, so what is quiet in it stays quiet.
 """
 from __future__ import annotations
 
@@ -15,6 +16,7 @@ import json
 import math
 from pathlib import Path
 import random
+import re
 import subprocess
 import tempfile
 import wave
@@ -22,27 +24,33 @@ import wave
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 SIZE = (1280, 720)
-FPS = '30000/1001'
-FRAME_RATE = 30000 / 1001
+FPS = '24'
+FRAME_RATE = 24
 SAMPLE_RATE = 48000
 COVER = f'scale={SIZE[0]}:{SIZE[1]}:force_original_aspect_ratio=increase,crop={SIZE[0]}:{SIZE[1]},setsar=1'
 
-# The studio mark over the first shot: its width in the frame, and the stretches of the shot (as
-# fractions) over which it rises and leaves; a glint crosses it in between.
+# The studio mark over the first shot: its width in the frame, and the share of its time at full
+# strength in which a glint crosses it. When it comes and goes is the film's own (Film.studio_times).
 STUDIO_WIDTH = 600
-STUDIO_IN = (0.15, 0.45)
-STUDIO_OUT = (0.86, 0.98)
-STUDIO_GLINT = (0.45, 0.75)
+STUDIO_GLINT = 0.73
 # The title over the last shot: width, top line, and the stretch over which it lands.
-TITLE_WIDTH = 720
-TITLE_TOP = 64
+TITLE_WIDTH = 650
+TITLE_TOP = 60
 TITLE_IN = (0.15, 0.42)
+# What a flash between two shots goes to: the warm white of a muzzle flash.
+WHITE = (255, 250, 240, 255)
+# Rows of black at the top and at the bottom of every frame: the cinema's 1.85:1, and what hides that the game's player
+# stops renewing the lowest eight or nine rows some seconds into a film. Whole macroblocks, so the edge costs no bits.
+BARS = 16
 # Seconds from black at the start and to black at the end; darkening of the frame corners.
 OPENING = 0.25
 CLOSING = 0.45
 VIGNETTE = 0.22
 # A shot's own sound runs this far into the next shot while it fades, so a cut is not a click.
 SOUND_TAIL = 0.12
+# Loudness of the finished film (LUFS) and its highest peak (-1.5 dBFS).
+LOUDNESS = -16.0
+PEAK = 0.84
 
 
 @dataclass(frozen=True)
@@ -51,6 +59,11 @@ class Shot:
     start: float
     seconds: float
     gain_db: float = 0.0
+    # Seconds at its start in which the shot comes out of white, and at its end in which it goes white.
+    from_white: float = 0.0
+    to_white: float = 0.0
+    # Seconds its own sound rings on into the next shot while it fades.
+    sound_tail: float = SOUND_TAIL
 
 
 @dataclass(frozen=True)
@@ -62,6 +75,8 @@ class Film:
     score_gain_db: float = 0.0
     # Where the score starts in the film, so that its swell can land on a chosen cut.
     score_at: float = 0.0
+    # Seconds into the film at which the studio mark begins to show, is there, begins to leave, is gone.
+    studio_times: tuple[float, float, float, float] = (0.4, 1.2, 2.4, 2.7)
 
 
 def load(path: Path) -> Film:
@@ -72,13 +87,19 @@ def load(path: Path) -> Film:
     def local(name: str) -> Path:
         return (folder / name).resolve()
 
-    shots = tuple(Shot(local(item['clip']), float(item['start']), float(item['seconds']), float(item.get('gain_db', 0.0)))
-                  for item in data['shots'])
+    def shot(item: dict) -> Shot:
+        given = {key: float(item[key]) for key in ('gain_db', 'from_white', 'to_white', 'sound_tail') if key in item}
+        return Shot(local(item['clip']), float(item['start']), float(item['seconds']), **given)
+
+    shots = tuple(shot(item) for item in data['shots'])
     if len(shots) < 2:
         raise ValueError('The film needs at least two shots: the studio mark and the title each have their own.')
     score = local(data['score']) if data.get('score') else None
+    times = tuple(float(value) for value in data['studio_times'])
+    if len(times) != 4 or list(times) != sorted(times):
+        raise ValueError('studio_times are four rising times: the mark begins to show, is there, begins to leave, is gone.')
     return Film(shots, local(data['studio']), local(data['title']), score, float(data.get('score_gain_db', 0.0)),
-                float(data.get('score_at', 0.0)))
+                float(data.get('score_at', 0.0)), times)
 
 
 def frame_counts(film: Film) -> list[int]:
@@ -184,19 +205,30 @@ def frames(film: Film, counts: list[int], ffmpeg: Path):
     title_glow.putalpha(glow_alpha.filter(ImageFilter.GaussianBlur(14)).point(lambda a: min(255, round(a * 1.6))))
     darkening = vignette()
     black = Image.new('RGBA', SIZE, (0, 0, 0, 255))
+    white = Image.new('RGBA', SIZE, WHITE)
+    shows, there, leaves, gone = film.studio_times
     total = sum(counts)
     number = 0
     last = len(film.shots) - 1
     for index, (shot, count) in enumerate(zip(film.shots, counts)):
         for step, frame in enumerate(shot_frames(shot, count, ffmpeg)):
             fraction = (step + 0.5) / count
+            within = step / FRAME_RATE
             frame.paste(black, (0, 0), darkening)
+            # The last frame of a shot that goes white is white, and so is the first of one that comes out of it.
+            flash = 0.0
+            if shot.from_white:
+                flash = 1 - smooth(within, 0, shot.from_white)
+            if shot.to_white:
+                flash = max(flash, smooth(within, (count - 1) / FRAME_RATE - shot.to_white, (count - 1) / FRAME_RATE))
+            if flash > 0:
+                frame = Image.blend(frame, white, flash)
             if index == 0:
-                opacity = smooth(fraction, *STUDIO_IN) * (1 - smooth(fraction, *STUDIO_OUT))
+                opacity = smooth(within, shows, there) * (1 - smooth(within, leaves, gone))
                 if opacity > 0:
-                    scale = 0.965 + 0.035 * smooth(fraction, STUDIO_IN[0], STUDIO_OUT[0])
+                    scale = 0.965 + 0.035 * smooth(within, shows, leaves)
                     shown, at = place_centred(frame, studio, scale, opacity)
-                    position = (fraction - STUDIO_GLINT[0]) / (STUDIO_GLINT[1] - STUDIO_GLINT[0])
+                    position = (within - there) / max(1 / FRAME_RATE, STUDIO_GLINT * (leaves - there))
                     if 0 < position < 1:
                         light = Image.new('RGBA', shown.size, (255, 247, 230, 255))
                         frame.paste(light, at, glint(shown, position).point(lambda v: round(v * opacity)))
@@ -208,15 +240,17 @@ def frames(film: Film, counts: list[int], ffmpeg: Path):
                     x = (SIZE[0] - title_shadow.width) // 2
                     frame.alpha_composite(with_opacity(title_shadow, opacity ** 2.5), (x, TITLE_TOP - margin))
                     place_centred(frame, title, scale, opacity, top=TITLE_TOP)
-                    flash = 0.55 * math.sin(math.pi * opacity)
-                    if flash > 0.01:
-                        frame.alpha_composite(with_opacity(title_glow, flash), (x, TITLE_TOP - margin))
+                    glow = 0.55 * math.sin(math.pi * opacity)
+                    if glow > 0.01:
+                        frame.alpha_composite(with_opacity(title_glow, glow), (x, TITLE_TOP - margin))
             seconds = number / FRAME_RATE
             end = total / FRAME_RATE
             fade = smooth(seconds, 0, OPENING) * (1 - smooth(seconds, end - CLOSING, end - 0.5 / FRAME_RATE))
             if fade < 1:
                 frame = Image.blend(black, frame, fade)
             number += 1
+            frame.paste((0, 0, 0, 255), (0, 0, SIZE[0], BARS))
+            frame.paste((0, 0, 0, 255), (0, SIZE[1] - BARS, SIZE[0], SIZE[1]))
             yield frame.convert('RGB')
 
 
@@ -275,9 +309,9 @@ def write_sound(film: Film, counts: list[int], target: Path, ffmpeg: Path) -> No
     start = 0
     for shot, count in zip(film.shots, counts):
         seconds = count / FRAME_RATE
-        samples = clip_sound(shot.clip, shot.start, seconds + SOUND_TAIL, ffmpeg)
+        samples = clip_sound(shot.clip, shot.start, seconds + shot.sound_tail, ffmpeg)
         mix_in(mix, samples, round(start / FRAME_RATE * SAMPLE_RATE), 10 ** (shot.gain_db / 20),
-               fade_in=round(0.015 * SAMPLE_RATE), fade_out=round(SOUND_TAIL * SAMPLE_RATE))
+               fade_in=round(0.015 * SAMPLE_RATE), fade_out=round(shot.sound_tail * SAMPLE_RATE))
         start += count
     if film.score is not None:
         at = round(film.score_at * SAMPLE_RATE)
@@ -293,6 +327,13 @@ def write_sound(film: Film, counts: list[int], target: Path, ffmpeg: Path) -> No
         stream.writeframes(samples.tobytes())
 
 
+def loudness(sound: Path, ffmpeg: Path) -> float:
+    """The loudness of the whole of a sound file in LUFS (EBU R 128)."""
+    report = subprocess.run([str(ffmpeg), '-hide_banner', '-nostats', '-i', str(sound), '-af', 'ebur128', '-f', 'null', '-'],
+                            check=True, capture_output=True).stderr.decode(errors='replace')
+    return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', report)[-1])
+
+
 def render(film: Film, target: Path, ffmpeg: Path) -> list[float]:
     """Render the master MP4 (H.264 and AAC, no metadata) and return the times of the cuts."""
     counts = frame_counts(film)
@@ -301,9 +342,10 @@ def render(film: Film, target: Path, ffmpeg: Path) -> list[float]:
     with tempfile.TemporaryDirectory(prefix='hedgefire-film-') as work:
         sound = Path(work) / 'sound.wav'
         write_sound(film, counts, sound, ffmpeg)
+        gain = LOUDNESS - loudness(sound, ffmpeg)
         command = [str(ffmpeg), '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{SIZE[0]}x{SIZE[1]}',
                    '-r', FPS, '-i', '-', '-i', str(sound), '-map', '0:v', '-map', '1:a',
-                   '-af', f'loudnorm=I=-16:TP=-1.5:LRA=11,aresample={SAMPLE_RATE},atrim=duration={duration:.9f}',
+                   '-af', f'volume={gain:.2f}dB,alimiter=limit={PEAK}:level=disabled,atrim=duration={duration:.9f}',
                    '-c:v', 'libx264', '-crf', '13', '-preset', 'fast', '-pix_fmt', 'yuv420p',
                    '-c:a', 'aac', '-b:a', '256k', '-map_metadata', '-1', '-movflags', '+faststart', str(target)]
         with subprocess.Popen(command, stdin=subprocess.PIPE, stderr=subprocess.PIPE) as process:

@@ -24,11 +24,15 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Changed
 
+- 2026-12-31: A new 15-second intro film shows the siege of a Norman town, in the colours of the menu and loading pictures. [Intro](docs/intro.md)
+
 - 2026-12-30: The launcher reuses cached files when skipping releases and asks before falling back to a full download. [Updates](docs/release.md#updating-after-missed-releases)
 
 - 2026-12-30: Infantry attacks use only foot soldiers and team weapons through the final wave, including events, missions and bosses. [Stonewall](docs/stonewall.md)
 
 ### Fixed
+
+- 2026-12-31: The intro's quiet passages stay quiet, and the lowest rows of its picture no longer freeze while it plays. [Intro](docs/intro.md)
 
 - 2026-12-30: Weapon purchases use a delivery effect and no longer carry the voice codes of the temporary unit. [Weapon production](docs/weapon-production.md)
 

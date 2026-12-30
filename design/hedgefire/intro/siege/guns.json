@@ -1,0 +1,27 @@
+{
+  "use": "first picture of the guns shot",
+  "tool": "GPT Image 2.6 on Higgsfield (higgsfield CLI 1.2.5, gpt_image_2_6, quality high, resolution 2k, 16:9)",
+  "created": "2026-12-30",
+  "prompt": "Use case: precise-object-edit\nAsset type: first frame of one shot of a cinematic war film; a video model will animate it\nInput images: Image 1: the image to edit.\nPrimary request: Replace the four guns by American M2A1 105 mm howitzers as the US Army used them in June 1944, in the same four places, raised at the same angle and pointing the same way, to the right.\nKey details of the M2A1 105 mm howitzer: a short, thick, plain barrel, only about twice as long as its wheel is high; a plain round muzzle with no muzzle brake and no thickening at its end; one straight recoil tube lying directly under the barrel and one directly above it, both a little shorter than the barrel; a low, two-part, sloping steel shield; split trails; two rubber-tyred wheels.\nConstraints: change only the four guns; keep everything else exactly the same: the kneeling crews and their poses, the ammunition boxes, the shell cases, the grass, the smoke, the two aircraft, the burning town, the broken church tower, the light, the framing and the colours. Exactly four guns, each with one barrel. Photorealistic. No text, no letters, no numbers, no logos, no insignia.",
+  "references": [
+    {
+      "image": 1,
+      "what": "the edited picture: the first try had long barrels with muzzle brakes, which the M2A1 howitzer does not have"
+    }
+  ],
+  "edited_from": {
+    "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
+    "prompt": "Use case: historical-scene\nAsset type: first frame of one shot of a cinematic game intro film; a video model will animate it, so it must read as one frozen moment of a real film shot, an instant before the first gun fires\nInput images: Image 1: the same film; keep its town, its broken church tower, its hill, its light, smoke and colours.\nPrimary request: Photorealistic cinematic low wide shot along a battery of four American 105 mm howitzers on the hill above the besieged town, June 1944.\nScene/backdrop: a trampled field of short dry grass on the hill crest; empty shell cases and wooden ammunition boxes lie behind the guns; below and beyond on the right, about one kilometre away, the burning town with the same church tower as in Image 1: tall, square, Gothic, its spire broken off halfway into a jagged stone stump, with one thin corner pinnacle still standing on its left side on the right third of the horizon; columns of black smoke lean to the left.\nSubject: four M2A1 105 mm howitzers with split trails, rubber-tyred wheels and small steel shields stand side by side in a line that runs from the left foreground back to the centre of the picture. All four barrels are raised about 30 degrees and point to the right, toward the town, all parallel. The nearest gun is large, complete and unobstructed, its muzzle clear against the smoke. At each gun three crewmen in M1 helmets and olive-drab jackets kneel behind the shield with their backs to the camera and their heads down, waiting for the shot. High above on the left two P-47 Thunderbolt fighters, small dark silhouettes, fly toward the town.\nKey details: a thin veil of powder smoke from the last salvo hangs between the guns; the grass is still; dust in the backlight.\nComposition/framing: landscape 16:9; camera very low in the grass, behind and to the left of the nearest gun, looking along the battery toward the right; the horizon a little above the middle of the frame.\nStyle/medium: photorealistic live-action film still from a real, expensive war film, 35 mm film, anamorphic lens, natural detail, very fine grain, real texture (mud, scratched paint, worn webbing, wet stone, soot). No painterly brushwork, no map, no paper texture, no border.\nLighting/mood: the same late overcast evening as Image 1: one low sun glows amber behind the smoke on the right, so men, vehicles and walls have a thin warm rim of light from behind; soft grey sky light fills the shadows so that faces, uniforms and vehicles stay clearly readable; tense, heavy, epic.\nColour palette: exactly that of Image 1: desaturated khaki, olive drab, ochre and charcoal; amber fire is the only strong colour; no saturated green, no blue sky.\nConstraints: exactly four guns; exactly two aircraft; every gun has one barrel and two wheels; historically plausible June 1944 equipment; no text, no letters, no numbers, no logos, no watermarks, no flags, no swastikas, no SS runes, no crosses and no other insignia except the one plain white five-pointed star on the side of each American tank; no blood, no bodies; every man has normal anatomy and a natural pose.",
+    "references": [
+      {
+        "image": 1,
+        "path": "design/hedgefire/intro/siege/town.png"
+      }
+    ]
+  },
+  "size": [
+    2688,
+    1520
+  ],
+  "sha256": "c6d374ca778bf4e7498310a29d4503a2a972c2dac7678f1b2227923a8e51f213"
+}

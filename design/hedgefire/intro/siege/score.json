@@ -1,0 +1,22 @@
+{
+  "use": "the score under the film, 15 s: two cues, laid so that their beats meet the cuts",
+  "tool": "Sonilo Music on Higgsfield (higgsfield CLI 1.2.5, sonilo_music)",
+  "created": "2026-12-30",
+  "cues": [
+    {
+      "what": "the siege, 12 s, 100 beats a minute",
+      "prompt": "Cinematic orchestral war film score, instrumental, D minor, 100 beats per minute, twelve seconds. It begins at once with a low dark drone of cellos and basses and a slow, deep heartbeat of a bass drum. At three seconds one heavy drum hit; from there driving staccato low strings, marching snare drums and war drums, with French horns and trombones rising above them. The force and the tension grow steadily until the last second and stop abruptly at the peak. Real symphony orchestra, large hall, serious and heavy. No choir, no vocals, no electric guitar, no synthesizer lead.",
+      "at_s": 1.22,
+      "gain_db": -3,
+      "ends": "fades out from 10.84 s in 0.34 s, before the Tiger fires"
+    },
+    {
+      "what": "the chord under the title, 6 s",
+      "prompt": "Cinematic orchestral war film finale, instrumental, D major, slow and noble, six seconds. It begins in the very first instant with one enormous chord of the full symphony orchestra with bass drum and timpani. Over it French horns and trumpets play a short, broad, heroic and solemn theme, carried by high strings. It ends on one long held chord that slowly fades away. Real symphony orchestra, large hall. No choir, no vocals, no electric guitar, no synthesizer.",
+      "at_s": 12.31,
+      "gain_db": 3,
+      "ends": "its own decay, faded out from 14.5 s"
+    }
+  ],
+  "sha256": "fd712923c8af0bece7d22b84ce9c9c85a0d9c3c7837fefb2ab45a3bf845c0a26"
+}
