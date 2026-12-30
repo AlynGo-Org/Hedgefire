@@ -1,0 +1,75 @@
+-- --lan plain --weapon-delivery. Take turns at the two shops. The simulations agree
+-- on both drops while each client's effect counter changes only for its own order.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 180
+TZ_QUIT_AFTER = 120 -- play_scene reads both logs before closing the windows
+local data, me = Hedgefire_WeaponProduction, Game_GetLocalPlayer()
+local people, steps, cues, mine = {}, {}, 0, nil
+local function add(name, wait, run) table.insert(steps, {name = name, wait = wait, run = run}) end
+local function site(player, other)
+	local start = Player_GetStartingPosition(player)
+	for _, radius in ipairs({30, 38, 46}) do
+		for turn = 0, 11 do
+			local angle = turn * math.pi / 6
+			local x, z = start.x + radius * math.cos(angle), start.z + radius * math.sin(angle)
+			local at = World_Pos(x, World_GetHeightAt(x, z), z)
+			if World_IsInSupply(player, at) and math.abs(at.y - start.y) < 2
+				and (other == nil or World_DistancePointToPoint(other, at) > 28) then return at end
+		end
+	end
+	error("no building site in supply")
+end
+add("shops", 3, function()
+	local play = data.play_delivery
+	data.play_delivery = function(path)
+		if path == "UI/Operations/Assault/weapon_upgrade" then cues = cues + 1 end
+		return play(path)
+	end
+	for i = 1, 2 do
+		local player, shop = World_GetPlayerAt(i), EGroup_Create("sg_buyer_shop_" .. i)
+		local army = data.armies[Player_GetRaceName(player)]
+		local at = site(player)
+		Util_CreateEntities(player, shop, army.shops[1], at, 1)
+		TZ_GrantWeaponUnlock(player, "first", site(player, at))
+		Player_SetResource(player, RT_Munition, 2000)
+		Player_SetResource(player, RT_Manpower, 2000)
+		Player_SetResource(player, RT_Fuel, 1000)
+		Modify_PlayerProductionRate(player, 3)
+		people[i] = {id = player, shop = EGroup_GetSpawnedEntityAt(shop, 1), army = army}
+		if player == me then mine = people[i] end
+	end
+end)
+add("select shop", 4, function()
+	Misc_SetSelectionInputEnabled(false)
+	Camera_FocusOnPosition(Entity_GetPosition(mine.shop), false)
+	Misc_SelectEntity(mine.shop)
+end)
+add("open rifles", 4, function() TZ_Click(mine.army.page_cells.rifles) end)
+add("both pages", 6, function()
+	for i = 1, 2 do
+		local marks = TZ_ShopMarks(people[i].shop)
+		TZ_Check("player " .. i .. " can buy rifles", marks == "rifles+open", marks)
+	end
+	TZ_Check("no delivery effect before the first purchase", cues == 0, cues)
+end)
+for i = 1, 2 do
+	local buyer = i
+	add("buy " .. buyer, 4, function()
+		if people[buyer] ~= mine then return end
+		for _, weapon in ipairs(mine.army.weapons) do
+			if weapon.page == "rifles" then TZ_Click(weapon.cell) return end
+		end
+		error("no rifle order")
+	end)
+	table.insert(steps, {name = "delivery " .. buyer, timeout = 45, poll = function() return data.made >= buyer end})
+	add("check both clients " .. buyer, 5, function()
+		local tally = Hedgefire_WeaponProduction_Tally(people[buyer].id)
+		TZ_Check("one drop for player " .. buyer, data.made == buyer and tally.laid == 1, data.made)
+		local expected = (buyer == 2 or mine == people[1]) and 1 or 0
+		TZ_Check("only the buyer got the effect after order " .. buyer, cues == expected, cues == expected and "ok" or tostring(cues))
+	end)
+end
+function TZ_LanClock() TZ_Log("clock", tostring(World_GetGameTime())) end
+Rule_AddInterval(TZ_LanClock, 1)
+TZ_Run(steps)

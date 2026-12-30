@@ -94,8 +94,9 @@ FULL_PACE, LEAST_PACE = 8, 7.5      # simulation frames a second
 PLAY_SECONDS, CUT_SECONDS, AFTER_SECONDS = 60, 20, 30
 PLAIN_SECONDS = 30
 STONEWALL = ('whole', 'leave', 'lobby')  # the runner's --stonewall
-# What the two play, under tests/runtime: nothing but the clock, one of Stonewall's, or that of --options.
-SCENES = {None: 'lan/pace', 'whole': 'lan/stonewall', 'leave': 'lan/stonewall_leave', 'lobby': 'lan/stonewall', 'options': 'cases/lobby_options_match', 'other-release': 'lan/pace'}
+# The scene both clients play, relative to tests/runtime.
+SCENES = {None: 'lan/pace', 'whole': 'lan/stonewall', 'leave': 'lan/stonewall_leave', 'lobby': 'lan/stonewall',
+          'options': 'cases/lobby_options_match', 'other-release': 'lan/pace', 'weapon-delivery': 'lan/weapon_delivery'}
 OTHER_SCRIPT = 'hedgefire_of_another_release.scar'  # --other-release: what the guest alone has in his own Data\scar, which the game reads with the mod's
 JOIN_SECONDS = 45  # how long that guest keeps trying
 # What a game tells the others of its release (docs/release.md, "Who may join whom"), as it writes it at its start.
@@ -452,7 +453,7 @@ class Match:
         self.check(f"the scene in the {copy.name}'s game", not failed, failed[0] if failed else f"{sum(line.startswith('pass|') for line in lines)} checks passed")
 
     def play_scene(self) -> None:
-        """The Stonewall scene to its end in both copies, every line of it the same."""
+        """Run the scene to its end in both copies and compare their match reports."""
         self.start_scene()
         began, told = time.monotonic(), 0
         while not all(any(line.startswith('done|') for line in copy.scene_lines()) for copy in self.copies):
@@ -565,7 +566,7 @@ def play(mode: str, files: MatchFiles, run_dir: Path, token: str, sync_errors: r
                 match.play_leave()
             elif scene == 'options':
                 match.play_options()
-            elif scene == 'whole':
+            elif scene in ('whole', 'weapon-delivery'):
                 match.play_scene()
             elif scene is None and mode == 'tunnel':
                 match.play(PLAY_SECONDS, 'before the cut')

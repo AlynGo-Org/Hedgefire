@@ -1,0 +1,96 @@
+-- weapon_production_sound --sound --speed 1 --race allies (also axis, allies_commonwealth and axis_panzer_elite).
+-- Order a weapon through the shop. Compare the process recording with the real sniper coming out later.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_MAX_SPEED = 1
+TZ_WATCHDOG_SECONDS = 160
+local me, data = Game_GetLocalPlayer(), Hedgefire_WeaponProduction
+local race = Player_GetRaceName(me)
+local army, shop, weapon = data.armies[race], nil, nil
+local eg = EGroup_Create("eg_sound_shop")
+local sniper = ({
+	allies = {"support_weapons", 3, "sniper_squad"},
+	axis = {"basic_support", 4, "sniper"},
+})[race]
+local steps, calls, play = {}, 0, nil
+local function add(name, wait, run) table.insert(steps, {name = name, wait = wait, run = run}) end
+local function selectBuilding(e)
+	pcall(Misc_ClearSelection)
+	Camera_FocusOnPosition(Entity_GetPosition(e), false)
+	Misc_SelectEntity(e)
+end
+add("setup", 3, function()
+	Sound_SetVolume("Music", 0, 0)
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= me then AI_Enable(player, false) end
+	end
+	Player_SetResource(me, RT_Munition, 3000)
+	Player_SetResource(me, RT_Manpower, 3000)
+	Player_SetResource(me, RT_Fuel, 1000)
+	Modify_PlayerProductionRate(me, 3)
+	if race == "allies_commonwealth" then
+		shop = TZ_FindOwnEntity(Player_GetStartingPosition(me), 40, army.shops)
+		EGroup_Add(eg, shop)
+	else
+		Util_CreateEntities(me, eg, army.shops[1], TZ_NearStart(45, 15), 1)
+		shop = EGroup_GetSpawnedEntityAt(eg, 1)
+	end
+	TZ_GrantWeaponUnlock(me, "first", TZ_NearStart(20, 45))
+	for _, w in ipairs(army.weapons) do if w.page == "rifles" then weapon = w break end end
+	play = data.play_delivery
+	TZ_Check("delivery cue ready", type(play) == "function", type(play))
+	if type(play) ~= "function" then return end
+	data.play_delivery = function(path)
+		if string.find(string.lower(path), "weapon_upgrade", 1, true) then
+			calls = calls + 1
+			TZ_Log("info", "delivery cue at " .. World_GetGameTime())
+		end
+		return play(path)
+	end
+end)
+add("shop", 5, function() selectBuilding(shop) TZ_OpenPage(eg, army, "rifles") end)
+add("purchase", 4, function()
+	TZ_Check("rifles page open", TZ_ShopMarks(shop) == "rifles+open", TZ_ShopMarks(shop))
+	TZ_Check("silent before delivery", calls == 0, calls)
+	TZ_Log("info", "buy " .. weapon.id .. " at " .. World_GetGameTime())
+	TZ_Capture("shop")
+	TZ_Click(weapon.cell)
+end)
+table.insert(steps, {name = "weapon produced", timeout = 40, poll = function() return data.made > 0 end})
+add("ready", 0.5, function() TZ_Log("info", "weapon ready at " .. World_GetGameTime()) end)
+add("delivered", 7, function()
+	local tally = Hedgefire_WeaponProduction_Tally(me)
+	TZ_Check("one purchase on the ground", tally.laid == 1 and data.made == 1, tally.laid)
+	TZ_Check("one delivery sound", calls == 1, calls)
+	TZ_Capture("delivered")
+end)
+if sniper then
+	local function find()
+		local all = Player_GetSquads(me)
+		local bp = BP_GetSquadBlueprint("sbps/races/" .. race .. "/soldiers/" .. sniper[3] .. ".lua")
+		for i = 1, SGroup_CountSpawned(all) do
+			if BP_GetID(Squad_GetBlueprint(SGroup_GetSpawnedSquadAt(all, i))) == BP_GetID(bp) then return true end
+		end
+		return false
+	end
+	add("sniper shop", 2, function()
+		local building = EGroup_Create("eg_sound_support")
+		Util_CreateEntities(me, building, BP_GetEntityBlueprint("ebps/races/" .. race .. "/buildings/" .. sniper[1] .. ".lua"), TZ_NearStart(5, 35), 1)
+		selectBuilding(EGroup_GetSpawnedEntityAt(building, 1))
+	end)
+	add("order sniper", 4, function() TZ_Capture("support") TZ_Click(sniper[2]) end)
+	table.insert(steps, {name = "sniper arrives", timeout = 45, poll = find})
+	add("sniper", 0.5, function()
+		TZ_Check("sniper recruited without a second delivery cue", find() and calls == 1, calls)
+		TZ_Log("info", "sniper ready at " .. World_GetGameTime())
+	end)
+end
+add("finish", 8, function() data.play_delivery = play end)
+if race == "allies" then
+	add("ordinary heavy motor pool", 1, function()
+		Util_CreateEntities(me, EGroup_Create("eg_sound_heavy"), BP_GetEntityBlueprint("ebps/races/allies/buildings/2nd_motorpool.lua"), TZ_NearStart(40, 48), 1)
+	end)
+	TZ_BuildingTabs(steps)
+end
+TZ_Run(steps)

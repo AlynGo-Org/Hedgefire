@@ -1090,6 +1090,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument('--options', action='store_true',
                         help='with --lan: the host sets every option of Hedgefire\'s in the ordinary lobby, the two play the case lobby_options_match, and the '
                              'match is played back from the host\'s recording')
+    parser.add_argument('--weapon-delivery', action='store_true',
+                        help='with --lan: each player buys a rifle in turn, checking delivery and the local effect on both clients')
     parser.add_argument('--other-release', action='store_true',
                         help='with --lan: the guest has one script more than the host, as another release would have, and must be turned away')
     parser.add_argument('--map', default=None,
@@ -1132,7 +1134,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         parser.error('--record goes with a case')
     if sum(choice is not None for choice in (args.case, args.boots, args.play, args.frontend_screens, args.lobby or None, args.lan)) != 1:
         parser.error('give exactly one of: a case, --boots N, --play SCENE, --frontend-screens SECONDS, --lobby, --lan MODE')
-    matches = [name for name, given in (('--stonewall', args.stonewall), ('--options', args.options), ('--other-release', args.other_release)) if given]
+    matches = [name for name, given in (('--stonewall', args.stonewall), ('--options', args.options),
+                                        ('--weapon-delivery', args.weapon_delivery), ('--other-release', args.other_release)) if given]
     if matches and args.lan is None:
         parser.error(f'{matches[0]} goes with --lan')
     if len(matches) > 1:
@@ -1167,6 +1170,8 @@ def start(args: argparse.Namespace) -> dict:
         return lobby(check_deployment, executable=executable)
     if args.lan is not None:
         scene = 'options' if args.options else 'other-release' if args.other_release else args.stonewall
+        if args.weapon_delivery:
+            scene = 'weapon-delivery'
         return lan(args.lan, check_deployment, executable=executable, scene=scene, sound=args.sound)
     if args.play is not None:
         return play(args.play, map_name, args.race, args.enemy_race, check_deployment, args.ally_race, args.game_option, args.win_condition, executable=executable)

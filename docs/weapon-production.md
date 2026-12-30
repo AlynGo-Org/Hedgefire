@@ -292,9 +292,30 @@ squad table ([blitzkrieg-weapons.md](blitzkrieg-weapons.md#built-the-hand-held-w
 
 ## 3. Making and delivery
 
+The shop queues a temporary unit. Both its entity and its squad have empty speech codes, including the fallback speakers,
+so a weapon does not announce a sniper, lieutenant or grenadier. The regular soldier templates retain their own voices.
+After a purchase reaches the ground the buyer alone gets the stock `UI/Operations/Assault/weapon_upgrade` effect, a weapon bolt closing.
+The delivery rule runs in every mode that uses the shop. Computer purchases do not notify a human opponent.
+
+The `weapon_production_sound` case uses the real production queue. Without the change, a Thompson reached the ground without
+the delivery effect (`20261230T135202Z`). With the change there was exactly one call at 18.125 s, a real sniper arrived at 66.125 s
+without another delivery call, and all eight checks passed (`T141805Z`). These are event times. The application was muted,
+so this test does not identify the spoken words.
+
+With the local-player guard, the four skirmishes passed 28 checks. Germany (`20261230T192943Z`) and Panzer Elite
+(`T194853Z`) each bought one MP40. The British HQ truck (`T194340Z`) and US shop (`T195334Z`) each bought one Thompson.
+Each delivery requested the effect once. The American and German snipers arrived separately without a second effect.
+`tests/headless/weapon_delivery.lua` checks the same template with no local player, another player, the buyer and an
+AI takeover. Only the local human buyer gets the effect.
+
+In `20261230T195740Z-lan-plain-weapon-delivery`, two local clients bought weapons in turn. Both saw both drops.
+Each requested the effect only on its own turn. Both passed nine checks with ten matching result lines and no
+sync error. This silent match does not establish how the original sniper line sounds. The existing campaign
+check opens a tank mission without a shop, so it provides no campaign purchase evidence.
+
 - **Stand-ins.** One squad blueprint per weapon and per army that sells it:
-  `sbps/races/<army>/hedgefire_weapon_<weapon>`, twelve per Allied army and eight per Axis army. Each
-  has one entity, `ebps/races/<army>/hedgefire_weapon_<weapon>`, whose `cost_ext` holds the price and
+  `sbps/races/<army>/hedgefire_weapons/hedgefire_weapon_<weapon>`, 18 per Allied army and 13 per Axis army. Each
+  has one entity, `ebps/races/<army>/hedgefire_weapons/hedgefire_weapon_<weapon>`, whose `cost_ext` holds the price and
   the time. The entity is not visible, cannot be selected, has no sight, minimap mark or speech, and
   costs no population. Its AI class rating is 0 and it carries no weapon, so the skirmish AI's
   demand for it is 0, and the AI buys only squads with a demand above 0 (`ai/strategy_unit_purchase.ai`

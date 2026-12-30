@@ -29,6 +29,7 @@
 ----------------------------------------------------------------------------------------------------
 
 Hedgefire_WeaponProduction = {
+	play_delivery = function(path) Sound_Play2D(path) end,
 	interval = 0.25,
 	front_margin = 5,
 	edge_inset = 5,
@@ -313,6 +314,10 @@ function Hedgefire_WeaponProduction_Deliver(player, army, squad, weapon)
 	Squad_Destroy(squad)
 	data.made = data.made + 1
 	tally.made = tally.made + 1
+	-- A weapon bolt closing. Only the buyer hears it, after delivery is complete.
+	if Game_HasLocalPlayer() and player == Game_GetLocalPlayer() and not AI_IsEnabled(player) then
+		data.play_delivery("UI/Operations/Assault/weapon_upgrade")
+	end
 end
 
 function Hedgefire_WeaponProduction_Step()

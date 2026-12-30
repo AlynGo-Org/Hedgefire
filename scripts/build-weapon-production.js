@@ -340,6 +340,17 @@ for (const weapon of items) {
 
 // --- Stand-ins -------------------------------------------------------------------------------------
 const standinFiles = [];
+// A false flag alone still leaves the template's ready call on the queue entry.
+// Clear the codes on both the hidden soldier and its squad, including fallback speakers.
+function silenceStandin(ui) {
+  lib.setField(ui, 'has_speech_code', false);
+  for (const entry of ui.entries) {
+    if (entry.value?.reference !== 'tables\\speech_code.lua') continue;
+    for (const code of entry.value.entries) {
+      if (/^code_\d+$/.test(code.name)) lib.setField(entry.value, code.name, '');
+    }
+  }
+}
 // The weapons an entity's hardpoints name (combat_ext.hardpoints.<n>.weapon_table.<n>.weapon).
 function weaponsOfEntity(entity) {
   return tables(get(get(entity, 'combat_ext'), 'hardpoints'))
@@ -354,6 +365,7 @@ for (const shop of config.shops) {
     const entity = structuredClone(lib.parse(entityOriginal).gameData);
     lib.setField(lib.field(entity, 'entity_blueprint_ext').value, 'is_visible_in_game', false);
     const ui = lib.field(entity, 'ui_ext').value;
+    silenceStandin(ui);
     for (const [name, value] of Object.entries({speech_directory: '', minimap_enable: false, sloppy_selectable: false,
       obb_selectable: false, screen_name: weaponString(weapon, 0)})) lib.setField(ui, name, value);
     lib.setField(lib.field(entity, 'population_ext').value, 'personnel_pop', 0);
@@ -384,8 +396,9 @@ for (const shop of config.shops) {
       lib.setField(row.value, 'max', 1);
     }
     const squadUi = lib.field(squad, 'squad_ui_ext').value;
+    silenceStandin(squadUi);
     for (const [name, value] of Object.entries({icon_name: iconOf(weapon), screen_name: weaponString(weapon, 0), help_text: weaponString(weapon, 1),
-      extra_text: 0, hotkey_name: '', ui_group_position: weapon.cell, has_speech_code: false})) lib.setField(squadUi, name, value);
+      extra_text: 0, hotkey_name: '', ui_group_position: weapon.cell})) lib.setField(squadUi, name, value);
     layer.onlyRequirements(lib.fieldAt(squad, ['squad_requirement_ext', 'requirement_table']).value, layer.weaponNodes(shop, weapon), squadRelative);
     for (const route of [['squad_ability_ext', 'abilities'], ['squad_upgrade_ext', 'upgrades']]) {
       for (const entry of strings(get(get(squad, route[0]), route[1]))) entry.value = '';
@@ -670,6 +683,8 @@ if (write && !failures.length) {
     strings: localization.featureEntries('weapon-production'),
     runtime_tests: ['python scripts/run-runtime-test.py weapon_production_pages --race <race>',
       'python scripts/run-runtime-test.py weapon_production_delivery --race <race>',
+      'python scripts/run-runtime-test.py weapon_production_sound --race <race> --enemy-race <opponent> --speed 1 --timeout 1200',
+      'python scripts/run-runtime-test.py --lan plain --weapon-delivery',
       'python scripts/run-runtime-test.py weapon_production_ui --race <race> --speed 1 --timeout 900 (buttons pressed by posted clicks)',
       'python scripts/run-runtime-test.py ai_weapon_production --race <race> --enemy-race <race> --timeout 1200',
       'python scripts/run-runtime-test.py weapon_production_locks --race <race> --speed 1 --timeout 1500 (posted clicks)',
