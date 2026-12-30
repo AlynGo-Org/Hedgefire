@@ -1,0 +1,21 @@
+{
+  "use": "last picture of the town shot; it fixes the town, the church tower, the light and the colours of the film",
+  "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
+  "created": "2026-12-30",
+  "prompt": "Use case: historical-scene\nAsset type: last frame of the opening shot of a cinematic game intro film; it also fixes the town, the light and the colours of the whole film, so it must read as a frame of a real, expensive war film\nInput images: Image 1 and Image 2 are the game's own pictures, for colour, light and realism only: take their muted khaki and charcoal palette, black smoke and amber fire. Do not copy their subjects, their map texture, their dark left side or their painterly finish.\nPrimary request: Photorealistic cinematic wide shot of a besieged old Norman port town, seen from the crest of a hill held by American troops, June 1944.\nScene/backdrop: the town lies across a shallow valley about one kilometre away and fills the middle of the frame from left of centre to the right edge: grey stone houses with steep slate roofs, half of them ruined, behind an old stone town wall. Its landmark, right of centre and by far the tallest thing in the picture, is a tall square Gothic church tower whose spire is broken off halfway: a jagged stone stump with one thin corner pinnacle still standing on its left side. Several quarters burn with amber flames; four thick columns of black smoke rise and lean to the left in the wind; the orange flash of a shell burst lights the smoke from inside behind the houses on the left. Low mist lies in the valley.\nSubject: along the bottom of the frame, seen from behind, the besiegers on the dark crest: on the left an M4 Sherman tank, its gun pointing right toward the town, the commander's head and shoulders in the open hatch; to the right of it five infantrymen in M1 helmets with netting kneel and lie along the crest with their rifles and look at the town. They are dark figures with a thin warm rim of light, but their helmets, webbing and the tank's shape stay clearly readable.\nStyle/medium: photorealistic live-action film still, 35 mm film, anamorphic wide lens, natural detail, very fine grain, real texture (wet grass, mud, scratched paint, worn webbing). No painterly brushwork, no map, no paper texture, no border.\nComposition/framing: landscape 16:9; camera at the height of a standing man just behind the crest; the horizon at mid-height; the upper 40 percent is smoke-filled sky.\nLighting/mood: a late overcast evening; one low sun glows amber behind the smoke to the right of the tower, so the town and the men are lit from behind; soft grey sky light fills the shadows so that everything stays readable; ominous, vast, epic.\nColour palette: desaturated khaki, olive drab, ochre and charcoal; amber fire is the only strong colour; no saturated green, no blue sky.\nConstraints: exactly one church tower; no text, no letters, no numbers, no logos, no watermarks, no flags, no swastikas, no crosses, no insignia; historically plausible June 1944 equipment; no blood, no bodies; every man has normal anatomy.",
+  "references": [
+    {
+      "image": 1,
+      "path": "design/hedgefire/launcher/american.png"
+    },
+    {
+      "image": 2,
+      "path": "design/hedgefire/launcher/wehrmacht.png"
+    }
+  ],
+  "size": [
+    1672,
+    941
+  ],
+  "sha256": "ec9c7a6dfa6d3dd33f8f05cb724ff3d51d09affff8f29080cb3ff7e36e8f4d7b"
+}

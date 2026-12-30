@@ -1,0 +1,17 @@
+{
+  "use": "first picture of the town shot, under the AlynGame mark",
+  "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
+  "created": "2026-12-30",
+  "prompt": "Use case: precise-object-edit\nAsset type: first frame of the opening shot of a cinematic game intro film; a studio mark will be laid over its centre and a video model will make the smoke open on the view of Image 1\nInput images: Image 1: the image to edit; it is the view a few seconds later.\nPrimary request: Show the same view a few seconds earlier, completely hidden: a rolling wall of thick black and charcoal smoke close to the camera fills the whole frame, so that neither the town, the tower, the tank, the men nor the horizon can be seen.\nKey details: the smoke is lit from behind by the same low amber glow, strongest low on the right and faint elsewhere; soft billows with real depth; several dozen small glowing orange embers drift upward, most of them in the lower third and near the corners, a few close to the lens and out of focus; a wide band across the middle of the frame stays dark, calm and almost empty.\nStyle/medium: photorealistic, 35 mm film, very fine grain, the same colours and light direction as Image 1.\nConstraints: no town, no tower, no tank, no men, no horizon, no flames; no text, no letters, no logos, no symbols, no watermarks.",
+  "references": [
+    {
+      "image": 1,
+      "path": "design/hedgefire/intro/siege/town.png"
+    }
+  ],
+  "size": [
+    1672,
+    941
+  ],
+  "sha256": "cd5675a7d49d2fd8c4b5037041c740a0a9ebfcc93bcd66ff025197a94e22057c"
+}

@@ -1,0 +1,21 @@
+{
+  "use": "first picture of the Tiger shot",
+  "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
+  "created": "2026-12-30",
+  "prompt": "Use case: historical-scene\nAsset type: first frame of one shot of a cinematic game intro film; a video model will animate it, so it must read as one frozen moment of a real film shot, just after the tank's front has come out of the smoke and before its turret turns\nInput images: Image 1: the same film; keep its broken church tower, its light, smoke and colours. Image 2: reference for the German Tiger tank, the wet cobblestones and the burning houses only; ignore its map texture and its painterly finish.\nPrimary request: Photorealistic cinematic very low front three-quarter view of a German Tiger I heavy tank coming out of a wall of thick smoke at the end of a ruined street, June 1944.\nScene/backdrop: a cobbled street between ruined grey stone houses with amber fire in the windows on both sides; behind the tank a dense bank of grey and black smoke closes the street; above the smoke on the right, half veiled, looms the same church tower as in Image 1: tall, square, Gothic, its spire broken off halfway into a jagged stone stump, with one thin corner pinnacle still standing on its left side, huge and close; puddles between the cobbles mirror the fire; glowing embers drift through the air.\nSubject: the Tiger I, massive and slab-sided, in worn dark yellow with faded green-brown camouflage, mud and dust, completely unmarked, hatches closed. Its front half is clear of the smoke, its rear is still hidden in it. The long 88 mm gun with its double-baffle muzzle brake points past the camera to the left, about 30 degrees off the lens, complete and unobstructed. Wide tracks, overlapping road wheels.\nComposition/framing: landscape 16:9; camera almost on the cobbles, about eight metres in front of the tank; the tank fills the centre and the right half of the frame; open space on the left for the turning gun.\nStyle/medium: photorealistic live-action film still from a real, expensive war film, 35 mm film, anamorphic lens, natural detail, very fine grain, real texture (mud, scratched paint, worn webbing, wet stone, soot). No painterly brushwork, no map, no paper texture, no border.\nLighting/mood: the same late overcast evening as Image 1: one low sun glows amber behind the smoke on the right, so men, vehicles and walls have a thin warm rim of light from behind; soft grey sky light fills the shadows so that faces, uniforms and vehicles stay clearly readable; tense, heavy, epic.\nColour palette: exactly that of Image 1: desaturated khaki, olive drab, ochre and charcoal; amber fire is the only strong colour; no saturated green, no blue sky.\nConstraints: exactly one tank with exactly one gun barrel; no men visible; historically plausible June 1944 equipment; no text, no letters, no numbers, no logos, no watermarks, no flags, no swastikas, no SS runes, no crosses and no other insignia except the one plain white five-pointed star on the side of each American tank; no blood, no bodies; every man has normal anatomy and a natural pose.",
+  "references": [
+    {
+      "image": 1,
+      "path": "design/hedgefire/intro/siege/town.png"
+    },
+    {
+      "image": 2,
+      "path": "design/hedgefire/launcher/wehrmacht.png"
+    }
+  ],
+  "size": [
+    1672,
+    941
+  ],
+  "sha256": "1d299cbfc22442d7994526755a3825aa81228557104784339d24200aba3bce03"
+}

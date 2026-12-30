@@ -1,0 +1,15 @@
+{
+  "first_image": "square.png",
+  "tool": "Happy Wan on Higgsfield (higgsfield CLI 1.2.5, happy_wan)",
+  "created": "2026-12-30",
+  "prompt": "One continuous shot, no cuts. The video opens exactly on the start frame. Live-action war film, real speed, no slow motion, natural motion blur.\n\nAmerican infantry and two Sherman tanks enter the great square in front of the ruined church.\n0-4s: the nine soldiers walk forward, away from the camera, at a steady, tired pace with their rifles ready. The two tanks roll slowly forward with them, the way their guns point, toward the church on the right, their tracks clattering. Thin smoke drifts from right to left across the square and glows where the low sun shines through it. Embers float up past the camera. Behind the church the amber light slowly breaks through the smoke and grows a little brighter.\n\nCamera: one slow, smooth crane up by about two metres, horizon level, no shake.\nThere are exactly nine soldiers and two tanks. The soldiers are seen from behind in every frame and only ever move away from the camera; nobody turns around. The tanks keep their shape, each with one gun barrel. The church and its broken tower stand still on the right.\nThe sky in the upper half of the frame stays open, calm and empty: only soft smoke moves there, no aircraft, no birds, no flashes, no sparks.\nThe light, the colours and the smoke stay as in the start frame: a dark overcast evening, muted khaki and charcoal, amber fire and one low amber sun behind the smoke. The picture stays clean and sharp, with hardly any grain.\nAudio: boots on wet stone, two tank engines, the last shots far away fading out, a soft wind. No music, no voices.",
+  "duration_s": 4,
+  "resolution": "720p",
+  "aspect_ratio": "16:9",
+  "audio": true,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "tries": 1,
+  "sha256": "d8485d175ef9e171b774b2ea81a0336c4db6560695e14ea21c6be285152738d9"
+}

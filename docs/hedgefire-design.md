@@ -191,11 +191,11 @@ covers both.
 
 ## 8. Intro
 
-- Content (owner's choice of scenario, 2026-11-27): 15 s of the hedgerow fighting in Normandy in
-  six shots, from the AlynGame mark rising out of embers to the squad advancing past a burning hedge
-  under Company of Heroes above Hedgefire. The shots are Codex keyframes animated with sound on the
-  house video server, under an orchestral score; the brands are composited from their PNGs. Shot
-  list and how it was made: `docs/intro.md`.
+- Content (owner's choice of scenario, 2026-12-30): 15 s of the siege of a Norman town in six shots,
+  from the AlynGame mark over black smoke and embers to the men and tanks that enter the church square
+  under Company of Heroes above Hedgefire, in the colours of the menu, loading and launcher pictures.
+  The shots are stills the owner approved, animated with sound by Happy Wan on Higgsfield, under a score
+  of their own; the brands are composited from their PNGs. Shot list and how it was made: `docs/intro.md`.
 - Precedent: neither Blitzkrieg nor Improved ships a movie folder (Blitzkrieg skips the stock
   intros with `-nomovies`). The stock modules list `WW2\Movies` before `Engine\Movies`, which
   suggests the first listed folder wins for a file both contain; that is what the probe below

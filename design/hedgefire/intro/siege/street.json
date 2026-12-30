@@ -1,0 +1,35 @@
+{
+  "use": "first picture of the street shot",
+  "tool": "GPT Image 2.6 on Higgsfield (higgsfield CLI 1.2.5, gpt_image_2_6, quality high, resolution 2k, 16:9)",
+  "created": "2026-12-30",
+  "prompt": "Use case: precise-object-edit\nAsset type: first frame of one shot of a cinematic war film; a video model will animate it\nInput images: Image 1: the image to edit. Image 2: the same film; at its left edge it shows how this Sherman tank looks from behind.\nPrimary request: Turn the tank in Image 1 around, so that it drives away from the camera, up the street toward the church, in the same direction as the soldiers. It stays in the same place on the right half of the street and keeps the same size.\nKey details of the turned tank: it is seen from behind and a little from its left side: the flat rear plate of the hull with the engine access doors, the rear ends of both tracks, the engine deck with a tied tarpaulin roll, the rounded back of the turret with closed hatches; the gun points straight up the street, away from the camera, so that only its far end shows beside the turret; one plain white five-pointed star on the left side of the hull. The hedge-cutter prongs are at its front and therefore cannot be seen.\nConstraints: change only the tank and the mist directly around it; keep everything else exactly the same: the four soldiers and their poses, the houses, the fires, the rubble, the wet cobblestones and their reflections, the broken church tower, the smoke, the light, the framing and the colours. Exactly one tank with one gun. Photorealistic, historically plausible June 1944. No text, no letters, no numbers, no logos, no other insignia.",
+  "references": [
+    {
+      "image": 1,
+      "what": "the edited picture: in the first try the tank faced the camera"
+    },
+    {
+      "image": 2,
+      "path": "design/hedgefire/intro/siege/town.png"
+    }
+  ],
+  "edited_from": {
+    "tool": "GPT Image 2.6 on Higgsfield (higgsfield CLI 1.2.5, gpt_image_2_6, quality high, resolution 2k, 16:9)",
+    "prompt": "Use case: historical-scene\nAsset type: first frame of one shot of a cinematic game intro film; a video model will animate it, so it must read as one frozen moment of a real film shot\nInput images: Image 1: the same film; keep its broken church tower, its light, smoke and colours. Image 2: the same film; keep exactly this Sherman tank with its hedge-cutter prongs and white star, and these uniforms, netted helmets and rifles.\nPrimary request: Photorealistic cinematic shoulder-height shot from behind of an American squad moving up a burning, ruined street beside a Sherman tank, June 1944.\nScene/backdrop: a street about eight metres wide between grey stone houses without roofs, shutters hanging loose; amber fire burns in the upper windows on the right side; heaps of rubble along both walls; the wet cobblestones mirror the fire; low smoke drifts across the street; at the far end, above the ruins and slightly right of the centre, stands the same church tower as in Image 1: tall, square, Gothic, its spire broken off halfway into a jagged stone stump, with one thin corner pinnacle still standing on its left side, large and near.\nSubject: five American infantrymen in single file along the left wall move away from the camera, crouched, rifles held ready in both hands. The last man is near the camera in the left third, seen from behind from the hips up, in sharp focus: netted M1 helmet, worn olive-drab jacket, webbing, a small pack. The four others are smaller, ahead of him along the wall. On the right half of the street the Sherman rolls the same way, seen from behind at a three-quarter angle, about ten metres ahead, one white star on the side of its hull, hatches closed, its gun pointing up the street.\nComposition/framing: landscape 16:9; camera at shoulder height, two metres behind the last man; strong depth down the street; the middle of the street ahead is open.\nStyle/medium: photorealistic live-action film still from a real, expensive war film, 35 mm film, anamorphic lens, natural detail, very fine grain, real texture (mud, scratched paint, worn webbing, wet stone, soot). No painterly brushwork, no map, no paper texture, no border.\nLighting/mood: the same late overcast evening as Image 1: one low sun glows amber behind the smoke on the right, so men, vehicles and walls have a thin warm rim of light from behind; soft grey sky light fills the shadows so that faces, uniforms and vehicles stay clearly readable; tense, heavy, epic.\nColour palette: exactly that of Image 1: desaturated khaki, olive drab, ochre and charcoal; amber fire is the only strong colour; no saturated green, no blue sky.\nConstraints: exactly five infantrymen; exactly one tank; historically plausible June 1944 equipment; no text, no letters, no numbers, no logos, no watermarks, no flags, no swastikas, no SS runes, no crosses and no other insignia except the one plain white five-pointed star on the side of each American tank; no blood, no bodies; every man has normal anatomy and a natural pose.",
+    "references": [
+      {
+        "image": 1,
+        "path": "design/hedgefire/intro/siege/town.png"
+      },
+      {
+        "image": 2,
+        "path": "design/hedgefire/intro/siege/wall.png"
+      }
+    ]
+  },
+  "size": [
+    2688,
+    1520
+  ],
+  "sha256": "5424c7379592a161f3eb0eb10227fce0639185fd23dc52408956e474d57846d4"
+}

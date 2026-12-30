@@ -1,0 +1,16 @@
+{
+  "first_image": "tiger.png",
+  "tool": "Happy Wan on Higgsfield (higgsfield CLI 1.2.5, happy_wan)",
+  "created": "2026-12-30",
+  "prompt": "One continuous shot, no cuts. The video opens exactly on the start frame. Live-action war film, real speed, no slow motion, natural motion blur.\n\nA German Tiger tank comes out of the smoke, turns its gun on the camera and fires.\n0-1.3s: the tank rolls forward out of the smoke on its wide tracks, heavy and slow. The smoke peels off its sides, the puddles tremble. It brakes, the hull dips forward once and settles.\n1.3-2.7s: the hull stands still, only the turret turns. The long gun swings from the left toward the lens until the camera looks straight into the muzzle, and stops dead.\n2.7-3.3s: complete stillness. Only smoke and embers move.\n3.3-4s: the gun fires straight at the camera. A white and orange flash bursts from the muzzle and at once fills the whole frame with white light, and the frame stays white to the end.\n\nCamera: almost on the ground, one very slow push toward the tank, no shake until the shot.\nThere is one tank with one long, straight, rigid gun barrel that keeps its length and its muzzle brake while it turns. The hull, the turret, the tracks and the road wheels keep their shape. No men are visible. The broken church tower stays above the smoke behind the tank on the right.\nThe light, the colours and the smoke stay as in the start frame: a dark overcast evening, muted khaki and charcoal, amber fire and one low amber sun behind the smoke. The picture stays clean and sharp, with hardly any grain.\nAudio: a deep growling engine, tracks squealing on stone, the hum of the turning turret, then almost silence with only crackling fire, then one enormous cannon shot. No music, no voices.",
+  "duration_s": 4,
+  "resolution": "720p",
+  "aspect_ratio": "16:9",
+  "audio": true,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "tries": 1,
+  "sound_after": "The cannon shot, which the clip cuts short, rings on for 2 s: its sound from 3.56 s on was added to itself with eight falling echoes (47 to 760 ms) under a low-pass at 5.2 kHz. The picture is untouched.",
+  "sha256": "1430cd2baefd4a5deb65e5a10456a211037dd9e90f6df05c30729916b299e941"
+}

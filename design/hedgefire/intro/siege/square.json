@@ -1,0 +1,21 @@
+{
+  "use": "first picture of the last shot, under the game's title",
+  "tool": "GPT Image 2.6 on Higgsfield (higgsfield CLI 1.2.5, gpt_image_2_6, quality high, resolution 2k, 16:9)",
+  "created": "2026-12-30",
+  "prompt": "Use case: historical-scene\nAsset type: first frame of one shot of a cinematic game intro film; a video model will animate it, so it must read as one frozen moment of a real film shot; the game's title will be laid over the sky later\nInput images: Image 1: the same film; keep its broken church tower, its light, smoke and colours. Image 2: the same film; keep exactly this Sherman tank with its white star, and these uniforms, netted helmets and rifles.\nPrimary request: Photorealistic cinematic wide shot from behind of American infantry and two Sherman tanks entering the great square in front of the ruined church, June 1944.\nScene/backdrop: a broad cobbled square, wet and littered with rubble; ruined stone fronts on both sides with amber fires behind empty windows; at the far side of the square the big ruined church; its tower stands in the right fifth of the frame and is the same church tower as in Image 1: tall, square, Gothic, its spire broken off halfway into a jagged stone stump, with one thin corner pinnacle still standing on its left side, now towering over the men; the low sun glows amber through the smoke behind the church.\nSubject: ten American infantrymen in netted M1 helmets and olive-drab jackets walk away from the camera into the square in a loose line, rifles ready, seen from behind, small and dark with a warm rim of light; two Sherman tanks roll with them, one on the left and one right of the centre, each with one white star on the side of its hull and its gun pointing toward the church.\nKey details: glowing embers drift through the foreground; thin smoke crosses the square and catches the light; the wet cobbles mirror the glow.\nComposition/framing: landscape 16:9; camera about three metres above the ground behind the men; men, tanks and ruins fill only the lower half of the frame; the whole upper half, from the left edge to the tower in the right fifth, is open, calm, softly lit smoky sky without any object in it, as room for a title.\nStyle/medium: photorealistic live-action film still from a real, expensive war film, 35 mm film, anamorphic lens, natural detail, very fine grain, real texture (mud, scratched paint, worn webbing, wet stone, soot). No painterly brushwork, no map, no paper texture, no border.\nLighting/mood: the same late overcast evening as Image 1: one low sun glows amber behind the smoke on the right, so men, vehicles and walls have a thin warm rim of light from behind; soft grey sky light fills the shadows so that faces, uniforms and vehicles stay clearly readable; tense, heavy, epic.\nColour palette: exactly that of Image 1: desaturated khaki, olive drab, ochre and charcoal; amber fire is the only strong colour; no saturated green, no blue sky.\nConstraints: exactly two tanks; exactly ten infantrymen; exactly one church tower; historically plausible June 1944 equipment; no text, no letters, no numbers, no logos, no watermarks, no flags, no swastikas, no SS runes, no crosses and no other insignia except the one plain white five-pointed star on the side of each American tank; no blood, no bodies; every man has normal anatomy and a natural pose.",
+  "references": [
+    {
+      "image": 1,
+      "path": "design/hedgefire/intro/siege/town.png"
+    },
+    {
+      "image": 2,
+      "path": "design/hedgefire/intro/siege/wall.png"
+    }
+  ],
+  "size": [
+    2688,
+    1520
+  ],
+  "sha256": "c5bcf7fa75abb072413664db110277e8764b96cf0bbb580e94405e2d347a8525"
+}

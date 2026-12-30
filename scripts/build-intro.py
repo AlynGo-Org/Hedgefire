@@ -1,6 +1,6 @@
 """Build Hedgefire's start-up intro (docs/hedgefire-design.md, section 8; docs/intro.md).
 
-A 15-second film of the hedgerow fighting in Normandy, cut from generated shots
+A 15-second film of the siege of a Norman town, cut from generated shots
 (scripts/film_intro.py), opens on the AlynGame mark and ends on the game title.
 The game plays the film as its optional intro, and the four stock intros
 play a one-frame blank clip. Needs Pillow and local/tools/ffmpeg:
@@ -108,7 +108,8 @@ def write_sound(source: Path, target: Path) -> None:
 
 
 def encode_avi(source: Path, target: Path, cuts: list[float] | None = None) -> None:
-    """The stock intros' format: AVI, MPEG-4 ASP tagged DXGM, 1280x720 at 29.97 fps, MP3; no metadata.
+    """The stock films' format: AVI, MPEG-4 ASP tagged DXGM, 1280x720, MP3; no metadata. 24 fps, as the
+    generated clips and the stock films of the campaign (WW2\\Movies\\CXP2_*.avi).
 
     Encode near the stock rate in two passes, with frequent keyframes, one on every cut, and no
     B-frames. Xvid preserves more of the moving landscape than native MPEG-4 with zero-motion
@@ -116,7 +117,7 @@ def encode_avi(source: Path, target: Path, cuts: list[float] | None = None) -> N
     target.parent.mkdir(parents=True, exist_ok=True)
     keyframes = ['-force_key_frames', ','.join(f'{cut:.3f}' for cut in cuts)] if cuts else []
     video = ['-vf', f'{COVER},fps={FPS}', '-c:v', 'libxvid', '-me_quality', '5', '-trellis', '1',
-             '-threads', '4', '-vtag', 'DXGM', '-pix_fmt', 'yuv420p', '-g', '15', '-bf', '0',
+             '-threads', '4', '-vtag', 'DXGM', '-pix_fmt', 'yuv420p', '-g', '12', '-bf', '0',
              *keyframes, '-b:v', '4000k', '-maxrate', '4500k', '-bufsize', '500k']
     with tempfile.TemporaryDirectory(prefix='hedgefire-avi-') as work:
         log = Path(work) / 'pass'

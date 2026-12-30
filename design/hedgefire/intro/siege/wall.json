@@ -1,0 +1,21 @@
+{
+  "use": "first picture of the wall shot; it fixes the Sherman and the men",
+  "tool": "OpenAI image generation through the Codex CLI (codex-imagegen bridge)",
+  "created": "2026-12-30",
+  "prompt": "Use case: historical-scene\nAsset type: first frame of one shot of a cinematic game intro film; a video model will animate it, so it must read as one frozen moment of a real film shot, an instant after the tank has struck the wall and before the wall gives way\nInput images: Image 1: the same film; keep its town, its broken church tower, its light, smoke and colours. Image 2: reference for the Sherman tank with steel hedge-cutter prongs on its bow, for the American uniforms, netted helmets and equipment only; ignore its map texture and its painterly finish.\nPrimary request: Photorealistic cinematic low side-on shot of an American M4 Sherman tank ramming the old stone wall of the town, June 1944.\nScene/backdrop: a trampled, muddy strip of ground outside a three-metre-high wall of rough grey stones; the wall comes from the right foreground and runs back into the picture on the right; above and behind the wall on the right rises the same church tower as in Image 1: tall, square, Gothic, its spire broken off halfway into a jagged stone stump, with one thin corner pinnacle still standing on its left side, now much nearer, dark against the amber glow; roofs of ruined houses and black smoke behind the wall.\nSubject: the Sherman, large, seen from its left side at a slight three-quarter front angle, fills the left two thirds and drives toward the right. The steel prongs on its bow have just struck the wall: the wall bulges inward, cracks spread through it like a star, the first three or four stones break loose and drop onto the bow, jets of grey dust shoot out of the joints; most of the wall still stands. Battle-worn olive drab, mud on the tracks, one plain white star on the side of the hull, hatches closed, the 75 mm gun raised above the wall and pointing right. Behind the tank, on the far left, five American infantrymen in netted M1 helmets and olive-drab jackets follow at a crouch with M1 Garand rifles.\nComposition/framing: landscape 16:9; camera at knee height, about four metres from the tank, wide lens; the whole tank with its complete track and gun inside the frame; the point of impact at the right third.\nStyle/medium: photorealistic live-action film still from a real, expensive war film, 35 mm film, anamorphic lens, natural detail, very fine grain, real texture (mud, scratched paint, worn webbing, wet stone, soot). No painterly brushwork, no map, no paper texture, no border.\nLighting/mood: the same late overcast evening as Image 1: one low sun glows amber behind the smoke on the right, so men, vehicles and walls have a thin warm rim of light from behind; soft grey sky light fills the shadows so that faces, uniforms and vehicles stay clearly readable; tense, heavy, epic.\nColour palette: exactly that of Image 1: desaturated khaki, olive drab, ochre and charcoal; amber fire is the only strong colour; no saturated green, no blue sky.\nConstraints: exactly one tank; exactly five infantrymen; historically plausible June 1944 equipment; no text, no letters, no numbers, no logos, no watermarks, no flags, no swastikas, no SS runes, no crosses and no other insignia except the one plain white five-pointed star on the side of each American tank; no blood, no bodies; every man has normal anatomy and a natural pose.",
+  "references": [
+    {
+      "image": 1,
+      "path": "design/hedgefire/intro/siege/town.png"
+    },
+    {
+      "image": 2,
+      "path": "design/hedgefire/launcher/american.png"
+    }
+  ],
+  "size": [
+    1672,
+    941
+  ],
+  "sha256": "bf881130027796e652d3e1743877a1ceacb487e1a932c7b874a170d2c5000866"
+}

@@ -1,0 +1,15 @@
+{
+  "first_image": "street.png",
+  "tool": "Happy Wan on Higgsfield (higgsfield CLI 1.2.5, happy_wan)",
+  "created": "2026-12-30",
+  "prompt": "One continuous shot, no cuts. The video opens exactly on the start frame. Live-action war film, real speed, no slow motion, natural motion blur.\n\nAn American squad fights its way up a burning street beside its tank, away from the camera, toward the broken church tower at the far end.\n0-1.3s: the four soldiers run forward in single file along the left wall, crouched, rifles held in both hands. On the right half of the street the tank, seen from behind, rolls up the street in the same direction, away from the camera, its tracks rattling over the wet cobbles.\n1.3-2.8s: a machine gun opens fire from the far end. A burst of thin orange tracers flies down the middle of the street and strikes the left wall ahead of the first soldier. Only where a tracer hits does the plaster burst: one puff of grey dust after another runs along the wall, splinters of stone fall to the ground.\n2.8-4s: the soldiers press themselves against the wall and drop behind the heap of rubble. The tank keeps rolling forward through the drifting dust.\n\nCamera: one steady track forward at shoulder height behind the last soldier, at his pace, slightly unsteady like a hand-held camera.\nThere are exactly four soldiers and one tank, and they only ever move away from the camera, up the street. The tank never turns around, only its rear is seen. Each man holds one rifle, his hands stay closed around it. Nobody is hit. The tank keeps its shape and its one white star. The church tower stays at the end of the street.\nThe light, the colours and the smoke stay as in the start frame: a dark overcast evening, muted khaki and charcoal, amber fire and one low amber sun behind the smoke. The picture stays clean and sharp, with hardly any grain.\nAudio: boots on wet stone, hard breathing, the tank engine and its rattling tracks, a long burst of a fast machine gun, bullets cracking past and slapping into plaster, fire crackling in the houses. No music, no voices.",
+  "duration_s": 4,
+  "resolution": "720p",
+  "aspect_ratio": "16:9",
+  "audio": true,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "tries": 1,
+  "sha256": "a02de7136a8004906f9e9f82a3a5f74c66f43ddcbe81f10df2914191d0b2db06"
+}

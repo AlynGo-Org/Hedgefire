@@ -1,44 +1,47 @@
 # Start-up intro
 
-The 15-second film tells Hedgefire's story in six shots of the hedgerow fighting in Normandy,
-June 1944 (the owner chose this scenario, "through the hedgerows", on 2026-11-27):
+The 15-second film shows the siege of a Norman town in June 1944. The owner asked for it on
+2026-12-30: infantry, tanks and other arms surround a town and enter it, in the khaki, black smoke
+and amber fire of the menu, loading and launcher pictures. A broken church tower stands in every
+shot and is nearer each time.
 
-1. The AlynGame mark rises out of embers and smoke, and a glint crosses it.
-2. A flight of P-47 Thunderbolts sweeps low over the bocage at sunrise.
-3. An American squad lies pinned behind a hedgerow while machine-gun tracers shred it.
-4. A Sherman with hedge-cutter prongs smashes through the hedge, with the squad beside it.
-5. A Panzer IV fires from an orchard.
-6. The squad advances past a burning hedge as Company of Heroes above Hedgefire lands with a warm
-   flash.
+| Film | Shot | What happens |
+| --- | --- | --- |
+| 0.0–3.6 s | `town` | The AlynGame mark over black smoke and embers; the smoke opens on the burning town and on the men and the tank that besiege it |
+| 3.6–5.4 s | `guns` | Four M2A1 howitzers fire at the town one after the other, two fighters pass over |
+| 5.4–7.8 s | `wall` | A Sherman with hedge-cutter prongs breaks through the town wall, infantry behind it |
+| 7.8–9.6 s | `street` | A squad goes up a burning street beside its tank and takes cover from a machine gun |
+| 9.6–12.0 s | `tiger` | A Tiger turns its gun on the camera and fires; the flash fills the frame |
+| 12.0–15.0 s | `square` | Out of the white, men and tanks enter the square before the church; Company of Heroes above Hedgefire lands with the last chord |
 
-Each cut has its sound:
-
-- A riser and a low hit lead into the first cut.
-- The orchestral score swells on the Panzer's blast.
-- A deeper hit sounds as the title lands, and the film fades to black.
-
-There is no dialogue. See `docs/hedgefire-design.md`, section 8. It replaces the map-to-field film
-of 2026-11-22, which was never released and which the owner disliked.
+There is no dialogue. The Americans attack and the Germans defend (the owner's choice). See
+`docs/hedgefire-design.md`, section 8. The film replaces the hedgerow film of 2026-11-27, whose bright
+daylight did not match those pictures and in which hardly anything moved.
 
 ## How it was made
 
-- **Storyboard:** Codex drew one keyframe per shot in the art direction (bright daylight, war-film
-  realism, no markings but the Sherman's white star). The first Sherman frame was the reference for
-  the others. Frames and prompts are in `design/hedgefire/intro/hedgerows/<shot>.png` and `.json`.
-- **Motion and sound:** the house video server animated each keyframe with MiniMax H3 (5 s at
-  1344×768 and 24 fps, with sound), in `<shot>-shot.mp4` with their prompts and seeds.
-  - The Panzer shot starts from an edit of its keyframe a moment before the gun fires. The first
-    take started on the flash, and the model dropped the flash within a frame.
-  - In the shot under the title, the edit starts at 0.95 s, after a pink streak the model drew
-    above the tank.
-- **Score:** LTX-2.5 made 15 s of orchestral war-film music, of which only the sound is kept
-  (`score.m4a`). Its swell starts 0.4 s into the film so that it lands on the Panzer's blast.
-- **Edit:** `design/hedgefire/intro/intro.json` sets each shot's stretch of its clip and its sound
-  level, and the score's level and start. `scripts/film_intro.py` renders the master:
-  - hard cuts at 29.97 fps, a light vignette, and a fade from and to black;
+Everything lies in `design/hedgefire/intro/siege/`, each file with a `.json` beside it that holds its
+prompt, model and references.
+
+- **Pictures:** each shot starts from a still the owner approved (`<shot>.png`; the first shot goes
+  from `smoke.png` to `town.png`). The town came first and fixes the tower, the light and the colours;
+  the wall fixes the Sherman and the men. Codex drew the first ones, GPT Image 2.6 on Higgsfield the rest.
+  Two were corrected before any clip was made: howitzers with barrels that gun never had, and a tank that
+  faced the wrong way.
+- **Motion and sound:** Happy Wan on Higgsfield animated each still once (`<shot>-shot.mp4`, 4 to 5 s,
+  1280×720, 24 fps, with sound). Its prompts follow the model's guide: one camera move a shot, cause
+  before effect, counts and screen direction fixed, every sound named. All six are first tries. The film cost
+  59.13 credits: clips 50, pictures 8, music 1.13.
+- **Score:** two cues by Sonilo Music (`score.json`). The siege cue runs at 100 beats a minute, and the
+  cuts lie on its beats; it stops before the Tiger fires. The final chord comes with the title.
+- **Edit:** `design/hedgefire/intro/intro.json` names each shot's stretch of its clip, its sound level,
+  the flash between two shots and the times of the studio mark. `scripts/film_intro.py` renders the master:
+  - 24 fps, the clips' own rate, so that no frame is shown twice; a light vignette; a fade from and to black;
+  - 16 black rows at the top and at the bottom (1.85:1), for the reason [below](#what-the-engines-player-accepts);
   - the AlynGame mark (`alyngame/alyngame-mark.png`) over the first shot, and the title lockup
     (`wordmark/title-lockup.png`) over the last, both composited from their exact PNGs;
-  - the shots' own sound, the score and the synthesized accents, levelled to -16 LUFS.
+  - the shots' own sound, the score and the synthesized accents, levelled to -16 LUFS by one gain. A levelling
+    that follows the sound lifted the quiet opening by 14 dB and the cannon shot by 2.
 
 ## How the game plays it
 
@@ -67,14 +70,14 @@ of 2026-11-22, which was never released and which the owner disliked.
 .\local\tools\art-venv\Scripts\python.exe .\scripts\build-intro.py mark
 # Rebuild the shared two-line title and the game's title textures.
 .\local\tools\art-venv\Scripts\python.exe .\scripts\export-branding.py
-# Build the game files and an optional review MP4 with sound.
-.\local\tools\art-venv\Scripts\python.exe .\scripts\build-intro.py build --preview local/runs/alyngame-hedgerows-preview.mp4
+# Build the game files and an optional review MP4 with sound (about a minute).
+.\local\tools\art-venv\Scripts\python.exe .\scripts\build-intro.py build --preview local/runs/intro-preview.mp4
 python .\scripts\manage.py deploy
 ```
 
 `build-intro.py` encodes the game video and sound bank from the master that `scripts/film_intro.py`
-renders (above), with a keyframe forced on every cut. Run the tests from `scripts` with
-`..\tools\art-venv\Scripts\python.exe -m unittest test-build-intro`.
+renders (above), with a keyframe forced on every cut. The same sources give the same bytes. The
+tests: `python .\tests\scripts\run.py build_intro`.
 
 ## What the engine's player accepts
 
@@ -93,17 +96,22 @@ frames under that load. Each finding below comes from an in-game probe
 | New artwork with zero-motion prediction | Both runs played through the intro and reached the front end | `20261121T222120Z-frontend`, `20261121T222251Z-frontend` |
 | Map-to-field film with zero-motion prediction | Both shots played through; moving foliage and road edges lost detail | `20261121T231244Z-frontend` |
 | Map-to-field film encoded with Xvid | Both shots, the fade and the loading screen played through; the landscape retained more detail | `20261121T231758Z-frontend` |
-| Hedgerows film, Xvid, a keyframe on every cut | Played through to the title and the fade on both starts, clean, no stock logo, no decoder fault. The first shot ran slow while the game loaded (5 and 7.5 s instead of 2.8 s, embers still moving), then every shot at speed | `20261127T115540Z-frontend`, `20261127T115730Z-frontend` |
+| Hedgerow film, Xvid, a keyframe on every cut | Played through to the title and the fade on both starts, clean, no stock logo, no decoder fault. The first shot ran slow while the game loaded (5 and 7.5 s instead of 2.8 s, embers still moving), then every shot at speed | `20261127T115540Z-frontend`, `20261127T115730Z-frontend` |
+| Siege film, Xvid, 24 fps, a keyframe every 0.5 s | Clean from the first shot to the title, in its 15 s, no stock logo. But 5.7 s into the film the player stopped renewing the lowest eight or nine rows, which kept an old strip of picture. The hedgerow film shows the same (`20261230T194019Z-frontend`) | `20261230T221123Z-frontend` |
+| The same with 16 black rows at the top and at the bottom | Clean, and the lowest rows are black in every picture of the film: 38 in a release's game folder, 22 in the installed game | `20261230T221924Z-frontend`, `20261230T231316Z-frontend` |
 
-The current `encode_avi` uses Xvid to write MPEG-4 tagged `DXGM` at 1280×720 and 29.97 fps.
+The current `encode_avi` uses Xvid to write MPEG-4 tagged `DXGM` at 1280×720 and 24 fps, the rate
+of the generated clips and of the stock films of the campaign (`WW2\Movies\CXP2_*.avi`).
 It uses two passes with a target of 4 Mbit/s (cap setting 4.5 Mbit/s, 500 kbit buffer),
-no B-frames, a keyframe interval of 15 frames and a forced keyframe at every cut. The AVI
+no B-frames, a keyframe interval of 12 frames and a forced keyframe at every cut. The AVI
 carries stereo MP3 at 160 kbit/s and 48 kHz. The stock intros run at about 4 Mbit/s too.
 
 ## Checking it
 
 - Start-up timing varies: with movies, the window is not capturable until 22 to 42 s (slower on
-  a cold disk cache), and the intro starts soon after. Capture every 0.5 s over the window, for
+  a cold disk cache), and the intro starts soon after. On 2026-12-31, while other work kept every core
+  busy, the window came after 76 s, after 148 s and in one run not within 185 s, and the film 16 s after
+  the window: look at the load of the PC first. Capture every 0.5 s over the window, for
   example `--frontend-screens 22,22.5,...,36 --movies`, and look at every frame: the mark, the
   cut, the title, and no stock logo.
 - The start-up check (`--boots 20`) runs with `-nomovies`; the intro runs above count as movie
@@ -114,18 +122,16 @@ carries stereo MP3 at 160 kbit/s and 48 kHz. The stock intros run at about 4 Mbi
   In that case the frames alone cannot establish synchronisation.
   On 2026-11-14 a normal start (full screen, sound on) showed its window only
   after about 100 s, against 22 to 42 s for the harness's windowed start.
-  The hedgerows film's mix was checked without listening: its spectrogram shows the riser into the
-  first cut, the hit on it, the machine-gun bursts, the blast, the score's swell and the title hit
-  where the edit puts them, at -14.9 LUFS with peaks at -1.6 dBFS. Whether the generated score
-  sounds good needs the owner's ears.
+  The siege film's sound was measured while it was made, not listened to: -16.1 LUFS with a peak of
+  -1.3 dBFS. The owner accepted the finished film on 2026-12-31.
 - **Sound and picture during load.** Earlier silent probes suggested a delay of 2 to 5 seconds. In the
-  windowed run `20261230T194019Z-frontend`, the game processed sound while its Windows session stayed muted.
+  windowed run `20261230T194019Z-frontend`, with the hedgerow film, the game processed sound while its Windows session stayed muted.
   The first 90 capture requests preceded the window, so the harness marked the run incomplete. It then
   captured 103 frames. The session peak envelope aligned with the installed intro at about 133 s after
   launch (correlation 0.84). Compare each matched movie frame with the midpoint of its actual capture.
   Of the frames with a grayscale RMS error under 25 and capture duration at most 1 s, 20 matched the film.
   The estimated sound lead ranged from −0.04 to +0.26 s with a median of +0.10 s. Zero was within
-  every capture interval. This run showed no multi-second drift. Keep the existing timing pending
-  the owner's listening check during a normal start.
+  every capture interval. This run showed no multi-second drift. The siege film has not been measured
+  this way. Keep the existing timing pending the owner's listening check during a normal start.
 - If the engine ever refuses the intro, the fallback in design section 8 applies: start with
   `-nomovies` (the launcher's `skip_movies`) and keep the intro as a file.

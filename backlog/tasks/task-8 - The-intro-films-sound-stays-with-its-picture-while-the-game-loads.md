@@ -4,7 +4,7 @@ title: The intro film's sound stays with its picture while the game loads
 status: Blocked
 assignee: []
 created_date: '2026-12-26T10:19:53Z'
-updated_date: '2026-12-30T19:45:02Z'
+updated_date: '2026-12-30T23:14:03Z'
 labels:
   - sound
 dependencies: []
@@ -48,3 +48,15 @@ Owner requested that game audio remain muted. No change justified by the origina
 
 20261230T194019Z-frontend. The isolated window had 90 early requests before it was visible, so the runner correctly marked the overall capture incomplete. 103 window frames were saved. 1168 numeric session meter samples gave a 0.84 correlation to the installed sound envelope at about 133 s. Twenty frame matches with grayscale RMS error below 25 and capture width no greater than 1 s gave -0.04 to +0.26 s estimated sound lead, median +0.10 s. All are within half their capture width. No 2 to 5 s drift observed. No timing change. The normal owner listening criterion is still open while muted.
 <!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+created: 2026-12-30T23:14:03Z
+
+---
+
+The film was replaced on 2026-12-31 (TASK-37). The measurement of run 20261230T194019Z-frontend is that of the hedgerow film. The siege film has the same length, sound format and way of being played, but its sound has not been laid beside its picture in the game. What is still open is the same: the owner's ears at one normal start.
+
+---
+<!-- COMMENTS:END -->
