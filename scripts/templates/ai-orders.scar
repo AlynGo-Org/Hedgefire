@@ -372,7 +372,10 @@ local function look_at_gather(data, now, player, squad, orders, state)
 	local here, held = Squad_GetPosition(squad), places(data, now, player)
 	for i = 1, table.getn(orders.gathers) do
 		local gather = orders.gathers[i]
-		for j = 1, table.getn(gather.to) do
+		-- An existing rally point can disable the officer order. Trying that first
+		-- would consume the entire retry interval without starting a retreat.
+		local blocked = gather.blocked_by ~= nil and held[BP_GetID(gather.blocked_by)] ~= nil
+		for j = 1, blocked and 0 or table.getn(gather.to) do
 			local list = held[BP_GetID(gather.to[j])] or {}
 			for k = 1, table.getn(list) do
 				local away = distance(here, list[k])
@@ -542,6 +545,8 @@ function Hedgefire_AIOrders_Init(mode)
 		if entry.point ~= nil then data.is_place[BP_GetID(entry.point.what)] = true end
 		if entry.landing ~= nil then data.is_place[BP_GetID(entry.landing.what)] = true end
 		for j = 1, table.getn(entry.gathers or {}) do
+			local blocked = entry.gathers[j].blocked_by
+			if blocked ~= nil then data.is_place[BP_GetID(blocked)] = true end
 			for k = 1, table.getn(entry.gathers[j].to) do data.is_place[BP_GetID(entry.gathers[j].to[k])] = true end
 		end
 	end

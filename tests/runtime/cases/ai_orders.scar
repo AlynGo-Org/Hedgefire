@@ -6,7 +6,8 @@
 -- 1. Every squad of the rule's list that takes a position where it stands, a few at a time on lanes of their own: it takes
 --    it (Squad_IsDoingAbility; what it needs for that is put beside it), and sent 30 m away it leaves the position and goes: a squad that holds its ground hears no
 --    order until the rule lets it go, so the order is repeated, as the AI repeats its own. A position the engine refuses (the machine
---    guns' needs cover) is logged; the rule then leaves it alone.
+--    guns' needs cover) is logged; the rule then leaves it alone. The fixed Flakvierling instead has
+--    to leave anti-air mode and damage a ground vehicle while remaining on its mount.
 -- 2. The rest, where the army has it: a second page shown and hidden, a support vehicle that follows, a trap on a point, a
 --    Tank Commander aboard, a Goliath that goes off.
 -- 3. A building's supply order (the Wehrmacht HQ); 4. a building's order aimed at the enemy (the Panzer Elite HQ's butterfly bombs).
@@ -120,6 +121,13 @@ while lane < table.getn(stands) do
 			EGroup_DestroyAllEntities(EGroup_CreateIfNotFound("tz_aio_plane"))
 			for _, one in ipairs(batch) do
 				one.from = first(one.sg) and Squad_GetPosition(first(one.sg))
+				-- This nest crew's team_weapon_ext.team_weapon_type is tp_stationary.
+				one.fixed = short(one.entry.squad) == "hedgefire_bk_flak38_quad20mm_aagun_squad"
+				if one.fixed then
+					SGroup_SetInvulnerable(one.prey, false)
+					Camera_FocusOnPosition(one.from, false)
+					TZ_Capture("flak-ground-target")
+				end
 				if one.from then Cmd_Move(one.sg, at(65, one.z)) end
 			end
 		end},
@@ -132,7 +140,10 @@ while lane < table.getn(stands) do
 						.. ", command " .. tostring(Squad_HasActiveCommand(squad) and Squad_GetActiveCommand(squad))
 				end
 				one.went = math.max(one.went or 0, squad ~= nil and one.from and World_DistancePointToPoint(one.from, Squad_GetPosition(squad)) or 0)
-				if one.went < 12 then
+				if one.fixed then
+					one.hit = first(one.prey) == nil or Squad_GetHealthPercentage(first(one.prey)) < 0.99
+					if not one.hit or doing(one) ~= nil then all = false end
+				elseif one.went < 12 then
 					all = false
 					if not one.again or World_GetGameTime() - one.again > 15 then
 						one.again = World_GetGameTime()
@@ -153,7 +164,13 @@ while lane < table.getn(stands) do
 				else
 					TZ_Check(name .. ": takes a position", one.took ~= nil, one.took and (one.took.when .. " " .. BP_GetName(one.took.ability)) or "none of " .. table.concat(wanted, ", ") .. (one.why or ""))
 				end
-				TZ_Check(name .. ": leaves it and goes when sent", one.went >= 12, string.format("%.0f m", one.went) .. (one.stays or ""))
+				if one.fixed then
+					TZ_Check(name .. ": switches back to ground fire and hits the jeep from its mount",
+						one.took ~= nil and squad ~= nil and doing(one) == nil and one.hit and one.went < 3,
+						string.format("%.1f m, hit %s", one.went, tostring(one.hit)))
+				else
+					TZ_Check(name .. ": leaves it and goes when sent", one.went >= 12, string.format("%.0f m", one.went) .. (one.stays or ""))
+				end
 				SGroup_DestroyAllSquads(one.sg)
 				SGroup_DestroyAllSquads(one.prey)
 			end
@@ -185,10 +202,26 @@ local function given(kind) return rule.given[kind] or 0 end
 local ALONE = TZ_PART == "officers" or TZ_PART == "strikes"
 if ALONE then paged, follower, trapper, boarder, burster = nil, nil, nil, nil, nil end
 if paged then
-	local sg, before = nil, 0
+	local sg, before, mark, changes = nil, 0, nil, 0
 	TZ_Append(steps, {
-		{name = "a page: put", run = function() before = given("page") sg = spawn(ai, paged.squad, at(40, 0), "tz_aio_page") end},
-		{name = "a page: turned twice", poll = function() return given("page") - before >= 2 end, timeout = 240},
+		{name = "a page: put", run = function()
+			before = given("page")
+			-- Keep the idle squad out of range of the tester's HQ and away from the captured point.
+			sg = spawn(ai, paged.squad, at(100, 25), "tz_aio_page")
+			SGroup_SetInvulnerable(sg, true)
+			mark = Squad_HasUpgrade(first(sg), rule.page_mark)
+			TZ_Log("info", "page test: " .. short(paged.squad))
+		end},
+		{name = "a page: turned twice", poll = function()
+			local squad = first(sg)
+			if squad == nil then return false end
+			local nextMark = Squad_HasUpgrade(squad, rule.page_mark)
+			if nextMark ~= mark then
+				mark, changes = nextMark, changes + 1
+				TZ_Log("info", "page mark " .. tostring(mark) .. ", change " .. changes)
+			end
+			return changes >= 2 and given("page") - before >= 2
+		end, timeout = 240},
 		{name = "a page: cleared", run = function() SGroup_DestroyAllSquads(sg) end},
 	})
 end
@@ -227,11 +260,23 @@ if boarder then
 	})
 end
 if trapper then
-	local sg, point = nil, nil
+	local sg, point, charge, captors, attempts
 	TZ_Append(steps, {
 		{name = "a trap: put", run = function()
-			-- The booby trap's node: the stock Scorched Earth tree's, Blitzkrieg's since its trees (2026-12-18).
-			for _, upgrade in ipairs({"upgrade/pe_scorched_earth.lua", "upgrade/pe_scorched_earth_00.lua", "upgrade/pe_scorched_earth_01.lua", "upgrade/pe_scorched_earth_31.lua"}) do pcall(Player_CompleteUpgrade, ai, BP_GetUpgradeBlueprint(upgrade)) end
+			-- Combined Advance needed Tank Destroyer. The Kettenkrad charge explicitly forbids it.
+			if race == "axis_panzer_elite" then
+				for _, path in ipairs({"pe_tank_destroyer", "pe_luftwaffe_support"}) do
+					local bp = BP_GetUpgradeBlueprint("upgrade/" .. path .. ".lua")
+					if Player_HasUpgrade(ai, bp) then Player_RemoveUpgrade(ai, bp) end
+					TZ_Check("trap excludes " .. path, not Player_HasUpgrade(ai, bp), "")
+				end
+				for _, path in ipairs({"pe_scorched_earth", "pe_scorched_earth_31"}) do
+					local bp = BP_GetUpgradeBlueprint("upgrade/" .. path .. ".lua")
+					if not Player_HasUpgrade(ai, bp) then Player_CompleteUpgrade(ai, bp) end
+					TZ_Check("trap requires " .. path, Player_HasUpgrade(ai, bp), "")
+				end
+			end
+			attempts = given("trap")
 			local near = 100000
 			for i = 0, World_GetNumEntities() - 1 do
 				local entity = World_GetEntity(i)
@@ -249,11 +294,34 @@ if trapper then
 		{name = "a trap: set", poll = function()
 			for i = 0, World_GetNumEntities() - 1 do
 				local entity = World_GetEntity(i)
-				if entity ~= nil and string.find(BP_GetName(Entity_GetBlueprint(entity)), "booby_trap", 1, true) and World_DistancePointToPoint(Entity_GetPosition(entity), Entity_GetPosition(point)) < 10 then return true end
+				if entity ~= nil and string.find(BP_GetName(Entity_GetBlueprint(entity)), "booby_trap", 1, true) and World_DistancePointToPoint(Entity_GetPosition(entity), Entity_GetPosition(point)) < 10 then
+					charge = Entity_GetGameID(entity)
+					return true
+				end
 			end
 			return false
 		end, timeout = 150},
-		{name = "a trap: cleared", wait = 8, run = function() SGroup_DestroyAllSquads(sg) end},
+		{name = "a trap: capture attempt", wait = 8, run = function()
+			SGroup_DestroyAllSquads(sg)
+			TZ_Check("AI orders the trap at the captured point", given("trap") > attempts and charge ~= nil, tostring(given("trap") - attempts))
+			if charge == nil or race ~= "axis_panzer_elite" then return end
+			local pos = Entity_GetPosition(point)
+			Camera_FocusOnPosition(pos, false)
+			TZ_Capture("trap-on-point")
+			captors = spawn(me, BP_GetSquadBlueprint(PREY), World_Pos(pos.x + 7, pos.y, pos.z), "tz_aio_captors")
+			local target = EGroup_Create("tz_aio_capture_target")
+			EGroup_Add(target, point)
+			Command_SquadEntity(me, captors, SCMD_Capture, target, false)
+		end},
+		{name = "a trap: capturing infantry hit", poll = function()
+			return captors == nil or first(captors) == nil or Squad_GetHealthPercentage(first(captors)) < 0.99
+		end, timeout = 40},
+		{name = "a trap: cleared", run = function()
+			if captors ~= nil then
+				TZ_Capture("trap-triggered")
+				SGroup_DestroyAllSquads(captors)
+			end
+		end},
 	})
 end
 if burster then
@@ -361,7 +429,7 @@ if pointer and (TZ_PART == nil or TZ_PART == "officers") then
 			SGroup_DestroyAllSquads(prey)
 		end},
 	})
-	local entry, sg = gatherer(pointer.point.what), nil
+	local entry, sg, lastGather = gatherer(pointer.point.what), nil, -1
 	if entry then TZ_Append(steps, {
 		{name = "gathering: put", wait = 3, run = function()
 			before = given("gather")
@@ -380,6 +448,15 @@ if pointer and (TZ_PART == nil or TZ_PART == "officers") then
 		{name = "gathering: runs", poll = function()
 			local squad = first(sg)
 			if squad == nil then return true end
+			if lastGather ~= given("gather") then
+				lastGather = given("gather")
+				local state = rule.squads[Squad_GetGameID(squad)] or {}
+				TZ_Log("info", "gather: " .. short(entry.squad) .. " stance " .. tostring(state.stand and state.stand.when)
+					.. ", page 2 " .. tostring(Squad_HasUpgrade(squad, rule.page_mark)) .. ", retreating " .. tostring(Squad_IsRetreating(squad)))
+				for _, gather in ipairs(entry.gathers) do
+					TZ_Log("info", BP_GetName(gather.ability) .. " active " .. tostring(Squad_IsDoingAbility(squad, gather.ability)))
+				end
+			end
 			if Squad_IsRetreating(squad) then ran = true end
 			return ran and not Squad_IsRetreating(squad)
 		end, timeout = 90},
@@ -387,6 +464,11 @@ if pointer and (TZ_PART == nil or TZ_PART == "officers") then
 			local point, squad = owned_structure(pointer.point.what), first(sg)
 			local away = point and squad and World_DistancePointToPoint(Squad_GetPosition(squad), Entity_GetPosition(point)) or 999
 			TZ_Check("the AI's hurt squad gathers at the point", ran and given("gather") > before and away < 20, string.format("%s; %d orders; %.0f m from it", short(entry.squad), given("gather") - before, away))
+			if point then Camera_FocusOnPosition(Entity_GetPosition(point), false) end
+			TZ_Capture("rally-point")
+		end},
+		{name = "gathering: cleared", wait = 2, run = function()
+			local point = owned_structure(pointer.point.what)
 			for _, one in ipairs({sg, prey, officer}) do SGroup_DestroyAllSquads(one) end
 			if point then Entity_Destroy(point) end
 		end},

@@ -11,6 +11,7 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Highlights
 
+- Injured squads rally at active points
 - Closed two reserve loopholes
 - Stonewall allies retry blocked routes
 
@@ -20,6 +21,8 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Fixed
 
+- 2026-12-30: Computer squads now skip the officer retreat order when a designated retreat point is active. [AI orders](docs/ai-usage.md)
+- 2026-12-30: Corrected Panzer Elite tests for the fixed Flakvierling, doctrine requirements for point traps and switching command pages. [AI orders](docs/ai-usage.md)
 - 2026-12-30: Infantry Only now blocks direct construction of restricted British guns. Exhausted reserves also stop newly ordered crewed defences and squad call-ins. Existing queue entries can finish. [Game options](docs/game-options.md)
 - 2026-12-30: The Tank Hunter test now supplies a factory and checks that the AI buys an unlocked vehicle. [Company commanders](docs/company-commanders.md)
 - 2026-12-30: Stonewall engineers and tanks try another approach when they get stuck returning to their posts. [Computer teammates](docs/stonewall.md#computer-teammates)

@@ -168,6 +168,23 @@ function named(relative, action, field) {
   return [...new Set(found)];
 }
 const page = relative => (onSecondPage(relative) ? ', page = 2' : (at(read(relative), 'ability_bag.requirements')?.entries ?? []).some(({value}) => value?.entries && at(value, 'upgrade_name') === SECOND_PAGE) ? ', page = 1' : '');
+// An officer's retreat button disappears when its point stands. Mirror only an explicit
+// NOT of a single required entity. Other gates can have different meanings.
+function gatherOrder({relative}) {
+  const to = named(relative, 'retreat_action', 'entity_type_to_retreat_to').map(entity);
+  const exclusions = [];
+  for (const {value} of at(read(relative), 'ability_bag.requirements')?.entries ?? []) {
+    if (value?.reference !== 'requirements\\required_unary_expr.lua' || at(value, 'operation') !== 'not') continue;
+    const active = at(value, 'requirement_table').entries.map(e => e.value).filter(node =>
+      node?.reference && node.reference !== 'requirements\\required_none.lua');
+    if (active.length !== 1 || active[0].reference !== 'requirements\\required_entity.lua') continue;
+    const ref = at(active[0], 'entity_blueprint_name');
+    if (ref && /_retreat_point\.lua$/i.test(ref)) exclusions.push(entity(ref.replaceAll('\\', '/').replace(/\.lua$/i, '.rgd')));
+  }
+  assert(exclusions.length <= 1, relative);
+  const blocked = exclusions.length ? ', blocked_by = ' + exclusions[0] : '';
+  return '{ability = ' + ability(relative) + ', to = {' + to.join(', ') + '}' + blocked + page(relative) + '}';
+}
 const entries = [...squads].sort(([a], [b]) => (a < b ? -1 : 1)).map(([squad, own]) => {
   const parts = [`squad = BP_GetSquadBlueprint("${lua(squad)}")`];
   if (own.stands) {
@@ -176,7 +193,7 @@ const entries = [...squads].sort(([a], [b]) => (a < b ? -1 : 1)).map(([squad, ow
   }
   for (const [kind, name] of [['pages', 'page'], ['follows', 'follow'], ['traps', 'trap'], ['bursts', 'burst']]) if (own[kind]) parts.push(`${name} = {ability = ${ability(own[kind][0].relative)}}`);
   if (own.points) parts.push(`point = {ability = ${ability(own.points[0].relative)}, what = ${entity(named(own.points[0].relative, 'spawn_entity', 'entity_blueprint')[0])}${page(own.points[0].relative)}}`);
-  if (own.gathers) parts.push(`gathers = {${own.gathers.map(({relative}) => `{ability = ${ability(relative)}, to = {${named(relative, 'retreat_action', 'entity_type_to_retreat_to').map(entity).join(', ')}}${page(relative)}}`).join(', ')}}`);
+  if (own.gathers) parts.push('gathers = {' + own.gathers.map(gatherOrder).join(', ') + '}');
   if (own.landing) parts.push(`landing = {ability = ${ability(own.landing.twin)}, what = ${entity(own.landing.lands)}, keep = ${own.landing.keep}}`);
   if (own.pass) parts.push(`pass = {ability = ${ability(own.pass.twin)}, needs = BP_GetUpgradeBlueprint("${lua(own.pass.needs)}"), rank = ${own.pass.rank}, keep = ${own.pass.keep}, range = ${own.pass.range}}`);
   if (own.board) parts.push('board = true');

@@ -48,6 +48,18 @@ one of its list by its own choice, at a place of its own (plan, item 16).
 
 ## The orders that were off
 
+The officer retreat order is unavailable while its designated retreat point exists. The AI reads the negative entity requirement from
+the order and checks it against the player's actual structures before spending a retry. A squad at full strength but low health should
+then gather at the active point. A squad missing soldiers still needs reinforcement.
+
+The Panzer Elite Flakvierling crew in its nest operates a stationary team weapon. After the air threat disappears it must return to
+ground fire and hit a jeep from the mount. The 12 m move check still applies to mobile units. The point trap requires Scorched Earth
+and its point-trap node. Remove the earlier Tank Destroyer fixture before testing it. After the charge appears at the captured point,
+the opposing squad must take damage when it tries to capture that point.
+
+For the page check, keep one squad out of the opposing headquarters' line of fire. Its own second-page marker must
+change twice in 240 seconds. Counting page orders across the entire army could miss a stalled squad.
+
 Settings and reasons: `config/ai-usage.json`. The numbers are those of 2026-12-17; the later groups added to each.
 
 | Now | Orders |
