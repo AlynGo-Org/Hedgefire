@@ -1,10 +1,10 @@
 ---
 id: TASK-28.9
 title: Prove campaign play on the release candidate
-status: In Progress
+status: Blocked
 assignee: []
 created_date: '2026-12-30T01:54:22Z'
-updated_date: '2026-12-30T02:15:26Z'
+updated_date: '2026-12-30T07:14:31Z'
 labels:
   - release
 dependencies:
@@ -41,4 +41,6 @@ Prepare the child-process campaign harness from the last successful route. Once 
 
 <!-- SECTION:NOTES:BEGIN -->
 Campaign harness prepared for 1.1.1 with the same process-specific input and isolated profile as the previous run. Run only on a verified candidate. This is preparation, no campaign result yet.
+
+Paused at the owner's request on 2026-12-30. The preparation driver stopped during identity checking, before packaging. Only highlights.md was written in the 1.1.1 release folder. No candidate exists. Keep prior test evidence separate from any future build.
 <!-- SECTION:NOTES:END -->

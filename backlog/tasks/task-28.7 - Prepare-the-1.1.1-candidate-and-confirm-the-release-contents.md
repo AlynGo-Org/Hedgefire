@@ -1,10 +1,10 @@
 ---
 id: TASK-28.7
 title: Prepare the 1.1.1 candidate and confirm the release contents
-status: In Progress
+status: Blocked
 assignee: []
 created_date: '2026-12-30T01:54:21Z'
-updated_date: '2026-12-30T03:30:40Z'
+updated_date: '2026-12-30T07:14:29Z'
 labels:
   - release
   - launcher
@@ -47,4 +47,6 @@ All 50 checks in scripts/check-all.py passed on 2026-12-30. See local/111-full-a
 release.py status selected 1.1.1 with 429 cases estimated at 18.8 hours serially. All 62 release script tests passed across five test files.
 
 Version confirmed again after the eleven fixes. manage.py check returned ok with no problems. Inspect the final package and its manifest after the clean-scope and identity checks.
+
+Paused at the owner's request on 2026-12-30. The preparation driver stopped during identity checking, before packaging. Only highlights.md was written in the 1.1.1 release folder. No candidate exists. Keep prior test evidence separate from any future build.
 <!-- SECTION:NOTES:END -->
