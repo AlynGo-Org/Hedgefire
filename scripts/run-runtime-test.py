@@ -1016,7 +1016,8 @@ def apart(number: int):
     global DOCUMENTS, EXECUTABLE, GAME_ARGS, FRONTEND_ARGS
     mine = profile()
     copy = GAME / APART_EXECUTABLE
-    if not copy.is_file() or copy.stat().st_mtime < EXECUTABLE.stat().st_mtime:
+    # LAN cleanup removes the shared shim but leaves the isolated executable in place.
+    if not copy.is_file() or not (GAME / lan_match.SHIM).is_file() or copy.stat().st_mtime < EXECUTABLE.stat().st_mtime:
         lan_match.make_test_copy(EXECUTABLE, copy)
     folder = own_documents(number)
     (lan_match.copy_profile(mine, folder) / 'LogFiles').mkdir()

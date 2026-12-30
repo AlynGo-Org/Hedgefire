@@ -4,6 +4,10 @@ For the release procedure and evidence see [release.md](release.md#the-tests). F
 before the first frame. A launch reaching `Starting mission` is insufficient. The case must complete its simulation checks. On an inactive Windows desktop even a stock map
 could load and then stay at its first tick until timeout. Keep that result separate from a missing map or a script error.
 
+An isolated run with `--game DIR --apart 1` reuses its test executable. The LAN harness removes the shared
+`HedgefireLanShim.dll` during cleanup. The next isolated run rebuilds the test pair if the library is absent.
+Otherwise the process can exit with `0xc0000135` before it writes a log or loads a map.
+
 ## Emplacement fire
 
 Run `defences --race axis --enemy-race allies --part pak` for the three Wehrmacht gun nests and their target pictures, then repeat without

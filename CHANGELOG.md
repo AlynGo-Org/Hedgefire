@@ -27,6 +27,8 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Fixed
 
+- 2026-12-30: Isolated tests can start again after a LAN test removes their shared library. [Runtime testing](docs/runtime-testing.md)
+
 - 2026-12-30: Stonewall plays the original spoken warning once when each wave begins. [Stonewall](docs/stonewall.md)
 
 - 2026-12-30: The Grw. 36 mortar and MG42 teams in Stonewall show their own portraits when selected. [Stonewall](docs/stonewall.md)
