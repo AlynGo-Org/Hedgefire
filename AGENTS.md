@@ -29,6 +29,8 @@ A mod for the installed Company of Heroes: Tales of Valor 2.602. How to work on 
 
 ## The board
 
+Record each task before starting it, including work the agent identifies, test preparation, recovery, and follow-ups (owner, 2026-12-30). Use an existing card when it covers the work. Record separate outcomes as child cards. Keep progress, verification and blockers on the corresponding card.
+
 Every open task is a card (`docs/board.md`). Read the board first, go on with the card in *In Progress*; a request becomes cards before the work; what was found and decided goes onto the card; *Done* needs a proof for each criterion. Critical first, then bugs,
 then the rest; a batch is approved by its numbers. Cards are changed with the `backlog` command or its MCP server and committed with their work.
 

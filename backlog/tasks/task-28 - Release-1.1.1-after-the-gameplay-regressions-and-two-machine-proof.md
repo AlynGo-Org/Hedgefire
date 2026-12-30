@@ -1,0 +1,52 @@
+---
+id: TASK-28
+title: Release 1.1.1 after the gameplay regressions and two-machine proof
+status: In Progress
+assignee: []
+created_date: '2026-12-29T16:38:33Z'
+updated_date: '2026-12-30T01:55:05Z'
+labels:
+  - release
+  - network
+dependencies: []
+documentation:
+  - Hedgefire/Source/docs/release.md
+priority: high
+type: chore
+ordinal: 55000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Resolve all 11 release failures in the approved order. Prove the fixes in the game and complete the full release checks.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 All reviewed gameplay cases pass with the intended behavior, including the AI and Stonewall.
+- [ ] #2 Test installation on a second Windows machine with a clean game and play a real two-machine match.
+- [ ] #3 Verify and publish 1.1.1 after a full release run.
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Its own case was seen failing before the change and passing after it, in the game where the game can show it (docs/runtime-testing.md)
+- [ ] #2 Looked at in the running game, or in the picture it makes, and not only in the code
+- [ ] #3 The matching page under _Modding/docs and the line in docs/changes.md are part of the same commit
+- [ ] #4 Computer players use it too, where it is something a player can use (docs/ai-usage.md)
+<!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Track all 11 regression cards separately. Prepare the version and run the complete release on an isolated raw game. Resume remote steps only after access returns. Hold publication until all required proof exists.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Order approved: 19, 26, 21, 25, 22, 20, 15, 16, 18, 23, 24. Keep all machine, account and connection details private.
+
+See TASK-28.1 through TASK-28.13 for the release stages, TASK-30 for recovery and board housekeeping. TASK-29 and its ten reports are deferred at the owner's request.
+<!-- SECTION:NOTES:END -->
