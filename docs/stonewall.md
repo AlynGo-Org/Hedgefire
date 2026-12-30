@@ -228,7 +228,11 @@ orders (ambush, firing positions, ...); `hedgefire_stonewall_defence.scar` leads
   against a road stands 40 metres before the first building the road comes near. (The maps' roads lead on into the middle of the town. A line at their end had the church and the
   bank before it, and those fell first.)
 - **The posts.** Behind a line every kind of unit has its places: infantry in cover, machine guns and snipers in a house where one stands, guns facing the road, tanks beside
-  them, mortars and howitzers far behind.
+  them, mortars and howitzers far behind. If an engineer, tank or tank hunter has moved less than 3 m between consecutive orders to the same
+  post, it tries another point within 13 m of that post. The alternatives have a fixed order on every computer. A change of post or a long
+  interruption starts with the assigned location again. Repair and emergency orders still take priority.
+  Urban Battle runs `20261229T211102Z` and `20261229T211410Z` passed the return after repairs and the return after the alarm, with the original
+  60 and 100 second limits. The alarm check allows one survivor still on duty. The human squads did not move.
 - **The alarm.** Where a building, a headquarters (a person's too) or a line is attacked harder than it is held, the nearest free squads of all computers go, and return to their
   posts afterwards. Armor counts apart: against a tank only tanks, tank hunters, guns and infantry with launchers hold a place, and only they are called.
 - **The strike.** Tanks, cars and infantry go out for mortars, launchers and guns that stand off, for what shoots at a building, for a boss who shells the town from his camp, and on

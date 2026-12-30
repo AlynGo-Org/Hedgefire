@@ -582,6 +582,24 @@ end
 
 -- --- One squad --------------------------------------------------------------------------------------------------------
 
+-- A vehicle can stop on the wrong side of a wall and get the same unreachable destination
+-- every seven seconds. Keep the assigned post. Only after a stalled order, try its other
+-- approaches in a fixed order on every computer. All are inside the 13 m post radius.
+local APPROACHES = {{0, 0}, {9, 0}, {-9, 0}, {0, 9}, {0, -9}, {8, 8}, {-8, -8}, {8, -8}, {-8, 8}}
+local function approach(record, here)
+	local previous = record.approach
+	local index = 1
+	if previous ~= nil and previous.post == record.post and SW.time - previous.time <= 10 then
+		index = previous.index
+		if SW.Distance(here, previous.here) < 3 then
+			index = math.mod(index, table.getn(APPROACHES)) + 1
+			record.retries = (record.retries or 0) + 1
+		end
+	end
+	record.approach = {post = record.post, here = here, index = index, time = SW.time}
+	return {record.post[1] + APPROACHES[index][1], record.post[2] + APPROACHES[index][2]}
+end
+
 local function to_post(record, squad)
 	local group = SW.Group(squad)
 	local here = SW.Place(Squad_GetPosition(squad))
@@ -590,6 +608,8 @@ local function to_post(record, squad)
 	end
 	if record.house ~= nil and not EGroup_IsEmpty(record.house.group) then
 		Cmd_Garrison(group, record.house.group)
+	elseif record.job == "tank" or record.job == "hunter" or record.job == "engineer" then
+		Cmd_Move(group, SW.At(approach(record, here)), false, nil, record.face ~= nil and SW.At(record.face) or nil)
 	elseif record.cover > 0 then
 		Cmd_Move(group, SW.At(record.post), false, nil, record.face ~= nil and SW.At(record.face) or nil, nil, nil, record.cover)
 	else

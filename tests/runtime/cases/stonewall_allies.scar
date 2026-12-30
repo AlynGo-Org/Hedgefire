@@ -42,7 +42,7 @@ local function at_post(name)
 	if Squad_IsInHoldEntity(squad) then return true, "inside" end
 	if record.post == nil then return false, "no post" end
 	local far = SW.Distance(here(squad), record.post)
-	return far < 17, string.format("%.0f m", far)
+	return far < 17, string.format("%.0f m (%d retries, command %s)", far, record.retries or 0, tostring(Squad_GetActiveCommand(squad)))
 end
 local function all_at_posts()
 	local text, good = "", 0
@@ -89,7 +89,10 @@ end)
 wait_for("they go back", 15, function() return post_of(first("line2")).state == "back" and post_of(first("tank1")).state == "back" end, function() TZ_Check("the weak squad and the damaged tank go back", true, Squad_Count(first("line2")) .. " men left") end)
 wait_for("filled up", 90, function() tell(function() return wounded("line2") end) return Squad_Count(first("line2")) >= seen.full end, function() TZ_Check("the squad fills up", Squad_Count(first("line2")) == seen.full, Squad_Count(first("line2")) .. " of " .. seen.full) end)
 wait_for("mended", 120, function() tell(function() return wounded("tank1") .. "; " .. wounded("engineer1") end) return Squad_GetHealthPercentage(first("tank1")) > 0.8 end, function() TZ_Check("the engineers mend the tank", Squad_GetHealthPercentage(first("tank1")) > 0.8, Squad_GetHealthPercentage(first("tank1"))) end)
-wait_for("both return", 60, function() return at_post("line2") and at_post("tank1") end, function() TZ_Check("both return to their posts", true, "") end)
+wait_for("both return", 60, function()
+	tell(function() local _, tank = at_post("tank1") return wounded("line2") .. "; " .. wounded("tank1") .. " post " .. tank end)
+	return at_post("line2") and at_post("tank1")
+end, function() TZ_Check("both return to their posts", true, "") end)
 -- The alarm: the building farthest from his front is attacked.
 add("an attack", 1, function()
 	local worst, far = nil, 0
@@ -115,6 +118,8 @@ add("the enemy falls", 6, function() local squads = Player_GetSquads(SW.enemy) i
 local function living() local count = 0 for n = 1, table.getn(NAMES) do if first(NAMES[n]) ~= nil then count = count + 1 end end return count end
 wait_for("back at the posts", 100, function() local good, text = all_at_posts() tell(function() return good .. " of " .. living() .. ":" .. text end) return good >= living() - 1 end, function() local good, text = all_at_posts() TZ_Check("and return afterwards", good >= living() - 1 and living() >= 9, good .. " of " .. living() .. ":" .. text) end)
 add("the person", 1, function()
+	local count, detail = all_at_posts()
+	TZ_Check("at least nine squads survived and all but one returned", living() >= 9 and count >= living() - 1, detail)
 	local far = 0
 	for n = 1, 2 do far = math.max(far, SW.Distance(here(first("mine" .. n)), seen["mine" .. n])) end
 	TZ_Check("the person's squads were left alone", far < 6, string.format("%.1f m", far))
