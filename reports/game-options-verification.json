@@ -308,19 +308,19 @@
     "infantry_only": {
       "allies": {
         "squads": 118,
-        "emplacements": 13
+        "emplacements": 15
       },
       "allies_commonwealth": {
         "squads": 94,
-        "emplacements": 5
+        "emplacements": 7
       },
       "axis": {
         "squads": 158,
-        "emplacements": 16
+        "emplacements": 27
       },
       "axis_panzer_elite": {
         "squads": 112,
-        "emplacements": 8
+        "emplacements": 13
       }
     },
     "callins": 46,
@@ -474,7 +474,9 @@
           "ebps/races/allies/buildings/mortar_gun_nest.rgd",
           "ebps/races/allies/buildings/quad_trailer_gun_nest_airborne.rgd",
           "ebps/races/allies/buildings/secure_structure_nest.rgd",
-          "ebps/races/allies/buildings/secure_structure_nest_riflemen.rgd"
+          "ebps/races/allies/buildings/secure_structure_nest_riflemen.rgd",
+          "ebps/races/allies/vehicles/m2a1_105mm_howitzer.rgd",
+          "ebps/races/allies/vehicles/m55_maxson.rgd"
         ]
       },
       "allies_commonwealth": {
@@ -579,7 +581,9 @@
           "ebps/races/allies_commonwealth/buildings/bofors_gun_nest.rgd",
           "ebps/races/allies_commonwealth/buildings/howitzer_gun_nest.rgd",
           "ebps/races/allies_commonwealth/buildings/machine_gun_nest.rgd",
-          "ebps/races/allies_commonwealth/buildings/mortar_gun_nest.rgd"
+          "ebps/races/allies_commonwealth/buildings/mortar_gun_nest.rgd",
+          "ebps/races/allies_commonwealth/vehicles/25_pounder_artillery_single.rgd",
+          "ebps/races/allies_commonwealth/vehicles/bofors_aa_gun_single.rgd"
         ]
       },
       "axis": {
@@ -759,7 +763,18 @@
           "ebps/races/axis/buildings/pak40_gun_nest.rgd",
           "ebps/races/axis/buildings/pak43_gun_nest.rgd",
           "ebps/races/axis/buildings/pantherturm.rgd",
-          "ebps/races/axis/buildings/sp_caen_bunker.rgd"
+          "ebps/races/axis/buildings/sp_caen_bunker.rgd",
+          "ebps/races/axis/vehicles/88mm_flak_36_at.rgd",
+          "ebps/races/axis/vehicles/88mm_flak_36_at_sp_caen.rgd",
+          "ebps/races/axis/vehicles/88mm_flak_36_at_sp_carpiquet.rgd",
+          "ebps/races/axis/vehicles/88mm_flak_36_at_sp_m01.rgd",
+          "ebps/races/axis/vehicles/88mm_flak_36_at_sp_m07.rgd",
+          "ebps/races/axis/vehicles/88mm_flak_36_at_trun_v0.rgd",
+          "ebps/races/axis/vehicles/88mm_pak43.rgd",
+          "ebps/races/axis/vehicles/flak38_2cm_single.rgd",
+          "ebps/races/axis/vehicles/hedgefire_bk_howitzer.rgd",
+          "ebps/races/axis/vehicles/howitzer.rgd",
+          "ebps/races/axis/vehicles/howitzer_single.rgd"
         ]
       },
       "axis_panzer_elite": {
@@ -885,7 +900,12 @@
           "ebps/races/axis_panzer_elite/buildings/axis_panzer_elite_slit_trench_fsj.rgd",
           "ebps/races/axis_panzer_elite/buildings/axis_penzer_elite_slit_trench.rgd",
           "ebps/races/axis_panzer_elite/buildings/flakvierling_gun_nest.rgd",
-          "ebps/races/axis_panzer_elite/buildings/mg42_nest.rgd"
+          "ebps/races/axis_panzer_elite/buildings/mg42_nest.rgd",
+          "ebps/races/axis_panzer_elite/vehicles/88mm_flak_36_at.rgd",
+          "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun.rgd",
+          "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun_caen_sp.rgd",
+          "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun_starting.rgd",
+          "ebps/races/axis_panzer_elite/vehicles/villers_bocage_flakvierling_build_anywhere.rgd"
         ]
       }
     },
@@ -1430,6 +1450,132 @@
         "sbps/races/axis_panzer_elite/vehicles/villers_bocage_flak38_aagun_squad.rgd"
       ]
     },
+    "crew_buildings": [
+      "ebps/races/allies/buildings/anti_tank_gun_nest.rgd",
+      "ebps/races/allies/buildings/howitzer_gun_nest.rgd",
+      "ebps/races/allies/buildings/machine_gun_nest_50cal.rgd",
+      "ebps/races/allies/buildings/machine_gun_nest_airborne.rgd",
+      "ebps/races/allies/buildings/mortar_gun_nest.rgd",
+      "ebps/races/allies/buildings/quad_trailer_gun_nest_airborne.rgd",
+      "ebps/races/allies/vehicles/m2a1_105mm_howitzer.rgd",
+      "ebps/races/allies/vehicles/m55_maxson.rgd",
+      "ebps/races/allies_commonwealth/buildings/anti_tank_gun_nest.rgd",
+      "ebps/races/allies_commonwealth/buildings/bofors_gun_nest.rgd",
+      "ebps/races/allies_commonwealth/buildings/howitzer_gun_nest.rgd",
+      "ebps/races/allies_commonwealth/buildings/machine_gun_nest.rgd",
+      "ebps/races/allies_commonwealth/buildings/mortar_gun_nest.rgd",
+      "ebps/races/allies_commonwealth/vehicles/25_pounder_artillery_single.rgd",
+      "ebps/races/allies_commonwealth/vehicles/bofors_aa_gun_single.rgd",
+      "ebps/races/axis/buildings/88_gun_nest.rgd",
+      "ebps/races/axis/buildings/flak38_gun_nest.rgd",
+      "ebps/races/axis/buildings/hedgefire_bk_axis_howitzer_gun_nest.rgd",
+      "ebps/races/axis/buildings/howitzer_gun_nest.rgd",
+      "ebps/races/axis/buildings/leig18_gun_nest.rgd",
+      "ebps/races/axis/buildings/mg42_nest.rgd",
+      "ebps/races/axis/buildings/pak38_gun_nest.rgd",
+      "ebps/races/axis/buildings/pak40_gun_nest.rgd",
+      "ebps/races/axis/buildings/pak43_gun_nest.rgd",
+      "ebps/races/axis/vehicles/88mm_flak_36_at.rgd",
+      "ebps/races/axis/vehicles/88mm_flak_36_at_sp_caen.rgd",
+      "ebps/races/axis/vehicles/88mm_flak_36_at_sp_carpiquet.rgd",
+      "ebps/races/axis/vehicles/88mm_flak_36_at_sp_m01.rgd",
+      "ebps/races/axis/vehicles/88mm_flak_36_at_sp_m07.rgd",
+      "ebps/races/axis/vehicles/88mm_flak_36_at_trun_v0.rgd",
+      "ebps/races/axis/vehicles/88mm_pak43.rgd",
+      "ebps/races/axis/vehicles/flak38_2cm_single.rgd",
+      "ebps/races/axis/vehicles/hedgefire_bk_howitzer.rgd",
+      "ebps/races/axis/vehicles/howitzer.rgd",
+      "ebps/races/axis/vehicles/howitzer_single.rgd",
+      "ebps/races/axis_panzer_elite/buildings/88_gun_nest.rgd",
+      "ebps/races/axis_panzer_elite/buildings/flakvierling_gun_nest.rgd",
+      "ebps/races/axis_panzer_elite/buildings/mg42_nest.rgd",
+      "ebps/races/axis_panzer_elite/vehicles/88mm_flak_36_at.rgd",
+      "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun.rgd",
+      "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun_caen_sp.rgd",
+      "ebps/races/axis_panzer_elite/vehicles/flakvierling38_quad20mm_aagun_starting.rgd",
+      "ebps/races/axis_panzer_elite/vehicles/villers_bocage_flakvierling_build_anywhere.rgd"
+    ],
+    "soldier_calls": [
+      "abilities/ally_infiltration_devils_brigade_ability.rgd",
+      "abilities/ally_paradrop_57mm_at.rgd",
+      "abilities/ally_paradrop_ability.rgd",
+      "abilities/ally_paradrop_ability_82nd_improoved.rgd",
+      "abilities/ally_paradrop_ability_airborne_infantry.rgd",
+      "abilities/ally_paradrop_ability_airborne_infantry_anywhere.rgd",
+      "abilities/ally_paradrop_ability_airborne_infantry_sp.rgd",
+      "abilities/ally_paradrop_ability_airborne_infantry_sp_anywhere.rgd",
+      "abilities/ally_paradrop_ability_airborne_mg.rgd",
+      "abilities/ally_paradrop_ability_airborne_mortar.rgd",
+      "abilities/ally_paradrop_ability_fhq_airborne_engineer.rgd",
+      "abilities/ally_paradrop_ability_fhq_airborne_medic.rgd",
+      "abilities/ally_paradrop_ability_fhq_airborne_sniper.rgd",
+      "abilities/ally_paradrop_ability_hq_squad.rgd",
+      "abilities/ally_paradrop_ability_recon_unit.rgd",
+      "abilities/ally_paradrop_actual_57mm_at.rgd",
+      "abilities/ally_paradrop_engineer_reinforcement.rgd",
+      "abilities/ally_paradrop_hq_airborne_engineers.rgd",
+      "abilities/ally_paradrop_hq_airborne_sniper.rgd",
+      "abilities/ally_paradrop_m1a1_howitzer.rgd",
+      "abilities/ally_paradrop_scar.rgd",
+      "abilities/ally_reinforcement_ability_riflemen.rgd",
+      "abilities/ally_reinforcements_ability_rangers.rgd",
+      "abilities/ally_truck_place_rangers.rgd",
+      "abilities/ally_truck_place_rangers_30cal.rgd",
+      "abilities/axis_conscription_phase_1.rgd",
+      "abilities/axis_conscription_phase_2.rgd",
+      "abilities/axis_conscription_phase_3.rgd",
+      "abilities/axis_conscription_phase_4.rgd",
+      "abilities/axis_halftrack_place_pak40.rgd",
+      "abilities/axis_halftrack_place_pak43.rgd",
+      "abilities/axis_halftrack_place_stormtrooper.rgd",
+      "abilities/axis_halftrack_place_stormtrooper_backup_team.rgd",
+      "abilities/axis_halftrack_place_stormtrooper_command_team.rgd",
+      "abilities/axis_halftrack_place_stormtrooper_demolition_team.rgd",
+      "abilities/axis_pioneer_reinforcements_ability.rgd",
+      "abilities/axis_stormtrooper_ability.rgd",
+      "abilities/axis_stormtrooper_backup_ability.rgd",
+      "abilities/axis_stormtrooper_demolition_ability.rgd",
+      "abilities/commonwealth_churchill_reinf_tommys.rgd",
+      "abilities/commonwealth_reinforcements_commandos.rgd",
+      "abilities/commonwealth_securement_team_ability.rgd",
+      "abilities/commonwealtth_paradrop_ability_anywhere_sas.rgd",
+      "abilities/commonwealtth_paradrop_ability_artillery_spotter.rgd",
+      "abilities/glider_sapper_re.rgd",
+      "abilities/hedgefire_bk_ally_paradrop_57mm_at.rgd",
+      "abilities/hedgefire_bk_ally_paradrop_ability.rgd",
+      "abilities/hedgefire_bk_ally_paradrop_ability_airborne_mortar.rgd",
+      "abilities/hedgefire_bk_axis_stormtrooper_ability.rgd",
+      "abilities/hedgefire_bk_axis_stormtrooper_ability_with_stug.rgd",
+      "abilities/hedgefire_bk_glider_troops.rgd",
+      "abilities/panzer_elite_infiltration_fallshirmjager_ability.rgd",
+      "abilities/panzer_elite_infiltration_sabotage_ability.rgd",
+      "abilities/panzer_elite_luftwaffe_ability.rgd",
+      "abilities/panzer_elite_luftwaffe_paradrop_ability.rgd",
+      "abilities/panzer_elite_paradrop_commander_ability.rgd",
+      "abilities/panzer_elite_paradrop_fallshirmjager_ability.rgd",
+      "abilities/panzer_elite_paradrop_gebirgsjaeger_ability.rgd",
+      "abilities/panzer_elite_paradrop_luftwaffe_sniper.rgd",
+      "abilities/panzer_elite_stormtrooper_ability.rgd",
+      "abilities/panzer_grenadier_reinforcements_ability_large_squads.rgd",
+      "abilities/panzer_grenadier_reinforcements_ability_small_squads.rgd",
+      "abilities/reinforcements_ability.rgd",
+      "abilities/reinforcements_ability_new.rgd",
+      "abilities/reinforcements_ability_sp_m03.rgd",
+      "abilities/reinforcements_ability_staghound.rgd",
+      "abilities/sp/paradrop_allied_airborne_paratrooper_single.rgd",
+      "abilities/sp/sp_m02_paradrop_paratroopers.rgd",
+      "abilities/sp/sp_m02_paradrop_paratroopers_antitank.rgd",
+      "abilities/sp_engineers_ability.rgd",
+      "abilities/sp_hells_highway_reinforcements_ability.rgd",
+      "abilities/sp_hmg_ability.rgd",
+      "abilities/sp_mortar_ability.rgd",
+      "abilities/sp_panzer_elite_infiltration_fallshirmjager_ability_building_only.rgd",
+      "abilities/sp_panzer_elite_infiltration_fallshirmjager_ability_no_fow.rgd",
+      "abilities/sp_paratroopers_ability.rgd",
+      "abilities/sp_riflemen_ability.rgd",
+      "abilities/sp_sniper_ability.rgd",
+      "abilities/villers_bocage_stormtrooper_ability.rgd"
+    ],
     "not_soldiers": [
       "ebps/gameplay/props/cw_2inch_mortar.rgd",
       "ebps/gameplay/props/cw_3inch_mortar.rgd",
@@ -1740,7 +1886,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_game_options.scar",
-      "sha256": "a64dab39cfa30266af538d924bbd724e885829457a577b20e126c46f4a9a3e4e"
+      "sha256": "701b224b453faf235aa6f74396633f552b83c8ecc74a06ca7653a238e829d911"
     },
     {
       "file": "Data/scar/scarutil.scar",

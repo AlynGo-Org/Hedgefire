@@ -11,6 +11,7 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Highlights
 
+- Closed two reserve loopholes
 - Stonewall allies retry blocked routes
 
 ### Added
@@ -19,6 +20,7 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Fixed
 
+- 2026-12-30: Infantry Only now blocks direct construction of restricted British guns. Exhausted reserves also stop newly ordered crewed defences and squad call-ins. Existing queue entries can finish. [Game options](docs/game-options.md)
 - 2026-12-30: The Tank Hunter test now supplies a factory and checks that the AI buys an unlocked vehicle. [Company commanders](docs/company-commanders.md)
 - 2026-12-30: Stonewall engineers and tanks try another approach when they get stuck returning to their posts. [Computer teammates](docs/stonewall.md#computer-teammates)
 - 2026-12-30: Restored the local board after the restart and recorded missing release steps and test evidence. [Board workflow](docs/board.md#how-it-is-used-here)

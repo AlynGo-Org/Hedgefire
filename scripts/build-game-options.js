@@ -132,10 +132,31 @@ const locked = squad => !squad.standin && ((VEHICLE_CLASSES.has(squad.kind) && !
 const counted = squad => !squad.standin && (squad.kind === INFANTRY_CLASS || towed(squad));
 const emplacement = relative => { const list = typesOf(relative); return list.some(type => EMPLACEMENT_TYPES.includes(type)) && !list.includes(TRENCH_TYPE); };
 const lockedPaths = new Set(squads.filter(locked).map(squad => squad.relative));
+// A builder can finish a gun as an entity. Its crew then appears without going through
+// the squad queue. Cover both on_construction_squad and the nests' completion actions.
+const countedPaths = new Set(squads.filter(counted).map(squad => squad.relative));
+const crews = new Map();
+for (const race of RACES) {
+  for (const relative of blueprints(`ebps/races/${race}`)) {
+    const outputs = strings(optional(readData(relative), 'construction_ext')).filter(v => /^sbps[\\/]/i.test(v)).map(toRelative);
+    if (outputs.length) crews.set(relative, outputs);
+  }
+}
+const brings = (relative, paths) => crews.get(relative)?.some(squad => paths.has(squad)) ?? false;
+const crewBuildings = [...crews.keys()].filter(relative => brings(relative, countedPaths)).sort();
 const callins = blueprints('abilities').filter(relative => strings(readData(relative)).some(text => /sbps/i.test(text) && lockedPaths.has(toRelative(text))));
+// A production lock does not cover reinforcements, paradrops or squads placed by abilities.
+// Match their outputs only. A requirement or a target filter can name infantry too.
+const soldierCalls = blueprints('abilities').filter(relative => {
+  const actions = optional(optional(readData(relative), 'ability_bag'), 'action_list');
+  const creates = node => (node?.entries ?? []).some(entry => entry.value?.entries
+    ? creates(entry.value)
+    : /^(squad_\d+|squad_to_spawn|squad_name)$/.test(entry.name) && typeof entry.value === 'string' && countedPaths.has(toRelative(entry.value)));
+  return creates(actions);
+});
 const infantryOnly = Object.fromEntries(RACES.map(race => [race, {
   squads: squads.filter(squad => squad.race === race && locked(squad)).map(squad => squad.relative),
-  entities: blueprints(`ebps/races/${race}`).filter(emplacement),
+  entities: blueprints(`ebps/races/${race}`).filter(relative => emplacement(relative) || brings(relative, lockedPaths)),
 }]));
 const infantry = Object.fromEntries(RACES.map(race => [race, squads.filter(squad => squad.race === race && counted(squad)).map(squad => squad.relative)]));
 const noSoldiers = [...new Set(squads.filter(counted).flatMap(squad => squad.entities))]
@@ -175,6 +196,14 @@ for (const relative of ['ebps/races/allies_commonwealth/buildings/anti_tank_gun_
   verify(has(infantryOnly.allies_commonwealth.entities, relative), `${relative}: not locked`);
 verify(has(infantryOnly.axis.entities, 'ebps/races/axis/buildings/axis_bunker.rgd'), 'the Wehrmacht bunker is not locked');
 verify(!has(infantryOnly.allies_commonwealth.entities, 'ebps/races/allies_commonwealth/buildings/slit_trench.rgd'), 'the slit trench is locked');
+for (const gun of ['bofors_aa_gun_single', '25_pounder_artillery_single']) {
+  const file = `ebps/races/allies_commonwealth/vehicles/${gun}.rgd`;
+  verify(has(infantryOnly.allies_commonwealth.entities, file) && has(crewBuildings, file), file);
+}
+verify(has(crewBuildings, 'ebps/races/allies_commonwealth/buildings/machine_gun_nest.rgd'), 'MG nest crew missing');
+verify(!has(crewBuildings, 'ebps/races/allies_commonwealth/buildings/slit_trench.rgd'), 'trench has no crew');
+verify(has(soldierCalls, 'abilities/commonwealth_securement_team_ability.rgd'), 'British securement call missing');
+verify(!has(soldierCalls, 'abilities/commonwealth_armour_hq_reinforcements_ability.rgd'), 'HQ truck is not infantry');
 for (const relative of ['abilities/calliope_reinforce.rgd', 'abilities/panzer_elite_reinforcements_hetzer.rgd']) verify(has(callins, relative), `${relative}: not locked`);
 for (const relative of ['abilities/commonwealth_reinforcements_commandos.rgd', 'abilities/commonwealth_armour_hq_reinforcements_ability.rgd']) verify(!has(callins, relative), `${relative}: locked`);
 verify(has(infantry.allies, 'sbps/races/allies/soldiers/rifleman_squad.rgd') && has(infantry.allies, 'sbps/races/allies/soldiers/mortar_section.rgd'), 'Riflemen or mortars do not count');
@@ -214,6 +243,9 @@ const scarData = [
   '\t},',
   `\t-- The abilities that call in a locked squad (${callins.length}).`,
   `\tcallins = ${luaList('\t', callins)},`,
+  '\t-- Construction and call-ins that bring soldiers without a squad production order.',
+  `\tsoldier_calls = ${luaList('\t', soldierCalls)},`,
+  `\tcrew_buildings = ${luaList('\t', crewBuildings)},`,
   '\t-- Reserves, by army: the squads whose men count, locked at zero.',
   '\tinfantry = {',
   ...RACES.map(race => `\t\t${race} = ${luaList('\t\t', infantry[race])},`),
@@ -272,7 +304,7 @@ if (write && !failures.length) {
   fs.writeFileSync(REPORT, JSON.stringify({
     ok: true, design: 'docs/game-options.md', settings: 'config/game-options.json',
     strings: localization.featureLines(FEATURE, settings.strings),
-    counts, lists: {infantry_only: infantryOnly, callins, reserve_squads: infantry, not_soldiers: noSoldiers, commander_tree: commanderTree},
+    counts, lists: {infantry_only: infantryOnly, callins, reserve_squads: infantry, crew_buildings: crewBuildings, soldier_calls: soldierCalls, not_soldiers: noSoldiers, commander_tree: commanderTree},
     scar: {module: MODULE, import: importLine, interval: INTERVAL},
     data_files: dataFiles.map(({relative, text}) => ({file: relative, sha256: lib.sha(Buffer.from(text, 'latin1'))})),
     runtime_test: 'python scripts/run-runtime-test.py game_options --race allies --enemy-race axis --win-condition zannihilate --game-option SLOC=1 --game-option <ID>=<value> (tests/runtime/cases/game_options.scar)',

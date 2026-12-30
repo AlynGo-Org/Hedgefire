@@ -153,6 +153,8 @@ end
 function Hedgefire_GameOptions_Spend(player, state)
 	local data = Hedgefire_GameOptions
 	Player_SetSquadProductionAvailability(player, data.counted_squads, ITEM_LOCKED)
+	Player_SetEntityProductionAvailability(player, data.crew_building_bps, ITEM_LOCKED)
+	Player_SetAbilityAvailability(player, data.soldier_call_bps, ITEM_LOCKED)
 	Player_SetUpgradeAvailability(player, data.soldier_upgrade_bps, ITEM_LOCKED)
 	state.spent = true
 end
@@ -186,6 +188,8 @@ end
 function Hedgefire_GameOptions_StartReserves(soldiers)
 	local data = Hedgefire_GameOptions
 	data.counted_squads = Hedgefire_GameOptions_Blueprints(BP_GetSquadBlueprint, Hedgefire_GameOptions_Merged(data.infantry))
+	data.crew_building_bps = Hedgefire_GameOptions_Blueprints(BP_GetEntityBlueprint, data.crew_buildings)
+	data.soldier_call_bps = Hedgefire_GameOptions_Blueprints(BP_GetAbilityBlueprint, data.soldier_calls)
 	for i = 1, table.getn(data.counted_squads) do data.counted_bps[BP_GetID(data.counted_squads[i])] = true end
 	data.soldier_upgrade_bps = Hedgefire_GameOptions_Blueprints(BP_GetUpgradeBlueprint, data.soldier_upgrades)
 	local not_soldiers = Hedgefire_GameOptions_Blueprints(BP_GetEntityBlueprint, data.no_soldiers)

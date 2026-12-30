@@ -177,10 +177,17 @@ the crew of a team weapon (vehicles not). It counts men, so the weapon shops' st
 exist for a moment before they become ground weapons ([weapon-production.md](weapon-production.md)),
 do not count, and neither do fleeing crewmen ([crew-flight.md](crew-flight.md)). While soldiers are left, it
 shows the count in the objectives panel as a counter, as stock missions show theirs; when none are
-left, it locks the player's infantry squads (`Player_SetSquadProductionAvailability`) and refuses
-reinforcement (`Player_SetCommandAvailability` for reinforcement). Squads already queued when the
-count ends are made and counted below zero, so the lock falls at once rather than in the middle of a
-production. The starting squads do not count.
+left, it locks the player's infantry squads (`Player_SetSquadProductionAvailability`). That lock also prevents reinforcement.
+Squads already queued when the count ends are made and counted below zero. The starting squads do not count.
+
+The production queue is only one source of soldiers. The builder also checks the squad supplied by a finished gun or emplacement,
+including completion actions. At zero reserves it blocks 43 construction blueprints that supply crews and 79 abilities whose actions
+bring counted soldiers. Target filters and prerequisites alone do not count as deliveries. An empty trench and an HQ truck stay available.
+The infantry-only setting also blocks construction of individual guns such as the British Bofors and 25-pounder, even without a nest.
+
+In the combined British AI case, `20261229T170904Z` showed the standalone Bofors. After its construction was covered,
+`20261230T014448Z` detected a securement team called outside the queue as well as a queued forward-HQ squad. The test now compares each
+new squad by blueprint against an individual entry in the queue at the lock, including squads lost before the end of observation.
 
 ### The engine module
 
