@@ -164,7 +164,10 @@ its place in the middle.
 - **The number** stands in the shield. **A star** over it for each of the levels 5, 10, 20, 30 and 40, so that a unit of level 40 has five.
 - **The rim** is steel to level 9, bronze to 19, silver to 39, and gold from there. **The ground** changes with the last star and with each gift after it: green from 40, blue from 50,
   violet from 75, red at 99.
-- It stands in the middle under the unit's sign and its health bar, for a vehicle under the bar, 44 pixels of a screen 1080 high. A click goes through it. Over a house stand the
+- It stands in the middle under the unit's sign and its health bar, for a vehicle under the bar, 44 pixels of a screen 1080 high. The top of the squad badge
+  is 55 pixels below the health bar so the equipped weapon has a separate row. Vehicle badges keep their 13-pixel offset.
+  At normal zoom `stonewall_display` reproduced the overlap on a Panzerschreck at level 1 and after switching to an MG42 at level 44
+  (`20261230T134406Z`). Both symbols and the five stars were clear in `T140259Z`. A click goes through it. Over a house stand the
   small signs of the squads inside ([garrison-occupants.md](garrison-occupants.md)), which show no level.
 
 How it is built: one picture a level, `Data/art/ui/ingame/stonewall/level_01` to `level_99`, drawn by `scripts/level_signs.py` from `sign` in the settings (uncompressed, because the

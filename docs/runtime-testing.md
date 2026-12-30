@@ -633,6 +633,10 @@ which the match began ("GAME -- Starting mission"), so that a place in the file 
 
 ### A click from the case itself
 
+`TZ_BuildingTabs(steps)` checks the three building selectors with a posted click and then the game's default F3, F5 and F1 shortcuts.
+The runner accepts only these three `building-key` values. It addresses the game window directly. Each view starts with a click
+on the ground to clear the previous selection. Inspect the panel after each press against an ordinary base with both buildings present.
+
 `TZ_Click(cell)` presses a cell of the command panel (1 to 12) of what is selected: the case logs the request and the runner posts the
 click into the test game's window within 0.5 s, as it takes a capture; the physical mouse does not move. For what only the interface can
 do and nothing in the case depends on the moment, such as opening a squad's build menu (`ui_build_menus`). The case runs at real time

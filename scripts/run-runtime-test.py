@@ -475,6 +475,12 @@ class SessionWatcher:
         if not match:
             return
         self.timeline.append([seen, match[1]])
+        if match[1] in ('building-key|F1', 'building-key|F3', 'building-key|F5'):
+            try:
+                post_key(pid, 0x70 + int(match[1][-1]) - 1)
+            except (OSError, RuntimeError) as error:
+                self.timeline.append([seen, f'fail|building key not posted|{error}'])
+            return
         if match[1].startswith('info|ACTION'):
             spotter = re.match(r'info\|ACTION\|(hover|hover-then-click)\|1929,1279\|the Spotter in the purchase box, ', match[1])
             if spotter:

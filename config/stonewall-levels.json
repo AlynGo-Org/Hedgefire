@@ -24,7 +24,7 @@
   "gifts_note": "What the levels past the stars bring, one upgrade each, given by the script.",
   "sign": {
     "note": "The sign of a unit's level (owner, 2026-12-26: a shield in the middle under the unit's own sign, with a star for every step that gives an ability). A star for each level of ranks; the metal of the rim and the ground by the level, a new ground for each gift past the stars. Drawn by scripts/level_signs.py for scripts/export-stonewall-icons.py, put in its place by scripts/lib/level-sign.js, shown by the engine module (config/engine-patch.json, level_sign).",
-    "size": 44, "under_squad": 25, "under_vehicle": 13,
+    "size": 44, "under_squad": 55, "under_vehicle": 13,
     "size_note": "Pixels of a screen 1080 high: the side of the picture, and how far its upper edge stands below the upper edge of the health bar.",
     "metals": {
       "steel": [[190, 197, 203], [116, 123, 130], [56, 61, 67]],

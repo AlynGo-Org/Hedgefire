@@ -538,6 +538,24 @@ function TZ_Click(n)
 	TZ_Log("click", (x / 2560) .. "," .. (y / 1421))
 end
 
+-- Compare the two building selectors in Stonewall with a fully equipped ordinary base.
+-- Press on the ground before each check. Disabled tabs must not switch to a new building.
+function TZ_BuildingTabs(steps)
+	for _, spec in ipairs({{"F3", 0.835}, {"F5", 0.889}, {"F1", 0.780}}) do
+		local name, x = spec[1], spec[2]
+		for _, action in ipairs({"click", "key"}) do
+			local kind = action
+			local label = name .. "-" .. kind
+			table.insert(steps, {name = "clear " .. label, wait = 1, run = function() TZ_Log("click", "0.5,0.35") end})
+			table.insert(steps, {name = "press " .. label, wait = 1, run = function()
+				if kind == "key" then TZ_Log("building-key", name) else TZ_Log("click", x .. ",0.758") end
+			end})
+			table.insert(steps, {name = "capture " .. label, wait = 2, run = function() TZ_Capture(label) end})
+		end
+	end
+	table.insert(steps, {name = "finish the panel capture", wait = 3, run = function() end})
+end
+
 TZ_Log("info", "harness loaded")
 
 -- An order of an ability given twice, before and after what it waits for (the commander trees' cases): TZ_OrderRefused

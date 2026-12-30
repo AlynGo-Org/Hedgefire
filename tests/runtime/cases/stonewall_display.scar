@@ -1,0 +1,71 @@
+-- stonewall_display --map stonewall_castle_war --race axis --enemy-race allies --speed 1
+-- Compare the two marked crews to their original portraits and check both weapon badges at normal zoom.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 190
+TZ_MAX_SPEED = 1
+HedgefireSW_Override = HedgefireSW_Override or {}
+HedgefireSW_Override.stay = true
+local SW, me = HedgefireSW, Game_GetLocalPlayer()
+local steps, curve = {}, HedgefireSW_Data.levels.curve
+local function add(name, wait, run) table.insert(steps, {name = name, wait = wait, run = run}) end
+local function group(name) return SGroup_CreateIfNotFound("sg_display_" .. name) end
+local function one(name) return SGroup_GetSpawnedSquadAt(group(name), 1) end
+local function at(x, z) return SW.At({SW.map.centre[1] + x, SW.map.centre[2] + z}) end
+local function create(name, path, x, z)
+	Util_CreateSquads(me, group(name), SW.Squad("sbps/races/" .. path .. ".lua"), at(x, z), nil, 1)
+end
+local last
+local function show(id)
+	add("select " .. id, 1, function()
+		TZ_Check(id .. " present", SGroup_CountSpawned(group(id)) == 1, SGroup_CountSpawned(group(id)))
+		if last then Misc_SelectSquad(one(last), false) end
+		Misc_SelectSquad(one(id), true)
+		last = id
+		Camera_FocusOnPosition(Squad_GetPosition(one(id)), false)
+	end)
+	add("portrait " .. id, 3, function() TZ_Capture(id) end)
+end
+add("start", 3, function()
+	SW.next_at = SW.time + 100000
+	SW.SetCapacity = function() end
+	Player_SetPopCapOverride(me, 900)
+	Misc_SelectEntity(EGroup_GetSpawnedEntityAt(SW.players[1].hq, 1))
+end)
+add("hq", 2, function()
+	TZ_Capture("headquarters")
+	create("mortar", "axis_panzer_elite/soldiers/hedgefire_sw_hedgefire_bk_mortar_section", -8, 18)
+	create("mg", "axis_panzer_elite/soldiers/hedgefire_sw_heavy_machine_gun_pe_section", 8, 18)
+	create("line", "axis/soldiers/hedgefire_sw_grenadier_squad", 0, 0)
+	create("builders", "axis/soldiers/hedgefire_sw_pioneer_squad", -14, -10)
+end)
+show("mortar")
+show("mg")
+show("builders")
+TZ_BuildingTabs(steps)
+show("line")
+local function pickup(item, prop, level)
+	local ground = EGroup_Create("eg_display_" .. item)
+	local bp = BP_GetSlotItemBlueprint("slot_item/" .. item .. ".lua")
+	add("lay " .. item, 1, function()
+		local p = Entity_GetPosition(Squad_EntityAt(one("line"), 0))
+		Util_CreateEntities(nil, ground, BP_GetEntityBlueprint("ebps/gameplay/props/" .. prop .. ".lua"), World_Pos(p.x + 0.8, p.y, p.z), 1)
+		SW.grown[Squad_GetGameID(one("line"))].xp = curve[1] * (level - 1) + curve[2] * (level - 1) * (level - 1)
+	end)
+	add("pickup " .. item, 1, function() Command_SquadEntity(me, group("line"), SCMD_PickUpSlotItem, ground, true) end)
+	add("check " .. item, 14, function()
+		local actual = SW.grown[Squad_GetGameID(one("line"))].level
+		TZ_Check("carries " .. item, Squad_GetNumSlotItem(one("line"), bp) == 1, Squad_GetNumSlotItem(one("line"), bp))
+		TZ_Check("level " .. level, actual == level, actual)
+		Camera_FocusOnPosition(Squad_GetPosition(one("line")), false)
+	end)
+	add("armed " .. item, 2, function() TZ_Capture(item) end)
+end
+pickup("axis_panzerschreck", "axis_panzerschreck_item", 1)
+add("drop", 1, function() Cmd_Ability(group("line"), BP_GetAbilityBlueprint("abilities/hedgefire_drop_panzerschreck_7.lua")) end)
+add("dropped", 6, function()
+	TZ_Check("launcher gone", Squad_GetNumSlotItem(one("line"), BP_GetSlotItemBlueprint("slot_item/axis_panzerschreck.lua")) == 0)
+end)
+pickup("axis_mg42", "axis_mg42_item", 44)
+add("end", 2, function() TZ_Check("no errors in the mode", SW.errors == 0, tostring(SW.last_error)) end)
+TZ_Run(steps)

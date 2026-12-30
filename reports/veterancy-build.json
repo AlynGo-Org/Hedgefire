@@ -1728,7 +1728,7 @@
  "path_marks": [
   {
    "file": "Data/art/ui/screens/decorators.screen",
-   "sha256": "19c59d5bcc37512ebed6188d833b6807785241a2f6ef36e32233390aca5ece02",
+   "sha256": "5809de985389865c6d45c73c84348e829bf795c5bf1cc6fd86af06b5c1126872",
    "added": [
     {
      "widget": "squad_decorator_ui",
@@ -1838,7 +1838,7 @@
   },
   {
    "file": "Data/art/ui/screens/decorators_widescreen.screen",
-   "sha256": "c25aaf739c796943721f0dd6dde80ff785f97604024ad07d1b9fea0554d7ea19",
+   "sha256": "3a9559381b696b978eaf038a8636b07245177f3782957314d804fef72cf034ed",
    "added": [
     {
      "widget": "squad_decorator_ui",
