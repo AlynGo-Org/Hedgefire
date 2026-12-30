@@ -86,6 +86,10 @@ British units and the Wehrmacht's the Panzer Elite's, without any separation. It
 - **Pictures** (`scripts/export-stonewall-icons.py`, masters in `design/hedgefire/stonewall/`): a button that opens a page is a steel plate like the stock Back
   button, with an arrow to the right or the page's number and dots; an upgrade is a painted object with the stock blue badge and the number of the step it
   buys; a role is a round badge; a unit has its portrait.
+  The engine also uses the marked button's name to find the unit symbol and, for infantry, its portrait.
+  The exporter supplies both lookups for the Grw. 36 mortar and Panzer Elite MG42 crews. In `stonewall_display` on
+  The Castle War the mortar showed a magenta tile (`20261230T134406Z`). The two selected three-man teams each showed
+  the matching crew portrait on a clean installation with only Hedgefire (`T142829Z`, pictures 02 and 03).
 - F1 and the headquarters tab select the real HQ. The armory and heavy motor pool tabs stay visible and disabled, including F3 and F5.
   The Operations HQ no longer also counts as a heavy motor pool. The nine squad orders listed in `config/stonewall.json` accept
   their normal support building or the matching Stonewall HQ, so there is no off-map armory for the taskbar to select.

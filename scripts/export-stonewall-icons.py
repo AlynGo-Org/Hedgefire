@@ -9,7 +9,7 @@ the stock form of a 64 x 64 icon (scripts/rgt_icons.py):
 - up_<side>_<line>_<step>   the object of an upgrade, the stock upgrade badge over its empty corner, the step's number below it;
 - role_<side>_<role>        the round badge of a role;
 - unit_<squad>              a unit's normal picture with a mark, where another unit of its page has the same; its sign on the map and in the
-                            selection, which the engine finds by the picture's name (symbols/<picture>_symbol), is a copy of the normal one;
+                            selection and the crew portrait are looked up by the new name and reuse the original squad's art;
 - rank_<path>_<rank>        the four paths a unit's points are spent on (config/stonewall-levels.json), with the number of the rank;
 - level_<level>             the sign of a unit's level, 01 to 99 (scripts/level_signs.py), uncompressed: its number and stars are a few pixels
                             wide in a match, and the stock form's blocks smeared them;
@@ -111,12 +111,17 @@ def plate(name: str) -> Image.Image:
     return from_master(Image.open(KIT / CONFIG['masters'] / f'{name}.png').convert('RGBA').resize((SIZE * 8, SIZE * 8), Image.Resampling.LANCZOS), (SIZE, SIZE))
 
 
-def symbols() -> dict[Path, bytes]:
+def unit_art() -> dict[Path, bytes]:
     out = {}
     for squad in CONFIG['marks']['units']:
-        name = f'symbols/{picture_of(squad).split("/")[-1]}_symbol'
-        own = TARGET.parent / f'{name}.rgt'
-        out[TARGET.parent / f'symbols/unit_{squad.split("/")[-1]}_symbol.rgt'] = (own if own.is_file() else stock_texture(name)).read_bytes()
+        original = picture_of(squad).split('/')[-1]
+        marked = 'unit_' + squad.split('/')[-1]
+        # Only soldiers use a separate portrait texture. Vehicles show their model.
+        for kind in (('symbol', 'portrait') if '/soldiers/' in squad else ('symbol',)):
+            name = f'{kind}s/{original}_{kind}'
+            own = TARGET.parent / f'{name}.rgt'
+            target = TARGET.parent / f'{kind}s/{marked}_{kind}.rgt'
+            out[target] = (own if own.is_file() else stock_texture(name)).read_bytes()
     return out
 
 
@@ -185,7 +190,7 @@ def main(argv: list[str] | None = None) -> int:
             failures.append(f'{name} differs from the export')
         elif reader['decode'](target).convert('RGBA').tobytes() != expected.tobytes():
             failures.append(f'{name} does not decode to the exported pixels')
-    for target, wanted_bytes in (symbols() | small_pictures()).items():
+    for target, wanted_bytes in (unit_art() | small_pictures()).items():
         if not args.check:
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(wanted_bytes)
