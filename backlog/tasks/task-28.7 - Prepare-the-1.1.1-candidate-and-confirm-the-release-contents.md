@@ -1,9 +1,10 @@
 ---
 id: TASK-28.7
 title: Prepare the 1.1.1 candidate and confirm the release contents
-status: Ready
+status: In Progress
 assignee: []
 created_date: '2026-12-30T01:54:21Z'
+updated_date: '2026-12-30T03:30:40Z'
 labels:
   - release
   - launcher
@@ -31,3 +32,19 @@ Check the release status, changelog, version calculation, available space, revis
 <!-- DOD:BEGIN -->
 - [ ] #1 The card records the result, evidence and any remaining limitations.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Check scope, available space, launcher prerequisites, full headless checks and version selection while the remaining isolated games run. Deploy only the verified changes, check the deployed copy, commit the evidence and prepare a clean local candidate. No public release until the local and two-machine checks finish.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+All 50 checks in scripts/check-all.py passed on 2026-12-30. See local/111-full-a-checks.txt. Retest any changed writer before packaging.
+
+release.py status selected 1.1.1 with 429 cases estimated at 18.8 hours serially. All 62 release script tests passed across five test files.
+
+Version confirmed again after the eleven fixes. manage.py check returned ok with no problems. Inspect the final package and its manifest after the clean-scope and identity checks.
+<!-- SECTION:NOTES:END -->

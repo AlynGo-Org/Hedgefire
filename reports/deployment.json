@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261227T212130837342Z",
+  "deployed_at_utc": "20261230T032936724197Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -151,7 +151,7 @@
     },
     {
       "path": "Hedgefire/Locale/English/Hedgefire.ucs",
-      "sha256": "a7b380a2d4f72423b624b80712d8aa333e2b46abce19b08b00baeaa302172760"
+      "sha256": "11487f5153f17e9ee5f9c2e9a067076b6d11dcbc9ff2e954c67ce693ea0f4b79"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/ability_passiv_reinforce.rgd",
@@ -3627,7 +3627,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/infmoving_penalties.rgd",
-      "sha256": "09eea6808cf6f437a0d859d621849f9a98001bdfb0322a2f4ea54fbe56be16f0"
+      "sha256": "9b1706210e958a0848f795d01af82dbf25fa7f81ed82a1af6cd0ed78dcaadea7"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/kch_zeal.rgd",
@@ -4383,7 +4383,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/sniper_sight_bonus.rgd",
-      "sha256": "76de0e5284f3588bb6889c8a698f6fc148ffa0cff5954efbc032d360f38d2e82"
+      "sha256": "a1bda95b1b0809c0581c50075dea69b5db38dff363599f622394d6ca6d35b81b"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/abilities/spotting.rgd",
@@ -9351,7 +9351,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/soldiers/fallshirmjager_sniper_squad.rgd",
-      "sha256": "a9cb74967fa224632a09f108eab06904aedb9222de6c1765e55959a4255d7e1c"
+      "sha256": "ae2df94c659190ab1864b2156ce7ce85fd6c31579af5bbc73e87a4c3bb5c32c6"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/soldiers/hauptsturmfuehrer_squad.rgd",
@@ -9359,11 +9359,11 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/soldiers/heavy_machine_gun_pe_section.rgd",
-      "sha256": "65c296989e2a524933122aaa4c55e33da7fa5d99e223dc9017f495fda94c1289"
+      "sha256": "6ac1116d7155c70c6273a47f77ca4cb061c7620506ed3bb0de6caa93397cda68"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/soldiers/heavy_machine_gun_section.rgd",
-      "sha256": "c0479a2979da6fa90f1f5c66d822d761fc28cea81513e46ca9c1dbd83ea31b86"
+      "sha256": "6e9a38e178eb14595757d81369400ec9d1d20dfedf8e0671c18ac3471365c3b5"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad.rgd",
@@ -9447,7 +9447,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mg_axis.rgd",
-      "sha256": "36469cf0d14e854add4cf179cfba727d7e1ca7c3ec23d554794def31fcdb993f"
+      "sha256": "ae17f771ece8251df6085babc1278ba8337dd01ea0478c60cf56df9d4686ede3"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/soldiers/heavy_weapon_capture_squad_mortar_2inch.rgd",
@@ -9511,7 +9511,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_heavy_machine_gun_pe_section.rgd",
-      "sha256": "1ccb5954dcc1246c99a9925e3ee278fa80b4e9c72211a29f7181a25488530eff"
+      "sha256": "cc8e0fbcfc58dcf5f5845c342d654673693cd51d8568f9ead90687bbc5cec61c"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_hedgefire_bk_mortar_section.rgd",
@@ -9535,7 +9535,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_sniper_pe_squad.rgd",
-      "sha256": "ad8b756a7009eb5a72b8b686f1ed9b7f2195375abeb9a4c55f709b9c274a56cd"
+      "sha256": "1af360909894f9e5ce559b3afad8be298b2d2fde969ce3d21714a0db482fca3d"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/soldiers/hedgefire_sw_sturmpionier_squad.rgd",
@@ -9619,7 +9619,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/soldiers/sniper_pe_squad.rgd",
-      "sha256": "826ccf2a17d8b25e45264148ba007f52ee38466255bad3ad03312f4d3b05f0ba"
+      "sha256": "50e241b4399f8e76c1e0bdebfe37a2bc7d871286dd4bf8bbe00a9465d1c759c0"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/soldiers/sturmpionier_squad.rgd",
@@ -9719,7 +9719,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/bergetiger_squad.rgd",
-      "sha256": "e0a618b2716c1103dcd199d5fffd8a55a2ff65adcfb804c2ed023275e42472f8"
+      "sha256": "85ba9ed5a7182c273a9055b139deff6792836ff56d4b279b4a2cee5188c0c81d"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/eselschreck_squad.rgd",
@@ -9771,15 +9771,15 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_hotchkiss_squad.rgd",
-      "sha256": "61b31b1dc4b45bff9b6e9f9508b4d903200fa7716981d834081136fab273c0a8"
+      "sha256": "3378d79db201b7c070834b5411638f5ea679eea8631cb9cf9d843e41d717250b"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_panzer_iv_squad.rgd",
-      "sha256": "8270cf4450f56d7c2256dcd02c3c1bca3c57147a6bf22fd62649802712313073"
+      "sha256": "f298fdaf44d9170f45ea7fc24a6270bd2f3d179a9f59e5253866f03db2b647ad"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/hedgefire_bk_wirblewind_flak_panzer_squad.rgd",
-      "sha256": "e8e9a712c6a240d6f73f433defe57a04aa795f9faffe2d5a2e2f8fd1530abbae"
+      "sha256": "9a4e73111c002b64e93055fb461bef53bcb0086cf23cd7ce1285f80c8e997db0"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_210mm_nebelwerfer.rgd",
@@ -9807,23 +9807,23 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_hetzer_squad_build_pe.rgd",
-      "sha256": "deea533e49a5aa4292f1a1fc5493b7f88a33f71bb83e33c3dc86c1564e7485f4"
+      "sha256": "ae645a5b74f8a3a887efc13b4231d48d3488a24c44ff5ebdd6b0919b22b7bea8"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_hotchkiss_squad.rgd",
-      "sha256": "887a3bd8220e969feb62f68f3bd6c208097d1f71a35b400fc9c65eb3c46f7837"
+      "sha256": "beda92f10f93c9fca93f64ef8a9c4ea88e69ab39ddd1bf65f2b5c35875bf87c8"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_jagdpanther_squad_build_pe.rgd",
-      "sha256": "51c3a2d40d6bc5ab9660fc0021e33acbe6a9832fa554d4970324983df8adc0b5"
+      "sha256": "6d9fb2198d5d178f8f2388fc858965bcffa59e948e77254b7a3666b22958260c"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_jagdpanzer_iv_squad.rgd",
-      "sha256": "dc85570f2d7672f1a56be24299c203b35099661a3b13041cc6be770fb9f4f9c9"
+      "sha256": "c815408413cded02f59bfe7425bb2767bac53e9e16f84bc65ffefcab8b77fa7b"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_jagdtiger_squad.rgd",
-      "sha256": "45ed37e32b348c5ef85aaeec1c306783393a7a42d156671557eb6c75ce1c4131"
+      "sha256": "31e46d30665c330c3fb8eb99225389bbb41db6f97bab9618892eae20a507293f"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_marderiii_squad.rgd",
@@ -9831,11 +9831,11 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_panther_ausfd_ts_squad.rgd",
-      "sha256": "fdfe3111ad418ecd2a78b13513c13ab01940f80dee5a4feb1c262acb2d992980"
+      "sha256": "e5b80c267fbe9ab9767b748994da30869c0b2d0c635904ac5909dd301bf50d06"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_panzer_iv_squad_stubby.rgd",
-      "sha256": "86197bcdba5a8aacb055beeb7580b15e2bcbd48e0d8025eaf7b63a33e481e93e"
+      "sha256": "64caca28004ba3007365b40a4237c4289042cc0c3fde3248563285a1a9c7ec16"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/hedgefire_sw_wespe_squad.rgd",
@@ -9847,19 +9847,19 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/hetzer_flamm_squad.rgd",
-      "sha256": "fe7d234f49a302af2a88dfce8a739e0af6e408e25d461cd6f2f35064ad0d45c8"
+      "sha256": "5405344c2cdd0e8f10c5030985e9f94fa6d4213b49042ff3cf151c850d1912c7"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/hetzer_squad.rgd",
-      "sha256": "da5309087b85e9ea1daa78b6849b123b325c4afd26e42c11ed6473b3b2b7726d"
+      "sha256": "80ba300d1ffe74438cab866b4543e4162434e86f5d08f29f979629226c88be99"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/hetzer_squad_build_pe.rgd",
-      "sha256": "7b2954706241ffa2d1e2c08e4014354e858f33273905a0bbbc8f34bd0d691448"
+      "sha256": "7b73109eceb5f90142fc6167ab9396a85ad4d0db184c7030684c4b8cf5405416"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/hotchkiss_squad.rgd",
-      "sha256": "e39081833b0a39526003d8da0cbedcd4b5654498218205393ff46690c7fbe860"
+      "sha256": "3ffbf815de7b0fef6a7729042160d45627700c8398627e872e6fbb66178e8246"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/hummel_squad.rgd",
@@ -9867,23 +9867,23 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/jagdpanther_squad.rgd",
-      "sha256": "da1fb688c1e1b73b0eed92568a894b50b4cd52a7eee71957acb9071c94f5f3bf"
+      "sha256": "525f2390489f9a20f8d2e360c98ade98faa63f1c088290a289b2c6461b37fab0"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/jagdpanther_squad_build_pe.rgd",
-      "sha256": "ffbff6e63cd0ef67a65d347b76041174f21cc014142ba192d35b46298d11b332"
+      "sha256": "a0d60850ba5bb8f86d90c5f3a608bd27c102a2f750c1123afdc9a9837b571b74"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/jagdpanzer_iv_l48_squad.rgd",
-      "sha256": "d7ffc55fb5fb2d69dbcdf618cd312e46ac296e1d50c74dc13f478642c4c68760"
+      "sha256": "ebefb573caaba9ce881ae66db6e5cf244783274ea7a2e385797c37a0933cabd5"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/jagdpanzer_iv_squad.rgd",
-      "sha256": "6e5ea2e99c8e3c77b7621d78647221191c46a7956f6fedfa1eca61720ffc6991"
+      "sha256": "04b34614b63b2e32c91b63f42aa2c714d0d611ebabea6422f1655256eed70d00"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/jagdtiger_squad.rgd",
-      "sha256": "f1dc4bcc15cd1676396e2c2aa7f0c519a7bf0a698875a89cbfd4200004ad7239"
+      "sha256": "092f761eba270f3a6711d2990d330a4c852286fd2f2b5e3813c3b7e2b81355aa"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/marderiii_luft_squad.rgd",
@@ -9907,15 +9907,15 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/panther_ausfd_squad.rgd",
-      "sha256": "b03ad8e6e021263e171e48a2c44c24238393cb19f9ceb26a5da427c2b669ca2b"
+      "sha256": "a55910ea199753f21afb49890f0c61845075b13deaa34c457002262258b3fe67"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/panther_ausfd_ts_squad.rgd",
-      "sha256": "4db01d94043aba0bc887c113b0354dc45c14e74db817bd79d208b2f901801584"
+      "sha256": "bc1b1052bdd93a6fd7a98cd8a33813c67ec33bc2c628a3205a4b258f46832899"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/panther_squad.rgd",
-      "sha256": "1649934a18ba71254d209d777c8db2c2ba914202fc69444e04b52404269f522a"
+      "sha256": "63769e28de156711202ea14f64ed880545122e54be60cf516818567d0b336216"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/panzer_elite_schwimmwagen.rgd",
@@ -9927,31 +9927,31 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/panzer_iv_ausf_g_squad.rgd",
-      "sha256": "d5598bf67e426a36fb62bc8c499cee6e2a730ebc8dc4b756446d2eaa29ab07ed"
+      "sha256": "7e958c0db271fe8cb22ec5c27f946b6122ae4e562f6850b90229e569f295a32c"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/panzer_iv_ausf_j_squad.rgd",
-      "sha256": "daa5dd944dc0e9752284e88557259e7e54c05f644fabdc70da6c7ccb7c5d40a9"
+      "sha256": "4829b2703f3b87a8c66532486b20d700967201f0674fafe89fee4774ff175928"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/panzer_iv_beobachtung_squad.rgd",
-      "sha256": "1b8fa124ca49ee4fe4e2e0ff7c37b8247c2b013a3c0d43092b6dbf01a432e8d4"
+      "sha256": "12a9429fbc79cdc5c2c8b87854743bfee2a846a9feb53b6bc5c0de79c2d009f4"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/panzer_iv_squad.rgd",
-      "sha256": "73db1e855279f4edeb432257d1a834ce78cb0f87ec7aca8630c6dcb81001a757"
+      "sha256": "f557c2c4d39f1d7d186496f9990048bededfdc301c37b53e5e20555d3635b566"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/panzer_iv_squad_stubby.rgd",
-      "sha256": "3574055453fad9d7ae7962801e0ca24078323d8972519330e2b4052b8d938720"
+      "sha256": "ee1aa63728bbe086e8800e4801bb842922afc9977f10e172cffd605ca1245eb3"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/panzer_iv_squad_stubby_th.rgd",
-      "sha256": "6fc4e5db9503bf56a86cf16f9fcc0c234b879214fb502aaecc365d92775160b5"
+      "sha256": "4a9dd0cbd202117ba0bbf3cafa5886e43e3847bda8b9cdff195ff636fe35ad6f"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/panzer_iv_squad_th.rgd",
-      "sha256": "6716b6f165b8edc6d2be43f1f306e71df87bf104261e29dae82acf495de65407"
+      "sha256": "94a6b8f63a08669ca6a9f1086bc8682af305fe9a970739276c9c948df054ae04"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/recon_squad.rgd",
@@ -9963,31 +9963,31 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/sherman_firefly_beutepanzer_squad.rgd",
-      "sha256": "a0faac4f029d4930bb635b5fff6c7f8434c6fdc559524a3aca3d20680b4680a0"
+      "sha256": "c8275801bcd3b874bdc3a02e6e3ed190e70143da255582fddf4b61972a4281f6"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/sherman_m4a3_beutepanzer_squad.rgd",
-      "sha256": "c9ba75871a615c69c2bfd32ce239a5487fd9c8b25ec03597b79ac441f9585d02"
+      "sha256": "48e1ace144d2159beabebe9c82d2aa6f2fccb10dd6c9c114ec5500f9c34486fc"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/sp_camo_panther_squad.rgd",
-      "sha256": "60cf2955b6606013821bb7d9e7930c5a47174808024ddfea3188b59e9493aa35"
+      "sha256": "5bc8f27e105c31588c473d855ba8a464f1c768931cdd0721d71f489c791a5103"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/tiger_ace_reward.rgd",
-      "sha256": "0cf598147df4f376a3dfea4f7536446ccef5b480b3407518f4b4f5ee5516a429"
+      "sha256": "6e9541203ff081c4a98a2efd0f94122f0a82c46414dd2ca6c1c2396ba188aaa4"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/tiger_ace_squad.rgd",
-      "sha256": "70d5058fb03489c00a26d2726355a60cd134aa49a86b434bf012d717b0915cd7"
+      "sha256": "884f462fe55d9768e7ccb00788525d2d86d9f86c2b90694cd3d37eff1919c2f0"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/tiger_squad.rgd",
-      "sha256": "596ed2de43ffdc6f4e63ec391d9c2424d5daf5c59667ac276d25bc87048367d3"
+      "sha256": "08bdf3cb9404995081896e82d5b46b9763d79cb6dd5b296006a4376441a4ddaf"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/tiger_squad_late.rgd",
-      "sha256": "90c86c47228d24142e7154b62742c8d4ae6be8031a2310ed8825e500a223fd24"
+      "sha256": "091e7233b6c144f41cac38e68140be45dae006b3c989712f1051bb899591dae0"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/villers_bocage_flak38_aagun_squad.rgd",
@@ -9999,7 +9999,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis_panzer_elite/vehicles/wirblewind_flak_panzer_squad.rgd",
-      "sha256": "da39ce90e5e3aecfcf1b03b37bcd97edf628aa2d2566b4726ab82304bed069c5"
+      "sha256": "e87f612c5b66e54688879aca802b1d2865ef859203684c50684be1e044a20b39"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/hedgefire_weapons/hedgefire_weapon_fg42.rgd",
@@ -10287,7 +10287,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/soldiers/hedgefire_sw_sniper.rgd",
-      "sha256": "53e3f21912a98a847acc47d641a66e2c6f09258a90ca591b19db8704cc10e0b0"
+      "sha256": "517f41e9ddd7fe66dfb2ff6ee8115321e863e4c150ecb593b96b82c6cd078541"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/soldiers/hedgefire_sw_stormtrooper_squad_barracks.rgd",
@@ -10355,11 +10355,11 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/soldiers/sniper.rgd",
-      "sha256": "40b5c77ea1d8533cd63aec90eee918bc7cac1a0436d235d2d3857eeb469451d3"
+      "sha256": "b011d3a4fecaf0d03dae1e921fbc69819924f9d3e4009b26591e23a3ecbbfe05"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/soldiers/sniper_sp_m06.rgd",
-      "sha256": "f6f9501e7dfbf45046c5754cec63a03fdbe9157af9d73517b22d382995942564"
+      "sha256": "e56c8de09101a409bfd2ce711937fa08e7a0d6bceb119926e427376d01de51ff"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/soldiers/sp_mortar_section.rgd",
@@ -10407,7 +10407,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/soldiers/trun_sniper.rgd",
-      "sha256": "7beb6d962dd740b8888967c63dc7b5a881473f0899d2d4cf1c923e57f6ffc920"
+      "sha256": "5f72f59e5873e135943b93010ed041d81b390ea303f7fbceb3f79ee338aaf7a0"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/soldiers/trun_stealth_pioneer_squad.rgd",
@@ -10663,11 +10663,11 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/hedgefire_bk_ostwind_flak_panzer_squad.rgd",
-      "sha256": "362d595b689445dd917f24c3dc067ab54f8c00c1dda0a0cbe8d2bb37a6787d60"
+      "sha256": "8e4248f892af156eb836be7de90e79bde14e91e1b35f09b29917e26b1a0fca37"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/hedgefire_bk_panzer_iv_squad.rgd",
-      "sha256": "60a827b71bc3b27d3ca2d3b93b7f8985157d5a1499fd957b31623b4cd2d4b000"
+      "sha256": "f8c2e0c138b590c8276f51e593738c61802e39907c695539a83326e3fcc6a3f9"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/hedgefire_bk_sdkfz_234_armoured_car_squad.rgd",
@@ -10675,19 +10675,19 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/hedgefire_bk_stug_iv_squad_upgrade.rgd",
-      "sha256": "5b04353709bbd9e33fdb070f853d70398c375b088d6198d3f39a2b8ac925e34c"
+      "sha256": "70ce3e68c613b950f0980337bcfd06dc08c6ea0474ea13159e4f6ea35fd5059e"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/hedgefire_bk_tiger_ace_squad.rgd",
-      "sha256": "83d3b8ed704d4d05e962a57bf6042294f75c2204789423ea68b3f7be96f93753"
+      "sha256": "2afa028c808d706f0fec14adc404b87e03c4bc6aaadc4914f9a6b955344d13af"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/hedgefire_bk_tiger_squad.rgd",
-      "sha256": "f548b2df7361467c8d3eccbd33050aee5a5cecd24bfc096ac7d2d4b8bd3cdbcf"
+      "sha256": "a18a7e377472587446cf21a8e60fd2c01e7ccaff227871fe933dddaef590b58a"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/hedgefire_bk_tiger_squad_spg_ace.rgd",
-      "sha256": "12e7b23c77dd90ff805ee75d2e66083103e794a7fb2b40baab17ff70940f30ce"
+      "sha256": "69d024b1f9971cb2df4010b674aff26792b415c3dd29c3a9b1ec9264048303d2"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/hedgefire_sw_150mm_nebelwerfer.rgd",
@@ -10739,7 +10739,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/hedgefire_sw_hedgefire_bk_tiger_ace_squad.rgd",
-      "sha256": "00fcae0d691a1b1c5253dedaa0f0d2724c5ffcbfd0b0bfa00afb52ac08bf3bb2"
+      "sha256": "cab28b04e7fc00a1f0c7fe98e0ce2b09c84c82fd1070d607b605da0bc1d1329d"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/hedgefire_sw_motorcycle_squad.rgd",
@@ -10747,11 +10747,11 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/hedgefire_sw_ostwind_flak_panzer_squad.rgd",
-      "sha256": "b184055da56c17467a090c1e7c8f014f0f59860ff8e40b509294245c7149026a"
+      "sha256": "c157f131ad036abba66d4170205d7289f7940ea067e0fbec26fcbe94a347ddaa"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/hedgefire_sw_panther_squad.rgd",
-      "sha256": "6cd64205df4d5c2e184c6708eedab9a05ac34f67b4e7252bf9f2a10b8634c156"
+      "sha256": "b2c2786716e34d7a7358cd24a76d58dec1692448cacef196bb49516d9b963b67"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/hedgefire_sw_panzerwerfer42_squad.rgd",
@@ -10759,11 +10759,11 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/hedgefire_sw_panzer_iv_ausf_h_squad.rgd",
-      "sha256": "187f2908d95192b8cd0593dc38bcc80e23afd11c57cdf7b7e8e163e49bb2c8ea"
+      "sha256": "38c349b6ba53fee373c0a6c0a71ddc06037b19c17087b469b068cec5e1835259"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/hedgefire_sw_panzer_iv_squad.rgd",
-      "sha256": "e3ef8d18f2c843c9e956ebeca3004e4b24932ec5cbe846071cc9d3bfe5e3796d"
+      "sha256": "0bb3ab0200b47715785f562f5855bc6481cd25a2acacd287d2f17f94541b34ac"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/hedgefire_sw_sdkfz_234_armoured_car_squad.rgd",
@@ -10775,7 +10775,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/hedgefire_sw_stug_iv_squad.rgd",
-      "sha256": "8433503ea9353ec89e8a4836c3706969c60dff6124664fa5ec78723a2b3cd59f"
+      "sha256": "1e03d91264f7a39a279c2642198801cb63f1418c7f534326f25decdeb80906ae"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/hedgefire_sw_stup_iv_blitz.rgd",
@@ -10783,15 +10783,15 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/hedgefire_sw_sturmtiger_squad.rgd",
-      "sha256": "df8d7a86bc3d6a05a4edad2d7d09ac36458507f348b1154bfa1fff4cbb313907"
+      "sha256": "f1f2a7d999c5f4bcc9f33d4fac2d808e726da5ec776f26b73546b38dd10e3e0a"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/hedgefire_sw_tiger_squad.rgd",
-      "sha256": "08527a8e882dc7e722a206da2802dd01088f635c3b54c83acdcdf651ba592557"
+      "sha256": "debd52ed97407f58751d3ed0a2e44b527dde864f0359b54534bcc66fab3a4624"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/hotchkiss_squad.rgd",
-      "sha256": "98b13497bd01c5407645ae45d6b4f08da9095945ffb3649b5c31fc44373e4300"
+      "sha256": "f0d00851b68cf238c6d09878b60f81082f5e79d9a49f5a8b98351b08ec5d7c22"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/howitzer_single_squad.rgd",
@@ -10803,11 +10803,11 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/jagdpanzer_iv_l48_squad.rgd",
-      "sha256": "6b8ba1cd373c2a3af8b2312a09fdca136aa6c8dda0c6299be9dc4f47a1a28b7a"
+      "sha256": "50da6955ce4202764c56a62722413ffc79e14277ef1089593836c13d069fbd72"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/jagdpanzer_iv_l70_a_squad.rgd",
-      "sha256": "226d878ee842d226aaa603a01c6092f49326b2f7d631781924e3f42d3bb2104c"
+      "sha256": "908e660bf2069855987e92f095731f8d8eb06d213041800a9125b596ea6ff286"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/moebelwagen_flak_panzer_squad.rgd",
@@ -10827,23 +10827,23 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/ostwind_flak_panzer_squad.rgd",
-      "sha256": "8bc8d35c711046f676a1f51043405eda529ee17c601c7324ca8040e43cdea89a"
+      "sha256": "1561a920d0a3465a3bf7e99c15e817fdc85afa626753f84ba09954e0e9d2879b"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/panther_sp_m12_squad.rgd",
-      "sha256": "7225ec2c95a455ce9b34c75a27667ce419ff909030cac2ba87aedbaf808e6d55"
+      "sha256": "f4eafa7a45be4e434411008ea7fff310a7a93713ba3439a074f9ba21037bf541"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/panther_squad.rgd",
-      "sha256": "afbcd9f831c030c6ecb5233c2f4d480da5bfcf19a671e7424e15b2fe3449ea8b"
+      "sha256": "52c6cc6510e83b45718eb7349c92df2eca9083e92a32a55266b30ea464bc4625"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/panther_squad_d.rgd",
-      "sha256": "b201015f5db61440c86a386f45f5f7eba5f07a044124cda61a0f3df15e6806b0"
+      "sha256": "fa0e42b0e5b655898f8c9cff87c62e88e4c6f9ec059df05a9168f24e0adc1f49"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/panther_squad_g_ace.rgd",
-      "sha256": "b580fb82fc946ad68cf3a83da9055488200b3acc3f4bdf28dd10b5c9f7778edc"
+      "sha256": "a778fc64b135a23c2db29f783893313093071c579ddd31e03b42c2eaa3743340"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/panzerwerfer42_squad.rgd",
@@ -10859,23 +10859,23 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/panzer_iv_ausf_e_squad.rgd",
-      "sha256": "146067efdcd71c959e7b4fa4283856e15cfc13834ca89e00d504b08db2fb9da7"
+      "sha256": "25b586a92f009f21b3cba937481a28b24c123ee86a72cf63b002612a45f5f59b"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/panzer_iv_ausf_h_squad.rgd",
-      "sha256": "751a7453a2fb61cdd366a6c62b48744522038d58d762e9f694f29496396402dc"
+      "sha256": "09b3b91c0e385dd5b22e861ae3fbe6a3c568745fd1f93964009192e7adab852b"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/panzer_iv_ausf_j_squad.rgd",
-      "sha256": "a524c8cc8f3bf0f927517cae63fc396936c4d07ccae01c3e2893ad9b5e2dce21"
+      "sha256": "37bbda5caf091fa40320ba4757b554fa10caed4ad1c173312225c8bd946f7e5d"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/panzer_iv_command_squad.rgd",
-      "sha256": "3777f91400e8615469380675396d7614c95dc8cc64aeac909ae7ce938f21f9ab"
+      "sha256": "629fd34900e3b8e7613bae768ebd3fc90921934907924408518cd147207d61ca"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/panzer_iv_squad.rgd",
-      "sha256": "d9f1f4c80988f4d48bcd77517d26b54868a5200d22d50d4d5c7789281db47dc0"
+      "sha256": "4c4d47f3a553b5e5ee64d6c66c5918ad3e9392f109dc04bd85f4f25c6e960043"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/sdkfz_184_ferdinand_elefant_squad.rgd",
@@ -10899,7 +10899,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/sp_camo_panther_squad.rgd",
-      "sha256": "53b2a99be6da69bc3b450674b50b3abf2aca73a2e7cf2d2944d59662221c73f6"
+      "sha256": "9fe9bb3c51bd2e852bf6d723c4c9a2642865295de60f33e58f611580bff5f9ee"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/sp_m02_halftrack_convoy_squad.rgd",
@@ -10919,27 +10919,27 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/stug_iii_squad.rgd",
-      "sha256": "e568907a7d7dc76372e3d2377a6c1706ebec6a92bfec0df9907fcc5d1aa3fe96"
+      "sha256": "93a7a8fe957965f2e416c13fcc06ce5b634ae252ef2e79da909d378806adaceb"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/stug_iv_late_version_squad.rgd",
-      "sha256": "63b14def6cd9ae5da736547867fac8e6f69618bffc329dcf0520947b1ed5c8ed"
+      "sha256": "fc2e90a4e59c592948d85dbbad95018b427c5aa2f8120b221f3c0022764c6c7d"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/stug_iv_sp_m12_squad.rgd",
-      "sha256": "981de353fbe80a5d90637f0a8fc0db5a3877a9921f0c12528594ca6d8d7b8cd9"
+      "sha256": "c2dc4e186741f0251e0406699e900b08b3e60da3d651aff614cbc7caa56dc6b4"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/stug_iv_squad.rgd",
-      "sha256": "850d38425086639231074c5c922bdc04a4ade24cc29f4f7c5a7c99735c04b84a"
+      "sha256": "ee46a415be53904c8a97c7380449be1981a7fb3f8d64dcfd941eadd3aeadb27b"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/stug_iv_squad_sp_heavycrush.rgd",
-      "sha256": "65e30911ccc38f0cb38334ef2d5572b96d0011d23e0df0c38594b9ce2040b3da"
+      "sha256": "6d782a4f551d44de083205bf0b0d28bf1c468a62a9ca03d7b458a60217fd0613"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/stug_iv_squad_upgrade.rgd",
-      "sha256": "a15dbd7d5439a0351d3621e9e46ca0212177d383479897634ee6e4c16c641052"
+      "sha256": "914d36ad524c2571b08946654d0e9b28e9a432d3729735bbbd6f4725ea5a9e0b"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/stup_iv_blitz.rgd",
@@ -10947,39 +10947,39 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/sturmtiger_squad.rgd",
-      "sha256": "1a67f7d805da179d67a2ae7285c7d0939c8f293a3ecc4e428c3b271aa7bc3a9e"
+      "sha256": "11a16dc4b4f6c1921935ab264a74024f91021463f240d50db7cb2cb884b6e910"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/tiger_ace_reward.rgd",
-      "sha256": "c6b4fcff9892fc1c0b7e6751978299ccd130f76568ce2665169f581625564645"
+      "sha256": "fe678eda3560b49be3d3e8292fafd22b4b8e08107d54854e574298bd14596d3e"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/tiger_ace_squad.rgd",
-      "sha256": "22335d91f8cf414e98907120dd0591dc5671ba6bfc8c7bd35969d2e863b73875"
+      "sha256": "404a458b3021731c623877071e1512a57f983a20de2e87f93e38eeb43609f1cf"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/tiger_ace_squad_campaign.rgd",
-      "sha256": "5fcab3431e80697bae2bd14aca2edd16faaccf182807479f301415e4dedf32d9"
+      "sha256": "56ac7a8851506f1d06e79e53bd9c3c4962a4e14a4285d6b8f126fe6dc0f1f225"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/tiger_squad.rgd",
-      "sha256": "898d04094656b37f718b575a3af40b8ab3177c0f48c8fd792146c86bdae74fe9"
+      "sha256": "390c9b0192f874f4364337d9ec9e6e3359aaea696fdd765779637483c4026bc9"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/tiger_squad_late.rgd",
-      "sha256": "184dc39ab1d8ad2b8e350495fc5faeedd7be6fc50311b4f290ef0d13c33e6e5b"
+      "sha256": "b0ccc7b423f34f2f8db7e2210a2ab642a31ddb25a2a4158e11a954f92823ef32"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/tiger_squad_reinforcement.rgd",
-      "sha256": "f711684a742cee2f7de33d355c03786b3873fe23c8c0e27538451952f9304083"
+      "sha256": "e441511a7d01fa4687a85e585b7d1b0384b51533b137935b15d39d378da0c69d"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/tiger_squad_spg_ace.rgd",
-      "sha256": "3e12f4a836a4e9655985aa811b994941da029372c2433f8d9c0115db2902ebbf"
+      "sha256": "31e14aab18aa2379470bfbe844c5457daa570685bfb1f4f75ce2c214af9f3662"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/tiger_voss_squad.rgd",
-      "sha256": "17b4ca3303429c033ea7778d302cd6e3d78300fb5257ddad46d2c584f2470c20"
+      "sha256": "2be7fbdf223596cf9e18c6ff1e97509a6461dd49bf7bb9351b69f20935a56365"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/trun_50mm_pak38.rgd",
@@ -10999,15 +10999,15 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/trun_stug_iv_squad.rgd",
-      "sha256": "edcd51911a49da3a0e5421291e90b10ad29d55447993a013c7b26c8326e65949"
+      "sha256": "3a6e12a80e71f360b4586fd98410bca182b5a087b3f7a0d45c1755f9504f88cf"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/villers_bocage_panzer_iv_squad.rgd",
-      "sha256": "56d0206927b10f86821399c57d656d59aad9998045d5d4126ba66d354140243b"
+      "sha256": "1b7dc2d892c21bb4ab144b301e847d94fdb33dfa891f5b70db6f2ae83406ddc4"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/villers_bocage_regular_tiger_squad.rgd",
-      "sha256": "e2c295e6b62688b0f0147e5ce45eaacb9702bced2f70167976e103ecea03955c"
+      "sha256": "419d456b6bdcf5487d0015e25c6d17189bde31f3b0af98d81e4da5cdd266ed8f"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/villers_bocage_schwimmwagen.rgd",
@@ -11015,15 +11015,15 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/villers_bocage_tiger_squad.rgd",
-      "sha256": "30363f7ea7aee9739bdc59f93b5832cb823a94a04c51d6e48eaf866f846da661"
+      "sha256": "55f615f8efeb5a6fd442a777ac198be98ab454057cd6321a29ef244e9d645fb0"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/vehicles/zug_tiger_piv_squad.rgd",
-      "sha256": "054ae891e881ff81e23e20fb38f3203ed6bb20b739432ad71e89ad44181fd5aa"
+      "sha256": "083d05a4f6eba16c5cf11f85f070b96c27971b6a6ebd17be298be818a276f067"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/soldiers/sp/heavy_machine_gun_section_sp_suppression_only.rgd",
-      "sha256": "e06c0c75a489e336beccff5a50ba99d050dab3230c3a1e818485d52a855ddf38"
+      "sha256": "6059482355a470bb3e76d036fc7dc0c1adc46ac848adeb9a651318f38f9059ce"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/axis/soldiers/sp/pioneer_squad_sp.rgd",
@@ -11663,19 +11663,19 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies_commonwealth/vehicles/hedgefire_sw_churchill_build_squad.rgd",
-      "sha256": "ada54f82515c4f15b951285f639962abeecd1ccd6f2d7a7b9f6cdd3378aae9af"
+      "sha256": "8ba7a142dff6649bceb4f1304aac1a72203a30009d6048c1383aa0ab0660b28b"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies_commonwealth/vehicles/hedgefire_sw_churchill_mk_vii_qf_75mm_squad.rgd",
-      "sha256": "05b077d5e18ac9d04636564ba783df11a4c9673da5e09dcf72d386532dc8a9f0"
+      "sha256": "5df7224bc9e0ae31f2b63c890c566df1d5fa48082951ff64d8aec8394672b0a0"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies_commonwealth/vehicles/hedgefire_sw_comet_squad.rgd",
-      "sha256": "03788cfaa7d5c92cb9d3c47247fe6404dee8a6dd65fe94f29132e9053c3851ab"
+      "sha256": "f0502a1e7af9a2987a8538aec23a02ba062423bdc90da4595f7436cff8433954"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies_commonwealth/vehicles/hedgefire_sw_cromwell_squad.rgd",
-      "sha256": "33aa562dcf1b9b1f0c74061226062b8e3c15226049e5958727c2f21e7c3196fa"
+      "sha256": "6e9a298477519eaf16f491dcd0266689a8c37ffa0891392c3e15d4b972e64c0a"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies_commonwealth/vehicles/hedgefire_sw_cw_towed_at_gun_squad.rgd",
@@ -11683,7 +11683,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies_commonwealth/vehicles/hedgefire_sw_hedgefire_bk_churchill_avre_squad.rgd",
-      "sha256": "7f484a2b9b210bde1c189c1e2f237b69f219eefb69519bdc37f9ba68507f5f60"
+      "sha256": "bd72f306d44abda1b825c8ed8f42e7759758bafb990f45e115c75d4cda792b9e"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies_commonwealth/vehicles/hedgefire_sw_hedgefire_bk_cw_6_pounder.rgd",
@@ -11887,7 +11887,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/airborne_sniper_squad.rgd",
-      "sha256": "a31c4de436ea0ddd13208b020fd2af913ebc248ab827b69c39df16e32519b8e4"
+      "sha256": "6d7b74491763a9166fe8b8a82ad1d7f1b5e8ee7ce952669949fe48af7cd4638c"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/battle_sim_airborne_infantry_recoilless.rgd",
@@ -11939,35 +11939,35 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/heavy_machine_gun_section.rgd",
-      "sha256": "de4906a6aa1e92fb4fa12ec778dcf12967443ccacc9c25f5fbef185d41984f9b"
+      "sha256": "998bc05f811f8d662396d8ec920bf1de300ef7905dc50e82ebaaf8fececacdd6"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/heavy_machine_gun_section_30cal.rgd",
-      "sha256": "988b024f846c4fae09269c36f39132bc19f216c8763259d4b03bd6563a669004"
+      "sha256": "77000e1465c876436b6eb4157e197588c9a109e3a1565943712b8a7b3aa60de1"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/heavy_machine_gun_section_82nd.rgd",
-      "sha256": "ea167f8fb99e7c57f9c5ac275f2b6a2a77c7818696809e3fac389689cd547fb2"
+      "sha256": "8e52687366e0cfde316058a020ea74a0c9c566b0e9e3fe9bc0b020f87d92bfff"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/heavy_machine_gun_section_airborne_sp.rgd",
-      "sha256": "1c689f69a57d36468f47f032b2f4b798646260236231672b403959a63471e12c"
+      "sha256": "c5d32fc17ce04a4a711672c2ed2bf7f2f365739a7248b90fba47703e69a54c63"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/heavy_machine_gun_section_m2hb.rgd",
-      "sha256": "5c41bae2165c9905d61f602e8d4a9695209b5e155f9090975d8b1b365a55a786"
+      "sha256": "b2ba8fdfc92a04ee2f33aa8015a32f068a892db6fc0f109ca59d5008afdda78b"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/heavy_machine_gun_section_reinforcement.rgd",
-      "sha256": "280a7059a03d30a50bdff990d2a6ae1f7f90cab3d25391a0498da04a0d37fbd7"
+      "sha256": "46ab23acdcffc6c75362700c638742d7576050ff43339afd0632a94049732fcb"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/heavy_machine_gun_section_sp_m07.rgd",
-      "sha256": "3e9bde155673712919b90627c4b4f496d309eaa7095577ffc95ddef1ef753430"
+      "sha256": "2b0d7ed7058b4d343c55eb7e1cff6d833144b821fadb9bb1b6d91d0ceb6e256e"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/heavy_machine_gun_section_sp_reinforcement.rgd",
-      "sha256": "803a60699e4f0ef8b87022e6a9ebd1dbdccac308714158d961e21dfb1e726f3b"
+      "sha256": "eadc2d910cd05ee751779e0db6374676ce0df8bc099cd98985c90d699007fd2b"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/heavy_weapon_capture_squad.rgd",
@@ -12055,7 +12055,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/heavy_weapon_capture_squad_mg.rgd",
-      "sha256": "a5eac95ee93de9d8fe14e972a15c11f090bbcb4b31e3b732f9df158093ddd6aa"
+      "sha256": "9180510072fd64634bf8d824100d6df1897c84c4fcfa81690974ab24a98666ee"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/heavy_weapon_capture_squad_mortar.rgd",
@@ -12135,15 +12135,15 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/hedgefire_sw_heavy_machine_gun_section.rgd",
-      "sha256": "021a5231dadb7692f9df197e370984b1935b5830c3895c6086a974da1d0c8086"
+      "sha256": "f14d55ab70446d15db84fa3b321790eb94bfea3c71fe564cd5a37a34f0d1e70a"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/hedgefire_sw_heavy_machine_gun_section_82nd.rgd",
-      "sha256": "567cede54a4b49c73cd3a4cf97f2b5fd7059232fc940297c9ac12f9fa67206a1"
+      "sha256": "187e3adc02318f5b8f4dcfde9fe0a39aad0ae0d450f979e190ebd75fc386d882"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/hedgefire_sw_heavy_machine_gun_section_m2hb.rgd",
-      "sha256": "df60cfa6e137aabf558e7e0770ba2c835cc5462b6b9c119ed23bbe0c2f7d813e"
+      "sha256": "47dd36aa07be3aa85efe73cf966bbcabb91945beafe8b26f2826d2f7569305cf"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/hedgefire_sw_hedgefire_bk_command_platoon.rgd",
@@ -12207,7 +12207,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/la_fiere_heavy_machine_gun_section_airborne.rgd",
-      "sha256": "2ba448500433d809cc1d315ada52efde6b795ad7a039427c6ec928f013043b64"
+      "sha256": "c7413139a519fbf16e2f3f9255026853a08e7cc447a96de4d189a8b62d679060"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/soldiers/medic_squad.rgd",
@@ -12371,7 +12371,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/hedgefire_sw_m10_tank_destroyer.rgd",
-      "sha256": "06fe535ca5ad4dab42c6fd5fe5feaf12db11e6ed11f185c08eb61de64d04c05d"
+      "sha256": "184e5d7668a0d064b79e23ba8041f34bb6447f31608607f233909c01d37c6e7b"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/hedgefire_sw_m16_halftrack_squad.rgd",
@@ -12379,7 +12379,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/hedgefire_sw_m18_hellcat_squad.rgd",
-      "sha256": "994b753f867a43f9d4547fa9b50ad0a1333761038d57b0003c3c52b74d29355c"
+      "sha256": "8a152bf658a34728d39b326aa6b3fbd3ef28190cdad95dd0e52d305e1876ba78"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/hedgefire_sw_m1a1_75mm_howitzer_squad.rgd",
@@ -12403,7 +12403,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/hedgefire_sw_m26_pershing_heavy_tank_build.rgd",
-      "sha256": "0f5efb75ef2acebb1e52487262302d6d95692044192302dfe7f8ea60b3d0c115"
+      "sha256": "1b6c8f3421ca50c2b26a979792c6d5b4bb0fbda3415daf1a486df7bdc35d03bf"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/hedgefire_sw_m36_jackson_tank_destroyer.rgd",
@@ -12423,23 +12423,23 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/hedgefire_sw_m4a3e2_jumbo_sherman_squad.rgd",
-      "sha256": "327e65656301bb592bf9df7454e572f9d9f258ff06156337bdf72c1abe8f8414"
+      "sha256": "8c3e8040106c5b4d62befb3995c5d7ada5c5858f77752fb09d6cc9f69bebd26f"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/hedgefire_sw_m4a3e8_sherman_squad.rgd",
-      "sha256": "15c65ee8085b605e3c84a1c7cfeaced487546d12b4626b61b4b14f82d47a64a1"
+      "sha256": "7b6729c06cc50a91ad732c1861edd2e41bfb15742cdc366294c059af4dae79ec"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/hedgefire_sw_m4a3_sherman_squad.rgd",
-      "sha256": "ad9d843867c9e1ab2c4ac5b5912d7b70830ef9e64c86c4af7b2ea3b674f92cf8"
+      "sha256": "0b026e3322cfb475bf3563d160c5dc5898f41983ad1d3a836966a062271aa04c"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/hedgefire_sw_m4_sherman105_armor_squad.rgd",
-      "sha256": "550a79d5d6bb1c52c132f319c2da3f420526ad5d12b6cc938effd99acf57b18c"
+      "sha256": "07b09e12ef3018769cd9044978751bc78f5e373e3dbbc8e47d8f91074c81ef36"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/hedgefire_sw_m4_sherman_squad.rgd",
-      "sha256": "9c4c055def5c08808b473c8a5e50e8e3428141b3193a6cfe03ec66bd2d281b4b"
+      "sha256": "cc999f0ebf37b9ba8e0e84a02c81d60ae1917f8958860eb2e03cc07d135aee6a"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/hedgefire_sw_m4_sherman_squad_calliope.rgd",
@@ -12491,11 +12491,11 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/m10_tank_destroyer.rgd",
-      "sha256": "f920489877b872dad297af77e01b278f22333159c1f5ef8ec07839a10d02dfb2"
+      "sha256": "dc3325002e2244f95d5e539e232498fb5032566457efa7ad0ed93a84c0be70a0"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/m10_tank_destroyer_reinforcement.rgd",
-      "sha256": "2d9f48201336ee56e5842922d0b1ca571b9199714169641a4acccbbbbc3459c0"
+      "sha256": "c5d3065875d07f72516e40d694eca8ba9a2f862bb847a242003365e0f9aac437"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/m15a1_halftrack_squad.rgd",
@@ -12507,15 +12507,15 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/m18_hellcat.rgd",
-      "sha256": "21a385d35ef0f9c2e6f31afa2d478d6735da52f3d8a7d47fc4a182cd81dda0de"
+      "sha256": "f1525d4822f7f2492483c1cb0aaa71d8c7d590fd0d50c72df8174fca5b6a357c"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/m18_hellcat_reinforcement.rgd",
-      "sha256": "8043ad000d57a6ca04f9a268f2bd713e323b0908987e384f30cead77c3a6618e"
+      "sha256": "00bcc5031ad246534124186f1b7d4cfb0f40ca06b1b60c0310e2005508cc5548"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/m18_hellcat_squad.rgd",
-      "sha256": "f1ac4088d4f3253a51d148bb36fbe79da14dc16a76389a91d83af6c7b3fbd25d"
+      "sha256": "d7d1a9e7986a371303dbe6fd94af56153cc013f5bed087d23786d8589ff4ef4b"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/m1a1_75mm_howitzer_squad.rgd",
@@ -12555,19 +12555,19 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/m26_pershing_heavy_tank.rgd",
-      "sha256": "a68fb41933338f61c55a173c4074a8df8716d06711d36b1e5ab0ee018e98c559"
+      "sha256": "8de50cb5d94bbb1c764b3b951a442149e33c3646a533e11050ef0984f5fef00b"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/m26_pershing_heavy_tank_ace_build.rgd",
-      "sha256": "d7078c2fe97bf86b54320035d1579c18a1c7598451fbfb45ca22f9150aca6c40"
+      "sha256": "ce8aa1a67ac3c00c19160ae0ce53dc069fd62faa77e87491a921a08496f3641c"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/m26_pershing_heavy_tank_build.rgd",
-      "sha256": "b77e876a6103707a2c84ab5ca74f521a892bda61e3c52e1a98460be133f8eb31"
+      "sha256": "47e930149ff648c7e30c888351d68df8815ae4293c1dd89ccd8b10cd1156815e"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/m26_pershing_heavy_tank_capture.rgd",
-      "sha256": "008a371e59a0134adc95412563d22cee356bda00e553af54e8fdf61806621fc3"
+      "sha256": "9dd2b9e3da074c9444b4a045d90b48079cfd5e1613fdf2abed6f22be8c681ba5"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/m2a1_105mm_howitzer_squad.rgd",
@@ -12603,27 +12603,27 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/m4a3e2_76mm_jumbo_sherman_squad.rgd",
-      "sha256": "b6f8fee851ea6d0b6053edf99eb89cd1ab8a072d58652529c8a483d678052a88"
+      "sha256": "1f9578dfa7fb51c2cae14cb9d74f08f8a70e2a319e5ee2089f2ed3ccbc879bf2"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/m4a3e2_jumbo_sherman_squad.rgd",
-      "sha256": "28f560b0d9ede05eecc8f4e33d8497702fce485638e8b7925e544b7a4bf26f1d"
+      "sha256": "eb9a3d03fc2dba4ccd6b11305c7e9769b3d81f8ef52e614603970f60b56fb2fc"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/m4a3e8_sherman_squad.rgd",
-      "sha256": "89e8d781a1b6116d3036c74d793ab2857b5f64880684ad4847de7aca52a84904"
+      "sha256": "d934ded421cf6bcbb55b0919d8f4a2a9620b8a45d207389db6a06f4728030227"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/m4a3_sherman_squad.rgd",
-      "sha256": "cf99aea24e45e8cbe16a28c3370e23424ece21645ed519feeff358283781b093"
+      "sha256": "2380692f88846dcae69c9622a4d52c368a0d3303a68797f0a6ff1af79b6a132d"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/m4_sherman105_armor_squad.rgd",
-      "sha256": "7e1382d4b0e75c7ef7d2251f19c753a05ce3eac1381000fe83c3130d8adf21a2"
+      "sha256": "50a3a6f3d1a01e96669e65b2a0142c655a4d9e32e978b9b90625d151464996cc"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/m4_sherman_squad.rgd",
-      "sha256": "5ba51fed2b821cc64310b578f069144872193576be212871b5972808226ae346"
+      "sha256": "b9e988a499e598e6f79f7db31c80a00e2844e72a9804c800fa48a74d1988b4d4"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/m4_sherman_squad_calliope.rgd",
@@ -12631,11 +12631,11 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/m4_sherman_squad_crocodile.rgd",
-      "sha256": "f053936ccfdc7d9ff211fb0c9bced0b27b276c52d04b701cdde876b3ab080d0e"
+      "sha256": "c395f3ae1b9b3b57b2a61dfafdbcab14fe56ccaa818bf86075fdd0a730b2a029"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/m4_sherman_squad_sp_m01.rgd",
-      "sha256": "29c7aaaad4e45627dec8b62168c8f3c0d86410024370f65f511c51ac309acb91"
+      "sha256": "7d4ad2e60108109c84db1803c388b431b56485cb89d10c2d1b6f3ed93bf88d74"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/m55_maxson_squad.rgd",
@@ -12695,7 +12695,7 @@
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/t26_super_pershing_heavy_tank.rgd",
-      "sha256": "7d287704a3843045167281aaf12eb2465df9a393d2e06c050a7eb849baa15ab2"
+      "sha256": "f8d3ce74d7db7e04b062fc9ba75d1d05c2497598c8aaf926e2299901d3225985"
     },
     {
       "path": "Hedgefire/DataAttrib/attrib/sbps/races/allies/vehicles/villers_bocage_deuce_and_a_half_cckw_squad.rgd",
@@ -16751,7 +16751,7 @@
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_ai_orders.scar",
-      "sha256": "795e1674e2489d019cdf771c8f99ed4c82d8a4c7fa90ddbf1c8bff8d362c8737"
+      "sha256": "55f0b4fb25d2828b8e57b3841bc75257ca29655378b8483fda9a589b3ca00aae"
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_base_reinforcement.scar",
@@ -16763,7 +16763,7 @@
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_game_options.scar",
-      "sha256": "a64dab39cfa30266af538d924bbd724e885829457a577b20e126c46f4a9a3e4e"
+      "sha256": "701b224b453faf235aa6f74396633f552b83c8ecc74a06ca7653a238e829d911"
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_garrison_repair.scar",
@@ -16795,11 +16795,11 @@
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_stonewall_data.scar",
-      "sha256": "f78dd759fb1d99a1270f35ccff2195db049982fddca42fa4663587b44db03940"
+      "sha256": "c41dd896050c26b1f97bb66da9fed6f5efd6d02d9a840dd1d26388122d9cc874"
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_stonewall_defence.scar",
-      "sha256": "4d3da2c1d99c3161b0f500415ef55fe7268e59a7239b815cd015544499852494"
+      "sha256": "3c59e2ae52cfbd9aedd3a5c04da59e6983418c5bda1f1a21f352024577caaffe"
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_stonewall_enemy.scar",
