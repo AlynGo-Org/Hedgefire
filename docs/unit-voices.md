@@ -62,6 +62,7 @@ game's own sound was recorded (Windows gives the sound of one process alone) and
 | `20261230T074732Z` | Central Island, third US HQ purchase. The British Infantry Section answered and the base warning sounded. The separate target squad survived the timed tank attack. |
 | `20261230T075434Z` | Dawnville, third German HQ purchase. Panzer Grenadiers arrived and all six gameplay checks passed. The post-mixer recording was silent during the match. |
 | `20261230T141011Z` | Central Island retest, nine checks passed. Two tanks flanked the actual target and destroyed it in 7.25 s. A speech-only meter showed activity during the attack and after the loss. This verifies timing only. |
+| `20261230T193530Z` | Dawnville retest, eight checks passed, no missing code. The Panzer Grenadiers were selected at 59.13 s and ordered to stop and retreat at 64.13 and 69.13. Their speech-only session had activity at 60.18, 65.33 and 70.42 s. Further activity followed the HQ attack, squad attack and loss. The muted meter cannot identify the words. |
 
 Use `--part partner` with `stonewall_warnings` to exercise the other army in each headquarters. A clean speech log and a successful
 purchase do not by themselves prove audibility. A local two-client test also leaves the two-physical-machine check open.

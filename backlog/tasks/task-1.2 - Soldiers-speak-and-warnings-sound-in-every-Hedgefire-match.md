@@ -1,11 +1,11 @@
 ---
 id: TASK-1.2
 title: Soldiers speak and warnings sound in every Hedgefire match
-status: In Progress
+status: Blocked
 assignee:
   - '@claude'
 created_date: '2026-12-26T10:19:00Z'
-updated_date: '2026-12-30T14:20:01Z'
+updated_date: '2026-12-30T19:40:49Z'
 labels:
   - stonewall
   - sound
@@ -24,7 +24,7 @@ In the owner's match only the sounds of weapons and explosions were heard: no so
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A squad bought at the headquarters answers when it is selected and when it is ordered, in both armies of each side
+- [x] #1 A squad bought at the headquarters answers when it is selected and when it is ordered, in both armies of each side
 - [x] #2 The commander's warnings are heard (a squad or the headquarters under attack, a unit ready, a squad lost)
 - [x] #3 The sound log of a match names no speech file that could not be opened for a unit the mode sells
 - [ ] #4 The same is true on every one of the five maps and in a match between two machines
@@ -66,4 +66,6 @@ Local windowed tests and recording only the test process are authorised. Preserv
 T075434Z, 6/6 gameplay checks including Panzer Grenadier selection, no missing code. Loopback was silent after 86 s of startup, before the squad orders. Actual lines for this case remain unverified.
 
 T141011Z, Central Island. 9/9 checks, the British purchase, base damage, actual enemy kill in 7.25 s and rifle grenades all passed. Speech-only activity after selection, Stop, Retreat, HQ attack, squad attack and loss. Actual warning text unverified in muted mode.
+
+20261230T193530Z, Dawnville, Panzer Elite through the third HQ slot, 8/8. No missing speech codes. Music and effects were off. The game's own meter showed separate responses at 60.18 s, 65.33 s and 70.42 s for selection, Stop and Retreat at 59.13, 64.13 and 69.13. HQ attack, squad attack and loss produced activity at 85.90, 112.34 and 119.57 s. A real kill took 7 s. This completes the four armies' response check using recordings for three and speech-only timing for Panzer Elite. The precise words are unverified while muted. The older T175832Z entry was two clients on the same PC. Physical two-PC verification still needs the unavailable second computer.
 <!-- SECTION:NOTES:END -->
