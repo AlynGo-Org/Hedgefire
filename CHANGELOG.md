@@ -16,12 +16,18 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 - Injured squads rally at active points
 - Closed two reserve loopholes
 - Stonewall allies retry blocked routes
+- Infantry waves exclude enemy vehicles
+- Less artillery near Stonewall bases
 
 ### Added
 
 ### Changed
 
+- 2026-12-30: Infantry attacks use only foot soldiers and team weapons through the final wave, including events, missions and bosses. [Stonewall](docs/stonewall.md)
+
 ### Fixed
+
+- 2026-12-30: Enemy batteries fire less often and avoid targeting the town centre and the four headquarters areas. [Stonewall](docs/stonewall.md)
 
 - 2026-12-30: The US defence test now checks each finished structure without letting unrelated purchases take up the available sites. [AI defences](docs/ai-usage.md)
 - 2026-12-30: Five-star tanks and machine guns keep a fixed 20 m bonus while stationary. Rank bonuses apply to base sight. [Veterancy](docs/veterancy.md)

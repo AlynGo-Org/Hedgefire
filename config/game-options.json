@@ -38,7 +38,7 @@
     "Infantry soldiers your army can still field. Each soldier made or reinforced takes one; at zero no infantry can be made or reinforced.",
     "Waves", "How many waves the town must hold.", "16 waves", "24 waves", "30 waves", "40 waves", "Ending",
     "Victory after the last wave, or waves without end until the town falls.", "Victory", "Endless", "Attacks",
-    "What the enemy attacks with most.", "Mixed", "Infantry", "Armor", "Airborne", "Enemies",
+    "Infantry sends only foot troops and team weapons. Other styles favour the selected type.", "Mixed", "Infantry", "Armor", "Airborne", "Enemies",
     "How strong the waves are. Health and damage are always those of a normal match.", "Few", "Normal", "Many",
     "Preparation", "The time before the first wave.", "1 minute", "2 minutes", "4 minutes", "Base income",
     "What every player earns by himself.", "Low", "Normal", "High", "Extra income",

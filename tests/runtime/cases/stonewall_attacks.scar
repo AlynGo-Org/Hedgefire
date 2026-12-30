@@ -1,0 +1,135 @@
+-- Use --game-option SWST=1 on each Stonewall map. Check the real wave planner and
+-- measure the same late-wave artillery schedule with a protected and an exposed squad.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 180
+HedgefireSW_Override = {stay = true}
+local SW = HedgefireSW
+local steps = {}
+local function step(name, seconds, run)
+	table.insert(steps, {name = name, wait = seconds, run = run})
+end
+local function safe(point)
+	if SW.Distance(point, SW.map.centre) < 32 then return false end
+	for _, hq in ipairs(SW.map.headquarters) do if SW.Distance(point, hq) < 25 then return false end end
+	return true
+end
+step("lobby", 5, function()
+	SW.next_at = SW.time + 100000
+	TZ_Check("Infantry comes from the lobby", SW.set.style == "infantry", tostring(SW.set.style))
+end)
+step("composition", 1, function()
+	local allowed, total, teams, bad, first = {}, 0, 0, 0, ""
+	for _, entry in ipairs(SW.foe.units) do
+		local class = HedgefireSW_Data.waves.kinds[entry.squad].class
+		if class == "infantry" or class == "support" then allowed[entry.squad] = true end
+	end
+	for _, entry in ipairs(SW.foe.bosses.battery.guns) do allowed[entry] = true end
+	local function check(file)
+		total = total + 1
+		if not allowed[file] and not string.find(file, "/soldiers/", 1, true) then
+			bad = bad + 1
+			if first == "" then first = file end
+		end
+	end
+	local previous, ending, events = SW.last, SW.set.ending, SW.set.events
+	SW.set.events = true
+	for _, last in ipairs({16, 24, 30, 40, 80}) do
+		SW.last, SW.set.ending = last, last == 80 and "endless" or "victory"
+		for i = 1, last do
+			local plan = SW.PlanWave(i)
+			if plan.event == "rush" then bad = bad + 1 end
+			if plan.boss == "ace" or plan.boss == "spearhead" or plan.boss == "command" then bad = bad + 1 end
+			for _, group in ipairs(plan.groups) do
+				for _, one in ipairs(group.squads) do
+					check(one.squad)
+					if one.class == "support" then teams = teams + 1 end
+				end
+			end
+		end
+	end
+	for _, list in ipairs({SW.foe.besiegers, SW.foe.position, SW.foe.paratroopers, SW.foe.saboteurs}) do
+		for _, file in ipairs(list) do check(file) end
+	end
+	SW.last, SW.set.ending, SW.set.events = previous, ending, events
+	TZ_Check("no vehicle in Infantry attacks or missions", bad == 0, string.format("%d violations in %d squads, first %s", bad, total, first))
+	TZ_Check("team weapons retained", teams > 0, teams)
+	for _, name in ipairs({"mixed", "armor", "airborne"}) do
+		SW.set.style = name
+		local plan = SW.PlanWave(SW.last)
+		TZ_Check(name .. " keeps the final tank attack", plan.boss == "ace" and plan.counts.armor > 0, tostring(plan.boss))
+	end
+	SW.set.style = "infantry"
+end)
+step("aim", 1, function()
+	local old = SW.defence
+	local outside = SW.map.ways[1].points[1]
+	SW.defence = {{place = SW.map.centre}, {place = SW.map.centre}, {place = outside}}
+	local exposed = SW.Cluster(SW.map.centre, 0, 1000)
+	TZ_Check("area orders avoid the centre", exposed ~= nil and safe(exposed), tostring(exposed ~= nil and safe(exposed)))
+	local bad, scatter, active = 0, 0, 0
+	for _, hq in ipairs(SW.map.headquarters) do
+		SW.defence = {{place = hq}}
+		if SW.Cluster(hq, 0, 1000) ~= nil then bad = bad + 1 end
+		SW.Shell(hq, 3, 14)
+	end
+	SW.Shell(SW.map.centre, 3, 14)
+	TZ_Check("protected areas reject shell orders", table.getn(SW.shells) == 0, table.getn(SW.shells))
+	SW.shells = {}
+	SW.Shell(SW.map.centre, 3, 14, 4, SW.players[1].id, SW.own.shells)
+	TZ_Check("friendly fire support unchanged", table.getn(SW.shells) == 3, table.getn(SW.shells))
+	SW.shells = {}
+	SW.defence = {{place = SW.map.centre}, {place = outside}}
+	for i = 1, 64 do
+		local target = SW.SomeTarget()
+		if target then
+			active = active + 1
+			if not safe(target) then bad = bad + 1 end
+		end
+	end
+	TZ_Check("all aim points clear the town centre and every HQ", bad == 0 and active > 0, string.format("%d unsafe, %d active", bad, active))
+	local stamp, before, original = SW.time, SW.boss, SW.BossSquads
+	SW.BossSquads = function() return 1, nil end
+	SW.boss = {kind = "battery", alive = true, way = 1, begun = stamp - 25, again = stamp}
+	SW.defence = {{place = outside}}
+	for t = 0, 95 do SW.time = stamp + t SW.WatchBoss() end
+	SW.time, SW.boss, SW.BossSquads = stamp, before, original
+	local count = table.getn(SW.shells)
+	TZ_Check("reduced 96-second battery schedule", count > 0 and count <= 9, count)
+	SW.BeginEvent("rockets")
+	SW.EndEvent()
+	local event = table.getn(SW.shells) - count
+	TZ_Check("reduced rocket event", event > 0 and event <= 6, event)
+	for _, one in ipairs(SW.shells) do if not safe(one.place) then scatter = scatter + 1 end end
+	TZ_Check("scattered shell orders outside protected areas", scatter == 0, scatter)
+	local edge, checks = 0, 0
+	if SW.ArtilleryAim then
+		local points = {SW.map.centre}
+		for _, hq in ipairs(SW.map.headquarters) do table.insert(points, hq) end
+		for index, origin in ipairs(points) do
+			local radius = index == 1 and 32 or 25
+			for _, facing in ipairs({{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) do
+				local point = {origin[1] + radius * facing[1], origin[2] + radius * facing[2]}
+				for i = 1, 24 do
+					local aim = SW.ArtilleryAim(point, 14)
+					if (aim ~= nil) ~= safe(point) or (aim and not safe(aim)) then edge = edge + 1 end
+					checks = checks + 1
+				end
+			end
+		end
+	end
+	TZ_Check("scatter at each boundary stays clear", edge == 0 and checks > 0, string.format("%d unsafe of %d", edge, checks))
+	local targets = SW.Targets
+	SW.Targets = function() return {} end
+	SW.defence = {{place = SW.map.centre}}
+	local fire = SW.SomeTarget()
+	SW.Targets = targets
+	TZ_Check("no fallback fire on the centre", fire == nil, tostring(fire == nil))
+	SW.shells, SW.defence = {}, old
+	Camera_FocusOnPosition(SW.At(SW.map.centre), false)
+	TZ_Capture("town-after-check")
+end)
+step("checked", 3, function()
+	TZ_Check("no script errors", SW.errors == 0, tostring(SW.last_error))
+end)
+TZ_Run(steps)

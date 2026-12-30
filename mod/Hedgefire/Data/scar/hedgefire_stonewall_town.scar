@@ -300,6 +300,7 @@ function SW.StartMission(number)
 		besiege(way, place, SW.foe.position, 1 + math.ceil(SW.count / 2) + (number > 12 and 1 or 0), "siege")
 		mission.ends = nil
 		mission.again = SW.time + 20
+		mission.check_from = SW.time + 5
 	end
 	if kind ~= "battery" and SGroup_CountSpawned(mission.group) > 0 then mission.waits = Squad_GetGameID(SGroup_GetSpawnedSquadAt(mission.group, 1)) end
 	SW.mission = mission
@@ -337,12 +338,12 @@ function SW.WatchMissions()
 	end
 	if mission.kind == "battery" then
 		local guns = mission_enemies(mission.place)
-		if guns == 0 and SW.time > mission.again - 15 then
+		if guns == 0 and SW.time > mission.check_from then
 			SW.PayAll(40, 50, 0)
 			return SW.EndMission(true, TEXT.battery_done)
 		end
 		if SW.time >= mission.again then
-			mission.again = SW.time + 22
+			mission.again = SW.time + 36
 			SW.Shell(SW.SomeTarget(), 2, 12)
 		end
 		return

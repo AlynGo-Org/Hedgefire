@@ -232,7 +232,7 @@ function SW.Cluster(here, from, to)
 	for i = 1, table.getn(SW.defence) do
 		local place = SW.defence[i].place
 		local far = SW.Distance(here, place)
-		if far >= from and far <= to and not SW.defence[i].waits then
+		if far >= from and far <= to and not SW.defence[i].waits and SW.ArtilleryTarget(place) then
 			local count = 1
 			for n = 1, table.getn(SW.defence) do if n ~= i and SW.Distance(place, SW.defence[n].place) < 14 then count = count + 1 end end
 			if count > most and not SW.OwnMenNear(SW.enemy, place, SPARED) then best, most = place, count end
@@ -267,12 +267,14 @@ local function use_ability(squad, record, here)
 				local place = SW.Cluster(here, 22, use.range)
 				if place == nil then
 					local goal = goal_of(record, here)
-					if goal ~= nil and SW.Distance(here, goal.place) <= use.range and SW.Distance(here, goal.place) > 22 and not SW.OwnMenNear(SW.enemy, goal.place, SPARED) then place = goal.place end
+					if goal ~= nil and SW.ArtilleryTarget(goal.place) and SW.Distance(here, goal.place) <= use.range and SW.Distance(here, goal.place) > 22 and not SW.OwnMenNear(SW.enemy, goal.place, SPARED) then place = goal.place end
 				end
-				if place ~= nil then Cmd_Ability(SW.Group(squad), SW.Ability(use.file), SW.At(SW.Near(place, 5)), nil, true) done = true end
+				local aim = SW.ArtilleryAim(place, 5)
+				if aim ~= nil then Cmd_Ability(SW.Group(squad), SW.Ability(use.file), SW.At(aim), nil, true) done = true end
 			end
 			if done then
-				record.ready[i] = SW.time + math.floor(use.pause * 1.4) + World_GetRand(0, 12)
+				local cooldown = use.use == "area" and 2 or 1.4
+				record.ready[i] = SW.time + math.floor(use.pause * cooldown) + World_GetRand(0, 12)
 				record.rest = SW.time + 8
 				record.next = math.max(record.next, SW.time + (use.use == "area" and 14 or 5))
 				return true

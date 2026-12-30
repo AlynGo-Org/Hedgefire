@@ -22,6 +22,32 @@ local _, _, part_waves, part_track = string.find(TZ_PART or "", "^(%d+)(t?)$")
 local free, first, track = TZ_PART == "free", TZ_PART == "short" and 5 or tonumber(part_waves or ""), part_track == "t"
 local short = first ~= nil
 local seen = {bosses = 0, events = 0, missions = 0, missions_done = 0, enemies = 0}
+-- Observe actual entries and orders in a free match without changing decisions or consuming RNG.
+local live = {entered = 0, vehicles = 0, shells = 0, exposed = 0}
+local function watch_attacks()
+	local enter, shell = SW.Enter, SW.Shell
+	SW.Enter = function(squad, place, toward, record)
+		local made = enter(squad, place, toward, record)
+		if made ~= nil then
+			live.entered = live.entered + 1
+			if record.class == "light" or record.class == "medium" or record.class == "heavy" then
+				live.vehicles = live.vehicles + 1
+			end
+		end
+		return made
+	end
+	SW.Shell = function(place, count, spread, delay, owner, ability)
+		local first = table.getn(SW.shells) + 1
+		shell(place, count, spread, delay, owner, ability)
+		for i = first, table.getn(SW.shells) do
+			local one = SW.shells[i]
+			if one.owner == SW.enemy then
+				live.shells = live.shells + 1
+				if not SW.ArtilleryTarget(one.place) then live.exposed = live.exposed + 1 end
+			end
+		end
+	end
+end
 
 local function count(player) return SGroup_CountSpawned(Player_GetSquads(player)) end
 
@@ -146,6 +172,7 @@ table.insert(steps, {name = "set-up", wait = 4, run = function()
 	local player = SW.players[1]
 	player.human = false
 	SW.SetUpAlly(player)
+	if free then watch_attacks() end
 	if not free then for i = 1, SW.count do EGroup_SetInvulnerable(SW.players[i].hq, true) end end
 	Rule_AddInterval(HedgefireSW_Case_Watch, 1)
 	if track then
@@ -201,6 +228,12 @@ end
 if not short then table.insert(steps, {name = "the end", wait = 1, timeout = free and 1500 or 60, poll = function() return SW.over end}) end
 table.insert(steps, {name = "result", wait = 2, run = function()
 	tell("the end")
+	if free then
+		TZ_Check("no hostile orders inside protected areas", live.exposed == 0, live.exposed .. " of " .. live.shells)
+		if SW.set.style == "infantry" then
+			TZ_Check("no vehicles entered", live.vehicles == 0 and live.entered > 0, live.vehicles .. " of " .. live.entered)
+		end
+	end
 	TZ_Log("info", string.format("result %s in wave %d after %d min: %d bosses, %d events, %d of %d missions, %d squads sent, %d fallen", SW.result and "held" or "fallen", SW.wave.number,
 		SW.time / 60, seen.bosses, seen.events, seen.missions_done, seen.missions, seen.enemies, SW.killed or 0))
 	if not free and not short then

@@ -15,8 +15,8 @@ local TEXT = DATA.texts
 local WAVES = DATA.waves
 
 local BOSS_EVERY = 4
-local BOSSES = {"assault", "ace", "battery", "spearhead", "sappers", "command"}
 local EVENTS = {"night", "paratroopers", "saboteurs", "rockets", "rush", "encircled"}
+local FOOT_EVENTS = {"night", "paratroopers", "saboteurs", "rockets", "encircled"}
 local CLASSES = {"infantry", "support", "light", "medium", "heavy", "artillery"}
 local ORDER = {assault = 1, sapper = 2, charge = 3, drive = 3, stand = 4, battery = 5}
 
@@ -31,7 +31,7 @@ function SW.SetUpWaves()
 	SW.learned = {tank = 1, men = 1, siege = 1}
 	-- The first boss is the assault, which infantry can stop; the others come in an order drawn at the start.
 	SW.boss_order = {"assault"}
-	local rest = {"ace", "battery", "spearhead", "sappers", "command"}
+	local rest = SW.set.style == "infantry" and {"battery", "sappers"} or {"ace", "battery", "spearhead", "sappers", "command"}
 	while table.getn(rest) > 0 do table.insert(SW.boss_order, table.remove(rest, World_GetRand(1, table.getn(rest)))) end
 	SW.plan = SW.PlanWave(1)
 end
@@ -60,7 +60,10 @@ local function compose(budget, number, limit)
 	local dearest = 0
 	for i = 1, table.getn(SW.foe.units) do
 		local unit = SW.foe.units[i]
-		if number >= unit.first and number <= unit.last then dearest = math.max(dearest, WAVES.kinds[unit.squad].cost) end
+		local kind = WAVES.kinds[unit.squad]
+		if number >= unit.first and number <= unit.last and (SW.set.style ~= "infantry" or share(weights[kind.class], number) > 0) then
+			dearest = math.max(dearest, kind.cost)
+		end
 	end
 	floor = math.min(floor, dearest * 0.6)
 	while table.getn(squads) < limit do
@@ -140,8 +143,12 @@ local function boss_squads(kind, number)
 		add(boss[tier(number)], "drive", "boss", number >= 24 and players >= 3 and 2 or 1)
 		for i = 1, 1 + players do add(boss.escort[math.mod(i, table.getn(boss.escort)) + 1]) end
 	elseif kind == "sappers" then
-		add(boss[tier(number)], "drive", "boss", math.ceil(players / 2))
-		for i = 1, 1 + players + step do add(boss.squads[math.mod(i, table.getn(boss.squads)) + 1], nil, "boss") end
+		if SW.set.style == "infantry" then
+			for i = 1, 2 + players + step do add(SW.Pick(SW.foe.saboteurs), "sapper", "boss") end
+		else
+			add(boss[tier(number)], "drive", "boss", math.ceil(players / 2))
+			for i = 1, 1 + players + step do add(boss.squads[math.mod(i, table.getn(boss.squads)) + 1], nil, "boss") end
+		end
 	else
 		add(boss.vehicle, "command", "boss")
 		for i = 1, 1 + players do add(boss.guards[math.mod(i, table.getn(boss.guards)) + 1], "guard") end
@@ -153,9 +160,10 @@ function SW.PlanWave(number)
 	local plan = {number = number, groups = {}, counts = {infantry = 0, support = 0, light = 0, armor = 0}}
 	plan.final = SW.set.ending == "victory" and number >= SW.last
 	if SW.IsBoss(number) then
-		plan.boss = plan.final and "ace" or SW.boss_order[math.mod(number / BOSS_EVERY - 1, table.getn(SW.boss_order)) + 1]
+		local finale = SW.set.style == "infantry" and "assault" or "ace"
+		plan.boss = plan.final and finale or SW.boss_order[math.mod(number / BOSS_EVERY - 1, table.getn(SW.boss_order)) + 1]
 	elseif SW.set.events and number >= 3 and SW.Chance(45) then
-		plan.event = SW.Pick(EVENTS)
+		plan.event = SW.Pick(SW.set.style == "infantry" and FOOT_EVENTS or EVENTS)
 		if plan.event == SW.last_event then plan.event = nil end
 		SW.last_event = plan.event or SW.last_event
 	end
@@ -406,8 +414,8 @@ function SW.WatchBoss()
 	elseif boss.kind == "battery" then
 		-- Shells on the town as long as a launcher stands.
 		if SW.time >= boss.again then
-			boss.again = SW.time + 16
-			for i = 1, 1 + math.floor(SW.count / 2) do SW.Shell(SW.SomeTarget(), 3, 14) end
+			boss.again = SW.time + 32
+			for i = 1, 1 + math.floor(SW.count / 3) do SW.Shell(SW.SomeTarget(), 3, 14) end
 		end
 	elseif boss.kind == "ace" then
 		if not boss.called and Squad_GetHealthPercentage(first) < 0.5 then
@@ -426,17 +434,35 @@ function SW.WatchBoss()
 	end
 end
 
--- Something of the defenders to shoot at, a building or a squad of theirs, where none of the enemy's own men is near.
+-- Enemy indirect fire leaves a safe core and a ring around each starting HQ, even
+-- after a player drops. The player's own support orders keep their normal targets.
+function SW.ArtilleryTarget(place)
+	if place == nil or SW.Distance(place, SW.map.centre) < 32 then return false end
+	for _, hq in ipairs(SW.map.headquarters) do
+		if SW.Distance(place, hq) < 25 then return false end
+	end
+	return true
+end
+
+-- Check the actual order position too. Near samples a square, so the diagonal
+-- can be longer than the requested spread. Never move a safe mark into the core.
+function SW.ArtilleryAim(place, spread)
+	if not SW.ArtilleryTarget(place) then return nil end
+	local aim = SW.Near(place, spread)
+	return SW.ArtilleryTarget(aim) and aim or place
+end
+
+-- Hold fire when the only defenders and buildings left are protected.
 function SW.SomeTarget()
-	local open = {}
-	if SW.Chance(65) then
-		for i = 1, table.getn(SW.defence) do if not SW.defence[i].waits and not SW.OwnMenNear(SW.enemy, SW.defence[i].place) then table.insert(open, SW.defence[i].place) end end
+	local function choose(list)
+		local open = {}
+		for _, one in ipairs(list) do
+			if not one.waits and SW.ArtilleryTarget(one.place) and not SW.OwnMenNear(SW.enemy, one.place) then table.insert(open, one.place) end
+		end
+		if table.getn(open) > 0 then return SW.Pick(open) end
 	end
-	if table.getn(open) == 0 then
-		local targets = SW.Targets()
-		for i = 1, table.getn(targets) do if not SW.OwnMenNear(SW.enemy, targets[i].place) then table.insert(open, targets[i].place) end end
-	end
-	return table.getn(open) > 0 and SW.Pick(open) or SW.map.centre
+	if SW.Chance(65) then return choose(SW.defence) or choose(SW.Targets()) end
+	return choose(SW.Targets()) or choose(SW.defence)
 end
 
 -- The barrage before a wave, as in the stock mode: whoever waits for the enemy where a road begins is shelled there, and the enemy enters that road once
@@ -446,10 +472,12 @@ function SW.OpeningBarrage(ways)
 	local later = {}
 	for i = 1, table.getn(ways) do
 		local gate, open = SW.map.ways[ways[i]].points[1], {}
-		for n = 1, table.getn(SW.defence) do if not SW.defence[n].waits and SW.Distance(SW.defence[n].place, gate) < WAITING then table.insert(open, SW.defence[n].place) end end
+		for _, one in ipairs(SW.defence) do
+			if not one.waits and SW.Distance(one.place, gate) < WAITING and SW.ArtilleryTarget(one.place) then table.insert(open, one.place) end
+		end
 		if table.getn(open) > 0 then
 			later[ways[i]] = OPENING
-			for n = 1, 2 do SW.Shell(SW.Pick(open), 3, 7, 1 + 5 * (n - 1)) end
+			SW.Shell(SW.Pick(open), 3, 7, 1)
 		end
 	end
 	return later
@@ -481,7 +509,10 @@ end
 function SW.Shell(place, count, spread, delay, owner, ability)
 	local start = SW.time + (delay or 4)
 	UI_CreateMinimapBlip(SW.At(place), 6, BT_CombatPing)
-	for i = 1, count do table.insert(SW.shells, {time = start + i, place = SW.Near(place, spread), owner = owner or SW.enemy, ability = ability or SW.foe.shells}) end
+	for i = 1, count do
+		local aim = owner == SW.enemy and SW.ArtilleryAim(place, spread) or SW.Near(place, spread)
+		table.insert(SW.shells, {time = start + i, place = aim, owner = owner, ability = ability or SW.foe.shells})
+	end
 end
 function SW.FireShells()
 	for i = table.getn(SW.shells), 1, -1 do
@@ -513,6 +544,8 @@ function SW.BeginEvent(kind)
 		if SW.map.night ~= nil then Game_LoadAtmosphere(SW.map.night, 12) end
 		SW.event.sight = {}
 		for i = 1, SW.count do SW.event.sight[i] = Modify_PlayerSightRadius(SW.players[i].id, 0.65) end
+	owner = owner or SW.enemy
+	if owner == SW.enemy and not SW.ArtilleryTarget(place) then return end
 	elseif kind == "paratroopers" then
 		for i = 1, 1 + SW.count do
 			local group = SGroup_CreateIfNotFound("sg_hedgefire_sw_drop_" .. i)
@@ -523,7 +556,7 @@ function SW.BeginEvent(kind)
 		local way = other_way(SW.wave.ways)
 		for i = 1, 1 + math.floor(SW.count / 2) do table.insert(SW.spawns, {time = SW.time + 10 + i * 3, squad = SW.foe.saboteurs[1], role = "sneak", class = "infantry", way = way, group = 90}) end
 	elseif kind == "rockets" then
-		for i = 1, 2 + SW.count do SW.Shell(SW.SomeTarget(), 4, 12, 8 + 6 * i) end
+		for i = 1, 1 + math.ceil(SW.count / 2) do SW.Shell(SW.SomeTarget(), 3, 12, 8 + 6 * i) end
 	elseif kind == "rush" then
 		local way = other_way(SW.wave.ways)
 		local top = SW.wave.number <= 6 and 2 or table.getn(SW.foe.rush)

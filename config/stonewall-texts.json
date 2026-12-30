@@ -42,7 +42,7 @@
     "boss_ace": "Tank Ace",
     "boss_ace_hint": "One heavy tank with an escort. When it is half destroyed it calls a second escort.",
     "boss_sappers": "Demolition Column",
-    "boss_sappers_hint": "Flamethrowers, demolition engineers and an assault gun that breaks buildings. Do not garrison what they reach.",
+    "boss_sappers_hint": "Demolition engineers are coming for your buildings. Move out of their path.",
     "boss_command": "Command Group",
     "boss_command_hint": "Reinforcements keep coming as long as the command vehicle lives. Find it behind the attack.",
     "event_night": "Night attack",

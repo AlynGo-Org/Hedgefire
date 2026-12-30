@@ -53,7 +53,7 @@ connection ends, the game waits three minutes for him; then [a computer has his 
 | --- | --- | --- |
 | Waves | 16, **24**, 30, 40 | how many waves; with 16 a match takes about half an hour, with 40 about an hour and a half |
 | Ending | **Victory**, Endless | endless waves go on until the town falls |
-| Attacks | **Mixed**, Infantry, Armor, Airborne | the share of each class of enemy ([waves](#the-waves)) |
+| Attacks | **Mixed**, Infantry, Armor, Airborne | Infantry allows only foot soldiers and crewed weapons. Other styles adjust class shares ([waves](#the-waves)). |
 | Enemies | Few, **Normal**, Many | the wave's budget times 0.7, 1 or 1.4: more squads, never stronger ones |
 | Preparation | 1, **2**, 4 minutes | the time before the first wave |
 | Base income | Low, **Normal**, High | what every player earns by himself, times 0.6, 1 or 1.5 |
@@ -216,6 +216,25 @@ artillery, many guns and garrisons more engineers and mortars. He comes over one
 - **After a boss** crates fall over the town and every player chooses one of three rewards: a squad, a battery that shells the next three
   waves' assembly areas, or repaired buildings.
 - **The reconnaissance flight** (a button, 40 munitions) tells what the next wave brings and shows its roads.
+
+**Infantry** also limits the special attacks. The bosses are the Assault Battalion, crewed battery and sappers on foot.
+The last attack is an assault. The light vehicle rush is excluded. Missions, reinforcements and endless waves obey the same restriction.
+Defenders may still deploy vehicles.
+
+**Indirect fire.** The enemy scripts exclude a radius of 32 m around the town centre and 25 m around each original headquarters,
+including empty seats. They check the point before and after the random offset. When only protected targets remain the battery waits.
+The engine still applies weapon dispersion and blast damage. A shell aimed outside a circle can hurt a unit just inside it.
+Player support orders keep their normal targets.
+
+Each battery fires every 32 seconds, in groups of three shells, with a second group at three or four seats.
+A rocket event fires two groups at one or two seats and three above that. A mission position fires every 36 seconds.
+At one seat the same 96-second test fell from 18 shells to 9, and a rocket event from 12 to 6.
+The in-game `stonewall_attacks` case (2026-12-30, failing `T072149Z`, passing `T072940Z`, `T073607Z`, `T073847Z`, `T074059Z`, `T074321Z`)
+checked 13,281 planned squads, 320 exposed targets and 2,400 scattered orders on the five maps. Both enemy sides retained team weapons.
+In `stonewall_match --part free` on Urban Battle (`20261230T080931Z`), four computer-controlled seats held all 16 waves with no
+invulnerability. All 347 enemy entries were on foot or crew-served. All 70 scripted hostile shell orders cleared the circles.
+At relief the four headquarters had 94%, 94%, 100% and 93% health. The bank had fallen.
+This tests the automated defence on one map. Human balance and other maps may differ.
 - **The last wave** is held until a relief column drives in, 200 seconds after it begins or as soon as it is beaten.
 
 ### Computer teammates
