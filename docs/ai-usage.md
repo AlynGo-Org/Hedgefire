@@ -46,6 +46,14 @@ standing nothing more came in thirteen minutes, though a full purse asked for on
 put up one to seven in 25 minutes, in the stock game's list and Hedgefire's alike. So `ai_defences` takes each thing down once it is finished: then the AI put up every
 one of its list by its own choice, at a place of its own (plan, item 16).
 
+The US test limits both stock construction lists to unfinished entries in the current phase. Otherwise unrelated
+observation posts and gun nests take up the available sites. The AI checks demand and eligibility, chooses a site
+and sends its own builders. The game places no finished defence on its behalf. Run Airborne before Infantry
+because the Airborne MG nest excludes Infantry Company. The phase numbers for `--part` stay the same. A finished
+trench belongs to the world, so the case checks its ID against the AI's earlier construction site. In run
+`20261230T032156Z` the AI completed all eleven constructions. This checks the ability to build each item.
+The frequency of purchases during ordinary play is measured separately in `ai_usage`.
+
 ## The orders that were off
 
 The officer retreat order is unavailable while its designated retreat point exists. The AI reads the negative entity requirement from

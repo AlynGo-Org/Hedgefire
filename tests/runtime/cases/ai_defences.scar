@@ -91,6 +91,26 @@ local function structuresOf(player)
 end
 local function purse() for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(ai, resource, 20000) end end
 
+-- A stock observation post or MG nest can occupy a site before the phase under test.
+-- Limit the US fixture to the outstanding blueprint entries in its real two lists.
+-- The original AI still checks the conditions, chooses a site and orders the builders.
+local function offer(phase, came)
+	if Player_GetRaceName(ai) ~= "allies" then return end
+	local wanted = {}
+	for _, name in ipairs(phase.things) do
+		if not came[name] then
+			table.insert(wanted, '[BP_GetID(BP_GetEntityBlueprint("ebps/races/' .. name .. '.lua"))] = true')
+		end
+	end
+	local code = 'local want = {' .. table.concat(wanted, ',') .. '} '
+		.. 'local function choose(entries) local keep = {} for i = 1, table.getn(entries) do local entry = entries[i] '
+		.. 'if entry.pbg and want[BP_GetID(entry.pbg)] then table.insert(keep, entry) end end return keep end '
+		.. 's_defend_structures = choose(s_defend_structures_allied) '
+		.. 's_securing_structures = choose(s_securing_structures_allied)'
+	local ok, problem = pcall(AI_DoString, ai, code)
+	if not ok then TZ_Check("AI reads the outstanding construction list", false, tostring(problem)) end
+end
+
 local steps = {{name = "field", wait = 2, run = function()
 	TZ_Check("the opponent is an AI", army ~= nil and AI_IsAIPlayer(ai) and AI_IsEnabled(ai), Player_GetRaceName(ai))
 	FOW_RevealAll()
@@ -119,9 +139,18 @@ local steps = {{name = "field", wait = 2, run = function()
 	keep(squadsOf(ai))
 	keep(structuresOf(ai))
 end}}
-for number, phase in ipairs(army and army.phases or {}) do
+-- Airborne defences explicitly exclude Infantry Company. Test them before granting
+-- that company and its nodes. Keep --part numbers stable for independent runs.
+local us = Player_GetRaceName(ai) == "allies"
+local order = {}
+for index in ipairs(army and army.phases or {}) do table.insert(order, index) end
+if us then order = {2, 3, 1, 4} end
+for _, number in ipairs(order) do
+	local phase = army.phases[number]
 	if only == nil or only == number then
 		local wanted, begun, came, others, began, looked = {}, {}, {}, {}, 0, 0
+		local removeAfterCapture = nil
+		local startedByAI = {}
 		TZ_Append(steps, {
 			{name = phase.company, wait = 2, run = function()
 				for _, company in ipairs(COMPANIES) do
@@ -143,16 +172,37 @@ for number, phase in ipairs(army and army.phases or {}) do
 				keep(structuresOf(ai))
 				for i, one in ipairs(phase.builders) do for n = 1, one[2] do spawn(ai, one[1], beside(34 + 5 * i, 7 * n - 20)) end end
 				for _, name in ipairs(phase.things) do wanted[BP_GetID(BP_GetEntityBlueprint("ebps/races/" .. name .. ".lua"))] = name end
+				offer(phase, came)
+				if us and number == 2 then
+					TZ_Check("Airborne engineers have their company and no Infantry Company restriction",
+						Player_HasUpgrade(ai, upgrade("allied_airborne")) and not Player_HasUpgrade(ai, upgrade("allied_infantry")), "")
+				end
 				began = World_GetGameTime()
 			end},
 			{name = phase.company .. ": built", poll = function()
 				local now = World_GetGameTime() - began
 				if now - looked < 2 then return false end
+				if removeAfterCapture then
+					Entity_Kill(removeAfterCapture)
+					removeAfterCapture = nil
+				end
 				looked = now
 				if math.mod(math.floor(now / 2), 15) == 0 then purse() end
 				for i = 0, World_GetNumEntities() - 1 do
 					local ok, entity = pcall(World_GetEntity, i)
 					local name = ok and entity ~= nil and wanted[BP_GetID(Entity_GetBlueprint(entity))]
+					if us and name then
+						local id = Entity_GetGameID(entity)
+						-- A finished trench belongs to the world. Match it to the AI's own
+						-- construction site before counting neutral cover on the map.
+						if World_OwnsEntity(entity) then
+							if startedByAI[id] ~= name then name = nil end
+						elseif Entity_GetPlayerOwner(entity) == ai then
+							startedByAI[id] = name
+						else
+							name = nil
+						end
+					end
 					if name and begun[name] == nil then
 						begun[name] = now
 						TZ_Log("info", string.format("%s: %s begun at %.0f s", phase.company, short(name), now))
@@ -163,9 +213,17 @@ for number, phase in ipairs(army and army.phases or {}) do
 					if name and came[name] == nil and (not valid or progress >= 1) then
 						came[name] = now
 						TZ_Log("info", string.format("%s: %s at %.0f s", phase.company, short(name), now))
+						if us then
+							Camera_FocusOnPosition(Entity_GetPosition(entity), false)
+							TZ_Capture("built-" .. short(name))
+							offer(phase, came)
+						end
 						pcall(AI_DoString, ai, 'local name = BP_GetName(BP_GetEntityBlueprint("ebps/races/' .. name .. '.lua")) for i = 1, table.getn(s_defend_structures) do '
 							.. 'if BP_GetName(s_defend_structures[i].pbg) == name then s_defend_structures[i].limit = 0 end end')
-						if valid and string.find(name, "/buildings/", 1, true) then Entity_Kill(entity) end
+						if valid and string.find(name, "/buildings/", 1, true) then
+							if us then removeAfterCapture = entity else Entity_Kill(entity) end
+						end
+						if us then return false end
 					end
 				end
 				for _, name in ipairs(phase.things) do if came[name] == nil then return now > PHASE_SECONDS end end

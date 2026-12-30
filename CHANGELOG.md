@@ -23,6 +23,7 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Fixed
 
+- 2026-12-30: The US defence test now checks each finished structure without letting unrelated purchases take up the available sites. [AI defences](docs/ai-usage.md)
 - 2026-12-30: Five-star tanks and machine guns keep a fixed 20 m bonus while stationary. Rank bonuses apply to base sight. [Veterancy](docs/veterancy.md)
 - 2026-12-30: US sniper sight now rises from 65 m to 66 m at the first star and 70 m at the fifth. A living Spotter extends it to 110 m. [Sniper spotter](docs/sniper-spotter.md)
 - 2026-12-30: Corrected the sight checks for troops in houses and half-tracks. Only buildings grant the garrison bonus. [Garrison occupants](docs/garrison-occupants.md)
