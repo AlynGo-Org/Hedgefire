@@ -317,11 +317,6 @@ function SW.SetUpPlayer(player)
 	local spot = SW.map.headquarters[player.seat]
 	SW.PutHeadquarters(id, player.hq, player.side.headquarters, spot)
 	player.home = SW.Toward(spot, spot.toward or SW.map.centre, 14)
-	-- Some purchases of the normal game ask for the base building they are sold beside (the rifle grenades for the Weapons Support Center).
-	-- Every player owns that one outside the world: made in the corner of the map and taken off it at once.
-	local base = EGroup_CreateIfNotFound("eg_hedgefire_sw_base_" .. player.seat)
-	Util_CreateEntities(id, base, SW.Entity(player.side.base), SW.At({World_GetWidth() / 2 - 6, World_GetLength() / 2 - 6}), 1)
-	EGroup_DeSpawn(base)
 	AI_Enable(id, not player.human)
 	if not player.human then SW.SetUpAlly(player) end
 end

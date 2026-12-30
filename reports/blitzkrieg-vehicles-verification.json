@@ -34688,7 +34688,7 @@
       "file": "abilities/ally_throw_grenade_mk3_combat_engineer.rgd",
       "from": "abilities/ally_throw_grenade_mk3_combat_engineer.rgd",
       "gates": 0,
-      "sha256": "4adda7b2c5e625687f3c208acdf93b5be7dd5a6b494b49dd17cdc7f6179772a7"
+      "sha256": "51fdf74c767816b1d1445cdee01eab5e28e29e368a5c6e27cea8d4d1f4d7cc1e"
     },
     {
       "file": "slot_item/allies_grenades_mk3.rgd",
@@ -34862,7 +34862,7 @@
       "file": "upgrade/allies/items/allies_rifle_squad_m1919a6.rgd",
       "from": "upgrade/allies/items/allies_rifle_squad_m1919a6.rgd",
       "gates": 0,
-      "sha256": "628e480b6b9529d1d2312e6c62abb9fc155ce75467872ba9cdb5bd66da980737"
+      "sha256": "a13f68fe0fa3b69b3c5bf63d9b124eefdd79149c49cafb8bd42e3d13d390a37e"
     },
     {
       "file": "upgrade/allies/items/hedgefire_bk_allies_rifle_squad_suppression_package.rgd",
@@ -35156,7 +35156,7 @@
       "file": "abilities/ally_reinforcement_ability_riflemen.rgd",
       "from": "abilities/ally_reinforcement_ability_riflemen.rgd",
       "gates": 0,
-      "sha256": "0e660d306463bed011aace8ca94658f1d1e156a306d3d646aed8c2656e1a3208"
+      "sha256": "efa9bf5d8ba602a4dba93b6fd55b90a78f97dbc6ed0e907d347e2d07da2d0533"
     },
     {
       "file": "sbps/races/allies/soldiers/hedgefire_bk_rifleman_squad_reinforcement.rgd",
@@ -36212,7 +36212,7 @@
       "file": "abilities/axis_fire_grb39_he.rgd",
       "from": "abilities/axis_fire_grb39_he.rgd",
       "gates": 0,
-      "sha256": "bca6039a0d347ba4d506a098fcb6bc3273c74ff494cb4fa0bb90fdabf30b0cec"
+      "sha256": "d98d683ab64d25d30fe86e409b4bd81266a80805ea376ba6a4e10ad423f19718"
     },
     {
       "file": "slot_item/axis_grb39_he.rgd",
@@ -37802,13 +37802,13 @@
       "file": "abilities/allies_rifle_he_grenade_ability.rgd",
       "from": "abilities/allies_rifle_he_grenade_ability.rgd",
       "gates": 0,
-      "sha256": "cbbf2bdfeb7929f19040ccc23ac9e5786bd5f95814f8b5d4488b196943e8950e"
+      "sha256": "71d8eb12ebdf7faeed06ee078e1db58c1f35a66e2d91199ec49b76ba0a0d87b4"
     },
     {
       "file": "upgrade/allies/items/allies_squad_item_m1903_rifle_grenade.rgd",
       "from": "upgrade/allies/items/allies_squad_item_m1903_rifle_grenade.rgd",
       "gates": 0,
-      "sha256": "5a975b269cb55614db282937bcfd1b81f42c31982bbdb8f1162b81396f1f9cc1"
+      "sha256": "9a8fcfc9f9b17bd15e191f388d49bf16d6ae7b37e7f4c104ddbd70f11fa9e739"
     },
     {
       "file": "slot_item/allies_rifle_grenades_upgrade.rgd",
@@ -37832,7 +37832,7 @@
       "file": "abilities/allies_rifle_smoke_grenade_ability.rgd",
       "from": "abilities/allies_rifle_smoke_grenade_ability.rgd",
       "gates": 0,
-      "sha256": "423074ecb02e0cdd7e066ca38aef2cc51d5cb709cb46f5a754ce5f79e5c6e8a6"
+      "sha256": "43712638f3db26c83d872152c398a51ce8e2f3764a3a721a1cd117e6926fd74c"
     },
     {
       "file": "slot_item/allies_rifle_smoke_grenade.rgd",
@@ -37850,7 +37850,7 @@
       "file": "abilities/allies_rifle_heat_grenade_ability.rgd",
       "from": "abilities/allies_rifle_heat_grenade_ability.rgd",
       "gates": 0,
-      "sha256": "8aa3ac5cf6171c83c174baf272f018a42559469e1940b1acf2fbdfa0d1dd3c5c"
+      "sha256": "30ea6870f7a849d34865cfc4496edf9ae40340588dad2f13486a7682f3e053e8"
     },
     {
       "file": "slot_item/allies_rifle_heat_grenade.rgd",
@@ -37940,7 +37940,7 @@
       "file": "upgrade/allies/items/allies_airborne_m1941_lmg_package.rgd",
       "from": "upgrade/allies/items/allies_airborne_m1941_lmg_package.rgd",
       "gates": 0,
-      "sha256": "22ba96926b1e0c940be6857392d534a8fb9ffa13d4281dc4bff3e4e203ac4e61"
+      "sha256": "0b5e98c8045cd979d2747b2c8d46ab3b1bad4e264261d201e16247d8e0d5d064"
     },
     {
       "file": "abilities/retreat_to_us_airborne_barracks_ability.rgd",

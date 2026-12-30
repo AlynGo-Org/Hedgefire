@@ -57,4 +57,11 @@ game's own sound was recorded (Windows gives the sound of one process alone) and
 | `20261226T174240Z`, `T174615Z` | US on Urban Battle: "Build it or blow it, it's all the same to us" as the bought engineers come out, "Engineers gettin' the piss pounded out of us!" as tanks shoot at them, "Engineer unit lost", "Got hostiles in the compound. Base is under attack" five seconds after the first shot at the headquarters |
 | `20261226T174925Z` | Wehrmacht on Central Island: "Ready, Pioneers!", "Base is taking fire!" |
 | `20261226T181248Z`, `T181755Z` | the whole case green, for the US on Urban Battle and the Wehrmacht on The Castle War, no unit without its voice in either log; no recording, because Windows' sound service on the test PC had stopped at 20:00 |
-| `20261226T175832Z` | a match between two machines with the sound on (`--lan plain --stonewall --sound`): no unit without its voice on either, in step to the end |
+| `20261226T175832Z` | two LAN clients on one PC with sound on (`--lan plain --stonewall --sound`), no missing voice in either log, in step to the end |
+| `20261230T071730Z`, `T072453Z` | post-reboot process recordings of US Engineers on Urban Battle and Wehrmacht Pioneers on Castle War. The selected squad answered selection, Stop and Retreat, and the headquarters warning played. Six checks passed in each game. |
+| `20261230T074732Z` | Central Island, third US HQ purchase. The British Infantry Section answered and the base warning sounded. The separate target squad survived the timed tank attack. |
+| `20261230T075434Z` | Dawnville, third German HQ purchase. Panzer Grenadiers arrived and all six gameplay checks passed. The post-mixer recording was silent during the match. |
+| `20261230T141011Z` | Central Island retest, nine checks passed. Two tanks flanked the actual target and destroyed it in 7.25 s. A speech-only meter showed activity during the attack and after the loss. This verifies timing only. |
+
+Use `--part partner` with `stonewall_warnings` to exercise the other army in each headquarters. A clean speech log and a successful
+purchase do not by themselves prove audibility. A local two-client test also leaves the two-physical-machine check open.

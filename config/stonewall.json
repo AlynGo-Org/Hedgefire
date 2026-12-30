@@ -101,7 +101,17 @@
     "us": {
       "race": "allies",
       "base": "ebps/races/allies/buildings/support_weapons.rgd",
-      "base_note": "The base building that purchases and orders of the units ask for (rifle grenades, the .30 cal of the Rangers and paratroopers, the Mk 3 grenade; the GrB 39's shot): the script gives it to every player outside the world.",
+      "base_note": "These purchases and orders accept the Stonewall HQ as an alternative to the normal support building. Never give the player an off-map building that the taskbar can select.",
+      "base_orders": [
+        "upgrade/allies/items/allies_airborne_m1941_lmg_package.rgd",
+        "upgrade/allies/items/allies_rifle_squad_m1919a6.rgd",
+        "upgrade/allies/items/allies_squad_item_m1903_rifle_grenade.rgd",
+        "abilities/ally_reinforcement_ability_riflemen.rgd",
+        "abilities/ally_throw_grenade_mk3_combat_engineer.rgd",
+        "abilities/allies_rifle_he_grenade_ability.rgd",
+        "abilities/allies_rifle_smoke_grenade_ability.rgd",
+        "abilities/allies_rifle_heat_grenade_ability.rgd"
+      ],
       "name": "US",
       "headquarters": {
         "file": "ebps/races/allies/buildings/hedgefire_sw_hq.rgd",
@@ -210,6 +220,7 @@
     "axis": {
       "race": "axis",
       "base": "ebps/races/axis/buildings/platoon_support_building.rgd",
+      "base_orders": ["abilities/axis_fire_grb39_he.rgd"],
       "name": "Wehrmacht",
       "headquarters": {
         "file": "ebps/races/axis/buildings/hedgefire_sw_hq.rgd",

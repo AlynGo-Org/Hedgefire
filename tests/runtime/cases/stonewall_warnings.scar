@@ -3,9 +3,10 @@
 -- in a recording of the game's own sound, laid beside the times this case logs ("said after").
 --
 --   python scripts/run-runtime-test.py stonewall_warnings --map stonewall_urban_battle --race allies --enemy-race axis --speed 1 --sound --timeout 300
+--   --part partner checks the other army in the same HQ (Tommy or Panzer Grenadier).
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
-TZ_WATCHDOG_SECONDS = 260
+TZ_WATCHDOG_SECONDS = 320
 TZ_MAX_SPEED = 1
 
 HedgefireSW_Override = HedgefireSW_Override or {}
@@ -46,24 +47,30 @@ add("set-up", 1, function()
 end)
 add("the headquarters", 2, function() Misc_SelectEntity(EGroup_GetSpawnedEntityAt(p().hq, 1)) end)
 add("the menu", 1.5, function() TZ_Click(1) end)
-add("engineers bought", 1.5, function()
+local slot = TZ_PART == "partner" and 3 or 1
+add("squad bought", 1.5, function()
 	seen.squads, seen.before = SGroup_CountSpawned(Player_GetSquads(me)), {}
 	for i = 1, seen.squads do seen.before[Squad_GetGameID(SGroup_GetSpawnedSquadAt(Player_GetSquads(me), i))] = true end
-	TZ_Click(1)
+	TZ_Click(slot)
 	mark("a unit is bought")
 end)
 add("the first page", 1, function() TZ_Click(9) end)
 add("away", 1, look_away)
-add("the unit is ready", 26, function()
+add("the unit is ready", slot == 3 and 48 or 26, function()
 	mark("a unit came, some time before")
 	TZ_Check("a unit came", SGroup_CountSpawned(Player_GetSquads(me)) > seen.squads, SGroup_CountSpawned(Player_GetSquads(me)))
 end)
-add("select the engineers", 2, function()
+add("select the squad", 2, function()
 	local all = Player_GetSquads(me)
 	for i = 1, SGroup_CountSpawned(all) do local squad = SGroup_GetSpawnedSquadAt(all, i) if not seen.before[Squad_GetGameID(squad)] then seen.new = squad end end
-	TZ_Check("the engineers are there", seen.new ~= nil, tostring(seen.new ~= nil))
-	if seen.new ~= nil then Misc_SelectSquad(seen.new, true) end
-	mark("the engineers are selected")
+	local name = seen.new and BP_GetName(Squad_GetBlueprint(seen.new)) or ""
+	local expected = p().side.units[slot].squad
+	TZ_Check("the purchased squad belongs to the expected army", seen.new ~= nil and BP_GetID(Squad_GetBlueprint(seen.new)) == BP_GetID(SW.Squad(expected)), name)
+	if seen.new ~= nil then
+		Misc_SelectSquad(seen.new, true)
+		TZ_Capture("selected-squad")
+	end
+	mark("the squad is selected")
 end)
 add("stop", 5, function() TZ_Click(STOP) mark("they are told to stop") end)
 add("back", 5, function() TZ_Click(RETREAT) mark("they are called back") end)
@@ -82,11 +89,21 @@ add("a squad stands in the middle", 1.5, function() Util_CreateSquads(me, sgroup
 add("a squad is attacked", 3, function()
 	mark("two tanks at a weak squad")
 	TZ_Check("a squad stands in the middle", SGroup_CountSpawned(sgroup("own")) == 1, SGroup_CountSpawned(sgroup("own")))
-	if SGroup_CountSpawned(sgroup("own")) == 1 then Squad_SetHealth(SGroup_GetSpawnedSquadAt(sgroup("own"), 1), 0.1) end
-	tanks("field", SW.map.centre, p().home)
+	if SGroup_CountSpawned(sgroup("own")) == 1 then
+		local target = SGroup_GetSpawnedSquadAt(sgroup("own"), 1)
+		Squad_SetHealth(target, 0.1)
+		-- On Central Island both tanks could stand behind the same obstruction.
+		-- Place one on either side of the actual squad and let the enemy kill it.
+		local here = SW.Place(Squad_GetPosition(target))
+		for _, offset in ipairs({-10, 10}) do
+			Util_CreateSquads(enemy, sgroup("field"), SW.Squad(ENEMY), SW.At({here[1] + offset, here[2]}), nil, 1, nil, nil, nil, nil, SW.At(here))
+		end
+		TZ_Check("two attackers at the squad", SGroup_CountSpawned(sgroup("field")) == 2, SGroup_CountSpawned(sgroup("field")))
+	end
 end)
 add("they target the squad", 1.5, function() Cmd_Attack(sgroup("field"), sgroup("own")) end)
-add("it fell", 30, function()
+table.insert(steps, {name = "enemy fire", poll = function() return SGroup_CountSpawned(sgroup("own")) == 0 end, timeout = 60})
+add("it fell", 3, function()
 	TZ_Check("the squad fell", SGroup_CountSpawned(sgroup("own")) == 0, SGroup_CountSpawned(sgroup("own")))
 	SGroup_DestroyAllSquads(sgroup("field"))
 end)
@@ -94,5 +111,18 @@ add("the end", 6, function()
 	mark("the end")
 	TZ_Check("no part of the scripts failed", SW.errors == 0, tostring(SW.errors) .. " " .. tostring(SW.last_error))
 end)
+if slot == 3 and SW.race == "allies" then
+	-- The US headquarters now fulfils the support prerequisite without an off-map building.
+	TZ_BuildingTabs(steps)
+	local grenades = SW.Upgrade("upgrade/allies/items/allies_squad_item_m1903_rifle_grenade.lua")
+	add("riflemen", 1, function()
+		Util_CreateSquads(me, sgroup("buyer"), SW.Squad("sbps/races/allies/soldiers/hedgefire_sw_rifleman_squad.lua"), SW.At(p().home), nil, 1)
+		Player_SetResource(me, RT_Munition, 500)
+	end)
+	add("order rifle grenades", 2, function() Cmd_Upgrade(sgroup("buyer"), grenades) end)
+	add("rifle grenades delivered", 32, function()
+		TZ_Check("rifle grenades without an armory", Squad_HasUpgrade(SGroup_GetSpawnedSquadAt(sgroup("buyer"), 1), grenades))
+	end)
+end
 add("a moment more", 5, function() end) -- for whoever turned the game's sound down for the recording
 TZ_Run(steps)

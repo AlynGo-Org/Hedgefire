@@ -1,11 +1,11 @@
 ---
 id: TASK-1.2
 title: Soldiers speak and warnings sound in every Hedgefire match
-status: Blocked
+status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-26T10:19:00Z'
-updated_date: '2026-12-26T20:10:41Z'
+updated_date: '2026-12-30T14:20:01Z'
 labels:
   - stonewall
   - sound
@@ -52,4 +52,18 @@ In the owner's match only the sounds of weapons and explosions were heard: no so
 **Blocked, and why:** the answer to an order (criterion 1, and with it 4) is played by the case since the evening, but nobody could record it: Windows' sound service on this PC stopped at 20:00 for every program, probably through my recorder, and starting it anew needs the owner's consent as administrator. Then: stonewall_warnings for both sides once more, with scripts/record-game-sound.cs, seven minutes.
 
 **The owner, 2026-12-26, on the sound service:** leave it for now. The last recording waits until the PC has been started anew.
+
+After the reboot both Windows audio services report Running. No service changes made. The second machine remains unavailable. Check the game-only recorder and evidence first, then repeat the local speech test when the game may be audible.
+
+Local windowed tests and recording only the test process are authorised. Preserve Windows volume and sound services. No remote test until access returns.
+
+20261230T071730Z, US on Urban Battle. 6/6 in-game checks. From the isolated process, selection at 37.13 s produced speech at 37.7, Stop at 42.13 produced a holding-position reply at 43.2, and Retreat at 47.13 a fall-back reply at 48.2. The base warning and squad loss also played. The Windows sound service remained running.
+
+20261230T072453Z, Wehrmacht on Castle War. 6/6 in-game checks. Voice recording includes selection, halt, retreat, the HQ warning and a casualty response. Prior 20261226T171934Z and T174925Z had unrelated art and casualty assertion failures. Repeat with the British and Panzer Elite third HQ slots, including the two affected maps. Keep local dual-client log evidence separate from physical two-machine proof.
+
+20261230T074732Z, Central Island. British Infantry Section bought and identified. Actual audio at 48.4 s (ready), 62.4 (selection), 68.0 (stop response), 73.1 (retreat) and 88.9 (base warning). No missing character codes. Five of six simulation checks passed. The separate target squad survived; tracked as TASK-34.3.
+
+T075434Z, 6/6 gameplay checks including Panzer Grenadier selection, no missing code. Loopback was silent after 86 s of startup, before the squad orders. Actual lines for this case remain unverified.
+
+T141011Z, Central Island. 9/9 checks, the British purchase, base damage, actual enemy kill in 7.25 s and rifle grenades all passed. Speech-only activity after selection, Stop, Retreat, HQ attack, squad attack and loss. Actual warning text unverified in muted mode.
 <!-- SECTION:NOTES:END -->

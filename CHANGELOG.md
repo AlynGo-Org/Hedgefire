@@ -27,6 +27,8 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Fixed
 
+- 2026-12-30: Stonewall disables the two unavailable building tabs and shortcuts. Rifle grenades still work without a visible support building. [Stonewall](docs/stonewall.md)
+
 - 2026-12-30: Stonewall level badges leave space for the squad's equipped weapon, including at two-digit levels. [Stonewall](docs/stonewall.md)
 
 - 2026-12-30: The intro test now honors the sound option and records actual frame times while the game loads. [Intro](docs/intro.md)

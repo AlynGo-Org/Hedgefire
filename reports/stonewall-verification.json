@@ -3415,7 +3415,7 @@
     },
     {
       "file": "ebps/races/allies/buildings/hedgefire_sw_hq.rgd",
-      "sha256": "f4c717facda233acc5b1f9ff3b0e74876344672a298abe17795b3e921a9bcd22"
+      "sha256": "cb8a03532bf7d625ee92249449e17e9fe346404d1215c4070e9795d93984d34d"
     },
     {
       "file": "abilities/hedgefire_sw_axis_hq_medics.rgd",
@@ -3435,7 +3435,7 @@
     },
     {
       "file": "ebps/races/axis/buildings/hedgefire_sw_hq.rgd",
-      "sha256": "42507ab9de2713ecea940bbe972f198222849103c311cb92791e58644a89e4aa"
+      "sha256": "7ad959086e378c0f5b20c200b134c1b0ae0d1fc69db4cff82cf2bc5722ad634f"
     },
     {
       "file": "abilities/hedgefire_sw_recon_1.rgd",

@@ -752,6 +752,27 @@ for (const file of files.values()) {
   }
 }
 
+// A hidden support building still enables the taskbar's armory shortcut. Only the
+// listed squad purchases and orders may use a Stonewall HQ in place of that building.
+for (const side of Object.values(lib.readConfig('stonewall.json').sides)) {
+  for (const relative of side.base_orders) {
+    const data = files.get(relative).data;
+    const bag = get(data, relative.startsWith('upgrade/') ? 'upgrade_bag' : 'ability_bag');
+    const slots = get(bag, 'requirements').entries.filter(entry =>
+      entry.value?.reference === 'requirements\\required_structure.lua' && get(entry.value, 'structure_name') === toRef(side.base));
+    assert.equal(slots.length, 1, `${relative}: expected one support building requirement`);
+    const normal = slots[0].value;
+    const hq = structuredClone(normal);
+    lib.setField(hq, 'structure_name', toRef(side.headquarters.file));
+    const either = lib.instance('requirements\\required_binary_expr.lua');
+    lib.setField(either, 'operation', 'or');
+    lib.setField(either, 'reason', get(normal, 'reason'));
+    lib.replaceNode(get(either, 'requirement_table_1'), 'required_1', normal);
+    lib.replaceNode(get(either, 'requirement_table_2'), 'required_1', hq);
+    slots[0].value = either;
+  }
+}
+
 // --- The squad layers, then the bytes ----------------------------------------------------------------------
 const layers = [];
 for (const file of files.values()) {

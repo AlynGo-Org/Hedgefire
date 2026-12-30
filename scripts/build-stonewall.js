@@ -366,9 +366,10 @@ for (const [side, spec] of Object.entries(config.sides)) {
   serviceAbilities(side).forEach((ability, i) => { assert.equal(abilities[i].value, '', `${file}: its ability ${i + 1} is ${abilities[i].value}`); abilities[i].value = ability; });
   // Squads retreat to a building of the type hq; the stock mode's has none and they run to the start place.
   const types = lib.fieldAt(data, ['type_ext', 'unit_type_list']).value;
-  const free = types.entries.find(entry => /^unit_type\d+$/.test(entry.name) && entry.value === '');
-  assert(free, `${file}: no free unit type`);
-  free.value = 'hq';
+  // The Operations model was a heavy motor pool. F5 would select it as a second building.
+  const heavy = types.entries.find(entry => entry.value === 'motor_pool_heavy');
+  assert(heavy, `${file}: missing the inherited motor pool type`);
+  heavy.value = 'hq';
   const ui = lib.field(data, 'ui_ext').value;
   lib.setField(ui, 'screen_name', text(title));
   lib.setField(ui, 'help_text', text(help));
@@ -467,7 +468,7 @@ lines.push('\t-- The levels of a unit (config/stonewall-levels.json): the curve,
 lines.push('\tsides = {');
 for (const [side, spec] of Object.entries(config.sides)) {
   const {units, added} = tables[side];
-  lines.push(`\t\t[${JSON.stringify(spec.race)}] = {`, `\t\t\tid = ${JSON.stringify(side)}, headquarters = ${JSON.stringify(scarPath(spec.headquarters.file))}, base = ${JSON.stringify(scarPath(spec.base))},`);
+  lines.push(`\t\t[${JSON.stringify(spec.race)}] = {`, `\t\t\tid = ${JSON.stringify(side)}, headquarters = ${JSON.stringify(scarPath(spec.headquarters.file))},`);
   lines.push('\t\t\t-- The upgrades with steps: prices, files, and what a step brings besides units.', `\t\t\tlines = {`);
   const brings = {arsenal: {research: spec.arsenal.map(step => researchFiles(side, step.research))}, supply: {income: config.ladders.supply.income}, academy: {levels: config.ladders.academy.levels}};
   for (const [line, steps] of Object.entries(ladders[side])) lines.push(`\t\t\t\t${line} = ${lua({prices: steps.map(step => step.price), files: steps.map((step, i) => scarPath(upgradeFile(side, line, i + 1))), ...brings[line]})},`);
