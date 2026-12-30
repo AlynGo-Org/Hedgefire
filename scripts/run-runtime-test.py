@@ -755,14 +755,14 @@ def frontend(seconds: list[float], movies: bool, check_deployment: bool = True, 
     run_dir = RUNS / run_id
     (run_dir / 'screens').mkdir(parents=True)
     arguments = FRONTEND_ARGS[2:] if mod == STOCK_GAME else ['-mod', mod, *FRONTEND_ARGS[2:]]
+    if sound:
+        arguments = [arg for arg in arguments if arg != '-nosound']
     command = [str(executable), *arguments, *([] if movies else ['-nomovies'])]
     since, started = datetime.now(timezone.utc), time.monotonic()
     process = subprocess.Popen(command, cwd=GAME)
     screens = []
     try:
         for second in sorted(seconds):
-    if sound:
-        arguments = [arg for arg in arguments if arg != '-nosound']
             while time.monotonic() - started < second and process.poll() is None:
                 time.sleep(0.2)
             if process.poll() is not None:

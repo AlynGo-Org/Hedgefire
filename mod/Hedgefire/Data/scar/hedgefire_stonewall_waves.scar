@@ -507,6 +507,8 @@ end
 
 -- `count` shells around `place`, one after the other, the first after `delay` seconds; the place is marked for everybody.
 function SW.Shell(place, count, spread, delay, owner, ability)
+	owner = owner or SW.enemy
+	if owner == SW.enemy and not SW.ArtilleryTarget(place) then return end
 	local start = SW.time + (delay or 4)
 	UI_CreateMinimapBlip(SW.At(place), 6, BT_CombatPing)
 	for i = 1, count do
@@ -544,8 +546,6 @@ function SW.BeginEvent(kind)
 		if SW.map.night ~= nil then Game_LoadAtmosphere(SW.map.night, 12) end
 		SW.event.sight = {}
 		for i = 1, SW.count do SW.event.sight[i] = Modify_PlayerSightRadius(SW.players[i].id, 0.65) end
-	owner = owner or SW.enemy
-	if owner == SW.enemy and not SW.ArtilleryTarget(place) then return end
 	elseif kind == "paratroopers" then
 		for i = 1, 1 + SW.count do
 			local group = SGroup_CreateIfNotFound("sg_hedgefire_sw_drop_" .. i)
