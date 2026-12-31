@@ -17,6 +17,15 @@
   <data name="Minimize" xml:space="preserve"><value>Minimize</value></data>
   <data name="Close" xml:space="preserve"><value>Close</value></data>
   <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Support" xml:space="preserve"><value>Buy me a coffee</value></data>
+  <data name="SupportTitle" xml:space="preserve"><value>BUY ME A COFFEE</value></data>
+  <data name="SupportThanks" xml:space="preserve"><value>Enjoying Hedgefire? You can support development with an optional gift. Thank you for playing.</value></data>
+  <data name="SupportNetwork" xml:space="preserve"><value>USDT  ·  BNB Smart Chain (BEP-20)</value></data>
+  <data name="SupportAddress" xml:space="preserve"><value>RECEIVING ADDRESS</value></data>
+  <data name="SupportNote" xml:space="preserve"><value>Check the network and address in your wallet. The launcher only copies the address.</value></data>
+  <data name="CopyAddress" xml:space="preserve"><value>Copy address</value></data>
+  <data name="AddressCopied" xml:space="preserve"><value>Address copied</value></data>
+  <data name="RetryCopy" xml:space="preserve"><value>Retry copy</value></data>
   <data name="Play" xml:space="preserve"><value>PLAY</value></data>
   <data name="ReleasePlayFormat" xml:space="preserve"><value>PLAY {0}</value></data>
   <data name="SkipUpdate" xml:space="preserve"><value>Not now</value></data>

@@ -102,10 +102,18 @@
                     Content="{x:Static res:Strings.SkipUpdate}" />
           </StackPanel>
         </StackPanel>
-        <Button x:Name="FriendsButton" Grid.Column="1" Classes="icon" Margin="0,0,4,4" VerticalAlignment="Bottom"
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Bottom">
+          <Button x:Name="SupportButton" Classes="icon" Margin="0,0,4,4" IsVisible="{Binding CanSupport}"
+                  Command="{Binding OpenSupportCommand}" ToolTip.Tip="{x:Static res:Strings.Support}"
+                  AutomationProperties.Name="{x:Static res:Strings.Support}">
+            <Path Stroke="{StaticResource AccentTextBrush}" StrokeThickness="1.7" Width="24" Height="24"
+                  Data="M3,9 H17 V13 C17,17 14,19 10,19 C6,19 3,17 3,13 Z M17,10 H19 A3,3 0 0 1 19,16 H16 M2,22 H19 M7,6 C9,4 5,4 7,1 M12,6 C14,4 10,4 12,1" />
+          </Button>
+          <Button x:Name="FriendsButton" Classes="icon" Margin="0,0,4,4" VerticalAlignment="Bottom"
                 Command="{Binding OpenFriendsCommand}" ToolTip.Tip="{x:Static res:Strings.Friends}">
-          <PathIcon Data="{StaticResource FriendsGeometry}" Width="24" Height="24" />
-        </Button>
+            <PathIcon Data="{StaticResource FriendsGeometry}" Width="24" Height="24" />
+          </Button>
+        </StackPanel>
         <Button x:Name="SettingsButton" Grid.Column="2" Classes="icon" Margin="0,0,14,4" VerticalAlignment="Bottom"
                 Command="{Binding OpenSettingsCommand}" ToolTip.Tip="{x:Static res:Strings.Settings}">
           <PathIcon Data="{StaticResource GearGeometry}" Width="22" Height="22" />
@@ -122,6 +130,7 @@
     <views:SettingsView x:Name="SettingsPanel" IsVisible="{Binding IsSettingsOpen}" />
     <views:FriendsView x:Name="FriendsPanel" IsVisible="{Binding IsFriendsOpen}" />
     <views:CreditsView x:Name="CreditsPanel" IsVisible="{Binding IsCreditsOpen}" />
+    <views:SupportView x:Name="SupportPanel" IsVisible="{Binding IsSupportOpen}" />
 
     <!-- Title bar last, so the window can be moved, minimised and closed even with settings open. -->
     <Grid x:Name="TitleBar" Height="34" VerticalAlignment="Top" Background="Transparent" ColumnDefinitions="*,Auto,Auto">

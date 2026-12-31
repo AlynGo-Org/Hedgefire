@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Input.Platform;
 using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
 using Hedgefire.Launcher.Core;
@@ -32,7 +33,11 @@ public partial class App : Application
             var window = CreateWindow(settings, new Random());
             var flow = CreateFlow(window, desktop, settings);
             var friends = new FriendsViewModel(new FriendsDesk(settings, new RustDesk(), new TunnelPorts(), Log.Logger));
-            var viewModel = new MainViewModel(flow, new AvaloniaFolderPicker(window), friends) { State = flow.State };
+            var viewModel = new MainViewModel(flow, new AvaloniaFolderPicker(window), friends)
+            {
+                State = flow.State,
+                Support = ReadSupport(window),
+            };
             flow.StateChanged += (_, state) => Dispatcher.UIThread.Post(() => viewModel.State = state);
             window.DataContext = viewModel;
             window.Opened += async (_, _) => await flow.StartAsync().ConfigureAwait(true);
@@ -42,6 +47,15 @@ public partial class App : Application
         }
 
         base.OnFrameworkInitializationCompleted();
+    }
+
+    private static SupportViewModel? ReadSupport(MainWindow window)
+    {
+        using var resource = typeof(App).Assembly.GetManifestResourceStream("Hedgefire.SupportAddress");
+        if (resource is null || resource.Length > 128) return null;
+        using var reader = new StreamReader(resource);
+        return SupportViewModel.Create(reader.ReadToEnd().Trim(), address =>
+            window.Clipboard?.SetTextAsync(address) ?? throw new InvalidOperationException("The clipboard is unavailable."));
     }
 
     /// <summary>The window with the picture of this start.</summary>

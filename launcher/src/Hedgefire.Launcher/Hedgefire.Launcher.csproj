@@ -23,6 +23,9 @@
     <PackageReference Include="Velopack" />
   </ItemGroup>
   <ItemGroup>
+    <!-- A distribution may supply a reviewed public receiving address outside source control. -->
+    <EmbeddedResource Condition="'$(HedgefireSupportAddressFile)' != ''" Include="$(HedgefireSupportAddressFile)"
+                      LogicalName="Hedgefire.SupportAddress" Link="SupportAddress.txt" />
     <ProjectReference Include="..\Hedgefire.Launcher.Core\Hedgefire.Launcher.Core.csproj" />
   </ItemGroup>
   <ItemGroup>

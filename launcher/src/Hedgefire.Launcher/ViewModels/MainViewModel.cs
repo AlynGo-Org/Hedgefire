@@ -50,8 +50,16 @@ public sealed partial class MainViewModel(ILauncherActions actions, IFolderPicke
     [NotifyPropertyChangedFor(nameof(IsPanelOpen))]
     public partial bool IsCreditsOpen { get; set; }
 
+    public SupportViewModel? Support { get; init; }
+
+    public bool CanSupport => Support is not null;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsPanelOpen))]
+    public partial bool IsSupportOpen { get; set; }
+
     /// <summary>A panel lies over the window, whose own buttons rest meanwhile.</summary>
-    public bool IsPanelOpen => IsSettingsOpen || IsFriendsOpen || IsCreditsOpen;
+    public bool IsPanelOpen => IsSettingsOpen || IsFriendsOpen || IsCreditsOpen || IsSupportOpen;
 
     public FriendsViewModel Friends => friends;
 
@@ -245,7 +253,15 @@ public sealed partial class MainViewModel(ILauncherActions actions, IFolderPicke
     }
 
     [RelayCommand]
-    private void ClosePanel() => IsSettingsOpen = IsFriendsOpen = IsCreditsOpen = false;
+    private void ClosePanel() => IsSettingsOpen = IsFriendsOpen = IsCreditsOpen = IsSupportOpen = false;
+
+    [RelayCommand]
+    private void OpenSupport()
+    {
+        if (Support is null) return;
+        Support.CopyLabel = Strings.CopyAddress;
+        IsSupportOpen = true;
+    }
 
     private string WithPercent(string text) =>
         State.Progress is null ? text : Format(Strings.PercentFormat, text, ProgressPercent);

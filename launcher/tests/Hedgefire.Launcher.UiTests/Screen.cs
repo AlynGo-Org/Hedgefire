@@ -15,11 +15,11 @@ namespace Hedgefire.Launcher.UiTests;
 /// <summary>The main window shown headless in one state, its frame saved to launcher/artifacts/ui/NAME.png.</summary>
 internal sealed record Screen(MainWindow Window, MainViewModel ViewModel, RecordingActions Actions, FakeFolderPicker Picker, string Png)
 {
-    public static Screen Render(string name, LauncherState state, Action<MainViewModel>? configure = null, FakeTunnels? tunnels = null, string artwork = "american")
+    public static Screen Render(string name, LauncherState state, Action<MainViewModel>? configure = null, FakeTunnels? tunnels = null, string artwork = "american", SupportViewModel? support = null)
     {
         var actions = new RecordingActions();
         var picker = new FakeFolderPicker();
-        var viewModel = new MainViewModel(actions, picker, (tunnels ?? new FakeTunnels()).CreateViewModel()) { State = state };
+        var viewModel = new MainViewModel(actions, picker, (tunnels ?? new FakeTunnels()).CreateViewModel()) { State = state, Support = support };
         configure?.Invoke(viewModel);
         var window = new MainWindow { DataContext = viewModel };
         window.ShowArtwork(artwork);

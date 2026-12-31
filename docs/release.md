@@ -17,6 +17,19 @@ requires a retry by the player. The Friends page offers the included RustDesk in
 Share the RustDesk configuration privately, then import it in RustDesk. Removing Hedgefire leaves
 an independently installed RustDesk client under the player's control.
 
+## Optional support panel
+
+The launcher has no support button by default. A build may supply an approved, public receiving
+address via the MSBuild property `HedgefireSupportAddressFile`. It takes the path of a text file
+outside the repository. The address would be readable in the distributed application. Keep the
+property unset until the owner has reviewed the exact destination and approved its display.
+Never supply a private key or a seed phrase.
+
+The panel displays the address and the USDT network (BNB Smart Chain, BEP-20). Its only action
+copies the address on request. The launcher does not open a wallet, send funds or contact a service.
+A missing resource, a malformed address or the zero address leaves the button hidden. The format
+check does not verify ownership. `SupportTests` uses an example value and a simulated clipboard.
+
 ## Updating after missed releases
 
 The public feed describes the latest version. A player can go straight to it in one update. The installed launcher
