@@ -72,6 +72,8 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ## 1.1.1 - 2027-01-01
 
+Released on [GitHub](https://github.com/AlynGo-Org/Hedgefire/releases/tag/v1.1.1) with the [installer checksum and test results](docs/release.md#results-for-111).
+
 ### Highlights
 
 - Fixed: sync errors with computer players
