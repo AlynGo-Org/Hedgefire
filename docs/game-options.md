@@ -165,7 +165,7 @@ Status: **designed and approved by the owner on 2026-12-05** (after the agent's 
 | Income | Normal, Low, Double | `Modify_PlayerResourceRate` x0.5 or x2 for manpower, munitions and fuel |
 | Infantry only | Off, On | Every vehicle, emplacement, towed gun (anti-tank guns and howitzers, Blitzkrieg's teams in the production buildings included) and vehicle call-in of each army locked, as Blitzkrieg's lists, built from the stock and Hedgefire data; mortars and machine-gun teams stay, as in Blitzkrieg |
 | Reserves | Off, 100, 200, 300 | Below |
-| Company Commanders | On, Off | Off: the stock campaign's three calls for every player, and every commander tree choice locked (`Player_SetUpgradeAvailability`, the `UPG.COMMANDER_TREE` upgrades of `luaconsts.scar`), so no player, the AI included, can take a doctrine whose choice gives something by itself |
+| Company Commanders | On, Off | Off leaves the floating XP on a kill visible. Players and computers keep no command points and cannot choose a doctrine or any of its upgrades. |
 | Victory Point Ticker (stock) | 250, 500, 750, 1000, 1250, 2500 points | The stock ticker; three values added |
 
 Fun Mode is Population cap 350 with Income Double. Defaults are the stock game: Standard, Normal, Off,
@@ -474,13 +474,23 @@ bunker makes the Wehrmacht's Goliath), and a lock on a blueprint a player cannot
   vehicle. The shops' stand-ins, mortars and machine-gun teams stay, and so do the starting units,
   as in Blitzkrieg, whose locks also take production only: the Panzer Elite's Kettenkrad and the
   two anti-aircraft guns at its HQ.
-- **Company Commanders Off:** for every player the stock `Player_StopEarningActionPoints`, its
-  experience (`RT_Action`) and command points (`RT_Command`) set to 0, and every choice and upgrade
-  of the armies' commander trees locked (three trees per army, 21 upgrades, read from the race blueprints: `luaconsts.scar`'s
-  `UPG.COMMANDER_TREE` lacks the Panzer Elite trees, and its values were refused, see
-  [measured](blitzkrieg-architecture.md#measured-in-game)); on each machine the campaign's two
-  interface calls, from a rule that runs once, as the campaign makes them. The first build zeroed
-  the experience only, and the button showed one command point.
+- **Company Commanders Off** keeps the game's own incoming kill amount so the floating XP retains
+  its value, timing and appearance. Blocking the income rate removed that notification even with
+  the display enabled. The script blocks gifts, starts each player at zero experience and command
+  points, and locks every choice in all three trees per army. It reads the 21 upgrades from the
+  race blueprints because the stock list omits the Panzer Elite trees. Each client disables the
+  commander's button and keeps the XP display enabled on the first frame.
+  At the resource update in `scripts/templates/game-options.asm`, `discard_commander_xp` uses
+  the game's completed-tree behaviour for HFCM Off only. It clears both balances before conversion
+  to spendable points. Other setups still run the original tree check. This leaves squad veterancy
+  and Stonewall's own level progression independent.
+  In `commander_kill_xp` on Argentan Crossroads, use `--win-condition zannihilate --game-option SLOC=1 --speed 1`
+  with and without `--game-option HFCM=1`. The two Pioneer kills produced no labels with Off before
+  the change (2026-12-31, `T025306Z`). Both labels appeared as green +3 xp with Off in `T031734Z`,
+  while the highest command point count was zero. With On, `T032441Z` showed the same labels
+  and stored 6.6 experience. The separate `game_options` fight with active Wehrmacht AI
+  (`T033516Z`) passed all seven checks. After 120 seconds neither side had either resource
+  or a commander tree choice.
 - **Reserves:** the rule notes every soldier present at init and, every 0.5 s, takes one from the
   player's reserve for each soldier of a counting squad (the armies' infantry and towed-gun squads,
   not the stand-ins) who was not there at the last walk, by entity game ID; a crew's fleeing last

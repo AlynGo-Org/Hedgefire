@@ -1055,6 +1055,22 @@ squad_hold_commands =
 		},
 	},
 
+	-- the paths a Stonewall unit's points are spent on (Hedgefire: docs/stonewall.md)
+	{
+		bind = "production_repeat",
+		name = "promotions",
+		target = "squad",
+		type = "sq_upgrade",
+		group = "hero_panel",
+		binder	= { type = "context_list", uilist = { "promotion_button_01", "promotion_button_02", "promotion_button_03", "promotion_button_04" } },
+		content =
+		{
+			{ bind = "production_button",
+			  disabled_texture = { file = "", art = "icon_disabled" },
+			  tt = tt_help_box },
+		},
+	},
+
 	-- squad reinforce button and progress bar
 	{
 		bind = "production_repeat",

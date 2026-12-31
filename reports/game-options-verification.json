@@ -1886,7 +1886,7 @@
   "data_files": [
     {
       "file": "Data/scar/hedgefire_game_options.scar",
-      "sha256": "701b224b453faf235aa6f74396633f552b83c8ecc74a06ca7653a238e829d911"
+      "sha256": "9b63aafa00ff9b2ae496b68dcd7eaa7ada12ec0eafccbee488ed2f833223ad26"
     },
     {
       "file": "Data/scar/scarutil.scar",

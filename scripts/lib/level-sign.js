@@ -46,7 +46,42 @@ function place(text, file) {
     return node && typeof node === 'object' ? Object.fromEntries(Object.entries(node).map(([key, item]) => [key, without(item)])) : node;
   };
   assert.deepEqual(without(values(made)), values(ast), `${file}: only the signs of a level may be new`);
+  return badges(out, true);
+}
+
+// A badge in a building or in the selection panel belongs to one squad, even when several
+// squads of the same kind are present. Give its existing button one extra graphic only.
+// The button's hit area, weapon icon, squad count and health bar retain their stock geometry.
+function badges(text, building) {
+  const ast = lua.parse(text);
+  const buttons = lua.tablesNamed(lua.root(ast, 'Screen'), 'type', 'Button').filter(button => {
+    const name = lua.string(lua.field(button, 'name'));
+    return building ? /^garrisoned_unit_0[1-4]_icon$/.test(name) : /^(selection_max_unit_\d\d_icon|squad_icon)$/.test(name);
+  });
+  assert.equal(buttons.length, building ? 4 : 11);
+  let id = Math.max(...[...text.matchAll(/\bID = (\d+)/g)].map(match => Number(match[1])));
+  const changes = buttons.map(button => {
+    const art = lua.field(lua.field(button, 'Presentation'), 'Art');
+    const count = lua.one(lua.tablesNamed(art, 'nameID', 'number'), 'badge count');
+    // Both kinds of button clip their graphics. Keep the whole shield within the
+    // lower-left corner and leave the headcount in the upper-right readable.
+    const scale = building ? 0.53 : 0.44;
+    const corner = [0, 0.99 - scale];
+    const entry = `{ type = "Graphic", nameID = "${ART}", shadermode = 0, ID = ${++id}, texture = "", `
+      + `position = ${pair(...corner)}, size = ${pair(scale, scale)}, states = { "Normal", "Active", "Hover", "Disabled", }, }, `;
+    return {at: count.range[0], entry};
+  });
+  let out = text;
+  for (const {at, entry} of changes.sort((a, b) => b.at - a.at)) out = out.slice(0, at) + entry + out.slice(at);
+  const check = lua.parse(out);
+  const added = lua.tablesNamed(lua.root(check, 'Screen'), 'nameID', ART).filter(node => lua.string(lua.field(node, 'texture')) === '');
+  assert.equal(added.length, buttons.length);
+  for (const node of added) {
+    const graphic = lua.value(node);
+    assert.equal(graphic.type, 'Graphic');
+    assert(graphic.size.every((size, i) => size > 0 && graphic.position[i] >= 0 && graphic.position[i] + size <= 1));
+  }
   return out;
 }
 
-module.exports = {place};
+module.exports = {place, badges};

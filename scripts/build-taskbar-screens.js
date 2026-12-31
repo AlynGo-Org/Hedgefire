@@ -3,6 +3,7 @@
 // taskbar.screen (4:3) and taskbar_widescreen.screen of WW2Art.sga, each with one new group, `group_promotions`, of four copies of the stock
 // upgrade button. They stand beside the pictures of the selected units, where the stock bar is empty; on the narrow bar, which has no such place,
 // above that panel. scripts/build-command-card.py binds them; without a unit that has a point to spend they do not show.
+// Each squad icon also has a separate art layer for its Stonewall level (scripts/lib/level-sign.js).
 //
 //   node scripts/build-taskbar-screens.js --write | --check
 const fs = require('node:fs');
@@ -11,6 +12,7 @@ const assert = require('node:assert/strict');
 const lua = require(require('./lib/places').tools + '/ui-validation/node_modules/luaparse');
 
 const places = require('./lib/places');
+const levelSign = require('./lib/level-sign');
 const {kit} = places;
 const {SgaArchive} = require(path.join(places.tools, 'rgd-suite/bundled/rgd-tools/dist/sga'));
 const TARGET = path.join(places.source, 'Hedgefire/Data/art/ui/screens');
@@ -75,7 +77,7 @@ function build(source, {size, places}) {
   for (const [name, node] of stock) if (!field(node, 'Children')) assert.deepEqual(value(made.get(name)), value(node), `${name} has changed`);
   const ids = [...output.matchAll(/\bID = (\d+)/g)].map(match => match[1]);
   assert.equal(ids.length - new Set(ids).size, [...source.matchAll(/\bID = (\d+)/g)].length - new Set([...source.matchAll(/\bID = (\d+)/g)].map(match => match[1])).size, 'an art id is used twice');
-  return output;
+  return levelSign.badges(output, false);
 }
 
 const args = process.argv.slice(2);
@@ -87,7 +89,7 @@ for (const [name, settings] of Object.entries(SCREENS)) {
   const wanted = Buffer.from(build(archive.extractFile(files.get(`data/art/ui/screens/${name}`)).toString('latin1'), settings), 'latin1');
   const target = path.join(TARGET, name);
   if (args[0] === '--write') fs.writeFileSync(target, wanted);
-  if (!fs.existsSync(target) || !fs.readFileSync(target).equals(wanted)) failures.push(`${name} is not the stock one with the four buttons: run --write`);
+  if (!fs.existsSync(target) || !fs.readFileSync(target).equals(wanted)) failures.push(`${name} differs from the generated buttons and level badges: run --write`);
 }
 if (failures.length) { console.error(failures.map(failure => `FAIL ${failure}`).join('\n')); process.exit(1); }
 console.log(JSON.stringify({ok: true, screens: Object.keys(SCREENS).length, buttons: BUTTONS}));

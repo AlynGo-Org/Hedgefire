@@ -113,6 +113,18 @@ get_hfcm_pc:
     fild dword ptr [eax {value_hfcm_d}]
     ret
 
+;@routine discard_commander_xp 0x460 anchor=5:eax
+; After the income event and before conversion to command points, the game already discards
+; both balances for a completed tree (0x10243257). Take that branch for HFCM Off as well.
+; ESI is the player. The caller tests AL. Every other setup keeps the original query.
+    call discard_commander_pc
+discard_commander_pc:
+    pop eax
+    cmp dword ptr [eax {value_hfcm_d}], 1
+    jne 0x10242730
+    mov al, 1
+    ret
+
 ;@routine register_getters 0x480 anchor=5:stack
 ; The end of the Setup_ functions' registration (0x10063D80, a frame on ebp; esi the Lua state,
 ; edi the registry), after Setup_SetPlayerTeam's (hook at 0x10063EAC). Each getter is registered

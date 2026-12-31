@@ -16,7 +16,7 @@
 -- - Infantry only: the armies' vehicles, towed guns and emplacements and every vehicle call-in
 --   ITEM_LOCKED (the lists below, every army's for every player), as Blitzkrieg's infantry modes
 --   lock theirs.
--- - Company Commanders Off: for every player, no experience earned (Player_StopEarningActionPoints),
+-- - Company Commanders Off: keep kill XP visible. The module clears it before command-point conversion,
 --   its experience and command points set to 0, and every choice and upgrade of its army's commander
 --   trees ITEM_LOCKED (the lists below, read from the race blueprints); the Company Commander button
 --   off as the campaign switches it off (__DisableCompanyCommanderTree, setup.scar).
@@ -1650,11 +1650,11 @@ function Hedgefire_GameOptions_InfantryOnly(locks)
 	end
 end
 
--- No experience (RT_Action) earned or held, no command points (RT_Command) to spend, and every
--- commander tree choice locked: the stock player.scar's way to stop earning them, both set to zero.
+-- Block gifts, but leave the rate alone so the game's kill notification has an amount to display.
+-- The module discards the balance before conversion, as for a completed tree (game-options.asm).
 function Hedgefire_GameOptions_NoCommanders(upgrades)
 	return function(player)
-		Player_StopEarningActionPoints(player)
+		Modify_PlayerResourceGift(player, RT_Action, 0)
 		Player_SetResource(player, RT_Action, 0)
 		Player_SetResource(player, RT_Command, 0)
 		Player_SetUpgradeAvailability(player, upgrades, ITEM_LOCKED)
@@ -1766,12 +1766,10 @@ function Hedgefire_GameOptions_StartReserves(soldiers)
 	Rule_AddInterval(Hedgefire_GameOptions_Tick, data.interval)
 end
 
--- The Company Commander button and its kicker off, as the campaign switches them off: from a rule
--- that runs once, on the first frame (__DisableCompanyCommanderTree in setup.scar). Drawn on each
--- machine for its own player.
+-- Disable the commander's button on each machine's first frame. Keep the native floating XP.
 function Hedgefire_GameOptions_HideCommander()
 	Hedgefire_GameOptions_Try("the Company Commander button", function()
-		UI_EnableResourceTypeKicker(RT_Action, false)
+		UI_EnableResourceTypeKicker(RT_Action, true)
 		UI_BindingSetEnabled("company_commander", false)
 	end)
 	Rule_RemoveMe()

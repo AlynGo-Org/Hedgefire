@@ -142,7 +142,9 @@ A shield under its sign shows the level ([below](#the-sign-of-a-level)). A unit 
 - **Experience** is the engine's own count of what the unit destroyed, by its worth: a soldier 1, a light vehicle 3 to 5, a tank 10. Level *n* + 1 asks for
   3*n* + 0.1*n*² points: 14 for level 5, 35 for 10, 93 for 20, 269 for 40, 525 for 60, 1254 for 99.
 - **Every third level gives a point.** While a unit has one, four buttons stand beside its picture; each click spends a point, on every selected unit of
-  the kind. A path has ten ranks:
+  the kind. For a squad in a building, select the house and click the squad's badge in the bottom panel.
+  The same four paths are available for that occupant. The other squads in the building keep their points.
+  Each path has ten ranks.
 
   | Path | A rank |
   | --- | --- |
@@ -174,13 +176,26 @@ its place in the middle.
 - It stands in the middle under the unit's sign and its health bar, for a vehicle under the bar, 44 pixels of a screen 1080 high. The top of the squad badge
   is 55 pixels below the health bar so the equipped weapon has a separate row. Vehicle badges keep their 13-pixel offset.
   At normal zoom `stonewall_display` reproduced the overlap on a Panzerschreck at level 1 and after switching to an MG42 at level 44
-  (`20261230T134406Z`). Both symbols and the five stars were clear in `T140259Z`. A click goes through it. Over a house stand the
-  small signs of the squads inside ([garrison-occupants.md](garrison-occupants.md)), which show no level.
+  (`20261230T134406Z`). Both symbols and the five stars were clear in `T140259Z`. A click goes through it.
+  The badges above a building and in the selection panel each have a separate layer for the level of that squad.
+  The white number at the top right of a panel badge still counts soldiers.
 
 How it is built: one picture a level, `Data/art/ui/ingame/stonewall/level_01` to `level_99`, drawn by `scripts/level_signs.py` from `sign` in the settings (uncompressed, because the
 blocks of the stock form smeared the stars). Both screens of decorators have a hidden widget for it, one for squads and one for vehicles (`scripts/lib/level-sign.js`, written by
 `scripts/build-veterancy.js`). The mode's script adds 100 to the level it hands the engine (`UI_SetSquadSpecialLevel`), and by that the engine module knows a level of Stonewall's: it
 shows the widget with the picture of the level and leaves the stock number away (`scripts/templates/level-sign.asm`).
+The small badges use the same picture on the existing button (`scripts/templates/level-badges.asm`).
+The button keeps its original click area and the game refreshes the picture from the squad's current
+level. On reuse for an ordinary squad it hides that layer. The same `hero_panel` group in
+`squad_commands` and `squad_hold_commands` handles upgrades, so there is still only one spending rule.
+
+The `stonewall_house_levels` case on Boucamps put two US Riflemen squads in the Bank
+(2026-12-31). Before the change (`T030931Z`), neither level appeared and no point could be
+spent inside. In `T032926Z` the click worked, but the buttons cropped the level pictures.
+With the shields inside the lower-left corners (`T034102Z`), both displays showed levels 3
+and 21, then 4 and 21. The first squad alone spent one point on Weapons and retained the
+upgrade outside. An ordinary squad selected afterwards showed no shield. All 12 checks passed.
+The images were reviewed at widescreen resolution. The generator also checks the 4:3 layout.
 
 **Assault and Panzerkrieg keep their box.** They read the same screens, so the first form of this, which put the picture into the box itself, gave an Assault hero a
 shield too, with stars that mean nothing there (seen with a hero bought from the bunker, 2026-12-26, before it was committed). The stock box is untouched since then.

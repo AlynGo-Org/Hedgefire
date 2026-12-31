@@ -2598,7 +2598,7 @@ Screen =
 													},
 												},
 												 
-												{
+												{ type = "Graphic", nameID = "stonewall_level", shadermode = 0, ID = 1719424, texture = "", position = { 0.00000, 0.55000, }, size = { 0.44000, 0.44000, }, states = { "Normal", "Active", "Hover", "Disabled", }, }, {
 													type = "Text",
 													nameID = "number",
 													shadermode = 0,
@@ -13352,7 +13352,7 @@ Screen =
 																	},
 																},
 																 
-																{
+																{ type = "Graphic", nameID = "stonewall_level", shadermode = 0, ID = 1719425, texture = "", position = { 0.00000, 0.55000, }, size = { 0.44000, 0.44000, }, states = { "Normal", "Active", "Hover", "Disabled", }, }, {
 																	type = "Text",
 																	nameID = "number",
 																	shadermode = 0,
@@ -13833,7 +13833,7 @@ Screen =
 																	},
 																},
 																 
-																{
+																{ type = "Graphic", nameID = "stonewall_level", shadermode = 0, ID = 1719426, texture = "", position = { 0.00000, 0.55000, }, size = { 0.44000, 0.44000, }, states = { "Normal", "Active", "Hover", "Disabled", }, }, {
 																	type = "Text",
 																	nameID = "number",
 																	shadermode = 0,
@@ -14314,7 +14314,7 @@ Screen =
 																	},
 																},
 																 
-																{
+																{ type = "Graphic", nameID = "stonewall_level", shadermode = 0, ID = 1719427, texture = "", position = { 0.00000, 0.55000, }, size = { 0.44000, 0.44000, }, states = { "Normal", "Active", "Hover", "Disabled", }, }, {
 																	type = "Text",
 																	nameID = "number",
 																	shadermode = 0,
@@ -14795,7 +14795,7 @@ Screen =
 																	},
 																},
 																 
-																{
+																{ type = "Graphic", nameID = "stonewall_level", shadermode = 0, ID = 1719428, texture = "", position = { 0.00000, 0.55000, }, size = { 0.44000, 0.44000, }, states = { "Normal", "Active", "Hover", "Disabled", }, }, {
 																	type = "Text",
 																	nameID = "number",
 																	shadermode = 0,
@@ -15276,7 +15276,7 @@ Screen =
 																	},
 																},
 																 
-																{
+																{ type = "Graphic", nameID = "stonewall_level", shadermode = 0, ID = 1719429, texture = "", position = { 0.00000, 0.55000, }, size = { 0.44000, 0.44000, }, states = { "Normal", "Active", "Hover", "Disabled", }, }, {
 																	type = "Text",
 																	nameID = "number",
 																	shadermode = 0,
@@ -15757,7 +15757,7 @@ Screen =
 																	},
 																},
 																 
-																{
+																{ type = "Graphic", nameID = "stonewall_level", shadermode = 0, ID = 1719430, texture = "", position = { 0.00000, 0.55000, }, size = { 0.44000, 0.44000, }, states = { "Normal", "Active", "Hover", "Disabled", }, }, {
 																	type = "Text",
 																	nameID = "number",
 																	shadermode = 0,
@@ -16238,7 +16238,7 @@ Screen =
 																	},
 																},
 																 
-																{
+																{ type = "Graphic", nameID = "stonewall_level", shadermode = 0, ID = 1719431, texture = "", position = { 0.00000, 0.55000, }, size = { 0.44000, 0.44000, }, states = { "Normal", "Active", "Hover", "Disabled", }, }, {
 																	type = "Text",
 																	nameID = "number",
 																	shadermode = 0,
@@ -16719,7 +16719,7 @@ Screen =
 																	},
 																},
 																 
-																{
+																{ type = "Graphic", nameID = "stonewall_level", shadermode = 0, ID = 1719432, texture = "", position = { 0.00000, 0.55000, }, size = { 0.44000, 0.44000, }, states = { "Normal", "Active", "Hover", "Disabled", }, }, {
 																	type = "Text",
 																	nameID = "number",
 																	shadermode = 0,
@@ -17200,7 +17200,7 @@ Screen =
 																	},
 																},
 																 
-																{
+																{ type = "Graphic", nameID = "stonewall_level", shadermode = 0, ID = 1719433, texture = "", position = { 0.00000, 0.55000, }, size = { 0.44000, 0.44000, }, states = { "Normal", "Active", "Hover", "Disabled", }, }, {
 																	type = "Text",
 																	nameID = "number",
 																	shadermode = 0,
@@ -17681,7 +17681,7 @@ Screen =
 																	},
 																},
 																 
-																{
+																{ type = "Graphic", nameID = "stonewall_level", shadermode = 0, ID = 1719434, texture = "", position = { 0.00000, 0.55000, }, size = { 0.44000, 0.44000, }, states = { "Normal", "Active", "Hover", "Disabled", }, }, {
 																	type = "Text",
 																	nameID = "number",
 																	shadermode = 0,

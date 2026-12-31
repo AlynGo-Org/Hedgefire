@@ -16,7 +16,8 @@ stock Back button in cell 9 and, in cells 11 and 12, the buttons of the page bef
 none of it.
 
 A squad's card has four buttons more, beside its picture (scripts/build-taskbar-screens.js): the paths on which a Stonewall unit's points are
-spent, squad upgrades of the group hero_panel. A squad without such an upgrade shows none.
+spent, squad upgrades of the group hero_panel. The normal and garrisoned cards use the same group.
+A squad without such an upgrade shows none.
 
   python scripts/build-command-card.py --write | --check
 """
@@ -123,10 +124,11 @@ def build() -> bytes:
         squads = squads.replace(old, new, 1)
     end = b'\r\n' if b'\r\n' in stock else b'\n'
     crlf = lambda text: text.replace(b'\n', end)
-    if REINFORCE not in squads:
-        raise SystemExit('taskbar.lua: squad_commands have no reinforce button')
-    squads = squads.replace(REINFORCE, crlf(PROMOTIONS) + REINFORCE, 1)
-    data = head + squads
+    # Both command lists can reinforce. Keep the same upgrade binding next to each one.
+    held = head.index(end + b'squad_hold_commands =')
+    inside = crlf(PROMOTIONS.replace(b'\n\t\t\t', b'\n\t'))
+    head = head[:held] + once(head[held:], REINFORCE, inside + REINFORCE, 'held squad reinforcement')
+    data = head + once(squads, REINFORCE, crlf(PROMOTIONS) + REINFORCE, 'squad reinforcement')
     veterans = b'function make_veterancy_menu_commands(target_)'
     data = once(data, veterans, crlf(page_commands()) + veterans, 'the veterans\' menu')
     # The buttons: in the building's card, before its build menu.

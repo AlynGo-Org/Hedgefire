@@ -1,0 +1,79 @@
+-- Use --speed 1 --win-condition zannihilate --game-option SLOC=1, with and without --game-option HFCM=1.
+-- Inspect the floating XP on the victim, and verify the separate player resources and choices.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_MAX_SPEED = 1
+TZ_WATCHDOG_SECONDS = 120
+local me, enemy = Game_GetLocalPlayer(), nil
+for i = 1, World_GetPlayerCount() do
+	if World_GetPlayerAt(i) ~= me then enemy = World_GetPlayerAt(i) end
+end
+local off = Setup_GetHedgefireCommanders() == 1
+local steps, peak = {}, 0
+function TZ_WatchCommanderBalance()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		peak = math.max(peak, Player_GetResource(player, RT_Command))
+	end
+end
+local function add(name, wait, run) table.insert(steps, {name = name, wait = wait, run = run}) end
+local shooters, targets = SGroup_Create("sg_xp_shooters"), SGroup_Create("sg_xp_targets")
+local function men()
+	if SGroup_CountSpawned(targets) == 0 then return 0 end
+	return Squad_Count(SGroup_GetSpawnedSquadAt(targets, 1))
+end
+local function check()
+	if not off then
+		local xp = Player_GetResource(me, RT_Action)
+		TZ_Check("control gained the two kill rewards", math.abs(xp - 6.6) < 0.01, xp)
+		return
+	end
+	for i = 1, World_GetPlayerCount() do
+		local player, taken = World_GetPlayerAt(i), 0
+		for _, tree in pairs(Hedgefire_GameOptions.commander_tree) do
+			for _, upgrade in ipairs(tree) do
+				if Player_HasUpgrade(player, BP_GetUpgradeBlueprint(upgrade)) then taken = taken + 1 end
+			end
+		end
+		TZ_Check("no commander upgrades " .. i, taken == 0, taken)
+		for _, kind in ipairs({RT_Action, RT_Command}) do
+			local amount = Player_GetResource(player, kind)
+			TZ_Check("no commander resource " .. tostring(kind) .. " for " .. i, amount == 0, amount)
+		end
+	end
+end
+add("position", 4, function()
+	AI_Enable(enemy, false)
+	if off then Rule_Add(TZ_WatchCommanderBalance) end
+	TZ_Check("expected option", off == (TZ_GameOption("HFCM") == 1), tostring(off))
+	local applied = Hedgefire_GameOptions.applied
+	TZ_Check("lobby rule active", applied ~= nil and applied.commanders == Setup_GetHedgefireCommanders()
+		and table.getn(Hedgefire_GameOptions.problems) == 0, tostring(applied and applied.commanders))
+	Util_CreateSquads(me, shooters, BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua"), TZ_NearStart(50, 45))
+	Camera_FocusOnPosition(TZ_NearStart(59, 45), false)
+end)
+add("target", 5, function()
+	SGroup_Clear(targets)
+	Util_CreateSquads(enemy, targets, BP_GetSquadBlueprint("sbps/races/axis/soldiers/pioneer_squad.lua"), TZ_NearStart(59, 45))
+	local squad = SGroup_GetSpawnedSquadAt(targets, 1)
+	for n = 0, Squad_Count(squad) - 1 do Entity_SetHealth(Squad_EntityAt(squad, n), 0.02) end
+	TZ_Check("pioneers present", men() > 0, men())
+	Camera_FocusOnPosition(Squad_GetPosition(squad), false)
+	Cmd_Attack(shooters, targets)
+end)
+table.insert(steps, {name = "real kill", timeout = 28, required = true, poll = function()
+	if men() > 0 then return false end
+	TZ_Capture("match-death")
+	return true
+end})
+add("on screen", 0.75, function() TZ_Capture("match-kicker") end)
+add("after", 2.5, function()
+	TZ_Capture("match-after")
+	check()
+	if off then
+		Rule_Remove(TZ_WatchCommanderBalance)
+		TZ_Check("neither player gained spendable command points", peak == 0, peak)
+	end
+end)
+add("settle", 2, function() end)
+TZ_Run(steps)

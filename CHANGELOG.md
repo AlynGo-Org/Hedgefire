@@ -22,9 +22,13 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Added
 
+- 2026-12-31: Stonewall shows squad levels in buildings and the bottom panel. Select an occupant to spend its points without leaving. [Levels](docs/stonewall.md#the-levels)
+
 - 2026-12-31: The launcher can show an optional support panel with a copy button. It stays hidden by default. [Launcher](docs/release.md#optional-support-panel)
 
 ### Changed
+
+- 2026-12-31: With Company Commanders off, kills show their usual floating XP without granting command points. [Game options](docs/game-options.md)
 
 - 2026-12-31: A new 15-second intro film shows the siege of a Norman town, in the colours of the menu and loading pictures. [Intro](docs/intro.md)
 

@@ -1,0 +1,93 @@
+-- Boucamps, --race allies --enemy-race axis --speed 1. Inspect both occupant badges and the
+-- lower panel in each capture. Only a command-card click may spend the first squad's point.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_WATCHDOG_SECONDS = 150
+TZ_MAX_SPEED = 1
+HedgefireSW_Override = HedgefireSW_Override or {}
+HedgefireSW_Override.stay = true
+
+local SW, levels = HedgefireSW, HedgefireSW_Data.levels
+local me, steps = Game_GetLocalPlayer(), {}
+local function add(name, wait, run) table.insert(steps, {name = name, wait = wait, run = run}) end
+local function group(i) return SGroup_CreateIfNotFound("sg_house_levels_" .. i) end
+local function squad(i) return SGroup_GetSpawnedSquadAt(group(i), 1) end
+local function record(i) return SW.grown[Squad_GetGameID(squad(i))] end
+local function lift(i, level)
+	local n = level - 1
+	record(i).xp = levels.curve[1] * n + levels.curve[2] * n * n
+end
+local function selectOne(i)
+	pcall(Misc_ClearSelection)
+	for n = 1, 2 do Misc_SelectSquad(squad(n), false) end
+	Misc_SelectSquad(squad(i), true)
+end
+local function inside(i) return Squad_IsInHoldEntity(squad(i)) end
+local function rank(i) return Squad_HasUpgrade(squad(i), SW.Upgrade(levels.paths[1].files[1])) end
+add("start", 1, function()
+	SW.next_at = SW.time + 100000
+	SW.SetCapacity = function() end
+	Player_SetPopCapOverride(me, 900)
+	Misc_SetSelectionInputEnabled(false)
+	for i = 1, 2 do
+		local pos = SW.At({SW.map.centre[1] + i * 7 - 10, SW.map.centre[2]})
+		Util_CreateSquads(me, group(i), SW.Squad(SW.players[1].side.units[2].squad), pos, nil, 1)
+	end
+end)
+add("levels", 4, function() lift(1, 3) lift(2, 21) end)
+add("outside", 5, function()
+	TZ_Check("ready for a single upgrade", record(1).points == 1 and not rank(1), record(1).points)
+	selectOne(1)
+	Camera_FocusOnPosition(Squad_GetPosition(squad(1)), false)
+end)
+add("before", 2, function() TZ_Capture("outside-3") end)
+add("enter", 1, function()
+	for i = 1, 2 do Cmd_InstantGarrison(group(i), SW.town[1].group, true) end
+	Camera_FocusOnPosition(EGroup_GetPosition(SW.town[1].group), false)
+end)
+add("house", 3, function()
+	TZ_Check("both inside", inside(1) and inside(2))
+	Misc_SelectEntity(EGroup_GetSpawnedEntityAt(SW.town[1].group, 1))
+end)
+add("occupants", 2, function() TZ_Capture("house-3-21") end)
+-- The selection is now the house. The first occupant is slot 02 in the hold, not slot 01.
+add("first", 1, function() TZ_Log("click", "0.553,0.894") end)
+add("buttons", 2, function()
+	TZ_Check("distinct levels", record(1).level == 3 and record(2).level == 21)
+	TZ_Capture("inside-3")
+end)
+add("buy weapons", 2, function() TZ_Log("click", "0.6877,0.9157") end)
+add("spent", 4, function()
+	local one, two = record(1), record(2)
+	TZ_Check("Weapons 1 for the selected occupant", one.have[1] == 1 and rank(1), one.have[1])
+	TZ_Check("one point spent once", one.spent == 1 and one.points == 0, one.points)
+	TZ_Check("other occupant unchanged", not rank(2) and two.spent == 0 and two.points == 7, two.points)
+	TZ_Check("neither squad left", inside(1) and inside(2))
+	TZ_Capture("after-click")
+	lift(1, 4)
+end)
+add("level inside", 4, function()
+	TZ_Check("level changed in the house", record(1).level == 4, record(1).level)
+	TZ_Capture("inside-4")
+end)
+add("other", 1, function() TZ_Log("click", "0.584,0.894") end)
+add("other panel", 2, function() TZ_Capture("inside-21") end)
+add("leave", 1, function() Cmd_UngarrisonSquad(group(1)) end)
+add("out", 7, function()
+	TZ_Check("only the first squad left", not inside(1) and inside(2))
+	TZ_Check("kept the level and Weapons 1", record(1).level == 4 and rank(1))
+	selectOne(1)
+end)
+add("after", 2, function() TZ_Capture("outside-4") end)
+-- Reuse the same bottom slot for a regular squad that has no Stonewall level.
+add("ordinary squad", 2, function()
+	local pos = SW.At({SW.map.centre[1], SW.map.centre[2]})
+	Util_CreateSquads(me, group(3), SW.Squad("sbps/races/allies/soldiers/rifleman_squad.lua"), pos, nil, 1)
+end)
+add("switch", 3, function()
+	selectOne(3)
+	TZ_Check("ordinary squad has no Stonewall record", record(3) == nil)
+end)
+add("ordinary badge", 2, function() TZ_Capture("ordinary-no-shield") end)
+add("end", 2, function() TZ_Check("Stonewall scripts healthy", SW.errors == 0, tostring(SW.last_error)) end)
+TZ_Run(steps)

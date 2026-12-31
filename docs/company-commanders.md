@@ -70,6 +70,9 @@ On the decisions above. The calls marked *ruling* are the agent's; the owner may
    of his tree (0x10242730, which also sets his experience and points to 0). Hedgefire's engine module drops that test
    (`config/engine-patch.json`, `byte_sites`, version 8): two bytes, drawing only, the simulation untouched.
    `experience_at_limit` keeps the check for all three: few points, 30 held, the whole tree bought.
+   With [Company Commanders off](game-options.md), kills also show their native XP text.
+   The amount is discarded before conversion to command points. The `commander_kill_xp` case
+   compares the floating text and balances with the option on and off.
 7. **The AI** takes Blitzkrieg's tree strategy (16 nodes, any of the three trees) and the tactics its abilities name
    (`config/ai-scripts.json`), as it did for the vehicles.
 8. **Company Commanders off** reads the trees from the race blueprints, so that it locks the new nodes once its build runs
