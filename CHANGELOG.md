@@ -11,11 +11,16 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Highlights
 
+- Fixed: sync errors with computer players
+- Everyone in a match needs 1.1.1
+
 ### Added
 
 ### Changed
 
 ### Fixed
+
+- 2026-12-31: Network matches with computer players no longer end with a sync error when a computer buys a weapon at its shop. [Weapon production](docs/weapon-production.md#8-the-ai)
 
 ### Removed
 

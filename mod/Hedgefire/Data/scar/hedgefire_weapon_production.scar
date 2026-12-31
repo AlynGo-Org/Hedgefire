@@ -10,7 +10,7 @@
 -- the game with Squad_Destroy, at once and with no death to see (it is invisible). The script event
 -- GE_SquadKilled fires once for it (probe_weapon_production; despawning first changes nothing), and
 -- no stock skirmish or multiplayer script listens to that event.
--- A weapon made for a player the AI plays (AI_IsEnabled, also an AI that took over a dropped player)
+-- A weapon made for a player the AI plays (AI_IsAIPlayer, also an AI that took over a dropped player)
 -- goes straight to one of its receiving squads (Hedgefire_WeaponProduction_Hand): the AI moves its
 -- squads by its own tactics and seldom brings one back to its base. Any other weapon, and one that no
 -- receiving squad can take, is placed as its ground entity on the next slot of a ring at fixed offsets
@@ -276,7 +276,10 @@ function Hedgefire_WeaponProduction_Deliver(player, army, squad, weapon)
 	local shop = Hedgefire_WeaponProduction_Shop(player, army, Squad_GetPosition(squad))
 	local anchor = Hedgefire_WeaponProduction_Anchor(shop, squad)
 	local tally = Hedgefire_WeaponProduction_Tally(player)
-	if AI_IsEnabled(player) and Hedgefire_WeaponProduction_Hand(player, army, anchor, weapon) then
+	-- AI_IsAIPlayer reads the player's own field, which every machine of a network game has. AI_IsEnabled asks for
+	-- the computer itself, which lives on one of them alone (a match shares its computers out): that one handed the
+	-- weapon over, the others laid it on the ground, and the match fell out of step (2026-12-31).
+	if AI_IsAIPlayer(player) and Hedgefire_WeaponProduction_Hand(player, army, anchor, weapon) then
 		tally.handed = tally.handed + 1
 	else
 		local key = 0
