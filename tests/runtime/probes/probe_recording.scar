@@ -1,0 +1,25 @@
+-- Probe: play a real match's recording back and do nothing (docs/runtime-testing.md, --playback). The run fails when the
+-- recording and this copy's own simulation part, and the game's log names the frame. Every shop weapon is told as it is made.
+-- The part is the frame at which it ends, 8 to a second, just before the recording's own end.
+-- Run: python scripts/run-runtime-test.py probe_recording --playback NAME --part 3900 --timeout 900
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+local last = (tonumber(TZ_PART or "") or 2400) / 8
+TZ_WATCHDOG_SECONDS = last + 120
+local made = 0
+function TZ_RecordingWeapons()
+	local data = Hedgefire_WeaponProduction
+	if data.made == made then return end
+	made = data.made
+	for i = 1, World_GetPlayerCount() do
+		local tally = data.by_player[Player_GetID(World_GetPlayerAt(i))]
+		if tally ~= nil then
+			TZ_Log("info", World_GetGameTime() .. " s, player " .. i .. ": " .. tally.made .. " shop weapons made, " .. tally.handed .. " handed over, " .. tally.laid .. " laid down")
+		end
+	end
+end
+Rule_AddInterval(TZ_RecordingWeapons, 0.125)
+TZ_Run({
+	{name = "the recording plays", wait = 2, run = function() TZ_Check("game time advances", World_GetGameTime() > 0, World_GetGameTime()) end},
+	{name = "to its end", timeout = last + 60, poll = function() return World_GetGameTime() >= last end},
+})

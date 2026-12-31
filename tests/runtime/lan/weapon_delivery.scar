@@ -8,10 +8,7 @@ TZ_QUIT_AFTER = 120 -- play_scene reads both logs before closing the windows
 local data, me = Hedgefire_WeaponProduction, Game_GetLocalPlayer()
 local people, steps, cues, mine = {}, {}, 0, nil
 local humans, computer = {}, nil
-for i = 1, World_GetPlayerCount() do
-	local player = World_GetPlayerAt(i)
-	if not AI_IsAIPlayer(player) then table.insert(humans, player) elseif computer == nil then computer = {id = player} end
-end
+local has_cue = data.play_delivery ~= nil -- 1.1.0 and 1.1.1 have no delivery effect
 local function add(name, wait, run) table.insert(steps, {name = name, wait = wait, run = run}) end
 local function site(player, other)
 	local start = Player_GetStartingPosition(player)
@@ -27,7 +24,13 @@ local function site(player, other)
 	error("no building site in supply")
 end
 add("shops", 3, function()
-	local play = data.play_delivery
+	-- Not before: a player is marked as a computer in the match's first frames.
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if not AI_IsAIPlayer(player) then table.insert(humans, player) elseif computer == nil then computer = {id = player} end
+	end
+	TZ_Check("two people and a computer", table.getn(humans) == 2 and computer ~= nil, table.getn(humans) .. " people")
+	local play = data.play_delivery or function() end
 	data.play_delivery = function(path)
 		if path == "UI/Operations/Assault/weapon_upgrade" then cues = cues + 1 end
 		return play(path)
@@ -72,12 +75,11 @@ for i = 1, 2 do
 	add("check both clients " .. buyer, 5, function()
 		local tally = Hedgefire_WeaponProduction_Tally(people[buyer].id)
 		TZ_Check("one drop for player " .. buyer, data.made == buyer and tally.laid == 1, data.made)
-		local expected = (buyer == 2 or mine == people[1]) and 1 or 0
+		local expected = has_cue and (buyer == 2 or mine == people[1]) and 1 or 0
 		TZ_Check("only the buyer got the effect after order " .. buyer, cues == expected, cues == expected and "ok" or tostring(cues))
 	end)
 end
 add("a weapon for the computer", 5, function()
-	TZ_Check("a computer plays", computer ~= nil, computer ~= nil)
 	local army = data.armies[Player_GetRaceName(computer.id)]
 	local at = site(computer.id)
 	local tally = Hedgefire_WeaponProduction_Tally(computer.id)

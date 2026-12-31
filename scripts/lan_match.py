@@ -86,10 +86,12 @@ LOWER_FOURTH, MAKE_HARD = (0.35, 0.597), (0.396, 0.700)
 CHOICES = {'cboOption2': 3, 'cboOption3': 2, 'cboOption4': 3, 'cboOption5': 2, 'cboOption6': 2, 'cboOption7': 2}
 
 MENU_READY = r'OnConnect: connect failure'  # the old online service has given up, and the menu takes clicks
+AT_THE_MENU, AT_THE_LIST = r'Activating screen: FE_mm_01', r'Activating screen: OnlineSelectGame'
 HOSTING = r'starting LAN hosting'
 JOINED = r'Client accepted Peer 1 .*routes = WINaddr:([\d.]+)'
 STARTING = r'OnMatchEvent: event type 6'
 LOADED = r'GAME -- Loading completed'
+APART = r'simulation is out of sync'  # the engine ends the match, and its scene never comes to an end
 
 FULL_PACE, LEAST_PACE = 8, 7.5      # simulation frames a second
 PLAY_SECONDS, CUT_SECONDS, AFTER_SECONDS = 60, 20, 30
@@ -352,9 +354,10 @@ class Match:
         for copy in self.copies:
             self.until(copy, MENU_READY, 300)
         self.pause(10)
-        for place, wait in ((CONTINUE, 6), (OPERATIONS if self.stonewall else LAN, 8)):
+        # Each until the game says that it is there: on a busy PC one of the two lost its click (2026-12-31).
+        for place, there, wait in ((CONTINUE, AT_THE_MENU, 6), (OPERATIONS if self.stonewall else LAN, AT_THE_LIST, 8)):
             for copy in self.copies:
-                copy.click(place)
+                self.until(copy, there, 90, lambda copy=copy, place=place: copy.click(place), every=10)
             self.pause(wait)
         self.pictures('list')
         self.step('both are in the list of games')
@@ -461,6 +464,8 @@ class Match:
         while not all(any(line.startswith('done|') for line in copy.scene_lines()) for copy in self.copies):
             if time.monotonic() - began > SCENE_SECONDS:
                 raise Failed(f'the scene did not end within {SCENE_SECONDS} s')
+            if any(re.search(APART, copy.log()) for copy in self.copies):
+                raise Failed('the two games fell out of step')
             self.pause(2)
             if time.monotonic() - began > 60 * (told + 1):
                 told += 1

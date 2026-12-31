@@ -210,6 +210,15 @@ class SceneTests(unittest.TestCase):
         match, _ = self.played(['info|start', 'info|enemies 5', 'done|600'], ['info|start', 'info|enemies 6', 'done|600'])
         self.assertEqual([check['name'] for check in match.checks if not check['ok']], ['both machines tell the same'])
 
+    def test_two_games_that_part_end_the_run_at_once(self):
+        copies = [self.copy(name, ['info|start']) for name in ('host', 'guest')]
+        whole = copies[0].log
+        copies[0].log = lambda kind='warnings': whole(kind) + '\nGAME -- simulation is out of sync, reporting station id = [1]'
+        match = lan_match.Match(copies, 'whole')
+        with patch.object(lan_match.time, 'sleep'), patch.object(lan_match, 'print', create=True), \
+             self.assertRaisesRegex(lan_match.Failed, 'fell out of step'):
+            match.play_scene()
+
     def test_a_failed_check_of_the_scene_fails_the_match(self):
         line = 'fail|the town is held|false'
         match, _ = self.played(['info|start', line, 'done|600'], ['info|start', line, 'done|600'])
