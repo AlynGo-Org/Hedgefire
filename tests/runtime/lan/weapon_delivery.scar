@@ -1,11 +1,14 @@
 -- --lan plain --weapon-delivery. Take turns at the two shops. The simulations agree
--- on both drops while each client's effect counter changes only for its own order.
+-- on both drops while each client's effect counter changes only for its own order. Then a computer's weapon:
+-- the computer lives on one of the two machines alone, and both must hand the weapon to its squad (2026-12-31).
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
 TZ_WATCHDOG_SECONDS = 180
 TZ_QUIT_AFTER = 120 -- play_scene reads both logs before closing the windows
 local data, me = Hedgefire_WeaponProduction, Game_GetLocalPlayer()
 local people, steps, cues, mine = {}, {}, 0, nil
+local humans, computer = {}, nil
+local has_cue = data.play_delivery ~= nil -- 1.1.0 and 1.1.1 have no delivery effect
 local function add(name, wait, run) table.insert(steps, {name = name, wait = wait, run = run}) end
 local function site(player, other)
 	local start = Player_GetStartingPosition(player)
@@ -21,13 +24,19 @@ local function site(player, other)
 	error("no building site in supply")
 end
 add("shops", 3, function()
-	local play = data.play_delivery
+	-- Not before: a player is marked as a computer in the match's first frames.
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if not AI_IsAIPlayer(player) then table.insert(humans, player) elseif computer == nil then computer = {id = player} end
+	end
+	TZ_Check("two people and a computer", table.getn(humans) == 2 and computer ~= nil, table.getn(humans) .. " people")
+	local play = data.play_delivery or function() end
 	data.play_delivery = function(path)
 		if path == "UI/Operations/Assault/weapon_upgrade" then cues = cues + 1 end
 		return play(path)
 	end
 	for i = 1, 2 do
-		local player, shop = World_GetPlayerAt(i), EGroup_Create("sg_buyer_shop_" .. i)
+		local player, shop = humans[i], EGroup_Create("sg_buyer_shop_" .. i)
 		local army = data.armies[Player_GetRaceName(player)]
 		local at = site(player)
 		Util_CreateEntities(player, shop, army.shops[1], at, 1)
@@ -66,10 +75,27 @@ for i = 1, 2 do
 	add("check both clients " .. buyer, 5, function()
 		local tally = Hedgefire_WeaponProduction_Tally(people[buyer].id)
 		TZ_Check("one drop for player " .. buyer, data.made == buyer and tally.laid == 1, data.made)
-		local expected = (buyer == 2 or mine == people[1]) and 1 or 0
+		local expected = has_cue and (buyer == 2 or mine == people[1]) and 1 or 0
 		TZ_Check("only the buyer got the effect after order " .. buyer, cues == expected, cues == expected and "ok" or tostring(cues))
 	end)
 end
+add("a weapon for the computer", 5, function()
+	local army = data.armies[Player_GetRaceName(computer.id)]
+	local at = site(computer.id)
+	local tally = Hedgefire_WeaponProduction_Tally(computer.id)
+	computer.handed, computer.laid = tally.handed, tally.laid
+	local squad, weapon = SGroup_Create("sg_computer_squad"), SGroup_Create("sg_computer_weapon")
+	Util_CreateSquads(computer.id, squad, army.receivers[1][1], at)
+	computer.squad = SGroup_GetSpawnedSquadAt(squad, 1)
+	computer.items = Squad_GetSlotItemCount(computer.squad)
+	-- The squad that stands in for a finished weapon, as the shop makes it.
+	Util_CreateSquads(computer.id, weapon, army.weapons[table.getn(army.weapons)].squad, at)
+end)
+add("check the computer's weapon", 5, function()
+	local tally = Hedgefire_WeaponProduction_Tally(computer.id)
+	local handed, laid, items = tally.handed - computer.handed, tally.laid - computer.laid, Squad_GetSlotItemCount(computer.squad) - computer.items
+	TZ_Check("the computer's squad took the weapon on this machine", handed == 1 and laid == 0 and items == 1, handed .. " handed, " .. laid .. " laid, " .. items .. " held")
+end)
 function TZ_LanClock() TZ_Log("clock", tostring(World_GetGameTime())) end
 Rule_AddInterval(TZ_LanClock, 1)
 TZ_Run(steps)

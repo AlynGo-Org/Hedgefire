@@ -4,7 +4,7 @@ title: Release 1.1.1 after the gameplay regressions and two-machine proof
 status: Blocked
 assignee: []
 created_date: '2026-12-29T16:38:33Z'
-updated_date: '2026-12-30T07:14:29Z'
+updated_date: '2026-12-31T23:41:22Z'
 labels:
   - release
   - network
@@ -51,4 +51,6 @@ Order approved: 19, 26, 21, 25, 22, 20, 15, 16, 18, 23, 24. Keep all machine, ac
 See TASK-28.1 through TASK-28.13 for the release stages, TASK-30 for recovery and board housekeeping. TASK-29 and its ten reports are deferred at the owner's request.
 
 2026-12-30. Owner paused packaging and switched to the open board bugs. All eleven targeted fixes and local deployment checks are complete. No installer, upload or tag. Resume only on a fresh instruction to prepare a release.
+
+2026-12-31. The number 1.1.1 went to the hotfix of TASK-28.16, released from v1.1.0 at the owner's word. This batch takes the next number; its changelog holds new features, so release.py makes it 1.2.0.
 <!-- SECTION:NOTES:END -->

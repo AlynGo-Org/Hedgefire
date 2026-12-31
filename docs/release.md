@@ -160,6 +160,28 @@ release selector identified that folder as 1.1.0. The private predecessor was re
 complete bundle, its original main and both tags, and checking the public release. The migration plan and
 design remain in the source tag under `docs/plans`.
 
+### Results for 1.1.1
+
+A hotfix from the tag `v1.1.0` with one change of play: a computer's shop weapon is handed over on every machine of a network match
+([the cause](weapon-production.md#8-the-ai), TASK-28.16). Everyone in a match needs it, for the scripts are part of the fingerprint.
+
+The [public installer](https://github.com/AlynGo-Org/Hedgefire/releases/download/v1.1.1/Hedgefire-Setup.exe) is 1,685,375,877 bytes, SHA-256
+`9f0d8f95e268306a5d6ca3da988dda6ba4afc7ca3ac025c35ba8a96ae9794a40`. The update from 1.1.0 is 491,100 bytes.
+
+The payload has digest `d7d3c97017e84fc91db305290ef600b3f3cc886133e54c9a3cf945a8d529a1e0`. Compared file by file with the published 1.1.0, only
+`scar/hedgefire_weapon_production.scar` in `HFData.sga` differs. So 397 passes and the 11 reviewed failures of 1.1.0 were kept, and the 21 cases which the
+change can reach ran on the new payload and passed: the six of the network, the nine of the shops' weapons and six openings. The match that shows the fault is not in
+the set of 1.1.0: two copies with a computer player (`--lan plain --weapon-delivery`) fell out of step on 1.1.0 (`20261231T191145Z`) and stayed equal on the packed
+1.1.1 (`20261231T203432Z`). It belongs to the set of the next release. The installer test `e2e-20261231T220159Z` passed all 25 checks.
+
+The [tag build](https://github.com/AlynGo-Org/Hedgefire/actions/runs/53052790709) reproduced the payload and passed at the first try, with the check of the optional client from TASK-27.
+The draft was installed and played on Angoville (`20261231T232422Z-smoke`, exit code 0). The four public files matched the draft. The installed 1.1.0 launcher is offered 1.1.1.
+
+The first `publish` stopped before the tag: a friend's name from the launcher's settings lies inside a plain word of the code. The push check now counts such a name as a word of its own
+([development.md](development.md#the-everyday-work)).
+
+### The digest
+
 The payload digest covers the sorted lower-case path and SHA-256 of every installed file and launcher extra. The local verification reads every file again and rejects
 missing, additional and changed files. `python scripts/content.py check` verifies the 111 separately stored inputs for the imported maps and Stonewall. A fresh checkout
 uses `python scripts/content.py fetch` once the corresponding maps release is available.
@@ -233,6 +255,7 @@ stay. Between 2026-11-22 and 2026-12-27 it needed that file and could not have s
 | 1.0.0 | 2026-11-14 20:04 | `v1.0.0` (`07ff62f`) | The feed, `Setup.exe` and the full package were downloaded from `releases/latest/download/` (HTTP 200) and matched the packed files byte for byte; the identity check over them was clean; the public `Setup.exe` was installed silently, `--headless check` against the live feed reported 1.0.0 with no update offered, and it uninstalled cleanly. |
 | 1.0.1 | 2026-11-21 21:46 | `v1.0.1` (`ce6ade9`) | `Setup.exe` and the 4.8 MB delta from `releases/latest/download/` (HTTP 200) matched the packed files byte for byte. The public `releases.win.json` lists the same two 1.0.1 entries as the local feed, which also keeps 1.0.0. The identity check over the downloads was clean. The installed 1.0.0 launcher's `--headless check` against the live feed offered 1.0.1. |
 | 1.1.0 | 2026-12-28 23:58 | [`v1.1.0`](https://github.com/AlynGo-Org/Hedgefire/releases/tag/v1.1.0) (`4ff9eb9d`) | [All four downloads matched](#results-for-110). The raw game ran and both earlier launchers offered the update. |
+| 1.1.1 | 2026-12-31 23:26 | [`v1.1.1`](https://github.com/AlynGo-Org/Hedgefire/releases/tag/v1.1.1) (`0568ff50`, branch `hotfix/1.1.1`) | [All four downloads matched](#results-for-111). The raw game ran and the 1.1.0 launcher offered the update. |
 
 ## Historical comparison before preparation (2026-12-27)
 

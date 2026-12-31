@@ -343,6 +343,7 @@
   {"line": "--lan plain --options", "seconds": 700, "alone": true},
   {"line": "--lan plain --other-release", "seconds": 180, "alone": true},
   {"line": "--lan plain --stonewall", "seconds": 1100, "alone": true},
-  {"line": "--lan plain --stonewall leave", "seconds": 500, "alone": true}
+  {"line": "--lan plain --stonewall leave", "seconds": 500, "alone": true},
+  {"line": "--lan plain --weapon-delivery", "seconds": 310, "alone": true}
  ]
 }
