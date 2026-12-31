@@ -73,8 +73,8 @@
     }
   },
   "tested": {
-    "version": "1.1.0",
-    "payload_digest": "d5ee1f8436b9f4a2b3d8ecf30c2e72cab5ce44c8b12488ad34bbfc29a3954dbc",
+    "version": "1.1.1",
+    "payload_digest": "d7d3c97017e84fc91db305290ef600b3f3cc886133e54c9a3cf945a8d529a1e0",
     "known_issues": [
       "In testing the US AI sometimes left machine-gun nests, trenches, protected posts, airborne anti-aircraft defences and mines unbuilt. (TASK-23)",
       "In testing, a Panzer Elite AI Flak 38 stayed in place under fire and the AI did not place a booby trap on a captured point. (TASK-15,TASK-16)",

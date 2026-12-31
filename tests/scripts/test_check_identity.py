@@ -122,6 +122,38 @@ class IdentityCheckTests(unittest.TestCase):
         self.assertCountEqual(check_identity.friend_terms(path), ['Zorblax', '123456789', '123 456 789'])
         self.assertFalse(check_identity.friend_terms(self.root / 'absent'))
 
+    def test_a_friends_name_counts_where_it_is_a_word_of_its_own(self):
+        names = check_identity.name_patterns(['Stan', '\u0632\u0648\u0631'], 5)
+        for text in ('Stan', 'thanks, stan.', 'by STAN', 'stan_notes.txt', 'Stan7', 'C:/Users/stan/x', 'StanPC', 'isStan', 'constants of Stan'):
+            for encoding in ('utf-8', 'utf-16-le'):
+                self.assertEqual(check_identity.scan_names(text.encode(encoding), names), {5}, (text, encoding))
+        for text in ('constant', 'Instances', 'INSTANCE', 'isConstant', 'standard', 'sta n'):
+            for encoding in ('utf-8', 'utf-16-le'):
+                self.assertEqual(check_identity.scan_names(text.encode(encoding), names), set(), (text, encoding))
+        self.assertEqual(check_identity.scan_names('\u0628\u0632\u0648\u0631'.encode(), names), {6})  # no word edges known there
+
+    def test_a_push_looks_for_friends_names_as_words_and_for_their_ids_everywhere(self):
+        git = ['git', '-C', str(self.root), '-c', 'user.name=Tester', '-c', 'user.email=x@example.invalid']
+        subprocess.run(git + ['init', '-q', '-b', 'main'], check=True)
+        settings = self.write('home/AlynGame/Hedgefire/settings.json', b'{"friends":[{"name":"Stan","rustDeskId":"123 456 789"}]}')
+        terms = self.write('home/terms.txt', b'Zorblax\n')
+
+        def push(text: str) -> tuple[int, str]:
+            self.write('notes.txt', text.encode())
+            subprocess.run(git + ['add', 'notes.txt'], check=True)
+            subprocess.run(git + ['commit', '-qm', 'next'], check=True)
+            oid = subprocess.run(git + ['rev-parse', 'HEAD:notes.txt'], check=True, capture_output=True, text=True).stdout.strip()
+            output = io.StringIO()
+            with (patch('sys.stdout', output), patch.object(check_identity, 'KIT', self.root), patch('sys.stdin', io.StringIO(f'refs/heads/main {oid} refs/heads/main 0\n')),
+                  patch.dict('os.environ', APPDATA=str(settings.parents[2]))):
+                return check_identity.main(['--terms', str(terms), '--push', '--stdin-refs']), output.getvalue()
+
+        self.assertEqual(push('a constant'), (0, 'clean\n'))
+        for text in ('a constant of Stan', 'x123456789x', 'xzorblaxx'):
+            code, told = push(text)
+            self.assertEqual(code, 1, text)
+            self.assertNotIn('stan', told.lower())
+
     def test_ip_check_ignores_truecolor_pixels_but_checks_headers_footers_and_wide_text(self):
         address = b'192.' + b'168.6.10'
         header = struct.pack('<BBB9xHHBB', 0, 0, 2, 4, 1, 24, 0)
