@@ -36,7 +36,7 @@ Scripts take these places from `scripts/places.py` and `scripts/lib/places.js`.
 
 Run `python scripts/manage.py hooks` once in this checkout. The local pre-push hook checks the outgoing objects, including files deleted later, commit messages, names and tags.
 The extra terms come from the local launcher settings and stay on this PC. `python scripts/check-identity.py --push` checks HEAD and all tags without pushing. A finding
-identifies an object and a term number. Zero means a private network address. Do not copy the term into a report. A separate or existing custom hook is left alone.
+identifies an object and a term number. Zero means a private network address. A friend's name counts as a word of its own (also `NameWord`, `name_7`), not inside a longer word; IDs and the terms of `.secrets` count anywhere. Do not copy the term into a report. A separate or existing custom hook is left alone.
 
 `python scripts/clean.py` lists old run pictures and deploy backups with their sizes. It keeps seven days of pictures, runs mentioned on open cards, results and the five newest
 deploy backups. With `--log-folder PATH` it also lists game logs identical to saved test logs. Review the list before adding `--apply`. The history bundle and the ZIP of

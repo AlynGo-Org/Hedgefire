@@ -57,6 +57,25 @@ def scan_bytes(data: bytes, pats: list[tuple[int, bytes]]) -> set[int]:
     return {index for index, pattern in pats if pattern in lowered}
 
 
+def name_patterns(names: list[str], start: int) -> list[tuple[int, bytes, re.Pattern[bytes]]]:
+    """A friend's name counts where no other letter goes on with it, or a capital begins the next word: a short name lies
+    inside plain words ("Stan" in "constant"). A name in another script counts anywhere."""
+    result = []
+    for index, name in enumerate(names, start):
+        for encoding, wide in (('utf-8', b''), ('utf-16-le', b'\0')):
+            pattern = b'(?i:' + re.escape(name.encode(encoding)) + b')'
+            if name.isascii():
+                capital = b'(?<=[a-z]' + wide + b')(?=[A-Z])'
+                pattern = b'(?:(?<![A-Za-z]' + wide + b')|' + capital + b')' + pattern + b'(?:(?![A-Za-z]' + wide + b')|' + capital + b')'
+            result.append((index, name.lower().encode(encoding), re.compile(pattern)))
+    return result
+
+
+def scan_names(data: bytes, names: Iterable[tuple[int, bytes, re.Pattern[bytes]]]) -> set[int]:
+    lowered = data.lower()
+    return {index for index, name, alone in names if name in lowered and alone.search(data)}
+
+
 class Cleared:
     """The contents (by SHA-256) an earlier check found clean with these very terms, so that a file is searched again
     only when it or a term changed: the search of the mod's sixteen thousand files took most of manage.py check."""
@@ -148,7 +167,8 @@ def private_address(data: bytes) -> bool:
     return False
 
 
-def scan_push(repo: Path, pats: list[tuple[int, bytes]], refs: list[str]) -> list[Finding]:
+def scan_push(repo: Path, pats: list[tuple[int, bytes]], refs: list[str],
+              names: Iterable[tuple[int, bytes, re.Pattern[bytes]]] = ()) -> list[Finding]:
     """Scan all reachable file versions, paths, commits and annotated tags, including deleted material.
     Report only object IDs. Term zero means a private IPv4 address.
     """
@@ -167,7 +187,7 @@ def scan_push(repo: Path, pats: list[tuple[int, bytes]], refs: list[str]) -> lis
                 data = batch.stdout.read(int(size))
                 if len(data) != int(size) or batch.stdout.read(1) != b'\n':
                     raise ValueError('Incomplete object in the push.')
-                found = scan_bytes(data, pats)
+                found = scan_bytes(data, pats) | scan_names(data, names)
                 if private_address(data):
                     found.add(0)
                 findings += [Finding(kind.decode('ascii'), name.decode('ascii'), term) for term in sorted(found)]
@@ -198,9 +218,12 @@ def main(argv: list[str] | None = None) -> int:
     pats = patterns(load_terms(args.terms))
     findings = []
     if args.push:
-        terms = load_terms(args.terms)
+        terms, names = load_terms(args.terms), []
         if os.environ.get('APPDATA'):
-            terms.extend(friend_terms(Path(os.environ['APPDATA']) / 'AlynGame/Hedgefire/settings.json'))
+            friends = friend_terms(Path(os.environ['APPDATA']) / 'AlynGame/Hedgefire/settings.json')
+            names = [term for term in friends if any(map(str.isalpha, term))]
+            terms.extend(term for term in friends if term not in names)
+        names = name_patterns(names, len(terms) + 1)
         if args.stdin_refs:
             refs = []
             for line in sys.stdin:
@@ -209,11 +232,12 @@ def main(argv: list[str] | None = None) -> int:
                     raise ValueError('Invalid pre-push object ID.')
                 if oid.strip('0'):
                     refs.append(oid)
-                if scan_bytes((local + remote).encode(), patterns(terms)) or PRIVATE.search((local + remote).encode()):
+                named = (local + ' ' + remote).encode()
+                if scan_bytes(named, patterns(terms)) or scan_names(named, names) or PRIVATE.search(named):
                     raise ValueError('A ref contains a personal identifier.')
         else:
             refs = ['HEAD', '--tags']
-        findings += scan_push(KIT, patterns(terms), refs)
+        findings += scan_push(KIT, patterns(terms), refs, names)
     if args.tracked:
         findings += scan_files(KIT, tracked_files(KIT), pats)
     if args.git:
