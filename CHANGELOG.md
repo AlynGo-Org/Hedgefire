@@ -24,7 +24,7 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 - 2026-12-31: Stonewall shows squad levels in buildings and the bottom panel. Select an occupant to spend its points without leaving. [Levels](docs/stonewall.md#the-levels)
 
-- 2026-12-31: The launcher can show an optional support panel with a copy button. It stays hidden by default. [Launcher](docs/release.md#optional-support-panel)
+- 2026-12-31: The optional launcher support panel shows the network and a locally generated address QR alongside the copy button. [Launcher](docs/release.md#optional-support-panel)
 
 ### Changed
 

@@ -19,14 +19,17 @@ an independently installed RustDesk client under the player's control.
 
 ## Optional support panel
 
-The launcher has no support button by default. A build may supply an approved, public receiving
-address via the MSBuild property `HedgefireSupportAddressFile`. It takes the path of a text file
-outside the repository. The address would be readable in the distributed application. Keep the
-property unset until the owner has reviewed the exact destination and approved its display.
+The coffee button appears in builds supplied with an approved receiving address. The development
+build reads the ignored file `local/support/address.txt` at build time. Other builds can supply
+the path of a private text file via the MSBuild property `HedgefireSupportAddressFile`. The file
+contains only the public receiving address, which is readable in the distributed application.
+An independent checkout or hosted build without that file has no button.
 Never supply a private key or a seed phrase.
 
-The panel displays the address and the USDT network (BNB Smart Chain, BEP-20). Its only action
-copies the address on request. The launcher does not open a wallet, send funds or contact a service.
+The panel displays USDT on BNB Smart Chain (BEP-20). QRCoder generates the address-only QR locally
+from the same text that the button copies on request. The launcher does not open a wallet, send
+funds or contact a service. On 2026-12-31 the rendered test panel and the QR generated from the
+installed development build's embedded resource were decoded independently. Both matched their inputs.
 A missing resource, a malformed address or the zero address leaves the button hidden. The format
 check does not verify ownership. `SupportTests` uses an example value and a simulated clipboard.
 

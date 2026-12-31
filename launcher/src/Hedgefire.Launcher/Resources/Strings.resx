@@ -22,7 +22,8 @@
   <data name="SupportThanks" xml:space="preserve"><value>Enjoying Hedgefire? You can support development with an optional gift. Thank you for playing.</value></data>
   <data name="SupportNetwork" xml:space="preserve"><value>USDT  ·  BNB Smart Chain (BEP-20)</value></data>
   <data name="SupportAddress" xml:space="preserve"><value>RECEIVING ADDRESS</value></data>
-  <data name="SupportNote" xml:space="preserve"><value>Check the network and address in your wallet. The launcher only copies the address.</value></data>
+  <data name="AddressQr" xml:space="preserve"><value>QR code for the receiving address</value></data>
+  <data name="SupportNote" xml:space="preserve"><value>The QR code contains only the address. Check the network and address in your wallet before sending.</value></data>
   <data name="CopyAddress" xml:space="preserve"><value>Copy address</value></data>
   <data name="AddressCopied" xml:space="preserve"><value>Address copied</value></data>
   <data name="RetryCopy" xml:space="preserve"><value>Retry copy</value></data>

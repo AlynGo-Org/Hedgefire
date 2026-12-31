@@ -21,7 +21,11 @@
     <PackageReference Include="Serilog" />
     <PackageReference Include="Serilog.Sinks.File" />
     <PackageReference Include="Velopack" />
+    <PackageReference Include="QRCoder" />
   </ItemGroup>
+  <PropertyGroup Condition="'$(HedgefireSupportAddressFile)' == '' and Exists('$(MSBuildThisFileDirectory)..\..\..\local\support\address.txt')">
+    <HedgefireSupportAddressFile>$(MSBuildThisFileDirectory)..\..\..\local\support\address.txt</HedgefireSupportAddressFile>
+  </PropertyGroup>
   <ItemGroup>
     <!-- A distribution may supply a reviewed public receiving address outside source control. -->
     <EmbeddedResource Condition="'$(HedgefireSupportAddressFile)' != ''" Include="$(HedgefireSupportAddressFile)"

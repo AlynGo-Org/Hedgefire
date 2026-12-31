@@ -47,6 +47,7 @@ public sealed class SupportTests
         Dispatcher.UIThread.RunJobs();
         Assert.True(screen.ViewModel.IsSupportOpen);
         Assert.Equal(destination, screen.Text("ReceivingAddress"));
+        Assert.NotNull(screen.Find<Image>("SupportQr").Source);
         Assert.Null(copied);
         screen.Window.CaptureRenderedFrame()!.Save(Path.Combine(Path.GetDirectoryName(screen.Png)!, "support-detail.png"), PngBitmapEncoderOptions.Default);
         var copy = screen.Find<Button>("CopyAddressButton");
@@ -56,6 +57,7 @@ public sealed class SupportTests
         Assert.Equal(Strings.AddressCopied, support.CopyLabel);
         screen.Find<Button>("CloseSupportButton").Command!.Execute(null);
         Assert.False(screen.ViewModel.IsPanelOpen);
+        Assert.Null(screen.Find<Image>("SupportQr").Source);
         button.Command!.Execute(null);
         Assert.Equal(Strings.CopyAddress, support.CopyLabel);
         screen.Window.Close();

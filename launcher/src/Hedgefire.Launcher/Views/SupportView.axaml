@@ -4,7 +4,7 @@
              xmlns:res="using:Hedgefire.Launcher.Resources"
              x:Class="Hedgefire.Launcher.Views.SupportView" x:DataType="vm:MainViewModel">
   <Grid Background="{StaticResource OverlayBrush}">
-    <Border Classes="card" Width="570" Padding="30,22,30,26" Background="{StaticResource InkBrush}"
+    <Border Classes="card" Width="724" Padding="30,22,30,26" Background="{StaticResource InkBrush}"
             HorizontalAlignment="Center" VerticalAlignment="Center">
       <StackPanel Spacing="16">
         <Grid ColumnDefinitions="*,Auto">
@@ -17,16 +17,20 @@
         </Grid>
         <TextBlock Classes="note" TextWrapping="Wrap" Text="{x:Static res:Strings.SupportThanks}" />
         <Border Background="#18C4561C" BorderBrush="#66C4561C" BorderThickness="1" Padding="16">
-          <StackPanel Spacing="8">
-            <TextBlock Foreground="{StaticResource AccentTextBrush}" FontSize="18" FontWeight="SemiBold" Text="{x:Static res:Strings.SupportNetwork}" />
-            <TextBlock Classes="label" Margin="0,8,0,0" Text="{x:Static res:Strings.SupportAddress}" />
-            <SelectableTextBlock x:Name="ReceivingAddress" FontFamily="Consolas" FontSize="17"
-                                 Foreground="{StaticResource TextPrimaryBrush}" TextWrapping="Wrap" Text="{Binding Support.Address}" />
-          </StackPanel>
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="22">
+            <Image x:Name="SupportQr" Width="148" Height="148" RenderOptions.BitmapInterpolationMode="None"
+                   AutomationProperties.Name="{x:Static res:Strings.AddressQr}" />
+            <StackPanel Grid.Column="1" Spacing="8" VerticalAlignment="Center">
+              <TextBlock Foreground="{StaticResource AccentTextBrush}" FontSize="18" FontWeight="SemiBold" Text="{x:Static res:Strings.SupportNetwork}" />
+              <TextBlock Classes="label" Margin="0,6,0,0" Text="{x:Static res:Strings.SupportAddress}" />
+              <SelectableTextBlock x:Name="ReceivingAddress" FontFamily="Consolas" FontSize="17"
+                                   Foreground="{StaticResource TextPrimaryBrush}" TextWrapping="Wrap" Text="{Binding Support.Address}" />
+              <Button x:Name="CopyAddressButton" Classes="outline confirm" HorizontalAlignment="Left" Margin="0,5,0,0"
+                      Command="{Binding Support.CopyCommand}" Content="{Binding Support.CopyLabel}" />
+            </StackPanel>
+          </Grid>
         </Border>
         <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.SupportNote}" />
-        <Button x:Name="CopyAddressButton" Classes="outline confirm" HorizontalAlignment="Right"
-                Command="{Binding Support.CopyCommand}" Content="{Binding Support.CopyLabel}" />
       </StackPanel>
     </Border>
   </Grid>

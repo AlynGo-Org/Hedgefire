@@ -16,6 +16,7 @@
     <PackageVersion Include="Serilog.Sinks.File" Version="7.0.0" />
     <!-- Reads and rewrites RustDesk's own file for a friend (2026-12-26). -->
     <PackageVersion Include="Tomlyn" Version="2.11.6" />
+    <PackageVersion Include="QRCoder" Version="1.10.0" />
     <!-- CRC-32 of the places a patch of the game compares (2026-12-27). -->
     <PackageVersion Include="System.IO.Hashing" Version="10.0.16" />
     <PackageVersion Include="xunit.v3" Version="3.2.2" />
