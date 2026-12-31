@@ -2,7 +2,7 @@
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import kit
 import release_ci
@@ -11,6 +11,28 @@ from release_flow import read, write
 
 
 class PublishTests(unittest.TestCase):
+    def test_wait_for_a_running_service_not_registration_alone(self):
+        client = Mock()
+        client.is_file.return_value = True
+        pending = Mock(returncode=0, stdout=b'STATE : 2 START_PENDING')
+        running = Mock(returncode=0, stdout=b' STATE              : 4  RUNNING \r\n')
+        with patch.object(release_ci.time, 'sleep'), patch.object(release_ci.subprocess, 'run') as query:
+            query.return_value = pending
+            with self.assertRaises(ValueError):
+                release_ci.wait_installed(client)
+            query.reset_mock()
+            query.side_effect = [running, pending] + [running] * 16
+            release_ci.wait_installed(client)
+            self.assertEqual(query.call_count, 18)
+
+    def test_transient_service_absence_cannot_pass_removal(self):
+        client = Mock()
+        client.exists.return_value = False
+        with patch.object(release_ci.time, 'sleep'), patch.object(release_ci.subprocess, 'run') as query:
+            query.side_effect = [Mock(returncode=1060)] * 5 + [Mock(returncode=0)] * 25
+            with self.assertRaises(ValueError):
+                release_ci.verify_removal(client, 1)
+
     def test_self_terminating_uninstaller_requires_confirmed_removal(self):
         with tempfile.TemporaryDirectory() as temp, patch.object(release_ci.time, 'sleep'), \
                 patch.object(release_ci.subprocess, 'run') as check_service:
