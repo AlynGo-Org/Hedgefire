@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261230T230021417744Z",
+  "deployed_at_utc": "20261231T040047558314Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -31,7 +31,7 @@
     },
     {
       "path": "Hedgefire/HedgefireMod.dll",
-      "sha256": "3017de83c4ab88ee5eae57c4825b7f49419519e51273350c688743a331d76d1f"
+      "sha256": "af01cceeb2450afd599f41e0e09b1a73bebe7b35a1891d7667b6544832efd4a7"
     },
     {
       "path": "Hedgefire/HedgefireNet.dll",
@@ -16747,7 +16747,7 @@
     },
     {
       "path": "Hedgefire/Data/game/taskbar.lua",
-      "sha256": "17ca615f25278dc7293d5739a11f701142d76820167123ee58e6254469782b7f"
+      "sha256": "a7a01ed33f0d2b62e967ad20abf48fa1a657310f4761b818773b44a85b72a9ff"
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_ai_orders.scar",
@@ -16763,7 +16763,7 @@
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_game_options.scar",
-      "sha256": "701b224b453faf235aa6f74396633f552b83c8ecc74a06ca7653a238e829d911"
+      "sha256": "9b63aafa00ff9b2ae496b68dcd7eaa7ada12ec0eafccbee488ed2f833223ad26"
     },
     {
       "path": "Hedgefire/Data/scar/hedgefire_garrison_repair.scar",
@@ -17367,11 +17367,11 @@
     },
     {
       "path": "Hedgefire/Data/art/ui/screens/decorators.screen",
-      "sha256": "5809de985389865c6d45c73c84348e829bf795c5bf1cc6fd86af06b5c1126872"
+      "sha256": "3ce39c518253084ddbd2499eb54c72a3ee7edad8f71b20689f09dfe19097cad8"
     },
     {
       "path": "Hedgefire/Data/art/ui/screens/decorators_widescreen.screen",
-      "sha256": "3a9559381b696b978eaf038a8636b07245177f3782957314d804fef72cf034ed"
+      "sha256": "1989e9c95ae4b3a20b76e0829a91691253ec585c8a7dd6f068ebd949ec00a213"
     },
     {
       "path": "Hedgefire/Data/art/ui/screens/fe_mm_01.screen",
@@ -17383,11 +17383,11 @@
     },
     {
       "path": "Hedgefire/Data/art/ui/screens/taskbar.screen",
-      "sha256": "5c170d988887a92295789828c97bd649c10620a57494370679edca54b89838dd"
+      "sha256": "011b8b1f4b1b66ae3641ee7d6e1412180763939706cdfa0995451f989258bd2c"
     },
     {
       "path": "Hedgefire/Data/art/ui/screens/taskbar_widescreen.screen",
-      "sha256": "4d76f960c9d2893ed5d3dc27b2da74e6a2fddfe89a34e3711d9dcadb604bb332"
+      "sha256": "af024d0f673ddaa09c52d957bbd09508033111ca3450f2f8aea5115023797b18"
     },
     {
       "path": "Hedgefire/Data/art/ui/textures/hedgefire/empty.rgt",
