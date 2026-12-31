@@ -637,6 +637,15 @@ the shop as a human player's weapon does. Why hand it over: the AI moves its squ
 tactics and they seldom come back to base; a scripted walk to the shop would fight its orders. Every
 choice is made from game state alone, the same on every machine of a LAN game.
 
+That was not so until 2026-12-31. The rule asked `AI_IsEnabled`, which looks for the computer itself, and a computer lives
+on one machine alone; a match shares its computers out among the machines. So that machine handed the weapon over and every other
+laid it on the ground. In 1.1.0 a network match with computers therefore falls out of step ("Sync-error detected") when a
+computer gets its first weapon that one of its squads can take. The first evening with three people and three computers showed it: the
+recording has one computer's orders coming from each of the three machines; the host's ordered the match's first weapon, a BAR (20 s, 160
+frames), at frame 3781, and at frame 3945 the host's state alone differed. The rule now asks `AI_IsAIPlayer`, which reads the player's own field
+(0x10329870, +0x858) and says the same everywhere, also after a computer took over from a person. No earlier network test had a computer
+in an ordinary match; `--lan plain --weapon-delivery` has one now, and `tests/headless/weapon_delivery.lua` plays both machines.
+
 **Measured first** (the plan's first task), since the design leans on them:
 
 - Whether a page's display gate (the page marks of section 1) stops the AI's request for a stand-in

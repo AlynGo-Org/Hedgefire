@@ -79,6 +79,7 @@ GAME_TYPES, STONEWALL_GAME, NAME_FIELD = (0.615, 0.4749), (0.4417, 0.545), (0.50
 FREE_PLACE, ADD_COMPUTER = (0.35, 0.3754), (0.396, 0.435)
 # The change of sides and back (--stonewall lobby): the third place with an Expert, the button, and the fourth place of the lower side with its menu's Hard.
 THIRD_PLACE, ADD_EXPERT, SIDES = (0.35, 0.3354), (0.396, 0.4352), (0.5283, 0.1654)
+ADD_NORMAL = (0.396, 0.395)         # the same menu's Normal: the computer of --weapon-delivery, in an ordinary lobby
 LOWER_FOURTH, MAKE_HARD = (0.35, 0.597), (0.396, 0.700)
 # --options: the item the host chooses in each dropdown, none the default: 750 points, 150 men, double income, infantry only, 100 soldiers in reserve, no Company
 # Commanders. The case lobby_options_match knows them (CHOSEN).
@@ -383,10 +384,11 @@ class Match:
         address = self.until(self.guest, JOINED, 60, self.ask_to_join)[1]
         self.step(f'the guest joined at {address}')
         self.pause(6)
-        if self.stonewall:
-            for place in (FREE_PLACE, ADD_COMPUTER):
-                self.host.click(place)
-                self.pause(3)
+        computer = (FREE_PLACE, ADD_COMPUTER) if self.stonewall else (THIRD_PLACE, ADD_NORMAL) if self.scene == 'weapon-delivery' else ()
+        for place in computer:
+            self.host.click(place)
+            self.pause(3)
+        if computer:
             self.step('a computer has the free place')
         self.pictures('lobby')
         if self.scene == 'options':
