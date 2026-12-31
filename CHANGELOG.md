@@ -11,6 +11,18 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Highlights
 
+### Added
+
+### Changed
+
+### Fixed
+
+### Removed
+
+## 1.1.1 - 2027-01-01
+
+### Highlights
+
 - Fixed: sync errors with computer players
 - Everyone in a match needs 1.1.1
 
