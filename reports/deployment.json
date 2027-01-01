@@ -1,5 +1,5 @@
 {
-  "deployed_at_utc": "20261231T234039020075Z",
+  "deployed_at_utc": "20270101T104915639681Z",
   "files": [
     {
       "path": "Hedgefire.module",
@@ -23,7 +23,7 @@
     },
     {
       "path": "RelicCOH.exe",
-      "sha256": "06dbf7105207168afc05ddce6ac8bd9b017b83c175f8affdc13755dfaef6ba31"
+      "sha256": "5baaf91e5dd51df014283550905629f4c021168819d19cd023b64ed94d42968e"
     },
     {
       "path": "Hedgefire/Credits.txt",
@@ -31,7 +31,7 @@
     },
     {
       "path": "Hedgefire/HedgefireMod.dll",
-      "sha256": "af01cceeb2450afd599f41e0e09b1a73bebe7b35a1891d7667b6544832efd4a7"
+      "sha256": "f457536a6091c318cfcb11ce91171b32a88eb9f782936e76e967b2e457521e34"
     },
     {
       "path": "Hedgefire/HedgefireNet.dll",
