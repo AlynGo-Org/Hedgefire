@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-31T16:25:31Z'
-updated_date: '2027-01-01T00:08:17Z'
+updated_date: '2027-01-01T10:37:55Z'
 labels:
   - network
   - computer-players
@@ -71,4 +71,6 @@ The publisher's push check stopped the first try: a friend's name from the launc
 Open: criterion 4, the group's own match with computers on 1.1.1.
 
 Development copy after the merge: 20261231T235001Z-lan-plain-weapon-delivery, 11 checks on each side, '1 handed, 0 laid, 1 held' on both, no sync error in either log (judged from the kept logs, for the harness failed at closing, TASK-41). The run before it, 20261231T234243Z, never began: on the busy PC the games needed almost five minutes to their menus.
+
+2027-01-01. The owner confirmed the group has not yet played the full network match with computers on 1.1.1. Criterion 4 stays open. Do not equate local two-copy evidence with this playtest.
 <!-- SECTION:NOTES:END -->
