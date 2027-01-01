@@ -86,6 +86,7 @@ LOWER_FOURTH, MAKE_HARD = (0.35, 0.597), (0.396, 0.700)
 CHOICES = {'cboOption2': 3, 'cboOption3': 2, 'cboOption4': 3, 'cboOption5': 2, 'cboOption6': 2, 'cboOption7': 2}
 
 MENU_READY = r'OnConnect: connect failure'  # the old online service has given up, and the menu takes clicks
+CLOSING_SECONDS = 180
 AT_THE_MENU, AT_THE_LIST = r'Activating screen: FE_mm_01', r'Activating screen: OnlineSelectGame'
 HOSTING = r'starting LAN hosting'
 JOINED = r'Client accepted Peer 1 .*routes = WINaddr:([\d.]+)'
@@ -278,9 +279,16 @@ class Copy:
                     return
 
     def stop(self) -> None:
-        if self.process.poll() is None:
-            self.process.kill()
-        self.process.wait(60)
+        stop_all([self])
+
+
+def stop_all(copies: list[Copy]) -> None:
+    """Every copy is told to end before one is waited for: on a busy PC the first took more than a minute, and the other stayed open."""
+    for copy in copies:
+        if copy.process.poll() is None:
+            copy.process.kill()
+    for copy in copies:
+        copy.process.wait(CLOSING_SECONDS)
 
 
 def pace(clock: list[tuple[float, float]], since: float) -> float:
@@ -586,8 +594,7 @@ def play(mode: str, files: MatchFiles, run_dir: Path, token: str, sync_errors: r
             for copy in copies:
                 copy.picture('failed')
         finally:
-            for copy in copies:
-                copy.stop()
+            stop_all(copies)
     if len(copies) < 2:
         raise RuntimeError(failure or 'the copies did not start')
     for copy in copies:

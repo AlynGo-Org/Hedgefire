@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import re
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import Mock, patch
@@ -315,6 +316,23 @@ class OptionsTests(unittest.TestCase):
     def test_a_host_that_does_not_close_has_no_whole_recording(self):
         with self.assertRaisesRegex(lan_match.Failed, 'did not close'):
             self.played(['done|1'], ['done|1'], ends=False)
+
+
+class StopTests(unittest.TestCase):
+    def test_a_game_that_is_slow_to_end_does_not_leave_the_other_open(self):
+        copies = []
+        for _ in range(2):
+            copy = lan_match.Copy.__new__(lan_match.Copy)
+            copy.process, copy.picture = Mock(poll=Mock(return_value=None)), Mock()
+            copies.append(copy)
+        host, guest = copies
+        host.process.wait.side_effect = subprocess.TimeoutExpired('host', 1)
+        with (patch.object(lan_match, 'Copy', side_effect=copies), patch.object(lan_match, 'on_free_ports', return_value=[{}, {}]),
+              patch.object(lan_match, 'Match', side_effect=lan_match.Failed('the match ended')), patch.object(lan_match.time, 'sleep'),
+              self.assertRaises(subprocess.TimeoutExpired)):
+            lan_match.play('plain', Mock(), Path('run'), 'token', re.compile('x'))
+        host.process.kill.assert_called_once_with()
+        guest.process.kill.assert_called_once_with()
 
 
 class OtherReleaseTests(unittest.TestCase):
