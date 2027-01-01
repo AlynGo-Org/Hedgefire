@@ -1,10 +1,10 @@
 {
   "stock_sha256": "ccd48859a1d8167d6a0e0f7f4d27b3218e36ae7629808f36d04f829651854436",
   "output": "Hedgefire/HedgefireMod.dll",
-  "output_sha256": "af01cceeb2450afd599f41e0e09b1a73bebe7b35a1891d7667b6544832efd4a7",
+  "output_sha256": "f457536a6091c318cfcb11ce91171b32a88eb9f782936e76e967b2e457521e34",
   "output_bytes": 7123968,
-  "version": 18,
-  "stamp": "55357265",
+  "version": 19,
+  "stamp": "d68da3f8",
   "section_va": "0x10665000",
   "data_section_va": "0x10667000",
   "relocations": 227084,
@@ -558,6 +558,13 @@
       "bytes": 124,
       "anchor": 5,
       "register": "ebx"
+    },
+    {
+      "name": "camera_orders",
+      "va": "0x106669A0",
+      "bytes": 57,
+      "anchor": null,
+      "register": null
     }
   ],
   "sites": [
@@ -728,6 +735,12 @@
       "branch": "call",
       "to": "level_sign",
       "purpose": "the number beside a squad's or a vehicle's sign (0x10156F30), where it reads the level: for one of Stonewall's, the picture of that level is shown in a widget of Hedgefire's screens and the function goes on as without a number; for every other, that widget is hidden and the function goes on as ever"
+    },
+    {
+      "va": "0x1017A5D5",
+      "branch": "jmp",
+      "to": "camera_orders",
+      "purpose": "At key binding load, turn the four bare camera letters into Alt orders before creating their labels"
     },
     {
       "va": "0x1015BC35",

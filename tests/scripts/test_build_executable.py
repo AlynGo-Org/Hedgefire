@@ -107,7 +107,7 @@ class ExecutableBuildTests(unittest.TestCase):
 
     def test_every_site_holds_its_stock_bytes_in_the_stock_file(self):
         lobby, disconnect = CONFIG['lobby'], CONFIG['disconnect']
-        sites = (lobby['sites'] + lobby['branches'] + [lobby['form_size'], disconnect['timeout'], disconnect['cave'], CONFIG['net']['site']]
+        sites = (lobby['sites'] + lobby['branches'] + [lobby['form_size'], disconnect['timeout'], disconnect['cave'], CONFIG['net']['site'], CONFIG['camera']]
                  + disconnect['grace'])
         for site in sites:
             at = self.stock_pe.get_offset_from_rva(int(site['va'], 16) - BASE)
@@ -137,7 +137,7 @@ class ExecutableBuildTests(unittest.TestCase):
         lobby, disconnect = CONFIG['lobby'], CONFIG['disconnect']
         for site in lobby['sites'] + [lobby['form_size']]:
             allow(int(site['va'], 16) + site['at'], len(bytes.fromhex(site['stock'])) - site['at'])
-        for site in lobby['branches'] + [disconnect['timeout'], disconnect['cave'], CONFIG['net']['site']] + disconnect['grace']:
+        for site in lobby['branches'] + [disconnect['timeout'], disconnect['cave'], CONFIG['net']['site'], CONFIG['camera']] + disconnect['grace']:
             allow(int(site['va'], 16), len(bytes.fromhex(site['stock'])))
         for site in CONFIG['game_version']['sites']:
             allowed.add(int(site['offset'], 16))
@@ -159,7 +159,7 @@ class ExecutableBuildTests(unittest.TestCase):
         lobby, disconnect = CONFIG['lobby'], CONFIG['disconnect']
         changed = [(int(s['va'], 16), len(bytes.fromhex(s['stock'])))
                    for s in [s for s in lobby['sites'] if s['value'] not in ('list', 'session_list', 'list_end')]
-                   + lobby['branches'] + [lobby['form_size'], disconnect['timeout'], disconnect['cave'], CONFIG['net']['site']]
+                   + lobby['branches'] + [lobby['form_size'], disconnect['timeout'], disconnect['cave'], CONFIG['net']['site'], CONFIG['camera']]
                    + disconnect['grace']]
         for va in self.relocated:
             for start, size in changed:
@@ -350,8 +350,13 @@ class ExecutableBuildTests(unittest.TestCase):
         self.assertEqual(sorted(f'{va:08X}' for va, value in targets.items() if value == LIST_END), ['00837183'],
                          'only [eax*8+0x9DA9EC], the table after the list, reads that address')
 
+    def test_camera_is_limited_to_the_active_mod_in_a_match(self):
+        start = self.offset(int(self.report['texts']['camera_module'], 16))
+        self.assertEqual(self.output[start:start + 20], 'Hedgefire\0'.encode('utf-16le'))
+        self.assertTrue(self.calls('camera_pan', int(self.routines['pan_active']['va'], 16)))
+
     def test_branches_go_to_their_routines(self):
-        for site in CONFIG['lobby']['branches']:
+        for site in [*CONFIG['lobby']['branches'], CONFIG['camera']]:
             va, size = int(site['va'], 16), len(bytes.fromhex(site['stock']))
             at = self.offset(va)
             self.assertEqual(self.output[at], {'jmp': 0xE9, 'call': 0xE8}[site.get('kind', 'jmp')], site['va'])
@@ -359,7 +364,7 @@ class ExecutableBuildTests(unittest.TestCase):
             self.assertEqual(self.output[at + 5:at + size], b'\x90' * (size - 5), site['va'])
 
     def test_routines_return_after_their_site_with_the_replaced_work(self):
-        for site in CONFIG['lobby']['branches']:
+        for site in [*CONFIG['lobby']['branches'], CONFIG['camera']]:
             if site.get('kind') == 'call':
                 continue  # comes back by its ret
             code = self.routine_bytes(site['to'])

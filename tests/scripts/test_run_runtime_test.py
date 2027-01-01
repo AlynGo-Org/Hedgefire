@@ -393,6 +393,38 @@ class EndedGameTests(unittest.TestCase):
         pressed.assert_called_once_with(7, runner.VK_RETURN)
 
 
+class CameraKeyTests(unittest.TestCase):
+    def setUp(self):
+        self.api = Mock()
+        self.api.MapVirtualKeyW.return_value = 0x20
+        self.api.PostMessageW.return_value = True
+        self.messages = self.api.PostMessageW.call_args_list
+        self.enterContext(patch.object(window_input, 'user32', self.api))
+        self.enterContext(patch.object(window_input, 'main_window', return_value=123))
+
+    def test_arrow_is_extended_but_F1_keeps_the_ordinary_message(self):
+        window_input.post_key(42, 0x26)
+        window_input.post_key(42, 0x70)
+        self.assertEqual([msg.args[3] & 0xFFFFFFFF for msg in self.messages],
+                         [0x01200001, 0xC1200001, 0x00200001, 0xC0200001])
+
+    def test_the_letter_and_alt_are_released_even_on_interruption(self):
+        with patch.object(window_input.time, 'sleep', side_effect=InterruptedError), self.assertRaises(InterruptedError):
+            window_input.post_key(42, ord('D'), alt=True, hold=0.65)
+        self.assertEqual([msg.args[:3] for msg in self.messages],
+                         [(123, 0x104, 0x12), (123, 0x104, 68), (123, 0x105, 68), (123, 0x101, 0x12)])
+        self.assertEqual([bool(msg.args[3] & (1 << 29)) for msg in self.messages], [True, True, True, False])
+
+    def test_only_the_named_camera_keys_are_accepted(self):
+        watcher = runner.SessionWatcher('T120000', Path('.'))
+        watcher.timeline = []
+        with patch.object(runner, 'post_key') as pressed:
+            for name in ('Alt+D', 'Alt+F4', 'Ctrl+Z'):
+                watcher.case_line('Hedgefire-TEST|T120000|camera-key|' + name, 5, 42)
+            pressed.assert_called_once_with(42, 68, alt=True, hold=0.65)
+        self.assertEqual(sum(event.startswith('fail|') for _, event in watcher.timeline), 2)
+
+
 class WindowTests(unittest.TestCase):
     """The game never takes the whole screen, and with it the mouse (owner, 2026-12-16)."""
 

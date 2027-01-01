@@ -476,6 +476,18 @@ class SessionWatcher:
         if not match:
             return
         self.timeline.append([seen, match[1]])
+        if match[1].startswith('camera-key|'):
+            name = match[1].split('|', 1)[1]
+            keys = {'Left': 0x25, 'Up': 0x26, 'Right': 0x27, 'Down': 0x28,
+                    'W': 87, 'A': 65, 'S': 83, 'D': 68, 'Chat': VK_RETURN, 'Cancel': 0x1B}
+            try:
+                if name in ('Alt+D', 'Alt+A', 'Alt+W', 'Alt+S'):
+                    post_key(pid, keys[name[-1]], alt=True, hold=0.65)
+                else:
+                    post_key(pid, keys[name], hold=0 if name in ('Chat', 'Cancel') else 0.65)
+            except (KeyError, OSError, RuntimeError) as error:
+                self.timeline.append([seen, f'fail|camera key not posted|{error}'])
+            return
         if match[1] in ('building-key|F1', 'building-key|F3', 'building-key|F5'):
             try:
                 post_key(pid, 0x70 + int(match[1][-1]) - 1)

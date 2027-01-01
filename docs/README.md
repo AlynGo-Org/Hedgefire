@@ -46,7 +46,7 @@ Each page holds one feature or one part of the work: what was decided, how it is
 | --- | --- |
 | [branding-runtime-fix.md](branding-runtime-fix.md), [intro.md](intro.md) | Titles, loading pictures, the start-up film |
 | [unit-icons.md](unit-icons.md), [unit-voices.md](unit-voices.md) | Icons and voices |
-| [camera-zoom.md](camera-zoom.md), [menu-reset.md](menu-reset.md) | The camera, and menus that open at their first page |
+| [camera-zoom.md](camera-zoom.md), [menu-reset.md](menu-reset.md) | Camera keys, Alt shortcuts, zoom and menus that open at their first page |
 
 ## History
 

@@ -3,7 +3,8 @@ the stock RelicCOH.exe 2.602 with a longer
 grace for a silent connection, the version 2.604, the lobby's option panel with sixteen rows, eight shown at a time, instead
 of three (docs/game-options.md, "The executable"), the lobby's places on a Stonewall map (computers beside people, both
 armies of a side; "The lobby's places" there), and the loader of the link layer that carries the
-game's datagrams to RustDesk's tunnels (docs/rustdesk-play.md, "Loading it"). Sites:
+game's datagrams to RustDesk's tunnels (docs/rustdesk-play.md, "Loading it"). The match camera
+also accepts WASD (scripts/templates/camera-pan.asm, docs/camera-zoom.md). Sites:
 config/executable-patch.json; routines: scripts/templates/lobby-rows.asm, stonewall-rows.asm, lobby-places.asm, net-loader.asm; shared
 helpers: scripts/pe_patch.py.
 
@@ -154,6 +155,10 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
     for key, name in config['texts']['entries'].items():
         texts[key] = cave + text_offset + len(text_bytes)
         text_bytes += name.encode('ascii') + b'\0'
+    # ModManager compares the active module's name as a wide string.
+    text_bytes += b'\0' * (len(text_bytes) % 2)
+    texts['camera_module'] = cave + text_offset + len(text_bytes)
+    text_bytes += config['camera']['module'].encode('utf-16le') + b'\0\0'
     template = '\n'.join((KIT / path).read_text(encoding='ascii') for path in config['templates'])
     imports = {name: int(slot, 16) for name, slot in config['imports'].items()}
     constants = {'rows': lobby['rows'], 'stock_rows': lobby['stock_rows'], 'module_options': lobby['module_options'],
@@ -180,7 +185,8 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
     new_form = bytearray(form_stock)
     struct.pack_into('<I', new_form, form_site['at'], layout['form'])
     image.put(form_va, form_stock, bytes(new_form))
-    for site in [*lobby['branches'], net['site']]:
+    branches = [*lobby['branches'], net['site'], config['camera']]
+    for site in branches:
         va, old = int(site['va'], 16), bytes.fromhex(site['stock'])
         jump = branch(site.get('kind', 'jmp'), va, addresses[site['to']])
         if len(jump) > len(old):
@@ -218,7 +224,7 @@ def build(stock: bytes, config: dict) -> tuple[bytes, dict]:
         'routines': placed,
         'texts': {key: f'0x{va:08X}' for key, va in texts.items()},
         'branches': [{'va': s['va'], 'to': s['to'], 'kind': s.get('kind', 'jmp'), 'purpose': s['purpose']}
-                     for s in [*lobby['branches'], net['site']]],
+                     for s in branches],
     }
     return output, report
 

@@ -1,5 +1,10 @@
 # Runtime testing
 
+For [camera controls](camera-zoom.md#panning-in-a-match), run
+`python scripts/run-runtime-test.py camera_pan --race allies --enemy-race axis --game-option SLOC=1 --speed 1 --timeout 1200`.
+The isolated skirmish uses arrow keys as directional controls for the measurements,
+tests all four Alt combinations, and cancels a chat draft without sending it.
+
 For the release procedure and evidence see [release.md](release.md#the-tests). Four-seat skirmishes use two teams as in the lobby. Some maps refuse four separate teams
 before the first frame. A launch reaching `Starting mission` is insufficient. The case must complete its simulation checks. On an inactive Windows desktop even a stock map
 could load and then stay at its first tick until timeout. Keep that result separate from a missing map or a script error.

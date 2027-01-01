@@ -4,6 +4,7 @@
 They need the installed game's WW2Mod.dll (skipped without it)."""
 import importlib.util
 import json
+import re
 import struct
 import unittest
 from pathlib import Path
@@ -13,6 +14,7 @@ import pefile
 from kit import SCRIPTS
 from places import GAME, KIT, SOURCE
 import pe_patch
+from sga import Sga
 
 HERE = SCRIPTS
 spec = importlib.util.spec_from_file_location('build_engine_dll', HERE / 'build-engine-dll.py')
@@ -59,6 +61,24 @@ class EngineBuildTests(unittest.TestCase):
         config['sites'][0]['stock'] = '0F85D7000001'
         with self.assertRaisesRegex(ValueError, '0x101D06A8'):
             build_engine_dll.build(self.stock, config)
+
+    def test_camera_letters_have_free_alt_combinations_and_leave_pings_alone(self):
+        source = GAME / 'WW2/Archives/WW2Data.sga'
+        if not source.is_file():
+            self.skipTest('the installed key defaults are needed')
+        archive = Sga(source)
+        defaults = archive.read(archive.index['game/keydefaults.lua']).decode('latin-1')
+        assignments = re.findall(r'(?m)^\s*(\w+)\s*=\s*"([^"]+)"', defaults)
+        keys = [key for _, key in assignments]
+        self.assertEqual({key: keys.count(key) for key in 'WASD'}, {'W': 16, 'A': 16, 'S': 41, 'D': 21})
+        self.assertFalse({'alt+' + key for key in 'wasd'}.intersection(key.lower() for key in keys))
+        self.assertIn(('ping_attack', 'Control+A'), assignments)
+        self.assertIn(('ping_defend', 'Control+D'), assignments)
+        code = self.routine_bytes('camera_orders')
+        self.assertTrue(code.startswith(bytes.fromhex('83380175')), 'only a one-key binding')
+        self.assertCountEqual(re.findall(rb'\x83\xF9(.)', code), [bytes([ord(key)]) for key in 'WASD'])
+        self.assertIn(bytes.fromhex('894808C7400486000000C70002000000'), code,
+                      'the original letter follows Alt in a two-key combination')
 
     def test_every_site_branches_to_its_routine(self):
         for site in CONFIG['sites']:

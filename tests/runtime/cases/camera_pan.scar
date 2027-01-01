@@ -1,0 +1,107 @@
+-- Single-player windowed probe. No physical input. The arrow measurements validate the
+-- test method before a comparison with letters is meaningful. Never send a chat message.
+if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
+TZ_CASE_LOADED = true
+TZ_MAX_SPEED = 1
+TZ_WATCHDOG_SECONDS = 130
+local steps, observed = {}, {}
+local start, track, passengers, wasAboard
+local function first(group) return SGroup_GetSpawnedSquadAt(group, 1) end
+local function aboard()
+	local squad = first(passengers)
+	return Squad_IsInHoldEntity(squad) or Squad_IsInHoldSquad(squad)
+end
+local function selectTrack()
+	pcall(Misc_ClearSelection)
+	Misc_SelectSquad(first(track), true)
+end
+local function add(name, wait, run) table.insert(steps, {name = name, wait = wait, run = run}) end
+local function focus() Camera_FocusOnPosition(World_Pos(0, 0, 0), false) end
+local function delta()
+	local now = Camera_GetTargetPos()
+	local x, z = now.x - start.x, now.z - start.z
+	return {x = x, z = z, distance = math.sqrt(x*x + z*z)}
+end
+local function measure(key, arrow)
+	add("centre " .. key, 1, focus)
+	add("press " .. key, 2, function()
+		start = Camera_GetTargetPos()
+		TZ_Log("camera-key", key)
+	end)
+	add("measure " .. key, 2.5, function()
+		local d = delta()
+		observed[key] = d
+		local note = string.format("x %.2f z %.2f", d.x, d.z)
+		if not arrow then
+			TZ_Check("arrow moved the camera " .. key, d.distance > 1, note)
+		else
+			local a = observed[arrow]
+			TZ_Check(key .. " matches " .. arrow, d.distance > 1 and a.distance > 1
+				and d.x*a.x + d.z*a.z > 0.95*d.distance*a.distance, note)
+		end
+		if key == "Up" or key == "W" then TZ_Capture("pan-" .. key) end
+	end)
+end
+add("init", 4, function()
+	local me = Game_GetLocalPlayer()
+	for i = 1, World_GetPlayerCount() do
+		local player = World_GetPlayerAt(i)
+		if player ~= Game_GetLocalPlayer() then AI_Enable(player, false) end
+	end
+	track = SGroup_Create("tz_camera_track")
+	passengers = SGroup_Create("tz_camera_rifles")
+	Util_CreateSquads(me, track, BP_GetSquadBlueprint("sbps/races/allies/vehicles/m3_halftrack_squad.lua"), TZ_NearStart(40, 75))
+	Util_CreateSquads(me, passengers, BP_GetSquadBlueprint("sbps/races/allies/soldiers/rifleman_squad.lua"), TZ_NearStart(34, 75))
+end)
+add("board", 1, function() Cmd_Garrison(passengers, track, false, false, true) end)
+table.insert(steps, {name = "aboard", poll = aboard, timeout = 15, required = true})
+add("select halftrack", 1, selectTrack)
+for _, pair in ipairs({{"Up","W"}, {"Left","A"}, {"Down","S"}, {"Right","D"}}) do
+	measure(pair[1])
+	measure(pair[2], pair[1])
+end
+add("chat centre", 1, function()
+	TZ_Check("ordinary WASD leaves passengers aboard", aboard())
+	focus()
+end)
+add("chat", 2, function() start = Camera_GetTargetPos() TZ_Log("camera-key", "Chat") end)
+add("typing", 1.5, function() TZ_Log("camera-key", "D") end)
+add("chat held", 2, function()
+	TZ_Capture("chat")
+	local d = delta()
+	TZ_Check("typing in chat leaves the camera still", d.distance < 0.5, d.distance)
+	TZ_Check("typing in chat leaves passengers aboard", aboard())
+end)
+add("cancel", 2, function() TZ_Log("camera-key", "Cancel") end)
+add("show unload", 2, function()
+	selectTrack()
+	Camera_FocusOnPosition(Squad_GetPosition(first(track)), false)
+end)
+add("unload order", 2, function()
+	start = Camera_GetTargetPos()
+	wasAboard = aboard()
+	TZ_Capture("occupied")
+end)
+add("Alt+D", 1.5, function() TZ_Log("camera-key", "Alt+D") end)
+add("unloaded", 4, function()
+	TZ_Capture("unloaded")
+	local d = delta()
+	TZ_Check("Alt+D leaves the camera still", d.distance < 0.5, d.distance)
+	TZ_Check("Alt+D unloads the selected halftrack", wasAboard and not aboard() and SGroup_CountSpawned(passengers) == 1)
+end)
+local function altCheck(key)
+	add("press " .. key, 2, function()
+		start = Camera_GetTargetPos()
+		TZ_Log("camera-key", key)
+	end)
+	add("check " .. key, 2, function()
+		local d = delta()
+		TZ_Check(key .. " leaves the camera still", d.distance < 0.5, d.distance)
+		if key == "Alt+A" then TZ_Capture("attack") end
+	end)
+end
+altCheck("Alt+W")
+altCheck("Alt+S")
+altCheck("Alt+A")
+add("end", 2, function() end)
+TZ_Run(steps)

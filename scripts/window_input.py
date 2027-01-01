@@ -4,7 +4,8 @@ Used by run-runtime-test.py to drive the real front end in the lobby check (--lo
 lan_match.py in the LAN match (--lan). The messages go to the test game's own window: the physical
 mouse and keyboard are not used and no window takes the focus. The owner allows such posted input
 into the test game's window for the lobby, the disc prompt and the Relic Online login, and for the
-LAN match's two games (docs/runtime-testing.md).
+LAN match's two games. The camera test also uses individual keys and Alt combinations
+in its isolated match (docs/runtime-testing.md).
 """
 from __future__ import annotations
 
@@ -17,6 +18,9 @@ from window_capture import main_window, user32
 WM_KEYDOWN = 0x0100
 WM_KEYUP = 0x0101
 WM_CHAR = 0x0102
+WM_SYSKEYDOWN = 0x0104
+WM_SYSKEYUP = 0x0105
+VK_MENU = 0x12
 WM_MOUSEMOVE = 0x0200
 WM_LBUTTONDOWN = 0x0201
 WM_LBUTTONUP = 0x0202
@@ -50,15 +54,39 @@ def post_click(pid: int, fx: float, fy: float, *, hover: bool = False) -> tuple[
     return x, y
 
 
-def post_key(pid: int, key: int) -> None:
-    """Post a press and a release of the virtual key `key` to the window of `pid`."""
+def post_key(pid: int, key: int, *, hold: float = 0, alt: bool = False) -> None:
+    """Post a key to the test window. Camera motion needs several frames before release."""
+    if not 0 <= hold <= 1:
+        raise ValueError('Key duration must be between zero and one second.')
     hwnd = main_window(pid)
     if hwnd is None:
         raise RuntimeError(f'No visible window for process {pid}')
-    scan = user32.MapVirtualKeyW(key, 0) << 16
-    for message, detail in ((WM_KEYDOWN, 1 | scan), (WM_KEYUP, 0xC0000001 | scan)):
-        if not user32.PostMessageW(hwnd, message, key, detail if detail < 1 << 31 else detail - (1 << 32)):
+
+    def send(code: int, down: bool) -> None:
+        scan = user32.MapVirtualKeyW(code, 0) << 16
+        if 0x25 <= code <= 0x28:
+            scan |= 1 << 24
+        message = WM_KEYDOWN if down else WM_KEYUP
+        if alt and (down or code != VK_MENU):
+            # Windows sends system-key messages while Alt is down.
+            message = WM_SYSKEYDOWN if down else WM_SYSKEYUP
+            scan |= 1 << 29
+        detail = (1 | scan) if down else (0xC0000001 | scan) - (1 << 32)
+        if not user32.PostMessageW(hwnd, message, code, detail):
             raise ctypes.WinError(ctypes.get_last_error())
+
+    if alt:
+        send(VK_MENU, True)
+    try:
+        send(key, True)
+        try:
+            if hold:
+                time.sleep(hold)
+        finally:
+            send(key, False)
+    finally:
+        if alt:
+            send(VK_MENU, False)
 
 
 def post_text(pid: int, text: str) -> None:

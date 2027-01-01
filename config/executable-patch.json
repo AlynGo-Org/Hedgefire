@@ -1,7 +1,7 @@
 {
   "note": "Hedgefire's executable, the game's own RelicCOH.exe since 2026-12-07 (the owner's decision; the untouched original kept beside it as RelicCOH.exe.original): the stock RelicCOH.exe 2.602.0.199 with the disconnect grace of _DisconnectTimeout, the version 2.604, the lobby's option panel with eight rows (docs/game-options.md, 'The executable'), and the loader of the link layer (docs/rustdesk-play.md). Built by scripts/build-executable.py. Addresses ('va') are virtual addresses at the preferred base 0x400000; 'offset' is a file offset, as _DisconnectTimeout lists its sites.",
-  "version": 6,
-  "version_note": "Raised with every change to the sites: 1, the disconnect grace, version 2.604 and eight lobby option rows (2026-12-06); 2, the lobby session's own option list holds the eight options, so a choice in a new row is kept (2026-12-07); 3, it holds them only when the loaded engine module has them, so the stock game and other mods still start their skirmishes (2026-12-07); 4, it loads Hedgefire's link layer as the network transport starts (2026-12-25); 5, a Stonewall map shows eight option rows of its own (2026-12-26); 6, computers keep their level when the sides are changed, one beside the people on a Stonewall map shows its level and has the ordinary menu, and a side there carries the flag and the names of both its armies (2026-12-26).",
+  "version": 7,
+  "version_note": "Raised with every change to the sites: 1, the disconnect grace, version 2.604 and eight lobby option rows (2026-12-06); 2, the lobby session's own option list holds the eight options, so a choice in a new row is kept (2026-12-07); 3, it holds them only when the loaded engine module has them, so the stock game and other mods still start their skirmishes (2026-12-07); 4, it loads Hedgefire's link layer as the network transport starts (2026-12-25); 5, a Stonewall map shows eight option rows of its own (2026-12-26); 6, computers keep their level when the sides are changed, one beside the people on a Stonewall map shows its level and has the ordinary menu, and a side there carries the flag and the names of both its armies (2026-12-26); 7, WASD alongside the camera arrows in Hedgefire (2027-01-01).",
   "stock": {
     "files": ["RelicCOH.exe.original", "RelicCOH.exe"],
     "sha256": "3eaa2d28b4566de167d4141f38221af0699139bd19706121d0b92967902332b3",
@@ -22,8 +22,10 @@
   ],
   "section": {"name": ".hfcave", "characteristics": "0x60000020", "virtual_size": "0x1000"},
   "templates": ["scripts/templates/lobby-rows.asm", "scripts/templates/net-loader.asm",
-    "scripts/templates/stonewall-rows.asm", "scripts/templates/lobby-places.asm"],
-  "imports": {"combo_dtor": "0x0098E470", "load_library": "0x0098D458",
+    "scripts/templates/stonewall-rows.asm", "scripts/templates/lobby-places.asm", "scripts/templates/camera-pan.asm"],
+  "camera": {"va": "0x006F3CE5", "stock": "8B53040F94C0", "to": "camera_pan", "module": "Hedgefire", "purpose": "Match camera pan actions 10 through 13 also accept WASD in Hedgefire, leaving modified commands and UI events alone"},
+  "imports": {"combo_dtor": "0x0098E470", "load_library": "0x0098D458", "key_pressed": "0x0098DAB0",
+    "active_mod": "0x0098DA34", "compare_wide": "0x0098D800",
     "mod_interface": "0x0098DA30", "setup_interface": "0x0098DA24", "get_string": "0x0098D510", "set_text": "0x0098E530",
     "label_ctor": "0x0098E540", "label_dtor": "0x0098E53C", "bind_widget": "0x0098E538"},
   "imports_note": "load_library is KERNEL32's LoadLibraryA, for load_net. combo_dtor: The dropdown holder's destructor slot, which OnlineOptionsPanel's constructor loads into a register it gives up (0x835518); the other three slots (0x0098E540 label constructor, 0x0098E53C label destructor, 0x0098E494 dropdown constructor) are still in registers where construct_rows runs. mod_interface and setup_interface: ModInterface::i and SetupGet (ModManager.dll). get_string: Localizer::GetString(number, text). set_text: TextLabel::SetText; label_ctor, label_dtor, bind_widget: the label holder's and WidgetProxy::Bind(screen, name) (UserInterface.dll).",

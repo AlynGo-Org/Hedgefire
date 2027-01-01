@@ -11,7 +11,8 @@ scripts/templates/press-ability.asm); whose crews' picked-up weapons go to their
 (docs/squad-weapons.md; scripts/templates/crew-weapons.asm); and whose map shows the experience a kill
 earns also once the commander tree is complete (docs/company-commanders.md); and whose units speak with the voice of their
 own army, whoever's they are (docs/unit-voices.md; scripts/templates/unit-voices.asm); and whose units' levels have a picture each in Stonewall
-(docs/stonewall.md; scripts/templates/level-sign.asm); and whose fingerprint, by which a host knows a guest's release, holds the scripts and the
+(docs/stonewall.md; scripts/templates/level-sign.asm); whose conflicts with WASD are moved to Alt during key binding
+(docs/camera-zoom.md; scripts/templates/camera-orders.asm); and whose fingerprint, by which a host knows a guest's release, holds the scripts and the
 module's own build (docs/release.md; scripts/templates/own-release.asm). Sites and templates: config/engine-patch.json.
 
 The templates' routines are assembled into a new code section (.hfcave), each at its own offset;

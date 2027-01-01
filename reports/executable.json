@@ -1,9 +1,9 @@
 {
   "stock_sha256": "3eaa2d28b4566de167d4141f38221af0699139bd19706121d0b92967902332b3",
   "output": "RelicCOH.exe",
-  "output_sha256": "06dbf7105207168afc05ddce6ac8bd9b017b83c175f8affdc13755dfaef6ba31",
+  "output_sha256": "5baaf91e5dd51df014283550905629f4c021168819d19cd023b64ed94d42968e",
   "output_bytes": 9265152,
-  "version": 6,
+  "version": 7,
   "game_version": "2.604.0.199",
   "section_va": "0x00D6B000",
   "disconnect_seconds": 180,
@@ -201,11 +201,33 @@
       "bytes": 148,
       "anchor": 14,
       "register": "ebp"
+    },
+    {
+      "name": "camera_pan",
+      "va": "0x00D6B680",
+      "bytes": 227,
+      "anchor": null,
+      "register": null
+    },
+    {
+      "name": "pan_modifier",
+      "va": "0x00D6B7C0",
+      "bytes": 35,
+      "anchor": 6,
+      "register": "esi"
+    },
+    {
+      "name": "pan_active",
+      "va": "0x00D6B800",
+      "bytes": 52,
+      "anchor": 6,
+      "register": "esi"
     }
   ],
   "texts": {
     "column_label": "0x00D6B980",
-    "column_label_2": "0x00D6B98C"
+    "column_label_2": "0x00D6B98C",
+    "camera_module": "0x00D6B99A"
   },
   "branches": [
     {
@@ -339,6 +361,12 @@
       "to": "load_net",
       "kind": "jmp",
       "purpose": "WinTransport's start (0x4E13F0): push 202h, the version asked of WSAStartup; the call after it holds a relocated address, which nothing here may write over"
+    },
+    {
+      "va": "0x006F3CE5",
+      "to": "camera_pan",
+      "kind": "jmp",
+      "purpose": "Match camera pan actions 10 through 13 also accept WASD in Hedgefire, leaving modified commands and UI events alone"
     }
   ]
 }
