@@ -108,12 +108,21 @@ carries stereo MP3 at 160 kbit/s and 48 kHz. The stock intros run at about 4 Mbi
 
 ## Checking it
 
-- Start-up timing varies: with movies, the window is not capturable until 22 to 42 s (slower on
-  a cold disk cache), and the intro starts soon after. On 2026-12-31, while other work kept every core
-  busy, the window came after 76 s, after 148 s and in one run not within 185 s, and the film 16 s after
-  the window: look at the load of the PC first. Capture every 0.5 s over the window, for
-  example `--frontend-screens 22,22.5,...,36 --movies`, and look at every frame: the mark, the
-  cut, the title, and no stock logo.
+- Run `python scripts/run-runtime-test.py --frontend-screens auto --movies` for the siege film.
+  The window can take more than three minutes to appear and the movie can start another 16 seconds
+  later. The check allows `--timeout` seconds for the window (default 300), then up to 90 seconds to
+  find the film. It asks for a window-only picture twice a second, less often if capture takes longer.
+  The check needs the existing `local/tools/ffmpeg/ffmpeg.exe`. It reads only the picture track of the
+  installed 15-second film, and compares luminance at 24 by 14 cells with eight samples per film second.
+  Frames with too little contrast or a grayscale RMS error of 25 or more count as outside the film.
+  The check looks for the opening, an intermediate shot and the title, then two seconds outside the film.
+  Inspect the saved pictures for cuts, missing elements or unexpected logos. Numeric schedules remain
+  relative to process start.
+- On 2027-01-01 the silent check `20270101T104211Z-frontend` waited 44.3 seconds for the
+  window and identified 29 film pictures from 0.25 to 14.75 seconds. Replaying the saved
+  pictures and capture times of the busy start `20261230T231316Z-frontend` matched 22 from
+  0.5 to 14.5 seconds after a 76-second wait for the window. Both sets show the opening mark
+  and closing title. A simulated missing window reports its timeout and closes only the test process.
 - The start-up check (`--boots 20`) runs with `-nomovies`; the intro runs above count as movie
   starts.
 - **Timing with sound.** The harness still starts silently by default. With `--frontend-screens`, `--movies` and `--sound`,

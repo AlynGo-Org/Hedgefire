@@ -196,7 +196,8 @@ class FrontendScreensTests(unittest.TestCase):
             self.commands.append(command)
             return self.game
 
-        def capture(pid, file):
+        def capture(pid, file, *, window_only=False):
+            self.window_only = window_only
             self.captures.append((self.now[0], Path(file).name))
             return 'printwindow'
 
@@ -256,6 +257,59 @@ class FrontendScreensTests(unittest.TestCase):
     def test_movies_keep_the_intro_movies(self):
         runner.frontend([1], movies=True)
         self.assertNotIn('-nomovies', self.commands[0])
+        self.assertTrue(self.window_only)
+
+    def test_auto_movie_waits_for_the_window_and_the_title(self):
+        self.assertEqual(runner.parse_args(['--frontend-screens', 'auto', '--movies']).frontend_screens, 'auto')
+        for args in ([], ['--movies', '--mod', 'stock']):
+            with self.assertRaises(SystemExit), patch('sys.stderr'):
+                runner.parse_args(['--frontend-screens', 'auto', *args])
+        def match(path):
+            elapsed = self.now[0] - 192
+            return elapsed - 16 if 16 <= elapsed <= 30.9 else None
+        with patch.object(runner, 'main_window', side_effect=lambda pid: self.now[0] >= 192), \
+                patch.object(runner, 'movie_matcher', return_value=match):
+            result = runner.frontend('auto', movies=True)
+        self.assertTrue(result['passed'])
+        self.assertTrue(self.window_only)
+        self.assertGreaterEqual(self.captures[0][0], 192)
+        self.assertTrue(224 <= self.now[0] < 228)
+        self.assertTrue(self.game.killed)
+        self.assertLess(result['screens'][0]['second'], 0.3)
+        self.assertGreaterEqual(result['screens'][0]['before'], 192)
+
+    def test_auto_movie_fails_clearly_if_no_window_appears(self):
+        with patch.object(runner, 'main_window', return_value=None), patch.object(runner, 'movie_matcher'):
+            result = runner.frontend('auto', movies=True, timeout=7)
+        self.assertFalse(result['passed'])
+        self.assertIn('window', result['error'])
+        self.assertTrue(self.game.killed)
+        self.assertFalse(self.captures)
+        self.assertLess(self.now[0], 7.5)
+
+    def test_auto_movie_from_an_immediate_window(self):
+        def match(path):
+            return self.now[0] if self.now[0] < 15 else None
+        with patch.object(runner, 'main_window', return_value=123), patch.object(runner, 'movie_matcher', return_value=match):
+            result = runner.frontend('auto', movies=True)
+        self.assertTrue(result['passed'])
+        self.assertEqual(result['window_after'], 0)
+        self.assertEqual(self.now[0], 17)
+
+    def test_auto_movie_does_not_run_if_the_owner_started_while_indexing(self):
+        with patch.object(runner, 'game_running', side_effect=[False, True]), patch.object(runner, 'movie_matcher'), \
+                self.assertRaises(RuntimeError):
+            runner.frontend('auto', movies=True)
+        self.assertEqual(self.commands, [])
+
+    def test_auto_movie_rejects_a_missing_title_and_closes(self):
+        with patch.object(runner, 'main_window', return_value=123), \
+                patch.object(runner, 'movie_matcher', return_value=lambda path: 2):
+            result = runner.frontend('auto', movies=True)
+        self.assertFalse(result['passed'])
+        self.assertIn('title', result['error'])
+        self.assertTrue(self.game.killed)
+        self.assertLess(self.now[0], 100)
 
     def test_a_game_already_running_is_never_touched(self):
         with patch.object(runner, 'game_running', return_value=True), self.assertRaises(RuntimeError):

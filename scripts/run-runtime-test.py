@@ -43,6 +43,7 @@ from pathlib import Path
 import lan_match
 from branding import GAME_EXECUTABLES, ended_games, game_running
 from lobby_layout import choose_point, read_layout
+from movie_check import movie_matcher
 from play_window import PlayWindow, centre, restore_size
 import release_game
 from window_capture import capture, changed_pixels, main_window
@@ -748,8 +749,47 @@ def boot_check(count: int, timeout: int, check_deployment: bool = True, executab
     return result
 
 
-def frontend(seconds: list[float], movies: bool, check_deployment: bool = True, executable: Path = EXECUTABLE, mod: str = 'Hedgefire',
-             sound: bool = False) -> dict:
+def movie_screens(process, started: float, timeout: int, take, match) -> dict:
+    """Wait for this game's window, then look for the opening, the title and two seconds beyond it."""
+    while not main_window(process.pid):
+        if process.poll() is not None:
+            return {'error': 'The game exited before its window opened.'}
+        if time.monotonic() - started >= timeout:
+            return {'error': f'No game window appeared within {timeout} seconds.'}
+        time.sleep(0.1)
+    window = time.monotonic()
+    details = {'window_after': round(window - started, 3)}
+    opening = middle = title = False
+    outside = None
+    while process.poll() is None and time.monotonic() - window < 90:
+        before = time.monotonic()
+        screen = take(round(before - window, 3))
+        if 'file' in screen:
+            position = match(screen)
+            screen['film_second'] = position
+            if position is not None:
+                opening |= position < 3.6
+                middle |= opening and 3.6 <= position < 12
+                title |= position >= 13
+                outside = None
+            elif title:
+                if outside is None:
+                    outside = before
+                elif before - outside >= 2:
+                    if not opening:
+                        details['error'] = 'The opening shot was missed.'
+                    elif not middle:
+                        details['error'] = 'No middle shot was captured after the opening.'
+                    return details
+        time.sleep(max(0.05, 0.5 - (time.monotonic() - before)))
+    details['error'] = ('Game exited during the intro.' if process.poll() is not None else
+                        'No title detected within 90 seconds of the window opening.' if not title else
+                        'Film did not finish within 90 seconds of the window opening.')
+    return details
+
+
+def frontend(seconds: list[float] | str, movies: bool, check_deployment: bool = True, executable: Path = EXECUTABLE,
+             mod: str = 'Hedgefire', sound: bool = False, timeout: int = 300) -> dict:
     """Start the game's real front end, capture its window at the given seconds after the start, then
     close the game this check started. With movies the intro movies play (no -nomovies). `mod` is another
     installed mod, or the original game: everything starts from the executable Hedgefire patches."""
@@ -764,35 +804,47 @@ def frontend(seconds: list[float], movies: bool, check_deployment: bool = True, 
     if sound:
         arguments = [arg for arg in arguments if arg != '-nosound']
     command = [str(executable), *arguments, *([] if movies else ['-nomovies'])]
+    match = movie_matcher(GAME) if seconds == 'auto' else None
+    if match and game_running():
+        raise RuntimeError('Company of Heroes started while preparing the intro check.')
     since, started = datetime.now(timezone.utc), time.monotonic()
     process = subprocess.Popen(command, cwd=GAME)
-    screens = []
+    screens, details = [], {}
+
+    def take(second):
+        file = run_dir / 'screens' / f'{second:05.1f}s.png'
+        before = time.monotonic() - started
+        try:
+            method = capture(process.pid, file, window_only=movies)
+            screen = {'second': second, 'file': file.relative_to(run_dir).as_posix(), 'method': method,
+                      'before': round(before, 3), 'after': round(time.monotonic() - started, 3)}
+        except (OSError, RuntimeError) as error:
+            screen = {'second': second, 'error': str(error)}
+        screens.append(screen)
+        return screen
+
     try:
-        for second in sorted(seconds):
-            while time.monotonic() - started < second and process.poll() is None:
-                time.sleep(0.2)
-            if process.poll() is not None:
-                break
-            file = run_dir / 'screens' / f'{second:05.1f}s.png'
-            try:
-                before = time.monotonic() - started
-                # Black frames are part of the movie. Keep them instead of sampling the desktop.
-                method = capture(process.pid, file, window_only=movies)
-                screens.append({'second': second, 'file': file.relative_to(run_dir).as_posix(), 'method': method,
-                                'before': round(before, 3), 'after': round(time.monotonic() - started, 3)})
-            except (OSError, RuntimeError) as error:
-                screens.append({'second': second, 'error': str(error)})
+        if match:
+            details = movie_screens(process, started, timeout, take, lambda screen: match(run_dir / screen['file']))
+        else:
+            for second in sorted(seconds):
+                while time.monotonic() - started < second and process.poll() is None:
+                    time.sleep(0.2)
+                if process.poll() is not None:
+                    break
+                take(second)
     finally:
         exit_code = process.poll()  # None: still running when the check ended, as it should be
         if exit_code is None:
             process.kill()
             process.wait(timeout=60)
-    passed = exit_code is None and len(screens) == len(seconds) and all('file' in screen for screen in screens)
+    complete = 'error' not in details if match else len(screens) == len(seconds) and all('file' in s for s in screens)
+    passed = exit_code is None and complete
     # What the link layer said (docs/rustdesk-play.md): nothing when the executable could not load it.
     links = [line for log in session_logs('warnings.', since) for line in log.read_text(encoding='utf-8', errors='replace').splitlines()
              if 'Hedgefire link - ' in line]
     result = {'run_id': run_id, 'mod': mod, 'movies': movies, 'sound': sound, 'start_utc': since.isoformat(), 'deployment_checked': check_deployment, 'passed': passed,
-              'exit_code_before_close': exit_code, 'screens': screens, 'links': links, 'command': [executable.name, *command[1:]]}
+              'exit_code_before_close': exit_code, 'screens': screens, 'links': links, 'command': [executable.name, *command[1:]], **details}
     (run_dir / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     return result
 
@@ -1075,8 +1127,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument('case', nargs='?', help='file name in tests/runtime/cases without .scar')
     parser.add_argument('--boots', type=int, metavar='N', help='start-up check instead of a case: start the game N times and count crashes')
     parser.add_argument('--play', metavar='SCENE', help='instead of a case: open the scene tests/runtime/play/SCENE.scar for a person to play')
-    parser.add_argument('--frontend-screens', type=seconds_list, metavar='SECONDS',
-                        help='instead of a case: start the real front end and capture it at these seconds (comma-separated)')
+    parser.add_argument('--frontend-screens', type=lambda value: value if value == 'auto' else seconds_list(value),
+                        metavar='SECONDS|auto', help='front-end screenshots at these seconds, or auto for the Hedgefire intro with --movies')
     parser.add_argument('--movies', action='store_true', help='with --frontend-screens: let the intro movies play')
     parser.add_argument('--mod', type=installed_mod, default=None, metavar='NAME',
                         help=f'with --frontend-screens: start another installed mod, or "{STOCK_GAME}" for the original game (default: Hedgefire)')
@@ -1144,6 +1196,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         parser.error('--boots needs at least one start')
     if (args.movies or args.mod) and args.frontend_screens is None:
         parser.error('--movies and --mod only go with --frontend-screens')
+    if args.frontend_screens == 'auto' and (not args.movies or args.mod not in (None, 'Hedgefire') or args.timeout <= 0):
+        parser.error('auto requires --movies, Hedgefire and a positive window timeout')
     if args.apart and (args.game is None or args.lan or args.play or args.stock_executable):
         parser.error('--apart goes with --game, and not with --lan, whose copies are apart already, --play or --stock-executable')
     if args.game is not None and args.mod:
@@ -1165,7 +1219,8 @@ def start(args: argparse.Namespace) -> dict:
     executable = STOCK_EXECUTABLE if args.stock_executable else EXECUTABLE
     check_deployment = not args.no_deployment_check and args.game is None
     if args.frontend_screens is not None:
-        return frontend(args.frontend_screens, args.movies, check_deployment, executable=executable, mod=args.mod, sound=args.sound)
+        return frontend(args.frontend_screens, args.movies, check_deployment, executable=executable, mod=args.mod,
+                        sound=args.sound, timeout=args.timeout)
     if args.lobby:
         return lobby(check_deployment, executable=executable)
     if args.lan is not None:
