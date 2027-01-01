@@ -22,6 +22,7 @@ class DraftTests(unittest.TestCase):
             path.parent.mkdir()
         self.paths[0].write_bytes(b'owner')
         self.enterContext(patch.object(links, 'launcher_links', return_value=self.paths))
+        self.enterContext(patch.object(release_publish.draft_registration, 'read', return_value=None))
         self.enterContext(patch.object(links, 'points_to', side_effect=lambda path, target:
                                       target == self.draft and path.read_bytes() == b'draft'))
 

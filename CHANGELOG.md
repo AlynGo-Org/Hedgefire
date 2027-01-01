@@ -42,6 +42,8 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Fixed
 
+- 2027-01-01: Draft installer checks preserve the player's uninstall entry in Windows Settings. [Release checks](docs/release.md)
+
 - 2027-01-01: Draft installer checks restore the player's Desktop and Start Menu shortcuts before testing the game. [Release checks](docs/release.md)
 
 - 2027-01-01: The automatic intro check waits for the game window and follows the film through its title, even after a slow start. [Intro](docs/intro.md#checking-it)

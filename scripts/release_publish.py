@@ -10,6 +10,7 @@ import sys
 import time
 
 import changelog
+import draft_registration
 import draft_shortcuts
 from places import KIT, PLAY, RELEASES
 import release
@@ -118,7 +119,7 @@ def prove_setup(root: Path, version: str, fingerprint: str) -> Path:
         raise ValueError('A previous draft installation exists. Inspect it before another install.')
     setup = root / 'draft' / SETUP
     config = release.load_config()
-    with draft_shortcuts.preserve(install, config['title'], config['main_exe']):
+    with draft_registration.preserve(install), draft_shortcuts.preserve(install, config['title'], config['main_exe']):
         subprocess.run([str(setup), '--silent', '--installto', str(install)], check=True, timeout=600)
     current = install / 'current'
     verify_support_resource(current, KIT / 'local/support/address.txt')

@@ -268,6 +268,15 @@ original bytes immediately after setup, including on an exception or an interrup
 link is removed only if it still targets the draft. An unrelated edit is preserved and stops publication.
 If a hard shutdown leaves the backup behind, inspect it before another rehearsal. Entry 0 is the
 Desktop, entry 1 the Programs folder. An `.absent` marker means there was no link at that location.
+
+The same installer registers its own uninstaller in Windows Settings even for a custom path.
+`scripts/draft_registration.py` saves the current user's Hedgefire entry and its value types in
+`draft-registration-backup.json` beside the draft. It restores only a registration whose install
+folder, icon and both uninstall commands point to that test install. With no original entry, it
+removes only the new draft entry. Unrelated changes stop publication and leave the backup for
+inspection. The backup is private and a previous backup blocks another run. Compare it with the
+installed launcher before recovering from a hard shutdown.
+
 The disposable hosted runner and the local E2E package use separate paths. E2E disables shortcuts.
 
 The release rehearsal runs on GitHub. Keep the two original repository bundles under `local/backups/history`.
