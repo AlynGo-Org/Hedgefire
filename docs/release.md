@@ -238,6 +238,15 @@ Attribution does not establish permission. A [draft request](permission-request.
 - Publication needs a public destination at the expected address. The local tool waits for the workflow, checks the draft files against their SHA-256 values, installs the setup,
   runs a stock-map skirmish and compares the files again. The release stays a draft on failure. After publication the tool downloads and compares the public files and prepares `local/play`.
 
+The local draft installer uses the player's shortcut names even with `--installto`. Before running it,
+`scripts/draft_shortcuts.py` saves the existing Desktop and Start Menu Programs links under
+`draft-link-backup` beside the test installation. It verifies the link targets and restores the
+original bytes immediately after setup, including on an exception or an interrupt. A newly created
+link is removed only if it still targets the draft. An unrelated edit is preserved and stops publication.
+If a hard shutdown leaves the backup behind, inspect it before another rehearsal. Entry 0 is the
+Desktop, entry 1 the Programs folder. An `.absent` marker means there was no link at that location.
+The disposable hosted runner and the local E2E package use separate paths. E2E disables shortcuts.
+
 The release rehearsal runs on GitHub. Keep the two original repository bundles under `local/backups/history`.
 The former public download address redirects to the unified repository. Leave that address free for older launchers.
 

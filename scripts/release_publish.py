@@ -10,6 +10,7 @@ import sys
 import time
 
 import changelog
+import draft_shortcuts
 from places import KIT, PLAY, RELEASES
 import release
 from release_flow import read, record_of, sha, unsafe, verify_payload, write
@@ -107,7 +108,9 @@ def prove_setup(root: Path, version: str, fingerprint: str) -> Path:
     if install.exists():
         raise ValueError('A previous draft installation exists. Inspect it before another install.')
     setup = root / 'draft' / SETUP
-    subprocess.run([str(setup), '--silent', '--installto', str(install)], check=True, timeout=600)
+    config = release.load_config()
+    with draft_shortcuts.preserve(install, config['title'], config['main_exe']):
+        subprocess.run([str(setup), '--silent', '--installto', str(install)], check=True, timeout=600)
     current = install / 'current'
     payload = current / 'payload'
     if verify_payload(payload, version) != fingerprint:
