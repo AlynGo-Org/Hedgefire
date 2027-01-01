@@ -103,6 +103,15 @@ def require_draft_smoke(smoke: dict) -> None:
         raise ValueError('Draft game did not complete its skirmish with a clean exit.')
 
 
+def verify_support_resource(current: Path, source: Path) -> None:
+    """Check that the launcher contains the approved address without logging it."""
+    if source.is_file():
+        address = source.read_bytes().strip()
+        if (not re.fullmatch(rb'0x[0-9a-fA-F]{40}', address) or address == b'0x' + b'0' * 40
+                or address not in (current / 'Hedgefire.dll').read_bytes()):
+            raise ValueError('The launcher support resource does not match the approved input.')
+
+
 def prove_setup(root: Path, version: str, fingerprint: str) -> Path:
     install = root / 'draft-install'
     if install.exists():
@@ -112,6 +121,7 @@ def prove_setup(root: Path, version: str, fingerprint: str) -> Path:
     with draft_shortcuts.preserve(install, config['title'], config['main_exe']):
         subprocess.run([str(setup), '--silent', '--installto', str(install)], check=True, timeout=600)
     current = install / 'current'
+    verify_support_resource(current, KIT / 'local/support/address.txt')
     payload = current / 'payload'
     if verify_payload(payload, version) != fingerprint:
         raise ValueError('Draft payload differs from the tested payload.')

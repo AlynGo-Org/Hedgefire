@@ -1,10 +1,10 @@
 ---
 id: TASK-28.10
-title: Check installation, update from 1.1.0, repair and removal
-status: Blocked
+title: Check installation, updates from previous versions, repair and removal
+status: Ready
 assignee: []
 created_date: '2026-12-30T01:54:23Z'
-updated_date: '2026-12-30T07:14:31Z'
+updated_date: '2027-01-01T13:42:06Z'
 labels:
   - launcher
   - release
@@ -36,7 +36,7 @@ Test the installer and launcher lifecycle on a disposable clean installation and
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-Check the launcher's automated update, fallback and removal suite on test copies. Plan an additional 1.1.0 to 1.1.1 payload exercise with repair and user-data checks after candidate preparation.
+Exercise the candidate updater, fallback and removal using the project E2E and CI tests. Record which upgrade paths ran.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes

@@ -11,16 +11,18 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Highlights
 
-- Five-star sniper sight fixed
-- Tank and MG sight bonuses corrected
+- Pan with WASD, use Alt for orders
+- New intro film of a town under siege
+- Corrected sight for veteran units
 - Injured squads rally at active points
-- Closed two reserve loopholes
-- Stonewall allies retry blocked routes
+- Upgrade squads inside Stonewall buildings
 - Infantry waves exclude enemy vehicles
 - Less artillery near Stonewall bases
 - Smaller updates across missed releases
 
 ### Added
+
+- 2027-01-01: The release build includes the configured support panel and checks its address before publication. [Launcher](docs/release.md#optional-support-panel)
 
 - 2027-01-01: Pan with WASD or the arrow keys. Use Alt with the same letter for existing orders such as Attack and Unload. [Camera controls](docs/camera-zoom.md#panning-in-a-match)
 

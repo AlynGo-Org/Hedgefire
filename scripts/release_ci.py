@@ -1,6 +1,7 @@
 """Build the tested release on GitHub and prove the installer on a separate hosted Windows runner."""
 from __future__ import annotations
 
+from contextlib import contextmanager
 import os
 from pathlib import Path
 import re
@@ -14,7 +15,7 @@ from places import KIT, RELEASES
 import release
 import update_index
 from release_flow import read, verify_payload, write
-from release_publish import SETUP, tested
+from release_publish import SETUP, tested, verify_support_resource
 
 
 def inputs(tag: str, manual: str, config: dict) -> tuple[str, str, str]:
@@ -46,7 +47,26 @@ def select_assets(feed: Path, version: str, target: Path) -> None:
     release.check_sizes(target)
 
 
+@contextmanager
+def support_input(path: Path, value: str):
+    """Supply the same optional resource as the local build on a fresh runner."""
+    address = value.strip()
+    if not address:
+        yield
+        return
+    if not re.fullmatch(r'0x[0-9a-fA-F]{40}', address) or address == '0x' + '0' * 40:
+        raise ValueError('Invalid launcher support input.')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open('x', encoding='ascii') as stream:
+        stream.write(address)
+    try:
+        yield
+    finally:
+        path.unlink()
+
+
 def build() -> None:
+    support = os.environ.pop('HEDGEFIRE_SUPPORT_ADDRESS', '')
     config = release.load_config()
     version, expected, heading = inputs(os.environ['GITHUB_REF_NAME'], os.environ.get('REHEARSE_DIGEST', ''), config)
     feed = RELEASES / 'feed'
@@ -60,8 +80,11 @@ def build() -> None:
     previous = release.newest_in_feed(feed, config['channel'])
     if previous and not release.is_newer(version, previous):
         raise ValueError('The version must be newer than the live release.')
-    release.package(version, notes, feed, config['feed'], config['package_id'], config, release.run, release.WORKSPACE, RELEASES,
-                    expected=expected, ci=True)
+    resource = KIT / 'local/support/address.txt'
+    with support_input(resource, support):
+        release.package(version, notes, feed, config['feed'], config['package_id'], config, release.run, release.WORKSPACE, RELEASES,
+                        expected=expected, ci=True)
+        verify_support_resource(RELEASES / version / 'publish', resource)
     select_assets(feed, version, RELEASES / 'artifacts')
     issues = config.get('tested', {}).get('known_issues', []) if heading == version else []
     if issues:

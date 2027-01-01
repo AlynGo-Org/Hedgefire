@@ -1,10 +1,10 @@
 ---
 id: TASK-28.13
-title: Publish 1.1.1 and verify the released download
+title: Publish 1.2.0 and verify the released download
 status: Blocked
 assignee: []
 created_date: '2026-12-30T01:54:26Z'
-updated_date: '2026-12-30T01:54:28Z'
+updated_date: '2027-01-01T13:42:06Z'
 labels:
   - release
 dependencies:
@@ -26,8 +26,8 @@ Only after the approved test scope passes, run the publication workflow for the 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Public 1.1.1 and the update feed match the tested digest and the correct repository.
-- [ ] #2 Record the download URL, checksum, revision, final test totals, remaining limitations and the user handoff.
+- [ ] #1 Record the download URL, checksum, revision, final test totals, remaining limitations and the user handoff.
+- [ ] #2 Public 1.2.0 and the update feed match the tested digest and the correct repository.
 <!-- AC:END -->
 
 ## Definition of Done
@@ -39,4 +39,6 @@ Only after the approved test scope passes, run the publication workflow for the 
 
 <!-- SECTION:NOTES:BEGIN -->
 No candidate has been published. The real two-PC check and full test evidence are outstanding.
+
+The owner requested publication of the combined release. Confirm the status of the remote test while preparing the local suite.
 <!-- SECTION:NOTES:END -->

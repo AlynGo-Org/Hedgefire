@@ -26,6 +26,11 @@ contains only the public receiving address, which is readable in the distributed
 An independent checkout or hosted build without that file has no button.
 Never supply a private key or a seed phrase.
 
+The GitHub release build reads the repository secret `HEDGEFIRE_SUPPORT_ADDRESS` only during
+the packaging step. It writes the approved public address to the same temporary input location,
+checks the launcher assembly and removes the file. The local draft check also compares the
+installed launcher against the local input before making the release public.
+
 The panel displays USDT on BNB Smart Chain (BEP-20). QRCoder generates the address-only QR locally
 from the same text that the button copies on request. The launcher does not open a wallet, send
 funds or contact a service. On 2026-12-31 the rendered test panel and the QR generated from the

@@ -1,10 +1,10 @@
 ---
 id: TASK-28.8
 title: Run the full release suite on a clean installation
-status: Blocked
+status: Ready
 assignee: []
 created_date: '2026-12-30T01:54:22Z'
-updated_date: '2026-12-30T07:14:30Z'
+updated_date: '2027-01-01T13:42:05Z'
 labels:
   - release
   - maps
@@ -32,6 +32,12 @@ Use the release driver for the full gameplay matrix, maps, startup repetitions, 
 <!-- DOD:BEGIN -->
 - [ ] #1 The card records the result, evidence and any remaining limitations.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Check for the owner's game before starting isolated tests. Run the complete resumable release suite with separate profiles and recorded logs, investigate failures, and retry after fixes.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 

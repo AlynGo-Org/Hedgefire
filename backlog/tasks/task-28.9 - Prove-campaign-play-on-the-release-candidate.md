@@ -1,10 +1,10 @@
 ---
 id: TASK-28.9
 title: Prove campaign play on the release candidate
-status: Blocked
+status: Ready
 assignee: []
 created_date: '2026-12-30T01:54:22Z'
-updated_date: '2026-12-30T07:14:31Z'
+updated_date: '2027-01-01T13:42:06Z'
 labels:
   - release
 dependencies:
@@ -34,7 +34,7 @@ Start Tiger Ace through the real menu in an isolated profile, reach Villers-Boca
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-Prepare the child-process campaign harness from the last successful route. Once the candidate exists, load Tiger Ace on an isolated launcher installation, check Villers-Bocage, tank movement and convoy progress in screenshots and logs, and retain evidence tied to the manifest.
+Run the documented isolated campaign proof on the candidate and inspect the captured frames and logs.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes

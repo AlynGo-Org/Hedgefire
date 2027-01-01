@@ -32,6 +32,7 @@ jobs:
       - id: pack
         env:
           REHEARSE_DIGEST: ${{ inputs.digest }}
+          HEDGEFIRE_SUPPORT_ADDRESS: ${{ secrets.HEDGEFIRE_SUPPORT_ADDRESS }}
         run: python scripts/release_ci.py build
       - uses: actions/upload-artifact@v4
         with:

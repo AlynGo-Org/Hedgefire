@@ -1,10 +1,10 @@
 ---
 id: TASK-28
-title: Release 1.1.1 after the gameplay regressions and two-machine proof
-status: Blocked
+title: Release 1.2.0 with the combined changes and track the physical two-PC check
+status: In Progress
 assignee: []
 created_date: '2026-12-29T16:38:33Z'
-updated_date: '2026-12-31T23:41:22Z'
+updated_date: '2027-01-01T13:42:04Z'
 labels:
   - release
   - network
@@ -26,7 +26,7 @@ Resolve all 11 release failures in the approved order. Prove the fixes in the ga
 <!-- AC:BEGIN -->
 - [ ] #1 All reviewed gameplay cases pass with the intended behavior, including the AI and Stonewall.
 - [ ] #2 Test installation on a second Windows machine with a clean game and play a real two-machine match.
-- [ ] #3 Verify and publish 1.1.1 after a full release run.
+- [ ] #3 Verify and publish 1.2.0 after a full release run.
 <!-- AC:END -->
 
 ## Definition of Done
@@ -40,7 +40,7 @@ Resolve all 11 release failures in the approved order. Prove the fixes in the ga
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-Track all 11 regression cards separately. Prepare the version and run the complete release on an isolated raw game. Resume remote steps only after access returns. Hold publication until all required proof exists.
+The owner requested a single public release including both sessions. Reconcile all changes and prepare, test and publish per docs/release.md. Verify the public download and playing copy. Keep the physical test separate and report its status.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -53,4 +53,6 @@ See TASK-28.1 through TASK-28.13 for the release stages, TASK-30 for recovery an
 2026-12-30. Owner paused packaging and switched to the open board bugs. All eleven targeted fixes and local deployment checks are complete. No installer, upload or tag. Resume only on a fresh instruction to prepare a release.
 
 2026-12-31. The number 1.1.1 went to the hotfix of TASK-28.16, released from v1.1.0 at the owner's word. This batch takes the next number; its changelog holds new features, so release.py makes it 1.2.0.
+
+2027-01-01. The owner resumed the full release including the latest changes. The previous 1.1.1 was a network hotfix. Correct the candidate and publication numbers. Do not lose earlier physical PC work.
 <!-- SECTION:NOTES:END -->

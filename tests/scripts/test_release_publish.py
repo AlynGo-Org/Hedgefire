@@ -13,6 +13,39 @@ from release_flow import read, write
 
 
 class PublishTests(unittest.TestCase):
+    def test_support_resource_must_match_private_input_before_publication(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / 'address.txt'
+            dll = root / 'Hedgefire.dll'
+            publishing.verify_support_resource(root, source)  # optional
+            address = '0x' + '1a' * 20
+            source.write_text(address + '\n', encoding='ascii')
+            dll.write_bytes(b'wrong')
+            with self.assertRaisesRegex(ValueError, 'support'):
+                publishing.verify_support_resource(root, source)
+            dll.write_bytes(b'resource' + address.encode() + b'\0')
+            publishing.verify_support_resource(root, source)
+
+    def test_hosted_input_is_transient_and_validated(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'support/address.txt'
+            for value in ('0x' + '0' * 40, 'malformed', '0x' + 'a' * 64):
+                with self.assertRaisesRegex(ValueError, 'support'), release_ci.support_input(path, value):
+                    self.fail('invalid input')
+            self.assertFalse(path.exists())
+            with release_ci.support_input(path, ''):
+                self.assertFalse(path.exists())
+            approved = '0x' + '1a' * 20
+            with self.assertRaises(InterruptedError), release_ci.support_input(path, approved):
+                self.assertEqual(path.read_text(), approved)
+                raise InterruptedError()
+            self.assertFalse(path.exists())
+            path.write_bytes(b'keep')
+            with self.assertRaises(FileExistsError), release_ci.support_input(path, approved):
+                self.fail('must not replace another build input')
+            self.assertEqual(path.read_bytes(), b'keep')
+
     def test_wait_for_a_running_service_not_registration_alone(self):
         client = Mock()
         client.is_file.return_value = True
