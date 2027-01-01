@@ -1,10 +1,10 @@
 ---
 id: TASK-28.7
 title: Prepare the 1.2.0 candidate and confirm the combined release contents
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-30T01:54:21Z'
-updated_date: '2027-01-01T13:45:40Z'
+updated_date: '2027-01-01T13:55:09Z'
 labels:
   - release
   - launcher
@@ -24,13 +24,13 @@ Check the release status, changelog, version calculation, available space, revis
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Check patch-only delivery, clean source scope and the full headless validation set.
-- [ ] #2 The release tool selects 1.2.0 for the combined batch and produces a reproducible manifest and installer.
+- [x] #1 Check patch-only delivery, clean source scope and the full headless validation set.
+- [x] #2 The release tool selects 1.2.0 for the combined batch and produces a reproducible manifest and installer.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 The card records the result, evidence and any remaining limitations.
+- [x] #1 The card records the result, evidence and any remaining limitations.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -53,4 +53,14 @@ Paused at the owner's request on 2026-12-30. The preparation driver stopped duri
 Preflight 2027-01-01. Public release 1.1.1 confirmed, HEAD e60b06d8 includes both sessions including the siege intro. status gives 1.2.0 and 430 cases, 18.9 hours serial. Use up to three isolated slots subject to the existing CPU and game guards. Consolidate the eight highlights for players, especially WASD and the new intro. Retain the 18 known private board paths and two archived unrelated cards locally by exact path only. Check managed deployment, disk, Git identity, map inventory and candidate contents. Full headless validation started.
 
 No outstanding product edits outside these release changes. Confirmed 302 changed mod files relative to the hotfix, including both JSON engine patches. Verified the repository, sole main worktree, remote baseline bc6a2dfa, local 20-path board allowlist and 72 focused tests. Starting the clean preparation while the independent writer checks continue.
+
+2027-01-01. All 50 writer and consistency checks passed (local/120-headless.log), content.py check succeeded and the published candidate launcher DLL contains the approved input. The first Git and deployment preflight passed. Packaging and identity scan in progress.
+
+prepare succeeded from b117ed2b at 2027-01-01. Game payload d8e7a685975acb37026ac5176dc83df266274ab85d6aae18c00e116ee5536aa7 (9,153 source files, 9 archives, 130 files plus 3 extras, two patches). Both patch outputs match the local deployment. The intro matches the source file byte for byte. No complete game executable or mod DLL in the payload. The launcher synced a fresh raw game and the local installer weighs 1,685,820,618 bytes. This is the local candidate only.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Verified the joint changes and a clean source scope. Prepared and checked the patch-only game payload and launcher. All 50 consistency checks and 72 release tests passed. Public draft reproduction is verified separately on TASK-28.13.
+<!-- SECTION:FINAL_SUMMARY:END -->

@@ -4,7 +4,7 @@ title: Publish 1.2.0 and verify the released download
 status: Blocked
 assignee: []
 created_date: '2026-12-30T01:54:26Z'
-updated_date: '2027-01-01T13:42:06Z'
+updated_date: '2027-01-01T14:13:30Z'
 labels:
   - release
 dependencies:
@@ -41,4 +41,6 @@ Only after the approved test scope passes, run the publication workflow for the 
 No candidate has been published. The real two-PC check and full test evidence are outstanding.
 
 The owner requested publication of the combined release. Confirm the status of the remote test while preparing the local suite.
+
+2027-01-01. Owner confirmed the second PC is on and the SSH tunnel available for tests. The physical test remains a prerequisite.
 <!-- SECTION:NOTES:END -->

@@ -185,6 +185,24 @@ The draft was installed and played on Angoville (`20261231T232422Z-smoke`, exit 
 The first `publish` stopped before the tag: a friend's name from the launcher's settings lies inside a plain word of the code. The push check now counts such a name as a word of its own
 ([development.md](development.md#the-everyday-work)).
 
+### Checks for 1.2.0
+
+The candidate built from `b117ed2b` has payload digest
+`d8e7a685975acb37026ac5176dc83df266274ab85d6aae18c00e116ee5536aa7`.
+The launcher synced 130 files and built both programs from the stock game. The two patches
+produced the same programs as the development install. The intro matched the source film.
+
+On separate raw games, the matching previous launchers installed the payloads of 1.1.0 and
+1.1.1, both checked against their tags. In each upgrade the candidate copied seven files,
+rebuilt two programs and kept 123 files. All 132 hashes matched. A damaged archive caused
+one repair, and a second sync changed nothing. Removal restored the original executable
+and left the test save in place. The independent small installer test
+`e2e-20270101T134902Z` passed 25 checks, including a delta and a missing-delta fallback.
+
+In `20270101T135636Z-campaign` the Tiger moved twice on command at Villers-Bocage.
+Stop Vehicle Convoy was active, the convoy count went from 13 to 12, and the script
+and AI logs were clean. This covers the opening engagement only.
+
 ### The digest
 
 The payload digest covers the sorted lower-case path and SHA-256 of every installed file and launcher extra. The local verification reads every file again and rejects
