@@ -38,6 +38,8 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Fixed
 
+- 2027-01-01: A LAN test closes both of its games even when the first takes long to end. [Runtime testing](docs/runtime-testing.md#the-lan-match)
+
 - 2026-12-31: The intro's quiet passages stay quiet, and the lowest rows of its picture no longer freeze while it plays. [Intro](docs/intro.md)
 
 - 2026-12-30: Weapon purchases use a delivery effect and no longer carry the voice codes of the temporary unit. [Weapon production](docs/weapon-production.md)
