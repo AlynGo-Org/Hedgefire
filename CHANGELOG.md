@@ -42,6 +42,10 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Fixed
 
+- 2027-01-02: The release test checks both Rapid Shots and the last Stonewall rank text after the catalogue grew. [English text](docs/release.md#other-languages)
+
+- 2027-01-02: A successful LAN retry can no longer hide a peer crash or synchronization failure from the release checks. [Release checks](docs/release.md#the-tests)
+
 - 2027-01-01: Draft installer checks preserve the player's uninstall entry in Windows Settings. [Release checks](docs/release.md)
 
 - 2027-01-01: Draft installer checks restore the player's Desktop and Start Menu shortcuts before testing the game. [Release checks](docs/release.md)

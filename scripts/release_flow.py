@@ -54,6 +54,13 @@ def verify_payload(payload: Path, version: str) -> str:
 
 
 def unsafe(result: dict) -> bool:
+    # A LAN match records premature exits in failure and desyncs in the peer checks.
+    # Its summary has no exit_code, including when a peer crashed.
+    if result.get('mode') in ('plain', 'tunnel'):
+        if result.get('failure') or result.get('crash_reporters_closed'):
+            return True
+        if any(c['name'].startswith('no sync error in ') and not c['ok'] for c in result.get('checks', [])):
+            return True
     # Stonewall ends its simulation at the result screen. Only the test runner can close it from there.
     attempts, lines = result.get('attempts', []), result.get('lines', [])
     requested = (result.get('exit_code') == 1 and result.get('case') == 'stonewall_end' and result.get('passed') is True

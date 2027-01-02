@@ -58,6 +58,22 @@ class ReleaseFlowTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'missing'):
             flow.require_tests(suite, Results(results.path, 'two'), self.root)
 
+    def test_retry_cannot_cover_a_lan_process_loss_or_desync(self):
+        run = Run('--lan plain --stonewall leave', 300, alone=True)
+        results = Results(self.root / 'tests.json', 'one')
+        (self.root / 'campaign.json').write_text(json.dumps({'passed': True, 'payload_digest': 'one', 'run_id': 'campaign-1'}))
+        results.add(run, {'passed': True, 'run_id': 'second', 'failures': [],
+                          'first_try': {'passed': False, 'run_id': 'first', 'failures': ['not passed']}})
+        good = {'mode': 'plain', 'failure': None, 'checks': [{'name': "no sync error in the host's log", 'ok': True}]}
+        for bad in ({'failure': "the host's game ended by itself (exit code 0xfffffffd)"},
+                    {'checks': [{'name': "no sync error in the guest's log", 'ok': False}]},
+                    {'crash_reporters_closed': 1}):
+            with self.subTest(bad=bad), patch.object(flow, 'record_of', side_effect=lambda r: {**good, **bad} if r.get('run_id') == 'first' else good):
+                with self.assertRaisesRegex(ValueError, '1 failed'):
+                    flow.require_tests([run], results, self.root)
+        self.assertFalse(flow.unsafe(good))
+        self.assertFalse(flow.unsafe({**good, 'checks': [{'name': 'pace', 'ok': False}]}))
+
     def test_edited_package_and_manual_approval_of_unrun_tests_are_refused(self):
         payload = self.root / 'payload'
         payload.mkdir()

@@ -13,7 +13,8 @@ end
 TZ_Run({
 	{name = "texts", run = function()
 		begins("the mod's first text", 19020000, "Elite Mortar Section")
-		begins("the mod's last text", 19025358, "a legend of the town")
+		begins("Rapid Shots", 19025358, "new: Rapid Shots")
+		begins("the mod's last text", 19025370, "a legend of the town")
 		begins("a text of the game's own", 1080, "Invasion of Normandy")
 	end},
 })

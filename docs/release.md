@@ -95,6 +95,8 @@ game, profile and ports. Network tests run alone. The stock game folders omit WW
 Never start a second copy alongside a player's game.
 
 Each completed case is saved atomically to `tests.json`. A regular failure gets one retry. The twenty-start check records the whole first batch, including any crash.
+For LAN runs the publication check reads both attempts' full reports. An interrupted match, crash reporter or a failed sync check
+on either peer blocks publication even if the second run completes. Keep the original reports and both logs when diagnosing a device reset.
 Resume with the same command or request `--retry-failed` to repeat failed cases. A different digest invalidates the results. Only a documented comparison of the changed files
 and original logs can justify retaining an unaffected pass. An entry for the [campaign check](runtime-testing.md#campaign-check) in `campaign.json` in the same folder needs its real `run_id`,
 `payload_digest` and `passed` result. A menu screenshot is insufficient.
@@ -284,10 +286,21 @@ The former public download address redirects to the unified repository. Leave th
 
 ## Other languages
 
+For an English install, use **Play** to start a match. The headless `sync` command verifies and installs
+the payload. The separate pre-play call to `ArtworkRotation.Apply` prepares 25 artwork aliases and builds
+`Hedgefire/Locale/EnglishBase/RelicCoH.English.ucs` from the player's English file. A direct executable
+start between sync and preparation can display numeric “No Range” placeholders. On the fresh English
+2.602.0.199 installation, the generated file matched the campaign test copy and the original disc prompt
+displayed its English text after preparation. The original locale file remained unchanged.
+
 The mod's texts are English. A game installed in another language shows them rather than "No Range" (the module file's `[locale:...]` sections, each with `Hedgefire\Locale\English` first, as Blitzkrieg does for the
 languages it lacks; `manage.py check` looks at every one). The launcher builds its overlay of the game's English texts, with the mod's title, only where there are English ones; in another language the game's own titles
 stay. Between 2026-11-22 and 2026-12-27 it needed that file and could not have started such a game; no release has that defect. Seen in a game folder whose English files bear German names
 (`release_game.py --language German`, case `mod_texts`).
+
+On the 1.2.0 candidate, `mod_texts` checks the first mod entry, Rapid Shots (19025358),
+the final Stonewall rank description (19025370) and the game's own campaign label (1080).
+Run `20270102T051226Z` resolved all four in the installed game.
 
 ## Releases
 
