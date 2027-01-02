@@ -4,7 +4,7 @@ title: Run the full release suite on a clean installation
 status: In Progress
 assignee: []
 created_date: '2026-12-30T01:54:22Z'
-updated_date: '2027-01-01T14:03:32Z'
+updated_date: '2027-01-02T05:00:12Z'
 labels:
   - release
   - maps
@@ -45,4 +45,12 @@ Run release.py test --slots 3 with a separate game and profile per slot. The exi
 Paused at the owner's request on 2026-12-30. The preparation driver stopped during identity checking, before packaging. Only highlights.md was written in the 1.1.1 release folder. No candidate exists. Keep prior test evidence separate from any future build.
 
 2027-01-01. Starting all 430 cases on the new 1.2.0 digest d8e7a685975acb37026ac5176dc83df266274ab85d6aae18c00e116ee5536aa7. Local progress log local/120-suite.log, atomic ledger local/releases/1.2.0/tests.json. The serial estimate excludes time waiting on other CPU use.
+
+2027-01-01. The session interruption stopped the local runner after ten completed passes. The two remaining folders lack final results. Confirm no processes are left, preserve their evidence, and resume the same digest from the atomic ledger with separately logged workers. Verify the resumed process and protect subsequent progress.
+
+Resumed 2027-01-01. All ten completed passes retained on the same digest, including all 20 starts with zero startup crashes. Repeating only interrupted or not-yet-run cases. Resume logs local/120-suite-2.log and .err and PID file beside them.
+
+At 231/430 all 86 maps had loaded and passed, with one first-attempt AI opening timeout on Tali-Ihantala. 229 latest attempts passed. Two scenario failures still require proof, as do the three earlier display resets. Independent serial rechecks queued after the runner exits, original report retained.
+
+Original 430/430 release lines completed. Latest attempts 427 passed, 3 failed. The unmodified gate also blocks 3 lines with driver loss on the first attempt. All LAN lines finished. Full original report archived byte for byte before running the independent serial diagnostics, SHA-256 8adab2a3510df1d85ab0735d4808094508692e0586d1e53a0b8014c5af8e4684.
 <!-- SECTION:NOTES:END -->

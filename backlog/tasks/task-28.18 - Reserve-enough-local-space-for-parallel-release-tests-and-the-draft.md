@@ -4,7 +4,7 @@ title: Reserve enough local space for parallel release tests and the draft
 status: In Progress
 assignee: []
 created_date: '2027-01-01T13:46:38Z'
-updated_date: '2027-01-01T14:05:08Z'
+updated_date: '2027-01-02T05:18:55Z'
 labels:
   - release
   - tooling
@@ -45,4 +45,14 @@ Measurement before prepare showed 19.2 GiB free on E and 37.1 GiB on the Windows
 Copied and independently hashed all five generated local candidate artifacts to temporary storage on the Windows volume before reclaiming 3.13 GiB on the project volume. The verified manifest is local/releases/1.2.0/local-candidate-hashes.json. Candidate staging paths are recorded only in local/120-temp.txt. Old releases and the play copy are intact.
 
 The campaign evidence remains intact. A proposed recursive cleanup of its disposable test folder was blocked by the local execution policy before running. Keep the folder and use the extra space already reserved instead. Monitor the free space as new slots start. Do not remove any historical work.
+
+At 18 of 430 cases, the existing volume has 4.09 GiB free. Prior runs for the remaining scenarios occupy 5.06 GiB. To protect the running tests, temporarily relocate only the three redundant generated draft binaries from 1.1.0, after comparing public and draft sizes and SHA-256 with the saved release record. Keep the public copies and both manifests intact. Hash each temporary copy, record how to restore, and put the files back after reclaiming finished test space.
+
+Verified both copies of all three 1.1.0 draft binaries against the original release hashes, moved only the redundant draft binaries to the local temporary previous-draft-copy folder and verified again. Public copies retained. Exact names in local/120-held-draft-110.json. 8.72 GiB available for the remaining checks. Return them after the suite has freed its worker space.
+
+After all 430 results and five serial diagnostics the five temporary worker folders occupy 8.205 GiB of unique files. The results are outside these folders. No active games. Confirm the exact worker names, markers, version, digest, no reparse points, and no active job before using the release runner's normal worker cleanup. Keep raw and campaign. Restore the three historical draft binaries from the private verified copies and check all hashes again.
+
+After confirming the protected copies and no users of the worker roots, retired all five marked test workers. 11.497 GiB available after cleanup. Returned the three held 1.1.0 draft binaries and verified each before and after the move. 6.846 GiB left on the project volume. Keep the existing private candidate on the other volume and reserve space for draft and published downloads.
+
+Before publication stage the draft and public downloads in dedicated temporary folders on the Windows volume. Keep the installation and game on the project volume. Measure both drives before the hosted run. The temporary per-user launcher trials are disposable, but keep the evidence and the previous release package intact.
 <!-- SECTION:NOTES:END -->
