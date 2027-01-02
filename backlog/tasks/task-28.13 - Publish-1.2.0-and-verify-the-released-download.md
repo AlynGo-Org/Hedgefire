@@ -4,7 +4,7 @@ title: Publish 1.2.0 and verify the released download
 status: In Progress
 assignee: []
 created_date: '2026-12-30T01:54:26Z'
-updated_date: '2027-01-02T10:16:14Z'
+updated_date: '2027-01-02T10:29:09Z'
 labels:
   - release
 dependencies:
@@ -53,4 +53,6 @@ The owner requested publication of the combined release. Confirm the status of t
 P000014 complete. Both physical clients reported identical results and a clean exit. Follow-up diagnoses continue. Free space on the Windows volume has fallen to 9.61 GiB. Retire only the unchanged duplicate cached 1.1.0 package in the completed private trial, after proving it matches the retained public file and the published feed. Do not remove any actual user installation or registration.
 
 Rechecked origin/main at bc6a2dfa, latest public version v1.1.1 and no v1.2.0 tag. The official status reports ready for publish. Freed only a redundant 1,677,713,640-byte private test cache from 1.1.0, matching the retained public file and published SHA-256. Windows volume 11.1 GiB after this step.
+
+Queue scripts/release.py publish through a local process with no user input only after the two new PE reports are present and positive. Require clean exits, actual stationary and activation checks, mounted hit and movement, unchanged expected commit, 430 accepted runs, matching P000014 peer reports, disk margin and usual publication gates. Fail closed on any mismatch. The only public build remains v1.1.1 until the publisher completes.
 <!-- SECTION:NOTES:END -->

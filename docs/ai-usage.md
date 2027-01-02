@@ -144,6 +144,15 @@ left its firing position and moved 12 m. All 15 checks passed. The full case now
 to perform the ability even if the AI has recorded a refused order. The test grants the prerequisites
 to the test player only.
 
+The full exercise also exposed a map dependency (`20270102T101524Z`). The medical half-track was
+still moving when its standing order was checked. The quad missed its ground target and the Panzer IV
+left its firing position without travelling the required distance. The two lobby starts put the same
+relative coordinates on different terrain. The three checks now use the same positions measured from
+the western base on Argentan Crossroads. The half-track and infantry start farther apart, with a stop
+order for each. The case checks for a stationary pair inside the 25 m radius, the actual toggle and
+subsequent movement. The quad still has to damage the jeep from its mount, and the Panzer IV still
+has to move at least 12 m.
+
 ## Files
 
 | File | What |

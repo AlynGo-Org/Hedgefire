@@ -45,6 +45,15 @@ local TRUCK = ALLIED and "sbps/races/axis/vehicles/motorcycle_squad.lua" or "sbp
 
 local stands = {}
 local pePositions = {["251_sanni_halftrack_squad"] = true, hedgefire_bk_flak38_quad20mm_aagun_squad = true, panzer_iv_squad_stubby = true}
+-- The two sides of Argentan Crossroads have different obstacles. Keep these three
+-- checks on the same lane used in the fixed-start exercise, whoever owns the western base.
+local function standAt(one, x, offset)
+	local z = one.z + (offset or 0)
+	if not pePositions[short(one.entry.squad)] then return at(x, z) end
+	local start, other = Player_GetStartingPosition(me), Player_GetStartingPosition(ai)
+	if other.x < start.x then start = other end
+	return World_Pos(start.x + x, start.y, start.z + (start.z > 0 and -z or z))
+end
 for _, entry in ipairs(rule and rule.orders or {}) do
 	local selected = TZ_PART == nil or string.find(short(entry.squad), TZ_PART, 1, true) or (TZ_PART == "pe_positions" and pePositions[short(entry.squad)])
 	if entry.stands and army(entry.squad) and selected and TZ_PART ~= "officers" then table.insert(stands, entry) end
@@ -80,7 +89,7 @@ while lane < table.getn(stands) do
 		{name = label .. ": put", run = function()
 			since = World_GetGameTime()
 			for i, one in ipairs(batch) do
-				one.sg = spawn(ai, one.entry.squad, at(95, one.z), "tz_aio_" .. i)
+				one.sg = spawn(ai, one.entry.squad, standAt(one, 95), "tz_aio_" .. i)
 				SGroup_SetInvulnerable(one.sg, true)
 				local needs = {}
 				for _, stand in ipairs(one.entry.stands) do needs[stand.when] = true end
@@ -91,18 +100,23 @@ while lane < table.getn(stands) do
 					one.prey = SGroup_CreateIfNotFound("tz_aio_prey_" .. i)
 					SGroup_Clear(one.prey)
 				elseif needs.heal or needs.together then
-					one.prey = spawn(ai, BP_GetSquadBlueprint(FRIEND), at(100, one.z + 5), "tz_aio_prey_" .. i)
-					if needs.together and TZ_PART == "pe_positions" then
-						local gap = World_DistancePointToPoint(Squad_GetPosition(first(one.sg)), Squad_GetPosition(first(one.prey)))
-						TZ_Log("info", short(one.entry.squad) .. ": nearby infantry " .. string.format("%.1f", gap) .. " m, check radius " .. rule.heal_range)
+					-- The medical half-track can also follow moving infantry. Keep the two spawn
+					-- formations clear of each other and start the stance exercise at rest.
+					one.medical = short(one.entry.squad) == "251_sanni_halftrack_squad"
+					one.prey = spawn(ai, BP_GetSquadBlueprint(FRIEND), standAt(one, one.medical and 110 or 100, 5), "tz_aio_prey_" .. i)
+					if one.medical then
+						local west = Player_GetStartingPosition(me).x < Player_GetStartingPosition(ai).x
+						TZ_Log("info", "western PE lane, tester starts " .. (west and "west" or "east"))
+						Cmd_Stop(one.prey)
+						Cmd_Stop(one.sg)
 					end
 					SGroup_SetInvulnerable(one.prey, true)
 					if needs.heal then for n = 0, Squad_Count(first(one.prey)) - 1 do Entity_SetHealth(Squad_EntityAt(first(one.prey), n), 0.3) end end
 				else
-					one.prey = spawn(me, BP_GetSquadBlueprint((needs.air or needs.fire) and TRUCK or PREY), at(125, one.z), "tz_aio_prey_" .. i)
+					one.prey = spawn(me, BP_GetSquadBlueprint((needs.air or needs.fire) and TRUCK or PREY), standAt(one, 125), "tz_aio_prey_" .. i)
 					SGroup_SetInvulnerable(one.prey, true)
 					if needs.air then
-						Util_CreateEntities(me, EGroup_CreateIfNotFound("tz_aio_plane"), BP_GetEntityBlueprint(PLANE), at(110, one.z), 1)
+						Util_CreateEntities(me, EGroup_CreateIfNotFound("tz_aio_plane"), BP_GetEntityBlueprint(PLANE), standAt(one, 110), 1)
 						rule.is_plane[BP_GetID(BP_GetEntityBlueprint(PLANE))] = true
 					end
 					if needs.cover then Cmd_Attack(one.prey, one.sg) else pcall(Squad_SetRetaliationPlan, first(one.prey), "empty-plan") end
@@ -113,6 +127,14 @@ while lane < table.getn(stands) do
 		{name = label .. ": taken", poll = function()
 			local all = true
 			for _, one in ipairs(batch) do
+				if one.medical and not one.ready then
+					local car, men = first(one.sg), first(one.prey)
+					if car and men and not Squad_IsMoving(car) and not Squad_IsMoving(men) then
+						local gap = World_DistancePointToPoint(Squad_GetPosition(car), Squad_GetPosition(men))
+						one.ready = gap <= rule.heal_range
+						one.gap = string.format("%.1f m, radius %d m", gap, rule.heal_range)
+					end
+				end
 				one.took = one.took or doing(one)
 				if not one.took then
 					all = false
@@ -136,7 +158,7 @@ while lane < table.getn(stands) do
 					Camera_FocusOnPosition(one.from, false)
 					TZ_Capture("flak-ground-target")
 				end
-				if one.from then Cmd_Move(one.sg, at(65, one.z)) end
+				if one.from then Cmd_Move(one.sg, standAt(one, 65)) end
 			end
 		end},
 		{name = label .. ": gone", poll = function()
@@ -155,7 +177,7 @@ while lane < table.getn(stands) do
 					all = false
 					if not one.again or World_GetGameTime() - one.again > 15 then
 						one.again = World_GetGameTime()
-						if squad ~= nil and one.from then Cmd_Move(one.sg, at(65, one.z)) end
+						if squad ~= nil and one.from then Cmd_Move(one.sg, standAt(one, 65)) end
 					end
 				end
 			end
@@ -167,6 +189,9 @@ while lane < table.getn(stands) do
 				local wanted = {}
 				for _, stand in ipairs(one.entry.stands) do table.insert(wanted, stand.when) end
 				local state = squad ~= nil and rule.squads[Squad_GetGameID(squad)]
+				if one.medical then
+					TZ_Check(name .. ": stopped with infantry in range", one.ready == true, one.gap or "no stationary pair")
+				end
 				if one.took == nil and state and state.refused ~= nil then
 					for ability in pairs(state.refused) do TZ_Log("info", name .. ": asked for " .. BP_GetName(ability) .. ", refused by the engine") end
 					if TZ_PART == "pe_positions" or name == "251_sanni_halftrack_squad" then

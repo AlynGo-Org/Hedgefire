@@ -4,7 +4,7 @@ title: Separate a refused Panzer Elite order from an observed halftrack stance
 status: In Progress
 assignee: []
 created_date: '2027-01-02T05:09:59Z'
-updated_date: '2027-01-02T10:16:08Z'
+updated_date: '2027-01-02T10:29:13Z'
 labels:
   - ai
   - testing
@@ -46,4 +46,10 @@ Read the behavior rule, original request conditions and checks on the two run re
 Use the existing checked private game from the campaign and physical test as isolated slot 2. Verify the digest and absence of the temporary peer files before the two new runs. Keep the primary raw installation for the ongoing weapon trace. At most two test slots, no additional game installation, no user game and no change to the release ledger.
 
 20270102T100917Z-ai_orders passed 15/15 with exit 0. With the same friendly squad 11.3 m away the speed buff actually activated, and movement reached 13 m. The gun hit the jeep with no displacement and the tank left its stance and moved 12 m. The full PE run follows on this installation.
+
+Full run 20270102T101524Z has a separate observation. Squad 21 remained moving at 45 s, with no refused order and no stance observed. The rule only requests a stance on a stopped vehicle and may follow active infantry. Arrange the half-track and infantry with more separation, halt both at setup, verify the stationary condition and the nearby squad, then let the AI order it. Keep the 45 s deadline, require the toggle and a separate movement check. Repeat the strict trio and the full line on one slot.
+
+The full run also missed the mounted quad's ground hit. Compared both stored game captures. Random starts mirror the 95 m and 125 m sites onto very different terrain. The western start had two successful strict runs. Use that same physical lane for these three fixtures whichever player spawns there, preserve both ranges and record the selected start. The other units and the separate follow exercise keep their own setup.
+
+101524Z ended with normal process exit and exactly three missed observations. A fresh fixed-start test followed by the full suite line is running with the same payload. The three observations have mandatory positive checks on both runs. See the separate pe-lane reports under diagnostics-120.
 <!-- SECTION:NOTES:END -->

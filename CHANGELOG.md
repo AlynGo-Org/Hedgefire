@@ -42,7 +42,7 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Fixed
 
-- 2027-01-02: The Panzer Elite test now unlocks Combined Advance and verifies that the half-track uses it. [AI orders](docs/ai-usage.md)
+- 2027-01-02: The Panzer Elite test now unlocks Combined Advance, checks the stopped half-track and uses consistent ground for the gun and tank. [AI orders](docs/ai-usage.md)
 
 - 2027-01-02: Release tests find spare construction sites, wait for retreating crews to stop and record individual attack distances and AI purchase options. [Runtime testing](docs/runtime-testing.md#diagnosing-individual-assertions-on-the-120-build)
 
