@@ -11,6 +11,18 @@ What Hedgefire changes in Company of Heroes: Tales of Valor 2.602, by release. E
 
 ### Highlights
 
+### Added
+
+### Changed
+
+### Fixed
+
+### Removed
+
+## 1.2.0 - 2027-01-02
+
+### Highlights
+
 - Pan with WASD, use Alt for orders
 - New intro film of a town under siege
 - Corrected sight for veteran units
