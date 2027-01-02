@@ -176,6 +176,16 @@ local function order(kind, group, target)
 	if kind == "move" then Cmd_AttackMove(group, lane(120)) else Cmd_Attack(group, target) end
 end
 
+local function closePositions(label)
+	local squad, target = first(groups.attacker), at(groups.target)
+	local gaps = {}
+	for i = 0, Squad_Count(squad) - 1 do
+		local pos = Entity_GetPosition(Squad_EntityAt(squad, i))
+		table.insert(gaps, f(World_DistancePointToPoint(pos, target)))
+	end
+	TZ_Log("info", label .. " target (" .. f(target.x) .. ", " .. f(target.z) .. "), individual gaps " .. table.concat(gaps, ", "))
+end
+
 -- An attack stage: the squad `pick()` names (nil: the stage is skipped) placed `gap()` m (50) from the
 -- opponent's rifle squad, both invulnerable unless `metered` (the target then healed and its losses
 -- counted), the target held; given the order `kind`; its gap sampled every 5 s for 30 s;
@@ -203,7 +213,10 @@ local function attackStage(label, kind, pick, prepare, rangeOf, check, metered, 
 			if prepare ~= nil then prepare(groups.attacker) end
 			TZ_Log("info", label .. ": " .. blueprint .. " (" .. kind .. "), start gap " .. f(distance(groups.attacker, groups.target)) .. " m")
 		end},
-		{name = label .. ": order", wait = 2, run = live(function() order(kind, groups.attacker, groups.target) end)},
+		{name = label .. ": order", wait = 2, run = live(function()
+			if gap then closePositions(label .. " before") end
+			order(kind, groups.attacker, groups.target)
+		end)},
 		{name = label .. ": 5 s", wait = 5, run = live(sample)},
 		{name = label .. ": 10 s", wait = 5, run = live(sample)},
 		{name = label .. ": 15 s", wait = 5, run = live(sample)},
@@ -220,6 +233,7 @@ local function attackStage(label, kind, pick, prepare, rangeOf, check, metered, 
 				.. range .. " m " .. crew.near .. ", firing " .. crew.firing .. ", cover types " .. crew.cover)
 			TZ_Log("info", label .. ": states every 5 s: " .. table.concat(stage.states or {}, "; ") .. "; held squads warped back " .. (stage.warps or 0) .. " times")
 			local final, spread = last(3)
+			if gap and alive then closePositions(label .. " after") end
 			check(final, spread, crew)
 		end)},
 	}

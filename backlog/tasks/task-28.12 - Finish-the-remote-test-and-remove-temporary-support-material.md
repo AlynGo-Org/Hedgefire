@@ -4,7 +4,7 @@ title: Finish the remote test and remove temporary support material
 status: In Progress
 assignee: []
 created_date: '2026-12-30T01:54:25Z'
-updated_date: '2027-01-02T10:04:02Z'
+updated_date: '2027-01-02T10:10:20Z'
 labels:
   - network
   - release
@@ -54,4 +54,6 @@ Verified each of 13 tasks was idle, was an exact test task with its expected exe
 The current run uses only local helper files, a marked game-120 test copy and temporary microphone-free network test tasks P000012 through P000014. Keep the private proof of results and no identifying screenshots in Git.
 
 After the real match, confirmed all 16 save files match the independent backup and both the signed original and the known working executable have matching copies. Verified exact programs, working paths, arguments, trigger-free state and restored profiles on all three network tasks before unregistering them. None remain. Inventory of temporary media is 535 files (8,655,701,971 bytes), installer, test tools and one marked game copy. Compare SHA-256 against the retained source manifest before cleaning up. Keep game-120 until permanent placement is known.
+
+Compared staged files against the retained installation media manifest and the known installer SHA-256. Removed the 535 matched setup and upgrade files plus the 1.2.0 candidate installer, zero left. The installed launcher, both protected base copies, all profile files and the tested game copy remain.
 <!-- SECTION:NOTES:END -->

@@ -149,7 +149,17 @@ local function gathers(label, who, button, order, place, wait, hold, refused)
 	{name = label .. ": runs", poll = function()
 		local squad = first(sg)
 		if squad == nil then return true end
-		if Squad_IsRetreating(squad) then retreated, stopped = true, 0 elseif retreated or refused then stopped = stopped + 0.25 end
+		if Squad_IsRetreating(squad) then
+			retreated, stopped = true, 0
+		elseif retreated or refused then
+			stopped = stopped + 0.25
+			-- A crew may still be bringing the gun into position when the retreat flag drops.
+			if not refused and stopped == 2 then
+				TZ_Log("info", label .. ": two seconds after retreat, moving " .. tostring(Squad_IsMoving(squad))
+					.. string.format(", %.1f m from the place", away(sg, place())))
+			end
+			if not refused and Squad_IsMoving(squad) then return false end
+		end
 		return stopped >= (refused and 6 or 2)
 	end, timeout = 45},
 	{name = label .. ": there", run = function()

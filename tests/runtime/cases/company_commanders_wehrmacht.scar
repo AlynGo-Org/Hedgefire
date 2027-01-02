@@ -243,15 +243,15 @@ if part == "axis_defense" then
 		{"ebps/races/axis/axis_s-mine.lua", nil, true, {62, 20}}, {B .. "axis_bunker_medic.lua", nil, true, {62, 45}}, {B .. "axis_bunker_repairs_def.lua", nil, true, {45, 58}},
 	}
 	local seen, bunker, officer, gun, builder = {}, nil, nil, nil, nil
-	-- Spots in the player's supply territory, 16 m and more from each other and from his buildings (an emplacement must stand in supply;
+	-- Spots in the player's supply territory, 14 m apart and 16 m from the player's buildings (an emplacement must stand in supply;
 	-- the start, and with it the ground, changes from run to run). One Pioneer squad builds one thing at a time: where nothing begins in
 	-- 25 s, at the next spot; what it built is taken down again.
 	local SPOTS, used = {}, {}
-	local function findSpots()
+	local function scanSpots(firstX, stride)
 		local buildings = {}
 		EGroup_ForEach(Player_GetEntities(me), function(gid, idx, entity) table.insert(buildings, Entity_GetPosition(entity)) end)
-		for dx = 30, 100, 10 do
-			for dz = -90, 90, 10 do
+		for dx = firstX, 100, stride do
+			for dz = -90, 90, stride do
 				local at = TZ_NearStart(dx, dz)
 				local clear = World_IsInSupply(me, at)
 				for _, other in ipairs(buildings) do if World_DistancePointToPoint(at, other) < 16 then clear = false end end
@@ -259,7 +259,14 @@ if part == "axis_defense" then
 				if clear then table.insert(SPOTS, at) end
 			end
 		end
-		TZ_Log("info", table.getn(SPOTS) .. " free spots in supply")
+	end
+	local function findSpots()
+		scanSpots(30, 10)
+		local initial = table.getn(SPOTS)
+		-- One start has only eleven grid points, three of them blocked for some structures.
+		-- Keep the original order, then look down the sides of the base and between grid points.
+		scanSpots(0, 5)
+		TZ_Log("info", initial .. " free spots in supply, plus " .. (table.getn(SPOTS) - initial) .. " reserves")
 	end
 	-- One build: `expect` true, it goes up (at the first spot where it begins) and its crew comes; false, it begins at none of the first two.
 	local function attempt(i, expect)
@@ -273,7 +280,11 @@ if part == "axis_defense" then
 					state.k = (state.k or 0) + 1
 					while used[state.k] do state.k = state.k + 1 end
 					local at = SPOTS[state.k]
-					if at == nil or (not expect and state.k > 2) then return true end
+					if not expect and state.k > 2 then return true end
+					if at == nil then
+						TZ_Check(name .. ": available site", false, "exhausted " .. table.getn(SPOTS) .. " sites in supply")
+						return true
+					end
 					state.crew = build[2] and countOf(me, build[2]) or 0
 					SGroup_WarpToPos(builder, World_Pos(at.x + 6, at.y, at.z + 2))
 					pcall(Command_PlayerSquadConstructBuilding, me, builder, BP_GetEntityBlueprint(build[1]), at, World_Pos(at.x + (TZ_NearStart(1, 0).x > TZ_NearStart(0, 0).x and 10 or -10), at.y, at.z), false)

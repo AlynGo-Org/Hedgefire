@@ -2,6 +2,7 @@
 -- army of the opponent.
 --   python scripts/run-runtime-test.py ai_orders --race axis --enemy-race allies --win-condition zannihilate --timeout 1500
 --   (--part NAME: only the squads whose name holds it; and each other army as --enemy-race; the rule runs only in a game with a win condition)
+--   --part pe_positions isolates the three Panzer Elite observations from the release run. A refused order is not a stance in this check.
 -- The opponent is an AI player whose own thinking is switched off, so that only the rule orders its squads.
 -- 1. Every squad of the rule's list that takes a position where it stands, a few at a time on lanes of their own: it takes
 --    it (Squad_IsDoingAbility; what it needs for that is put beside it), and sent 30 m away it leaves the position and goes: a squad that holds its ground hears no
@@ -36,19 +37,22 @@ end
 local function first(sg) return SGroup_CountSpawned(sg) > 0 and SGroup_GetSpawnedSquadAt(sg, 1) or nil end
 local PREY = me ~= nil and (Player_GetRaceName(me) == "axis" or Player_GetRaceName(me) == "axis_panzer_elite") and "sbps/races/axis/soldiers/volksgrenadier_squad.lua" or "sbps/races/allies/soldiers/rifleman_squad.lua"
 
-local UPGRADES = {allies_commonwealth = {"royal_engineers", "royal_engineers_00", "hedgefire_bk_royal_engineers_02"}, axis_panzer_elite = {"pe_tank_destroyer"}}
+local UPGRADES = {allies_commonwealth = {"royal_engineers", "royal_engineers_00", "hedgefire_bk_royal_engineers_02"}, axis_panzer_elite = {"pe_tank_destroyer", "pe_tank_destroyer_21"}}
 local ALLIED = string.find(race, "allies", 1, true) ~= nil
 local FRIEND = ALLIED and "sbps/races/allies/soldiers/rifleman_squad.lua" or "sbps/races/axis/soldiers/volksgrenadier_squad.lua"
 local PLANE = "ebps/races/axis/buildings/sand_bag.lua"
 local TRUCK = ALLIED and "sbps/races/axis/vehicles/motorcycle_squad.lua" or "sbps/races/allies/vehicles/jeep_squad.lua"
 
 local stands = {}
+local pePositions = {["251_sanni_halftrack_squad"] = true, hedgefire_bk_flak38_quad20mm_aagun_squad = true, panzer_iv_squad_stubby = true}
 for _, entry in ipairs(rule and rule.orders or {}) do
-	if entry.stands and army(entry.squad) and (TZ_PART == nil or string.find(short(entry.squad), TZ_PART, 1, true)) and TZ_PART ~= "officers" then table.insert(stands, entry) end
+	local selected = TZ_PART == nil or string.find(short(entry.squad), TZ_PART, 1, true) or (TZ_PART == "pe_positions" and pePositions[short(entry.squad)])
+	if entry.stands and army(entry.squad) and selected and TZ_PART ~= "officers" then table.insert(stands, entry) end
 end
 local steps = {
 	{name = "ready", run = function()
 		TZ_Check("the rule runs", rule ~= nil and Rule_Exists(Hedgefire_AIOrders_Tick), tostring(g_CheckAnnihilate))
+		if TZ_PART == "pe_positions" then TZ_Check("all three PE positions selected", table.getn(stands) == 3, table.getn(stands)) end
 		AI_Enable(ai, false)
 		FOW_RevealAll()
 		for _, resource in ipairs({RT_Manpower, RT_Munition, RT_Fuel}) do Player_SetResource(ai, resource, 30000) end
@@ -88,6 +92,10 @@ while lane < table.getn(stands) do
 					SGroup_Clear(one.prey)
 				elseif needs.heal or needs.together then
 					one.prey = spawn(ai, BP_GetSquadBlueprint(FRIEND), at(100, one.z + 5), "tz_aio_prey_" .. i)
+					if needs.together and TZ_PART == "pe_positions" then
+						local gap = World_DistancePointToPoint(Squad_GetPosition(first(one.sg)), Squad_GetPosition(first(one.prey)))
+						TZ_Log("info", short(one.entry.squad) .. ": nearby infantry " .. string.format("%.1f", gap) .. " m, check radius " .. rule.heal_range)
+					end
 					SGroup_SetInvulnerable(one.prey, true)
 					if needs.heal then for n = 0, Squad_Count(first(one.prey)) - 1 do Entity_SetHealth(Squad_EntityAt(first(one.prey), n), 0.3) end end
 				else
@@ -161,6 +169,9 @@ while lane < table.getn(stands) do
 				local state = squad ~= nil and rule.squads[Squad_GetGameID(squad)]
 				if one.took == nil and state and state.refused ~= nil then
 					for ability in pairs(state.refused) do TZ_Log("info", name .. ": asked for " .. BP_GetName(ability) .. ", refused by the engine") end
+					if TZ_PART == "pe_positions" or name == "251_sanni_halftrack_squad" then
+						TZ_Check(name .. ": takes a position", false, "refused by the engine")
+					end
 				else
 					TZ_Check(name .. ": takes a position", one.took ~= nil, one.took and (one.took.when .. " " .. BP_GetName(one.took.ability)) or "none of " .. table.concat(wanted, ", ") .. (one.why or ""))
 				end
@@ -199,7 +210,7 @@ local function free_page()
 end
 local paged, follower, trapper, boarder, burster = free_page(), plain("follow"), plain("trap"), entry_with("board"), entry_with("burst")
 local function given(kind) return rule.given[kind] or 0 end
-local ALONE = TZ_PART == "officers" or TZ_PART == "strikes"
+local ALONE = TZ_PART == "officers" or TZ_PART == "strikes" or TZ_PART == "pe_positions"
 if ALONE then paged, follower, trapper, boarder, burster = nil, nil, nil, nil, nil end
 if paged then
 	local sg, before, mark, changes = nil, 0, nil, 0

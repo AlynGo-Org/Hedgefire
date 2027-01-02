@@ -134,6 +134,16 @@ No single game shows everything: an AI takes one company of three, loses what st
 eight it rates best. That an order works is not left to that chance: `ai_orders` puts every squad with such orders in an AI's
 hands and in the situation that asks for it.
 
+The Panzer Elite's Combined Advance requires two completed player upgrades. The Tank Hunter doctrine
+opens the button and `pe_tank_destroyer_21` allows its use. The isolated `ai_orders` case with
+`--enemy-race axis_panzer_elite --win-condition zannihilate --part pe_positions --game-option SLOC=1`
+put friendly infantry 11.3 m from the medical half-track. On 2027-01-02 at 10:02:14 UTC the engine
+refused the order with only the doctrine. With both requirements, the 10:09:17 run observed the toggle
+and 13 m of movement. The stationary quad also returned to ground fire and hit the jeep, and the Panzer IV
+left its firing position and moved 12 m. All 15 checks passed. The full case now requires the half-track
+to perform the ability even if the AI has recorded a refused order. The test grants the prerequisites
+to the test player only.
+
 ## Files
 
 | File | What |

@@ -37,6 +37,7 @@
 -- in the two minutes between its first step and the tank, and from then on only anti-tank weapons (it
 -- always had the munitions for one, so it never waited: the module's design); minute 9 leaves six.
 -- Run: python scripts/run-runtime-test.py ai_weapon_production --race allies --enemy-race <race> --timeout 1200
+-- --part shop_trace: record the AI's own production checks beside the minute samples, in an isolated game only.
 --      (a US opponent: --race axis --enemy-race allies)
 if TZ_CASE_LOADED or not TZ_HARNESS_LOADED then return end
 TZ_CASE_LOADED = true
@@ -266,6 +267,25 @@ function truckRule()
 	end
 end
 local function record(minute)
+	if TZ_PART == "shop_trace" and string.find(TZ.run, "^T%d+$") then
+		local command = [[
+			local data = hedgefire_weapon_purchase
+			local ready = data.producible()
+			local counts = {heavy = 0, infantry = 0, anti_tank = 0}
+			for i = 1, table.getn(data.army.weapons) do
+				local w = data.army.weapons[i]
+				if ready[w.id] then counts[w.kind] = (counts[w.kind] or 0) + 1 end
+			end
+			local f = io.open("hf-shop-]] .. TZ.run .. [[.txt", "a")
+			if f then
+				f:write(string.format("%.0f infantry=%d anti_tank=%d room=%s busy=%s kind=%s next=%.0f build=%s\n",
+					World_GetGameTime(), counts.infantry, counts.anti_tank, tostring(data.room()), tostring(data.busy(false)),
+					data.kind(ready), data.next_time, tostring(s_components[COMPONENT_BuildUnits] ~= false)))
+				f:close()
+			end
+		]]
+		AI_DoString(side.player, command)
+	end
 	local counts, total, count, teams = queued()
 	local t = tally()
 	local known, level = pcall(AI_GetDifficulty, side.player)

@@ -751,6 +751,30 @@ and the shops' new pages) and go only to the test game's window.
   Support truck up 55 m from the spot a case gave it, after the case's first 45 s (`blitzkrieg_vehicles`, runs
   `20261210T074650Z` to `075843Z`; the AI's trucks take 240).
 
+## Diagnosing individual assertions on the 1.2.0 build
+
+- In `company_commanders_wehrmacht --race axis --part axis_defense`, the initial grid can have only eleven
+  supplied sites. Eight completed jobs and three rejected placements left no site for the Pantherturm.
+  Keep the initial grid in order, then search along the sides of the base and between grid points. Sites must
+  be in supply, at least 14 m apart and at least 16 m from the player's buildings. An exhausted list fails
+  explicitly. A successful construction still requires the structure and crew.
+- `infantry_behaviour --game-option SLOC=1` logs the individual soldier distances and target position
+  before and after the close attack. The three US Engineer D2 trials still request a start at 85% of
+  their 20 m range and use the same 12 m bound. Actual spawn positions can vary.
+- In `officers`, record the position and movement state two seconds after the retreat flag drops.
+  For an accepted retreat, wait for the gun crew to stop within the same 45 second deadline. Keep the
+  original distance limit. The earlier failed run did not record movement at the time of measurement.
+- In an isolated game, `ai_weapon_production --enemy-race allies_commonwealth --part shop_trace --game-option SLOC=1`
+  also writes `hf-shop-<run token>.txt` in the test game folder. Read it alongside the minute samples.
+  Each line records the AI's available infantry and anti-tank weapons, receiving capacity, production
+  activity, desired class, next purchase check and build component. Each line is a sample. It cannot
+  establish the exact moment of an order between two samples. Keep the trace with the private report.
+  Run `20270102T100412Z` showed zero choices through 180 s and 13 infantry choices at 240 s.
+  The queue recorded a BAR at 184 s and a Bren at 274 s. After the opposing tank appeared at 540 s,
+  the AI queued a bazooka at 544 s and a PIAT at 1054 s. It handed over three items and placed one.
+  The earlier missed purchase showed one receiver with room and one shop, but had no trace of which
+  weapons the AI could produce.
+
 ## Crashes
 
 A crash in the first seconds ends the process with exit code `0xFFFFFFFD` (4294967293) and opens
