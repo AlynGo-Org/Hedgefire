@@ -4,7 +4,7 @@ title: Replace the old game on the D drive and initialise Tales of Valor 2.602
 status: In Progress
 assignee: []
 created_date: '2026-12-30T01:54:18Z'
-updated_date: '2027-01-02T05:07:23Z'
+updated_date: '2027-01-02T10:02:33Z'
 labels:
   - network
   - release
@@ -24,7 +24,7 @@ Reconfirm installation paths and permissions. Protect player saves, ensure the i
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The fresh D drive installation starts with its required components and an original executable verified against the patch input.
+- [x] #1 The fresh D drive installation starts with its required components and an original executable verified against the patch input.
 - [ ] #2 Preserve personal saves and profiles. Remove temporary staging only after the clean installation is confirmed.
 <!-- AC:END -->
 
@@ -63,4 +63,6 @@ All five English patch applications completed normally. Verified 2.501.0.134, 2.
 Initialise the second PC with a single windowed, silent launch of the actual installed Hedgefire game. Use a single on-demand task with the interactive account. Inspect fresh game status only, no licence data, no desktop input, and close only the process started for this test. Check profile and save preservation.
 
 After the two windowed starts, all 16 save files in the original profile still matched their on-device independent backup by SHA-256. The stock game requests the original game disc. No licence input or modified executable was used to dismiss this request. Asked the owner for a supported original source. Both trees are retained.
+
+The owner's 2.602.0.199 launch reached the menu at 07:34. The installed files, both inputs and the game library remain intact. A disposable same-PC copy with the real launcher installed completed P000014, the modded two-PC network scene. Confirm final placement before changing the active game. Preserve the signed base separately, already backed up.
 <!-- SECTION:NOTES:END -->

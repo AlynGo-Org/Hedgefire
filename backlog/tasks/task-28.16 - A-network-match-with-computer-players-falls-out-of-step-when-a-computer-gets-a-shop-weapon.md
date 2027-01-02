@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-31T16:25:31Z'
-updated_date: '2027-01-01T10:37:55Z'
+updated_date: '2027-01-02T10:02:30Z'
 labels:
   - network
   - computer-players
@@ -73,4 +73,6 @@ Open: criterion 4, the group's own match with computers on 1.1.1.
 Development copy after the merge: 20261231T235001Z-lan-plain-weapon-delivery, 11 checks on each side, '1 handed, 0 laid, 1 held' on both, no sync error in either log (judged from the kept logs, for the harness failed at closing, TASK-41). The run before it, 20261231T234243Z, never began: on the busy PC the games needed almost five minutes to their menus.
 
 2027-01-01. The owner confirmed the group has not yet played the full network match with computers on 1.1.1. Criterion 4 stays open. Do not equate local two-copy evidence with this playtest.
+
+Additional 1.2.0 evidence in P000014. Two physical machines, one Normal computer, direct LAN, 11/11 on each and 12 identical result lines through the computer handoff. No synchronization errors, both exited 0. Keep criterion 4 open for a complete match with the owner's group.
 <!-- SECTION:NOTES:END -->

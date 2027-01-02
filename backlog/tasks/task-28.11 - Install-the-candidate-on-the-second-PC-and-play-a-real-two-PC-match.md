@@ -1,10 +1,10 @@
 ---
 id: TASK-28.11
 title: Install the candidate on the second PC and play a real two-PC match
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-30T01:54:24Z'
-updated_date: '2027-01-02T05:12:57Z'
+updated_date: '2027-01-02T10:02:30Z'
 labels:
   - network
   - release
@@ -26,12 +26,12 @@ Install the same candidate on the freshly prepared second PC and verify both pro
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Both PCs run the same verified installer build.
-- [ ] #2 Record both peers joining, loading, playing and ending a match without a desync or crash. A local two-copy run is separate evidence.
+- [x] #2 Record both peers joining, loading, playing and ending a match without a desync or crash. A local two-copy run is separate evidence.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 The card records the result, evidence and any remaining limitations.
+- [x] #1 The card records the result, evidence and any remaining limitations.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -60,4 +60,12 @@ SFTP transfer completed. Verified the remote candidate is 1,685,820,618 bytes an
 Second PC setup succeeded, same candidate build 1.2.0+b117ed2b, EXE, DLL and manifest digests as the first PC. Independently hashed all 130 installed files, both outputs and the unmodified engine module. Verified the retained original, both launcher shortcut targets and repeat sync with 132/132 current. Game executable hashes differ by original edition, see TASK-28.24. Test the normal menu on the second PC first, then the actual match separately from the local LAN suite.
 
 Both RustDesk listeners confirmed locally, with the SSH connection pinned to the same test PC. Owner is preparing licensed media. The physical run will use the actual synced candidate, the game's windowed mode and the existing shared weapon_delivery scene. Copy only the test Lua and Python helpers, protect each PC's own playback and preferences locally and verify both match reports and route. No external input, Wi-Fi changes or profile transfer.
+
+P000014 on 2027-01-02. Two physical Windows PCs, candidate 1.2.0 on both, 6p_montherme with two humans and one Normal computer. Both logs confirm loading, 11/11 checks, 12 identical result lines including delivery at 5.25 and 3.5 s, the local delivery cue for each buyer, and the computer receiving one item with zero drops. Scene complete at 54.375 game seconds on both, exit 0 on both with no fatal or synchronization errors. Restored test files and settings on both. Both addresses matched the other PC's LAN interface. RustDesk links came up, but the game chose direct LAN. Private reports in local/releases/1.2.0/P000014-physical.json. This covers the two-PC case, not an evening with distant friends.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Verified the same installer, two separate Windows installations and a complete network delivery exercise with a computer on a physical LAN. Both reports match and the games closed cleanly.
+<!-- SECTION:FINAL_SUMMARY:END -->

@@ -12,6 +12,23 @@ the development game as 2.602.0.199 without a saved folder and identified the ch
 For the development launcher's second Play button, the version and folder come from
 `local/play/release-game.json`. Keep that copy separate from the source deployment.
 
+### Base game and physical network check for 1.2.0
+
+The English retail upgrade path through 2.501, 2.502, 2.600, 2.601 and 2.602 produced a signed
+2.602.0.199 executable. Its hash differed from the earlier test installation. The regular launcher applied
+the patch and a second sync found 132 current files. That edition asked for its original disc at startup.
+The installer does not supply game media or change the game's activation requirements. A successful sync
+alone cannot prove play. The launcher uses the retained `RelicCOH.exe.original` when it is present.
+
+On 2027-01-02 both PCs used the same candidate installer and each PC's own working game files. On the second
+PC an isolated local copy preserved the player's live game and the signed retail original. On Montherme,
+two players and a Normal computer completed the weapon delivery case (P000014). Each game reported
+11 successful checks and identical results through 54.375 game seconds. Both players bought rifles, each
+got only their own delivery cue, and both machines reported one weapon handed to the computer and none
+on the ground. Both processes exited normally without a synchronization error. Both RustDesk links came up
+and the game chose direct LAN. This short test leaves a full game with the group and a remote-only route
+to be checked separately.
+
 An offline start or a declined update keeps the installed game available. An unsuccessful update
 requires a retry by the player. The Friends page offers the included RustDesk installer on request.
 Share the RustDesk configuration privately, then import it in RustDesk. Removing Hedgefire leaves

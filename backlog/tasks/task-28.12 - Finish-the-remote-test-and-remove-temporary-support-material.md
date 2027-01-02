@@ -1,10 +1,10 @@
 ---
 id: TASK-28.12
 title: Finish the remote test and remove temporary support material
-status: Blocked
+status: In Progress
 assignee: []
 created_date: '2026-12-30T01:54:25Z'
-updated_date: '2027-01-02T05:09:43Z'
+updated_date: '2027-01-02T10:04:02Z'
 labels:
   - network
   - release
@@ -32,6 +32,12 @@ Keep the player installation and profiles intact. Close only test-owned processe
 - [ ] #1 The card records the result, evidence and any remaining limitations.
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Check test processes, task actions, save hashes and both rollback copies. Retain the owner's working installation and every personal file. Remove only verified test tasks and identified staging data when no longer needed. The owner operates RustDesk. Keep the approved SSH connection until the remote work is complete.
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
@@ -44,4 +50,8 @@ Include only the named Hedgefire-Patch-120-0 through Hedgefire-Patch-120-4 on-de
 In the absence of a game process, retire only the 13 completed, verified on-demand setup, patch, initial launch and observation tasks. Confirm exact action executable, arguments, state and no triggers before unregistering each. Preserve the installer staging, local backups and remaining materials until the playable launch and physical match are proved. The second launch ended at the interactive task time limit while waiting for the original game disc.
 
 Verified each of 13 tasks was idle, was an exact test task with its expected executable and arguments, and had no triggers. Unregistered all 13. Zero matching tasks remain. No test game is running. Keep the saved-game backup, original retail executable, and profile copies on that PC.
+
+The current run uses only local helper files, a marked game-120 test copy and temporary microphone-free network test tasks P000012 through P000014. Keep the private proof of results and no identifying screenshots in Git.
+
+After the real match, confirmed all 16 save files match the independent backup and both the signed original and the known working executable have matching copies. Verified exact programs, working paths, arguments, trigger-free state and restored profiles on all three network tasks before unregistering them. None remain. Inventory of temporary media is 535 files (8,655,701,971 bytes), installer, test tools and one marked game copy. Compare SHA-256 against the retained source manifest before cleaning up. Keep game-120 until permanent placement is known.
 <!-- SECTION:NOTES:END -->

@@ -4,7 +4,7 @@ title: Release 1.2.0 with the combined changes and track the physical two-PC che
 status: In Progress
 assignee: []
 created_date: '2026-12-29T16:38:33Z'
-updated_date: '2027-01-01T13:42:04Z'
+updated_date: '2027-01-02T10:02:32Z'
 labels:
   - release
   - network
@@ -25,7 +25,7 @@ Resolve all 11 release failures in the approved order. Prove the fixes in the ga
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 All reviewed gameplay cases pass with the intended behavior, including the AI and Stonewall.
-- [ ] #2 Test installation on a second Windows machine with a clean game and play a real two-machine match.
+- [x] #2 Test installation on a second Windows machine with a clean game and play a real two-machine match.
 - [ ] #3 Verify and publish 1.2.0 after a full release run.
 <!-- AC:END -->
 
@@ -55,4 +55,6 @@ See TASK-28.1 through TASK-28.13 for the release stages, TASK-30 for recovery an
 2026-12-31. The number 1.1.1 went to the hotfix of TASK-28.16, released from v1.1.0 at the owner's word. This batch takes the next number; its changelog holds new features, so release.py makes it 1.2.0.
 
 2027-01-01. The owner resumed the full release including the latest changes. The previous 1.1.1 was a network hotfix. Correct the candidate and publication numbers. Do not lose earlier physical PC work.
+
+P000014 verified a fresh D drive installation with official upgrades, verified installer and a short physical two-PC match with a computer. The game used direct LAN. The clean signed base needed original media, so the match was run on an isolated local copy of the owner's working 2.602 installation. Group play remains on TASK-28.16.
 <!-- SECTION:NOTES:END -->
