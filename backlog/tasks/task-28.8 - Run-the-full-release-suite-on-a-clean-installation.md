@@ -4,7 +4,7 @@ title: Run the full release suite on a clean installation
 status: In Progress
 assignee: []
 created_date: '2026-12-30T01:54:22Z'
-updated_date: '2027-01-02T05:00:12Z'
+updated_date: '2027-01-02T05:41:31Z'
 labels:
   - release
   - maps
@@ -24,7 +24,7 @@ Use the release driver for the full gameplay matrix, maps, startup repetitions, 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Record the manifest digest, exact totals and logs from the current payload.
+- [x] #1 Record the manifest digest, exact totals and logs from the current payload.
 - [ ] #2 Explain and resolve any new failures. The previous version’s failure review cannot stand in for proof.
 <!-- AC:END -->
 
@@ -53,4 +53,6 @@ Resumed 2027-01-01. All ten completed passes retained on the same digest, includ
 At 231/430 all 86 maps had loaded and passed, with one first-attempt AI opening timeout on Tali-Ihantala. 229 latest attempts passed. Two scenario failures still require proof, as do the three earlier display resets. Independent serial rechecks queued after the runner exits, original report retained.
 
 Original 430/430 release lines completed. Latest attempts 427 passed, 3 failed. The unmodified gate also blocks 3 lines with driver loss on the first attempt. All LAN lines finished. Full original report archived byte for byte before running the independent serial diagnostics, SHA-256 8adab2a3510df1d85ab0735d4808094508692e0586d1e53a0b8014c5af8e4684.
+
+Official release status for payload d8e7a685975acb37026ac5176dc83df266274ab85d6aae18c00e116ee5536aa7 is 430/430 passed, 0 failed, 0 missing. See local/releases/1.2.0/tests.json, serial-recheck-01 and serial-recheck-02, local/120-suite-2.log, 120-regular-retry.log and 120-serial-recovery.log. Follow-up diagnoses and the real two-PC check remain distinct from that tally.
 <!-- SECTION:NOTES:END -->

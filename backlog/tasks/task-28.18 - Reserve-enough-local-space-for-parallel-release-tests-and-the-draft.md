@@ -1,10 +1,10 @@
 ---
 id: TASK-28.18
 title: Reserve enough local space for parallel release tests and the draft
-status: In Progress
+status: Done
 assignee: []
 created_date: '2027-01-01T13:46:38Z'
-updated_date: '2027-01-02T05:18:55Z'
+updated_date: '2027-01-02T05:48:54Z'
 labels:
   - release
   - tooling
@@ -23,12 +23,12 @@ The project volume starts with about 19 GiB free. Inventory test copies and budg
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Plan and verify space for the suite and for publication, reclaiming only confirmed reproducible scratch copies after checks.
+- [x] #1 Plan and verify space for the suite and for publication, reclaiming only confirmed reproducible scratch copies after checks.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 The card records the result, evidence and any remaining limitations.
+- [x] #1 The card records the result, evidence and any remaining limitations.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -55,4 +55,12 @@ After all 430 results and five serial diagnostics the five temporary worker fold
 After confirming the protected copies and no users of the worker roots, retired all five marked test workers. 11.497 GiB available after cleanup. Returned the three held 1.1.0 draft binaries and verified each before and after the move. 6.846 GiB left on the project volume. Keep the existing private candidate on the other volume and reserve space for draft and published downloads.
 
 Before publication stage the draft and public downloads in dedicated temporary folders on the Windows volume. Keep the installation and game on the project volume. Measure both drives before the hosted run. The temporary per-user launcher trials are disposable, but keep the evidence and the previous release package intact.
+
+Verified two empty dedicated download targets under the temporary Windows staging directory and created only the draft and public junctions in the 1.2.0 release workspace. At staging time the Windows volume had 11.40 GiB for two asset sets of up to about 4.7 GiB each. The game volume had 6.81 GiB for the isolated installed launcher and raw test folder, about 4.9 GiB. Keep evidence and restore final storage after release under TASK-44.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Completed the full matrix with staged workers, restored the previous release binaries and reserved separate download and game locations for the draft.
+<!-- SECTION:FINAL_SUMMARY:END -->

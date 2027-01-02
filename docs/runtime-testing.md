@@ -763,6 +763,14 @@ The same exit code minutes into a run, with `DXGI_ERROR_DEVICE_REMOVED` and "Dis
 log, is the graphics driver's reset and no fault of the case: Windows' System log then holds an error of `nvlddmkm` (153), and the
 game closes when it next needs a texture, five minutes later in the one seen (`20261226T235734Z`). Run it again.
 
+On the 1.2.0 candidate, four interrupted tests had both that error and a matching Windows event. The original
+results and timings are in the private release archives. Each affected test ran again on its own with the same
+arguments and payload. The new runs on 2027-01-02 passed on the first attempt at 05:14:25 UTC (Stonewall),
+05:20:14 (officers), 05:22:47 (Stonewall seats) and 05:26:03 (a guest leaving Stonewall). In the last run,
+the guest closed after 295 seconds and the host finished all five scene checks after 532.6 seconds.
+Neither machine reported a sync error. The original fatal exits remain failures. A later successful attempt
+on the same result record cannot qualify an interrupted run for release.
+
 `scripts/read-crash-dumps.py` names, for each dump, the faulting module and offset and the data
 files on the crashing thread's stack, which usually include the file being loaded (setup of its
 git-ignored Python environment in the script's header).

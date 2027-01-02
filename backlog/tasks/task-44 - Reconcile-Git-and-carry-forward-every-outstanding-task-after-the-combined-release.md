@@ -6,6 +6,7 @@ title: >-
 status: Ready
 assignee: []
 created_date: '2027-01-01T13:42:18Z'
+updated_date: '2027-01-02T05:48:55Z'
 labels:
   - tooling
   - release
@@ -32,3 +33,9 @@ The owner requested a clean continuation point and a complete board. Preserve ot
 <!-- DOD:BEGIN -->
 - [ ] #1 The card records the result, evidence and any remaining limitations.
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+After publication, verify the hosted assets remain accessible. The new draft and public downloads are temporarily on the other volume via two private staging junctions under local/releases/1.2.0. Preserve verified files and evidence, reclaim only known generated scratch folders when safe, and ensure the final assets do not depend on temporary storage.
+<!-- SECTION:NOTES:END -->
